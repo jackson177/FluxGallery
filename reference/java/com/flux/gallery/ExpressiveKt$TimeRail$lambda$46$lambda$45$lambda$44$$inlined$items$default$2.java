@@ -1,0 +1,25 @@
+package com.flux.gallery;
+
+import java.util.List;
+
+/* loaded from: classes.dex */
+public final class ExpressiveKt$TimeRail$lambda$46$lambda$45$lambda$44$$inlined$items$default$2 extends Q4.l implements P4.c {
+    final /* synthetic */ List $items;
+    final /* synthetic */ P4.c $key;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ExpressiveKt$TimeRail$lambda$46$lambda$45$lambda$44$$inlined$items$default$2(P4.c cVar, List list) {
+        super(1);
+        this.$key = cVar;
+        this.$items = list;
+    }
+
+    @Override // P4.c
+    public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+        return invoke(((Number) obj).intValue());
+    }
+
+    public final Object invoke(int i3) {
+        return this.$key.invoke(this.$items.get(i3));
+    }
+}

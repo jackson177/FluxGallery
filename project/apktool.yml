@@ -1,0 +1,32 @@
+version: 2.11.1
+apkFileName: N23-unsigned.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  tag: null
+sdkInfo:
+packageInfo:
+  forcedPackageId: null
+  renameManifestPackage: null
+versionInfo:
+  versionCode: null
+  versionName: null
+sharedLibrary: false
+sparseResources: false
+compactEntries: false
+doNotCompress:
+- arsc
+- dex
+- png
+- AndroidManifest.xml
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm
+- assets/mlkit-google-ocr-models/gocr/gocr_models/line_recognition_legacy_mobile/tflite_langid.tflite
+- assets/mlkit-google-ocr-models/gocr/layout/line_clustering_custom_ops/model.tflite
+- assets/mlkit-google-ocr-models/gocr/layout/line_splitting_custom_ops/model.tflite
+- assets/mlkit-google-ocr-models/taser/detector/rpn_text_detector_mobile_space_to_depth_quantized_mbv2_v1.tflite
+- assets/models_bundled/fssd_25_8bit_gray_v2.tflite
+- assets/models_bundled/fssd_25_8bit_v2.tflite
+- assets/models_bundled/fssd_medium_8bit_gray_v5.tflite
+- assets/models_bundled/fssd_medium_8bit_v5.tflite
+- assets/selfiesegmentation_mlkit-256x256-2021_01_19-v1215.f16.tflite

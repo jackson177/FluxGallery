@@ -1,0 +1,314 @@
+.class public final Lcom/flux/gallery/VideoKt$Project$4$invoke$lambda$54$lambda$53$lambda$52$lambda$51$$inlined$items$default$4;
+.super LQ4/l;
+.source "SourceFile"
+
+# interfaces
+.implements LP4/g;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/flux/gallery/VideoKt$Project$4;->invoke(LQ/m;I)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "LQ4/l;",
+        "LP4/g;"
+    }
+.end annotation
+
+
+# instance fields
+.field final synthetic $items:Ljava/util/List;
+
+.field final synthetic $tab$delegate$inlined:LQ/c0;
+
+
+# direct methods
+.method public constructor <init>(Ljava/util/List;LQ/c0;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/flux/gallery/VideoKt$Project$4$invoke$lambda$54$lambda$53$lambda$52$lambda$51$$inlined$items$default$4;->$items:Ljava/util/List;
+
+    iput-object p2, p0, Lcom/flux/gallery/VideoKt$Project$4$invoke$lambda$54$lambda$53$lambda$52$lambda$51$$inlined$items$default$4;->$tab$delegate$inlined:LQ/c0;
+
+    const/4 p1, 0x4
+
+    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    check-cast p1, Lx/c;
+
+    check-cast p2, Ljava/lang/Number;
+
+    invoke-virtual {p2}, Ljava/lang/Number;->intValue()I
+
+    move-result p2
+
+    check-cast p3, LQ/m;
+
+    check-cast p4, Ljava/lang/Number;
+
+    invoke-virtual {p4}, Ljava/lang/Number;->intValue()I
+
+    move-result p4
+
+    invoke-virtual {p0, p1, p2, p3, p4}, Lcom/flux/gallery/VideoKt$Project$4$invoke$lambda$54$lambda$53$lambda$52$lambda$51$$inlined$items$default$4;->invoke(Lx/c;ILQ/m;I)V
+
+    sget-object p0, LC4/n;->a:LC4/n;
+
+    return-object p0
+.end method
+
+.method public final invoke(Lx/c;ILQ/m;I)V
+    .locals 19
+
+    move-object/from16 v0, p0
+
+    move/from16 v1, p2
+
+    and-int/lit8 v2, p4, 0x6
+
+    if-nez v2, :cond_1
+
+    move-object/from16 v2, p3
+
+    check-cast v2, LQ/r;
+
+    move-object/from16 v3, p1
+
+    invoke-virtual {v2, v3}, LQ/r;->f(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    const/4 v2, 0x4
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v2, 0x2
+
+    :goto_0
+    or-int v2, p4, v2
+
+    goto :goto_1
+
+    :cond_1
+    move/from16 v2, p4
+
+    :goto_1
+    and-int/lit8 v3, p4, 0x30
+
+    if-nez v3, :cond_3
+
+    move-object/from16 v3, p3
+
+    check-cast v3, LQ/r;
+
+    invoke-virtual {v3, v1}, LQ/r;->d(I)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
+    const/16 v3, 0x20
+
+    goto :goto_2
+
+    :cond_2
+    const/16 v3, 0x10
+
+    :goto_2
+    or-int/2addr v2, v3
+
+    :cond_3
+    and-int/lit16 v2, v2, 0x93
+
+    const/16 v3, 0x92
+
+    if-ne v2, v3, :cond_5
+
+    .line 2
+    move-object/from16 v2, p3
+
+    check-cast v2, LQ/r;
+
+    invoke-virtual {v2}, LQ/r;->C()Z
+
+    move-result v3
+
+    if-nez v3, :cond_4
+
+    goto :goto_3
+
+    :cond_4
+    invoke-virtual {v2}, LQ/r;->Q()V
+
+    goto/16 :goto_4
+
+    :cond_5
+    :goto_3
+    iget-object v2, v0, Lcom/flux/gallery/VideoKt$Project$4$invoke$lambda$54$lambda$53$lambda$52$lambda$51$$inlined$items$default$4;->$items:Ljava/util/List;
+
+    invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, LC4/g;
+
+    .line 3
+    move-object/from16 v15, p3
+
+    check-cast v15, LQ/r;
+
+    const v2, 0x1f0c2ef5
+
+    invoke-virtual {v15, v2}, LQ/r;->W(I)V
+
+    .line 4
+    iget-object v2, v1, LC4/g;->c:Ljava/lang/Object;
+
+    .line 5
+    check-cast v2, Ljava/lang/String;
+
+    iget-object v1, v1, LC4/g;->g:Ljava/lang/Object;
+
+    check-cast v1, Lo0/f;
+
+    .line 6
+    iget-object v3, v0, Lcom/flux/gallery/VideoKt$Project$4$invoke$lambda$54$lambda$53$lambda$52$lambda$51$$inlined$items$default$4;->$tab$delegate$inlined:LQ/c0;
+
+    invoke-static {v3}, Lcom/flux/gallery/VideoKt;->access$Project$lambda$29(LQ/c0;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v3, v2}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v3
+
+    const v4, 0x6419346a
+
+    invoke-virtual {v15, v4}, LQ/r;->W(I)V
+
+    invoke-virtual {v15, v2}, LQ/r;->f(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    .line 7
+    invoke-virtual {v15}, LQ/r;->L()Ljava/lang/Object;
+
+    move-result-object v5
+
+    if-nez v4, :cond_6
+
+    .line 8
+    sget-object v4, LQ/l;->a:LQ/T;
+
+    if-ne v5, v4, :cond_7
+
+    .line 9
+    :cond_6
+    new-instance v5, Lcom/flux/gallery/VideoKt$Project$4$1$3$11$1$2$1$1;
+
+    iget-object v0, v0, Lcom/flux/gallery/VideoKt$Project$4$invoke$lambda$54$lambda$53$lambda$52$lambda$51$$inlined$items$default$4;->$tab$delegate$inlined:LQ/c0;
+
+    invoke-direct {v5, v2, v0}, Lcom/flux/gallery/VideoKt$Project$4$1$3$11$1$2$1$1;-><init>(Ljava/lang/String;LQ/c0;)V
+
+    .line 10
+    invoke-virtual {v15, v5}, LQ/r;->g0(Ljava/lang/Object;)V
+
+    .line 11
+    :cond_7
+    move-object v0, v5
+
+    check-cast v0, LP4/a;
+
+    const/4 v14, 0x0
+
+    .line 12
+    invoke-virtual {v15, v14}, LQ/r;->p(Z)V
+
+    .line 13
+    new-instance v4, Lcom/flux/gallery/VideoKt$Project$4$1$3$11$1$2$2;
+
+    invoke-direct {v4, v2}, Lcom/flux/gallery/VideoKt$Project$4$1$3$11$1$2$2;-><init>(Ljava/lang/String;)V
+
+    const v2, -0x37b5d4b4
+
+    invoke-static {v2, v4, v15}, LY/f;->b(ILC4/c;LQ/m;)LY/a;
+
+    move-result-object v4
+
+    .line 14
+    new-instance v2, Lcom/flux/gallery/VideoKt$Project$4$1$3$11$1$2$3;
+
+    invoke-direct {v2, v1}, Lcom/flux/gallery/VideoKt$Project$4$1$3$11$1$2$3;-><init>(Lo0/f;)V
+
+    const v1, -0x33849a71    # -6.590214E7f
+
+    invoke-static {v1, v2, v15}, LY/f;->b(ILC4/c;LQ/m;)LY/a;
+
+    move-result-object v7
+
+    .line 15
+    sget-object v9, LD/e;->a:LD/d;
+
+    const/4 v13, 0x0
+
+    const v1, 0x30180
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v8, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const/16 v16, 0x0
+
+    const/16 v17, 0xf58
+
+    move v2, v3
+
+    move-object v3, v0
+
+    move v0, v14
+
+    move-object v14, v15
+
+    move-object/from16 v18, v15
+
+    move v15, v1
+
+    .line 16
+    invoke-static/range {v2 .. v17}, LN/K;->b(ZLP4/a;LP4/e;Lc0/o;ZLP4/e;LP4/e;Lj0/P;LN/F1;LN/I1;Lr/u;Lv/l;LQ/m;III)V
+
+    move-object/from16 v1, v18
+
+    .line 17
+    invoke-virtual {v1, v0}, LQ/r;->p(Z)V
+
+    :goto_4
+    return-void
+.end method

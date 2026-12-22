@@ -1,0 +1,7 @@
+*.apk
+*.jks
+*.keystore
+*.p12
+apktool.jar
+project/build/
+out/

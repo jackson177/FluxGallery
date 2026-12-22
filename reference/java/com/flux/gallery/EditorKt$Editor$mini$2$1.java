@@ -1,0 +1,100 @@
+package com.flux.gallery;
+
+import B3.T4;
+import Q.C1472o0;
+import Q.InterfaceC1470n0;
+import Z4.AbstractC1536y;
+import Z4.InterfaceC1534w;
+import android.graphics.Bitmap;
+
+@I4.e(c = "com.flux.gallery.EditorKt$Editor$mini$2$1", f = "Editor.kt", l = {258}, m = "invokeSuspend")
+/* loaded from: classes.dex */
+public final class EditorKt$Editor$mini$2$1 extends I4.i implements P4.e {
+    final /* synthetic */ Q.V0 $orig$delegate;
+    private /* synthetic */ Object L$0;
+    int label;
+
+    @I4.e(c = "com.flux.gallery.EditorKt$Editor$mini$2$1$1", f = "Editor.kt", l = {}, m = "invokeSuspend")
+    /* renamed from: com.flux.gallery.EditorKt$Editor$mini$2$1$1, reason: invalid class name */
+    public static final class AnonymousClass1 extends I4.i implements P4.e {
+        final /* synthetic */ Bitmap $source;
+        int label;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        public AnonymousClass1(Bitmap bitmap, G4.d dVar) {
+            super(2, dVar);
+            this.$source = bitmap;
+        }
+
+        @Override // I4.a
+        public final G4.d create(Object obj, G4.d dVar) {
+            return new AnonymousClass1(this.$source, dVar);
+        }
+
+        @Override // P4.e
+        public final Object invoke(InterfaceC1534w interfaceC1534w, G4.d dVar) {
+            return ((AnonymousClass1) create(interfaceC1534w, dVar)).invokeSuspend(C4.n.f3323a);
+        }
+
+        @Override // I4.a
+        public final Object invokeSuspend(Object obj) {
+            if (this.label != 0) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            A3.M.b(obj);
+            return Bitmap.createScaledBitmap(this.$source, 160, T4.f((int) ((r3.getHeight() * 160.0f) / this.$source.getWidth()), 1, 360), true);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public EditorKt$Editor$mini$2$1(Q.V0 v02, G4.d dVar) {
+        super(2, dVar);
+        this.$orig$delegate = v02;
+    }
+
+    @Override // I4.a
+    public final G4.d create(Object obj, G4.d dVar) {
+        EditorKt$Editor$mini$2$1 editorKt$Editor$mini$2$1 = new EditorKt$Editor$mini$2$1(this.$orig$delegate, dVar);
+        editorKt$Editor$mini$2$1.L$0 = obj;
+        return editorKt$Editor$mini$2$1;
+    }
+
+    @Override // P4.e
+    public final Object invoke(InterfaceC1470n0 interfaceC1470n0, G4.d dVar) {
+        return ((EditorKt$Editor$mini$2$1) create(interfaceC1470n0, dVar)).invokeSuspend(C4.n.f3323a);
+    }
+
+    @Override // I4.a
+    public final Object invokeSuspend(Object obj) throws Throwable {
+        InterfaceC1470n0 interfaceC1470n0;
+        H4.a aVar = H4.a.f6427c;
+        int i3 = this.label;
+        C4.n nVar = C4.n.f3323a;
+        if (i3 == 0) {
+            A3.M.b(obj);
+            InterfaceC1470n0 interfaceC1470n02 = (InterfaceC1470n0) this.L$0;
+            Bitmap bitmapEditor$lambda$14 = EditorKt.Editor$lambda$14(this.$orig$delegate);
+            if (bitmapEditor$lambda$14 == null) {
+                return nVar;
+            }
+            g5.e eVar = Z4.E.f11502a;
+            AnonymousClass1 anonymousClass1 = new AnonymousClass1(bitmapEditor$lambda$14, null);
+            this.L$0 = interfaceC1470n02;
+            this.label = 1;
+            Object objB = AbstractC1536y.B(eVar, anonymousClass1, this);
+            if (objB == aVar) {
+                return aVar;
+            }
+            obj = objB;
+            interfaceC1470n0 = interfaceC1470n02;
+        } else {
+            if (i3 != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            interfaceC1470n0 = (InterfaceC1470n0) this.L$0;
+            A3.M.b(obj);
+        }
+        ((C1472o0) interfaceC1470n0).setValue(obj);
+        return nVar;
+    }
+}
