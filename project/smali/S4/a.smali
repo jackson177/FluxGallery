@@ -1,35 +1,105 @@
-.class public final Ls4/a;
+.class public abstract LS4/a;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# instance fields
-.field public final a:Ljava/nio/ByteBuffer;
-
-.field public final b:I
-
-.field public final c:I
-
-
 # direct methods
-.method public constructor <init>(Lr4/a;)V
+.method public static a(D)I
+    .locals 2
+
+    invoke-static {p0, p1}, Ljava/lang/Double;->isNaN(D)Z
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    const-wide v0, 0x41dfffffffc00000L    # 2.147483647E9
+
+    cmpl-double v0, p0, v0
+
+    if-lez v0, :cond_0
+
+    const p0, 0x7fffffff
+
+    goto :goto_0
+
+    :cond_0
+    const-wide/high16 v0, -0x3e20000000000000L    # -2.147483648E9
+
+    cmpg-double v0, p0, v0
+
+    if-gez v0, :cond_1
+
+    const/high16 p0, -0x80000000
+
+    goto :goto_0
+
+    :cond_1
+    invoke-static {p0, p1}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide p0
+
+    long-to-int p0, p0
+
+    :goto_0
+    return p0
+
+    :cond_2
+    new-instance p0, Ljava/lang/IllegalArgumentException;
+
+    const-string p1, "Cannot round NaN value."
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public static b(F)I
     .locals 1
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-static {p0}, Ljava/lang/Float;->isNaN(F)Z
 
-    invoke-static {p1}, Ln3/s;->e(Ljava/lang/Object;)V
+    move-result v0
 
-    iget-object v0, p1, Lr4/a;->a:Ljava/nio/ByteBuffer;
+    if-nez v0, :cond_0
 
-    iput-object v0, p0, Ls4/a;->a:Ljava/nio/ByteBuffer;
+    invoke-static {p0}, Ljava/lang/Math;->round(F)I
 
-    iget v0, p1, Lr4/a;->b:I
+    move-result p0
 
-    iput v0, p0, Ls4/a;->b:I
+    return p0
 
-    iget p1, p1, Lr4/a;->c:I
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    iput p1, p0, Ls4/a;->c:I
+    const-string v0, "Cannot round NaN value."
 
-    return-void
+    invoke-direct {p0, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public static c(D)J
+    .locals 1
+
+    invoke-static {p0, p1}, Ljava/lang/Double;->isNaN(D)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    invoke-static {p0, p1}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide p0
+
+    return-wide p0
+
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalArgumentException;
+
+    const-string p1, "Cannot round NaN value."
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p0
 .end method

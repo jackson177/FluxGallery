@@ -1,146 +1,269 @@
-.class public final LN/v2;
-.super LI4/i;
+.class public final LN/V2;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements LP4/e;
 
 
 # instance fields
-.field public c:I
+.field public final A:J
 
-.field public synthetic g:Ljava/lang/Object;
+.field public final B:J
 
-.field public final synthetic h:LN/B1;
+.field public final C:J
 
-.field public final synthetic i:Lv/l;
+.field public final D:J
 
-.field public final synthetic j:Lv/l;
+.field public final E:J
+
+.field public final F:J
+
+.field public final G:J
+
+.field public final H:J
+
+.field public final I:J
+
+.field public final J:J
+
+.field public final K:J
+
+.field public final L:J
+
+.field public final M:J
+
+.field public final N:J
+
+.field public final O:J
+
+.field public final P:J
+
+.field public final a:J
+
+.field public final b:J
+
+.field public final c:J
+
+.field public final d:J
+
+.field public final e:J
+
+.field public final f:J
+
+.field public final g:J
+
+.field public final h:J
+
+.field public final i:J
+
+.field public final j:J
+
+.field public final k:J
+
+.field public final l:J
+
+.field public final m:J
+
+.field public final n:J
+
+.field public final o:J
+
+.field public final p:J
+
+.field public final q:J
+
+.field public final r:J
+
+.field public final s:J
+
+.field public final t:J
+
+.field public final u:J
+
+.field public final v:J
+
+.field public final w:J
+
+.field public final x:J
+
+.field public final y:J
+
+.field public final z:J
 
 
 # direct methods
-.method public constructor <init>(LN/B1;Lv/l;Lv/l;LG4/d;)V
-    .locals 0
-
-    iput-object p1, p0, LN/v2;->h:LN/B1;
-
-    iput-object p2, p0, LN/v2;->i:Lv/l;
-
-    iput-object p3, p0, LN/v2;->j:Lv/l;
-
-    const/4 p1, 0x2
-
-    invoke-direct {p0, p1, p4}, LI4/i;-><init>(ILG4/d;)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final create(Ljava/lang/Object;LG4/d;)LG4/d;
+.method public constructor <init>(JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ)V
     .locals 3
 
-    new-instance v0, LN/v2;
+    move-object v0, p0
 
-    iget-object v1, p0, LN/v2;->i:Lv/l;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iget-object v2, p0, LN/v2;->j:Lv/l;
+    move-wide v1, p1
 
-    iget-object p0, p0, LN/v2;->h:LN/B1;
+    iput-wide v1, v0, LN/V2;->a:J
 
-    invoke-direct {v0, p0, v1, v2, p2}, LN/v2;-><init>(LN/B1;Lv/l;Lv/l;LG4/d;)V
+    move-wide v1, p3
 
-    iput-object p1, v0, LN/v2;->g:Ljava/lang/Object;
+    iput-wide v1, v0, LN/V2;->b:J
 
-    return-object v0
-.end method
+    move-wide v1, p5
 
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+    iput-wide v1, v0, LN/V2;->c:J
 
-    check-cast p1, Lu0/u;
+    move-wide v1, p7
 
-    check-cast p2, LG4/d;
+    iput-wide v1, v0, LN/V2;->d:J
 
-    invoke-virtual {p0, p1, p2}, LN/v2;->create(Ljava/lang/Object;LG4/d;)LG4/d;
+    move-wide v1, p9
 
-    move-result-object p0
+    iput-wide v1, v0, LN/V2;->e:J
 
-    check-cast p0, LN/v2;
+    move-wide v1, p11
 
-    sget-object p1, LC4/n;->a:LC4/n;
+    iput-wide v1, v0, LN/V2;->f:J
 
-    invoke-virtual {p0, p1}, LN/v2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    move-wide/from16 v1, p13
 
-    move-result-object p0
+    iput-wide v1, v0, LN/V2;->g:J
 
-    return-object p0
-.end method
+    move-wide/from16 v1, p15
 
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 7
+    iput-wide v1, v0, LN/V2;->h:J
 
-    sget-object v0, LH4/a;->c:LH4/a;
+    move-wide/from16 v1, p17
 
-    iget v1, p0, LN/v2;->c:I
+    iput-wide v1, v0, LN/V2;->i:J
 
-    const/4 v2, 0x1
+    move-wide/from16 v1, p19
 
-    if-eqz v1, :cond_1
+    iput-wide v1, v0, LN/V2;->j:J
 
-    if-ne v1, v2, :cond_0
+    move-wide/from16 v1, p21
 
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+    iput-wide v1, v0, LN/V2;->k:J
 
-    goto :goto_0
+    move-wide/from16 v1, p23
 
-    :cond_0
-    new-instance p0, Ljava/lang/IllegalStateException;
+    iput-wide v1, v0, LN/V2;->l:J
 
-    const-string p1, "call to \'resume\' before \'invoke\' with coroutine"
+    move-wide/from16 v1, p25
 
-    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    iput-wide v1, v0, LN/V2;->m:J
 
-    throw p0
+    move-wide/from16 v1, p27
 
-    :cond_1
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+    iput-wide v1, v0, LN/V2;->n:J
 
-    iget-object p1, p0, LN/v2;->g:Ljava/lang/Object;
+    move-wide/from16 v1, p29
 
-    check-cast p1, Lu0/u;
+    iput-wide v1, v0, LN/V2;->o:J
 
-    new-instance v1, LA0/B0;
+    move-wide/from16 v1, p31
 
-    iget-object v3, p0, LN/v2;->h:LN/B1;
+    iput-wide v1, v0, LN/V2;->p:J
 
-    iget-object v4, p0, LN/v2;->i:Lv/l;
+    move-wide/from16 v1, p33
 
-    iget-object v5, p0, LN/v2;->j:Lv/l;
+    iput-wide v1, v0, LN/V2;->q:J
 
-    const/16 v6, 0xd
+    move-wide/from16 v1, p35
 
-    invoke-direct {v1, v3, v4, v5, v6}, LA0/B0;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
+    iput-wide v1, v0, LN/V2;->r:J
 
-    new-instance v4, LN/u2;
+    move-wide/from16 v1, p37
 
-    const/4 v5, 0x0
+    iput-wide v1, v0, LN/V2;->s:J
 
-    invoke-direct {v4, p1, v3, v1, v5}, LN/u2;-><init>(Lu0/u;LN/B1;LA0/B0;LG4/d;)V
+    move-wide/from16 v1, p39
 
-    iput v2, p0, LN/v2;->c:I
+    iput-wide v1, v0, LN/V2;->t:J
 
-    invoke-static {v4, p0}, LZ4/y;->e(LP4/e;LG4/d;)Ljava/lang/Object;
+    move-wide/from16 v1, p41
 
-    move-result-object p0
+    iput-wide v1, v0, LN/V2;->u:J
 
-    if-ne p0, v0, :cond_2
+    move-wide/from16 v1, p43
 
-    return-object v0
+    iput-wide v1, v0, LN/V2;->v:J
 
-    :cond_2
-    :goto_0
-    sget-object p0, LC4/n;->a:LC4/n;
+    move-wide/from16 v1, p45
 
-    return-object p0
+    iput-wide v1, v0, LN/V2;->w:J
+
+    move-wide/from16 v1, p47
+
+    iput-wide v1, v0, LN/V2;->x:J
+
+    move-wide/from16 v1, p49
+
+    iput-wide v1, v0, LN/V2;->y:J
+
+    move-wide/from16 v1, p51
+
+    iput-wide v1, v0, LN/V2;->z:J
+
+    move-wide/from16 v1, p53
+
+    iput-wide v1, v0, LN/V2;->A:J
+
+    move-wide/from16 v1, p55
+
+    iput-wide v1, v0, LN/V2;->B:J
+
+    move-wide/from16 v1, p57
+
+    iput-wide v1, v0, LN/V2;->C:J
+
+    move-wide/from16 v1, p59
+
+    iput-wide v1, v0, LN/V2;->D:J
+
+    move-wide/from16 v1, p61
+
+    iput-wide v1, v0, LN/V2;->E:J
+
+    move-wide/from16 v1, p63
+
+    iput-wide v1, v0, LN/V2;->F:J
+
+    move-wide/from16 v1, p65
+
+    iput-wide v1, v0, LN/V2;->G:J
+
+    move-wide/from16 v1, p67
+
+    iput-wide v1, v0, LN/V2;->H:J
+
+    move-wide/from16 v1, p69
+
+    iput-wide v1, v0, LN/V2;->I:J
+
+    move-wide/from16 v1, p71
+
+    iput-wide v1, v0, LN/V2;->J:J
+
+    move-wide/from16 v1, p73
+
+    iput-wide v1, v0, LN/V2;->K:J
+
+    move-wide/from16 v1, p75
+
+    iput-wide v1, v0, LN/V2;->L:J
+
+    move-wide/from16 v1, p77
+
+    iput-wide v1, v0, LN/V2;->M:J
+
+    move-wide/from16 v1, p79
+
+    iput-wide v1, v0, LN/V2;->N:J
+
+    move-wide/from16 v1, p81
+
+    iput-wide v1, v0, LN/V2;->O:J
+
+    move-wide/from16 v1, p83
+
+    iput-wide v1, v0, LN/V2;->P:J
+
+    return-void
 .end method

@@ -1,100 +1,90 @@
-.class public final Lr/h;
-.super LI4/i;
+.class public final LR/h;
+.super LR/C;
 .source "SourceFile"
 
-# interfaces
-.implements LP4/e;
 
-
-# instance fields
-.field public final synthetic c:Lr/j;
+# static fields
+.field public static final c:LR/h;
 
 
 # direct methods
-.method public constructor <init>(Lr/j;LG4/d;)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 4
 
-    iput-object p1, p0, Lr/h;->c:Lr/j;
+    new-instance v0, LR/h;
 
-    const/4 p1, 0x2
+    const/4 v1, 0x2
 
-    invoke-direct {p0, p1, p2}, LI4/i;-><init>(ILG4/d;)V
+    const/4 v2, 0x1
+
+    const/4 v3, 0x0
+
+    invoke-direct {v0, v3, v1, v2}, LR/C;-><init>(III)V
+
+    sput-object v0, LR/h;->c:LR/h;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final create(Ljava/lang/Object;LG4/d;)LG4/d;
+.method public final a(LP0/k;LA0/B0;LQ/G0;LA0/b0;)V
     .locals 0
 
-    new-instance p1, Lr/h;
+    const/4 p0, 0x0
 
-    iget-object p0, p0, Lr/h;->c:Lr/j;
-
-    invoke-direct {p1, p0, p2}, Lr/h;-><init>(Lr/j;LG4/d;)V
-
-    return-object p1
-.end method
-
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
-
-    check-cast p1, LZ4/w;
-
-    check-cast p2, LG4/d;
-
-    invoke-virtual {p0, p1, p2}, Lr/h;->create(Ljava/lang/Object;LG4/d;)LG4/d;
+    invoke-virtual {p1, p0}, LP0/k;->c(I)Ljava/lang/Object;
 
     move-result-object p0
 
-    check-cast p0, Lr/h;
+    check-cast p0, LP4/c;
 
-    sget-object p1, LC4/n;->a:LC4/n;
+    const/4 p2, 0x1
 
-    invoke-virtual {p0, p1}, Lr/h;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {p1, p2}, LP0/k;->c(I)Ljava/lang/Object;
 
-    return-object p1
+    move-result-object p1
+
+    check-cast p1, LQ/s;
+
+    invoke-interface {p0, p1}, LP4/c;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    return-void
 .end method
 
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 4
+.method public final c(I)Ljava/lang/String;
+    .locals 1
 
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+    const/4 v0, 0x0
 
-    iget-object p0, p0, Lr/h;->c:Lr/j;
+    invoke-static {p1, v0}, LB3/i4;->a(II)Z
 
-    iget-object p1, p0, Lr/j;->F:Lv/i;
+    move-result v0
 
-    if-eqz p1, :cond_1
+    if-eqz v0, :cond_0
 
-    new-instance v0, Lv/j;
+    const-string p0, "anchor"
 
-    invoke-direct {v0, p1}, Lv/j;-><init>(Lv/i;)V
-
-    iget-object p1, p0, Lr/j;->u:Lv/l;
-
-    const/4 v1, 0x0
-
-    if-eqz p1, :cond_0
-
-    invoke-virtual {p0}, Lc0/n;->r0()LZ4/w;
-
-    move-result-object v2
-
-    new-instance v3, Lr/b;
-
-    invoke-direct {v3, p1, v0, v1}, Lr/b;-><init>(Lv/l;Lv/j;LG4/d;)V
-
-    const/4 p1, 0x3
-
-    invoke-static {v2, v1, v1, v3, p1}, LZ4/y;->s(LZ4/w;LG4/a;LZ4/x;LP4/e;I)LZ4/o0;
+    goto :goto_0
 
     :cond_0
-    iput-object v1, p0, Lr/j;->F:Lv/i;
+    const/4 v0, 0x1
+
+    invoke-static {p1, v0}, LB3/i4;->a(II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    const-string p0, "composition"
+
+    goto :goto_0
 
     :cond_1
-    sget-object p0, LC4/n;->a:LC4/n;
+    invoke-super {p0, p1}, LR/C;->c(I)Ljava/lang/String;
 
+    move-result-object p0
+
+    :goto_0
     return-object p0
 .end method

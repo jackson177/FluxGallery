@@ -1,400 +1,839 @@
-.class public final LF3/j;
-.super Ljava/util/AbstractSet;
+.class public final LF3/J;
+.super Ljava/lang/Object;
 .source "SourceFile"
+
+# interfaces
+.implements LW3/e;
+
+
+# static fields
+.field public static final f:Ljava/nio/charset/Charset;
+
+.field public static final g:LW3/c;
+
+.field public static final h:LW3/c;
+
+.field public static final i:LF3/I;
 
 
 # instance fields
-.field public final synthetic c:I
+.field public a:Ljava/io/OutputStream;
 
-.field public final synthetic g:LF3/l;
+.field public final b:Ljava/util/HashMap;
+
+.field public final c:Ljava/util/HashMap;
+
+.field public final d:LF3/I;
+
+.field public final e:LA3/j;
 
 
 # direct methods
-.method public synthetic constructor <init>(LF3/l;I)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 4
 
-    iput p2, p0, LF3/j;->c:I
+    const-string v0, "UTF-8"
 
-    iput-object p1, p0, LF3/j;->g:LF3/l;
+    invoke-static {v0}, Ljava/nio/charset/Charset;->forName(Ljava/lang/String;)Ljava/nio/charset/Charset;
 
-    invoke-direct {p0}, Ljava/util/AbstractSet;-><init>()V
+    move-result-object v0
+
+    sput-object v0, LF3/J;->f:Ljava/nio/charset/Charset;
+
+    new-instance v0, LF3/E;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1}, LF3/E;-><init>(I)V
+
+    const-class v1, LF3/H;
+
+    invoke-static {v1, v0}, LA0/E;->n(Ljava/lang/Class;LF3/E;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    new-instance v2, LW3/c;
+
+    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
+
+    move-result-object v0
+
+    const-string v3, "key"
+
+    invoke-direct {v2, v3, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
+
+    sput-object v2, LF3/J;->g:LW3/c;
+
+    new-instance v0, LF3/E;
+
+    const/4 v2, 0x2
+
+    invoke-direct {v0, v2}, LF3/E;-><init>(I)V
+
+    invoke-static {v1, v0}, LA0/E;->n(Ljava/lang/Class;LF3/E;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    new-instance v1, LW3/c;
+
+    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
+
+    move-result-object v0
+
+    const-string v2, "value"
+
+    invoke-direct {v1, v2, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
+
+    sput-object v1, LF3/J;->h:LW3/c;
+
+    new-instance v0, LF3/I;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, LF3/I;-><init>(I)V
+
+    sput-object v0, LF3/J;->i:LF3/I;
 
     return-void
+.end method
+
+.method public constructor <init>(Ljava/io/ByteArrayOutputStream;Ljava/util/HashMap;Ljava/util/HashMap;LF3/I;)V
+    .locals 2
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, LA3/j;
+
+    const/4 v1, 0x4
+
+    invoke-direct {v0, p0, v1}, LA3/j;-><init>(LW3/e;I)V
+
+    iput-object v0, p0, LF3/J;->e:LA3/j;
+
+    iput-object p1, p0, LF3/J;->a:Ljava/io/OutputStream;
+
+    iput-object p2, p0, LF3/J;->b:Ljava/util/HashMap;
+
+    iput-object p3, p0, LF3/J;->c:Ljava/util/HashMap;
+
+    iput-object p4, p0, LF3/J;->d:LF3/I;
+
+    return-void
+.end method
+
+.method public static e(LW3/c;)I
+    .locals 1
+
+    const-class v0, LF3/H;
+
+    invoke-virtual {p0, v0}, LW3/c;->a(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+
+    move-result-object p0
+
+    check-cast p0, LF3/H;
+
+    if-eqz p0, :cond_0
+
+    check-cast p0, LF3/E;
+
+    iget p0, p0, LF3/E;->b:I
+
+    return p0
+
+    :cond_0
+    new-instance p0, LW3/b;
+
+    const-string v0, "Field has no @Protobuf config"
+
+    invoke-direct {p0, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+
+    throw p0
 .end method
 
 
 # virtual methods
-.method public final clear()V
-    .locals 1
+.method public final a(LW3/c;Ljava/lang/Object;Z)V
+    .locals 4
 
-    iget v0, p0, LF3/j;->c:I
+    if-nez p2, :cond_0
 
-    packed-switch v0, :pswitch_data_0
-
-    iget-object p0, p0, LF3/j;->g:LF3/l;
-
-    invoke-virtual {p0}, LF3/l;->clear()V
-
-    return-void
-
-    :pswitch_0
-    iget-object p0, p0, LF3/j;->g:LF3/l;
-
-    invoke-virtual {p0}, LF3/l;->clear()V
-
-    return-void
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
-.end method
-
-.method public final contains(Ljava/lang/Object;)Z
-    .locals 3
-
-    iget v0, p0, LF3/j;->c:I
-
-    packed-switch v0, :pswitch_data_0
-
-    iget-object p0, p0, LF3/j;->g:LF3/l;
-
-    invoke-virtual {p0, p1}, LF3/l;->containsKey(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    return p0
-
-    :pswitch_0
-    iget-object p0, p0, LF3/j;->g:LF3/l;
-
-    invoke-virtual {p0}, LF3/l;->d()Ljava/util/Map;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    invoke-interface {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
-
-    move-result-object p0
-
-    invoke-interface {p0, p1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    goto :goto_0
+    goto/16 :goto_4
 
     :cond_0
-    instance-of v0, p1, Ljava/util/Map$Entry;
-
-    const/4 v1, 0x0
-
-    if-eqz v0, :cond_1
-
-    check-cast p1, Ljava/util/Map$Entry;
-
-    invoke-interface {p1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
-
-    move-result-object v0
-
-    invoke-virtual {p0, v0}, LF3/l;->h(Ljava/lang/Object;)I
-
-    move-result v0
-
-    const/4 v2, -0x1
-
-    if-eq v0, v2, :cond_1
-
-    invoke-virtual {p0}, LF3/l;->c()[Ljava/lang/Object;
-
-    move-result-object p0
-
-    aget-object p0, p0, v0
-
-    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
-
-    move-result-object p1
-
-    invoke-static {p0, p1}, LA3/U2;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_1
-
-    const/4 p0, 0x1
-
-    goto :goto_0
-
-    :cond_1
-    move p0, v1
-
-    :goto_0
-    return p0
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
-.end method
-
-.method public final iterator()Ljava/util/Iterator;
-    .locals 2
-
-    iget v0, p0, LF3/j;->c:I
-
-    packed-switch v0, :pswitch_data_0
-
-    iget-object p0, p0, LF3/j;->g:LF3/l;
-
-    invoke-virtual {p0}, LF3/l;->d()Ljava/util/Map;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
-    move-result-object p0
-
-    goto :goto_0
-
-    :cond_0
-    new-instance v0, LF3/i;
-
-    const/4 v1, 0x0
-
-    invoke-direct {v0, p0, v1}, LF3/i;-><init>(LF3/l;I)V
-
-    move-object p0, v0
-
-    :goto_0
-    return-object p0
-
-    :pswitch_0
-    iget-object p0, p0, LF3/j;->g:LF3/l;
-
-    invoke-virtual {p0}, LF3/l;->d()Ljava/util/Map;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_1
-
-    invoke-interface {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
-    move-result-object p0
-
-    goto :goto_1
-
-    :cond_1
-    new-instance v0, LF3/i;
-
-    const/4 v1, 0x1
-
-    invoke-direct {v0, p0, v1}, LF3/i;-><init>(LF3/l;I)V
-
-    move-object p0, v0
-
-    :goto_1
-    return-object p0
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
-.end method
-
-.method public final remove(Ljava/lang/Object;)Z
-    .locals 8
-
-    iget v0, p0, LF3/j;->c:I
-
-    packed-switch v0, :pswitch_data_0
-
-    iget-object p0, p0, LF3/j;->g:LF3/l;
-
-    invoke-virtual {p0}, LF3/l;->d()Ljava/util/Map;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
-
-    move-result-object p0
-
-    invoke-interface {p0, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    goto :goto_0
-
-    :cond_0
-    invoke-virtual {p0, p1}, LF3/l;->j(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    sget-object p1, LF3/l;->o:Ljava/lang/Object;
-
-    if-ne p0, p1, :cond_1
-
-    const/4 p0, 0x0
-
-    goto :goto_0
-
-    :cond_1
-    const/4 p0, 0x1
-
-    :goto_0
-    return p0
-
-    :pswitch_0
-    iget-object p0, p0, LF3/j;->g:LF3/l;
-
-    invoke-virtual {p0}, LF3/l;->d()Ljava/util/Map;
-
-    move-result-object v0
+    instance-of v0, p2, Ljava/lang/CharSequence;
 
     if-eqz v0, :cond_2
 
-    invoke-interface {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+    check-cast p2, Ljava/lang/CharSequence;
 
-    move-result-object p0
+    if-eqz p3, :cond_1
 
-    invoke-interface {p0, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
+    invoke-interface {p2}, Ljava/lang/CharSequence;->length()I
 
-    move-result p0
+    move-result p3
 
-    goto :goto_2
+    if-eqz p3, :cond_e
 
-    :cond_2
-    instance-of v0, p1, Ljava/util/Map$Entry;
-
-    if-eqz v0, :cond_4
-
-    check-cast p1, Ljava/util/Map$Entry;
-
-    invoke-virtual {p0}, LF3/l;->f()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_3
-
-    goto :goto_1
-
-    :cond_3
-    invoke-virtual {p0}, LF3/l;->g()I
-
-    move-result v0
-
-    invoke-interface {p1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
-
-    move-result-object v1
-
-    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
-
-    move-result-object v2
-
-    iget-object v4, p0, LF3/l;->c:Ljava/lang/Object;
-
-    invoke-static {v4}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
-
-    invoke-virtual {p0}, LF3/l;->a()[I
-
-    move-result-object v5
-
-    invoke-virtual {p0}, LF3/l;->b()[Ljava/lang/Object;
-
-    move-result-object v6
-
-    invoke-virtual {p0}, LF3/l;->c()[Ljava/lang/Object;
-
-    move-result-object v7
-
-    move v3, v0
-
-    invoke-static/range {v1 .. v7}, LA3/P2;->a(Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;[I[Ljava/lang/Object;[Ljava/lang/Object;)I
+    :cond_1
+    invoke-static {p1}, LF3/J;->e(LW3/c;)I
 
     move-result p1
 
-    const/4 v1, -0x1
+    shl-int/lit8 p1, p1, 0x3
 
-    if-eq p1, v1, :cond_4
+    or-int/lit8 p1, p1, 0x2
 
-    invoke-virtual {p0, p1, v0}, LF3/l;->e(II)V
+    invoke-virtual {p0, p1}, LF3/J;->g(I)V
 
-    iget p1, p0, LF3/l;->k:I
+    invoke-virtual {p2}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
-    add-int/2addr p1, v1
+    move-result-object p1
 
-    iput p1, p0, LF3/l;->k:I
+    sget-object p2, LF3/J;->f:Ljava/nio/charset/Charset;
 
-    iget p1, p0, LF3/l;->j:I
+    invoke-virtual {p1, p2}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
 
-    add-int/lit8 p1, p1, 0x20
+    move-result-object p1
 
-    iput p1, p0, LF3/l;->j:I
+    array-length p2, p1
 
-    const/4 p0, 0x1
+    invoke-virtual {p0, p2}, LF3/J;->g(I)V
+
+    iget-object p0, p0, LF3/J;->a:Ljava/io/OutputStream;
+
+    invoke-virtual {p0, p1}, Ljava/io/OutputStream;->write([B)V
+
+    return-void
+
+    :cond_2
+    instance-of v0, p2, Ljava/util/Collection;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_3
+
+    check-cast p2, Ljava/util/Collection;
+
+    invoke-interface {p2}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object p2
+
+    :goto_0
+    invoke-interface {p2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result p3
+
+    if-eqz p3, :cond_e
+
+    invoke-interface {p2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p3
+
+    invoke-virtual {p0, p1, p3, v1}, LF3/J;->a(LW3/c;Ljava/lang/Object;Z)V
+
+    goto :goto_0
+
+    :cond_3
+    instance-of v0, p2, Ljava/util/Map;
+
+    if-eqz v0, :cond_4
+
+    check-cast p2, Ljava/util/Map;
+
+    invoke-interface {p2}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+
+    move-result-object p2
+
+    invoke-interface {p2}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p2
+
+    :goto_1
+    invoke-interface {p2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result p3
+
+    if-eqz p3, :cond_e
+
+    invoke-interface {p2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p3
+
+    check-cast p3, Ljava/util/Map$Entry;
+
+    sget-object v0, LF3/J;->i:LF3/I;
+
+    invoke-virtual {p0, v0, p1, p3, v1}, LF3/J;->f(LW3/d;LW3/c;Ljava/lang/Object;Z)V
+
+    goto :goto_1
+
+    :cond_4
+    instance-of v0, p2, Ljava/lang/Double;
+
+    const/4 v2, 0x1
+
+    if-eqz v0, :cond_6
+
+    check-cast p2, Ljava/lang/Double;
+
+    invoke-virtual {p2}, Ljava/lang/Double;->doubleValue()D
+
+    move-result-wide v0
+
+    if-eqz p3, :cond_5
+
+    const-wide/16 p2, 0x0
+
+    cmpl-double p2, v0, p2
+
+    if-nez p2, :cond_5
 
     goto :goto_2
 
-    :cond_4
-    :goto_1
-    const/4 p0, 0x0
+    :cond_5
+    invoke-static {p1}, LF3/J;->e(LW3/c;)I
+
+    move-result p1
+
+    shl-int/lit8 p1, p1, 0x3
+
+    or-int/2addr p1, v2
+
+    invoke-virtual {p0, p1}, LF3/J;->g(I)V
+
+    iget-object p0, p0, LF3/J;->a:Ljava/io/OutputStream;
+
+    const/16 p1, 0x8
+
+    invoke-static {p1}, Ljava/nio/ByteBuffer;->allocate(I)Ljava/nio/ByteBuffer;
+
+    move-result-object p1
+
+    sget-object p2, Ljava/nio/ByteOrder;->LITTLE_ENDIAN:Ljava/nio/ByteOrder;
+
+    invoke-virtual {p1, p2}, Ljava/nio/ByteBuffer;->order(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v0, v1}, Ljava/nio/ByteBuffer;->putDouble(D)Ljava/nio/ByteBuffer;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/io/OutputStream;->write([B)V
 
     :goto_2
-    return p0
+    return-void
 
-    nop
+    :cond_6
+    instance-of v0, p2, Ljava/lang/Float;
 
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
+    if-eqz v0, :cond_8
+
+    check-cast p2, Ljava/lang/Float;
+
+    invoke-virtual {p2}, Ljava/lang/Float;->floatValue()F
+
+    move-result p2
+
+    if-eqz p3, :cond_7
+
+    const/4 p3, 0x0
+
+    cmpl-float p3, p2, p3
+
+    if-nez p3, :cond_7
+
+    goto :goto_3
+
+    :cond_7
+    invoke-static {p1}, LF3/J;->e(LW3/c;)I
+
+    move-result p1
+
+    shl-int/lit8 p1, p1, 0x3
+
+    or-int/lit8 p1, p1, 0x5
+
+    invoke-virtual {p0, p1}, LF3/J;->g(I)V
+
+    iget-object p0, p0, LF3/J;->a:Ljava/io/OutputStream;
+
+    const/4 p1, 0x4
+
+    invoke-static {p1}, Ljava/nio/ByteBuffer;->allocate(I)Ljava/nio/ByteBuffer;
+
+    move-result-object p1
+
+    sget-object p3, Ljava/nio/ByteOrder;->LITTLE_ENDIAN:Ljava/nio/ByteOrder;
+
+    invoke-virtual {p1, p3}, Ljava/nio/ByteBuffer;->order(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p2}, Ljava/nio/ByteBuffer;->putFloat(F)Ljava/nio/ByteBuffer;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/io/OutputStream;->write([B)V
+
+    :goto_3
+    return-void
+
+    :cond_8
+    instance-of v0, p2, Ljava/lang/Number;
+
+    if-eqz v0, :cond_c
+
+    check-cast p2, Ljava/lang/Number;
+
+    invoke-virtual {p2}, Ljava/lang/Number;->longValue()J
+
+    move-result-wide v0
+
+    if-eqz p3, :cond_9
+
+    const-wide/16 p2, 0x0
+
+    cmp-long p2, v0, p2
+
+    if-eqz p2, :cond_a
+
+    :cond_9
+    const-class p2, LF3/H;
+
+    invoke-virtual {p1, p2}, LW3/c;->a(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+
+    move-result-object p1
+
+    check-cast p1, LF3/H;
+
+    if-eqz p1, :cond_b
+
+    check-cast p1, LF3/E;
+
+    iget p1, p1, LF3/E;->b:I
+
+    shl-int/lit8 p1, p1, 0x3
+
+    invoke-virtual {p0, p1}, LF3/J;->g(I)V
+
+    invoke-virtual {p0, v0, v1}, LF3/J;->h(J)V
+
+    :cond_a
+    return-void
+
+    :cond_b
+    new-instance p0, LW3/b;
+
+    const-string p1, "Field has no @Protobuf config"
+
+    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_c
+    instance-of v0, p2, Ljava/lang/Boolean;
+
+    if-eqz v0, :cond_d
+
+    check-cast p2, Ljava/lang/Boolean;
+
+    invoke-virtual {p2}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p2
+
+    invoke-virtual {p0, p1, p2, p3}, LF3/J;->c(LW3/c;IZ)V
+
+    return-void
+
+    :cond_d
+    instance-of v0, p2, [B
+
+    if-eqz v0, :cond_10
+
+    check-cast p2, [B
+
+    if-eqz p3, :cond_f
+
+    array-length p3, p2
+
+    if-eqz p3, :cond_e
+
+    goto :goto_5
+
+    :cond_e
+    :goto_4
+    return-void
+
+    :cond_f
+    :goto_5
+    invoke-static {p1}, LF3/J;->e(LW3/c;)I
+
+    move-result p1
+
+    shl-int/lit8 p1, p1, 0x3
+
+    or-int/lit8 p1, p1, 0x2
+
+    invoke-virtual {p0, p1}, LF3/J;->g(I)V
+
+    array-length p1, p2
+
+    invoke-virtual {p0, p1}, LF3/J;->g(I)V
+
+    iget-object p0, p0, LF3/J;->a:Ljava/io/OutputStream;
+
+    invoke-virtual {p0, p2}, Ljava/io/OutputStream;->write([B)V
+
+    return-void
+
+    :cond_10
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    iget-object v3, p0, LF3/J;->b:Ljava/util/HashMap;
+
+    invoke-virtual {v3, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, LW3/d;
+
+    if-eqz v0, :cond_11
+
+    invoke-virtual {p0, v0, p1, p2, p3}, LF3/J;->f(LW3/d;LW3/c;Ljava/lang/Object;Z)V
+
+    return-void
+
+    :cond_11
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    iget-object v3, p0, LF3/J;->c:Ljava/util/HashMap;
+
+    invoke-virtual {v3, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, LW3/f;
+
+    if-eqz v0, :cond_12
+
+    iget-object p0, p0, LF3/J;->e:LA3/j;
+
+    iput-boolean v1, p0, LA3/j;->b:Z
+
+    iput-object p1, p0, LA3/j;->d:LW3/c;
+
+    iput-boolean p3, p0, LA3/j;->c:Z
+
+    invoke-interface {v0, p2, p0}, LW3/a;->a(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    return-void
+
+    :cond_12
+    instance-of v0, p2, LF3/F;
+
+    if-eqz v0, :cond_13
+
+    check-cast p2, LF3/F;
+
+    invoke-interface {p2}, LF3/F;->a()I
+
+    move-result p2
+
+    invoke-virtual {p0, p1, p2, v2}, LF3/J;->c(LW3/c;IZ)V
+
+    return-void
+
+    :cond_13
+    instance-of v0, p2, Ljava/lang/Enum;
+
+    if-eqz v0, :cond_14
+
+    check-cast p2, Ljava/lang/Enum;
+
+    invoke-virtual {p2}, Ljava/lang/Enum;->ordinal()I
+
+    move-result p2
+
+    invoke-virtual {p0, p1, p2, v2}, LF3/J;->c(LW3/c;IZ)V
+
+    return-void
+
+    :cond_14
+    iget-object v0, p0, LF3/J;->d:LF3/I;
+
+    invoke-virtual {p0, v0, p1, p2, p3}, LF3/J;->f(LW3/d;LW3/c;Ljava/lang/Object;Z)V
+
+    return-void
 .end method
 
-.method public final size()I
+.method public final b(LW3/c;J)LW3/e;
+    .locals 2
+
+    const-wide/16 v0, 0x0
+
+    cmp-long v0, p2, v0
+
+    if-eqz v0, :cond_1
+
+    const-class v0, LF3/H;
+
+    invoke-virtual {p1, v0}, LW3/c;->a(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+
+    move-result-object p1
+
+    check-cast p1, LF3/H;
+
+    if-eqz p1, :cond_0
+
+    check-cast p1, LF3/E;
+
+    iget p1, p1, LF3/E;->b:I
+
+    shl-int/lit8 p1, p1, 0x3
+
+    invoke-virtual {p0, p1}, LF3/J;->g(I)V
+
+    invoke-virtual {p0, p2, p3}, LF3/J;->h(J)V
+
+    goto :goto_0
+
+    :cond_0
+    new-instance p0, LW3/b;
+
+    const-string p1, "Field has no @Protobuf config"
+
+    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_1
+    :goto_0
+    return-object p0
+.end method
+
+.method public final c(LW3/c;IZ)V
+    .locals 0
+
+    if-eqz p3, :cond_0
+
+    if-eqz p2, :cond_1
+
+    :cond_0
+    const-class p3, LF3/H;
+
+    invoke-virtual {p1, p3}, LW3/c;->a(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+
+    move-result-object p1
+
+    check-cast p1, LF3/H;
+
+    if-eqz p1, :cond_2
+
+    check-cast p1, LF3/E;
+
+    iget p1, p1, LF3/E;->b:I
+
+    shl-int/lit8 p1, p1, 0x3
+
+    invoke-virtual {p0, p1}, LF3/J;->g(I)V
+
+    invoke-virtual {p0, p2}, LF3/J;->g(I)V
+
+    :cond_1
+    return-void
+
+    :cond_2
+    new-instance p0, LW3/b;
+
+    const-string p1, "Field has no @Protobuf config"
+
+    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public final d(LW3/c;Ljava/lang/Object;)LW3/e;
     .locals 1
 
-    iget v0, p0, LF3/j;->c:I
+    const/4 v0, 0x1
 
-    packed-switch v0, :pswitch_data_0
+    invoke-virtual {p0, p1, p2, v0}, LF3/J;->a(LW3/c;Ljava/lang/Object;Z)V
 
-    iget-object p0, p0, LF3/j;->g:LF3/l;
+    return-object p0
+.end method
 
-    invoke-virtual {p0}, LF3/l;->size()I
+.method public final f(LW3/d;LW3/c;Ljava/lang/Object;Z)V
+    .locals 5
 
-    move-result p0
+    new-instance v0, LA3/c;
 
-    return p0
+    const/4 v1, 0x4
 
-    :pswitch_0
-    iget-object p0, p0, LF3/j;->g:LF3/l;
+    invoke-direct {v0, v1}, LA3/c;-><init>(I)V
 
-    invoke-virtual {p0}, LF3/l;->size()I
+    const-wide/16 v1, 0x0
 
-    move-result p0
+    iput-wide v1, v0, LA3/c;->g:J
 
-    return p0
+    :try_start_0
+    iget-object v3, p0, LF3/J;->a:Ljava/io/OutputStream;
 
-    nop
+    iput-object v0, p0, LF3/J;->a:Ljava/io/OutputStream;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
+    :try_start_1
+    invoke-interface {p1, p3, p0}, LW3/a;->a(Ljava/lang/Object;Ljava/lang/Object;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    :try_start_2
+    iput-object v3, p0, LF3/J;->a:Ljava/io/OutputStream;
+
+    iget-wide v3, v0, LA3/c;->g:J
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    invoke-virtual {v0}, Ljava/io/OutputStream;->close()V
+
+    if-eqz p4, :cond_0
+
+    cmp-long p4, v3, v1
+
+    if-nez p4, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-static {p2}, LF3/J;->e(LW3/c;)I
+
+    move-result p2
+
+    shl-int/lit8 p2, p2, 0x3
+
+    or-int/lit8 p2, p2, 0x2
+
+    invoke-virtual {p0, p2}, LF3/J;->g(I)V
+
+    invoke-virtual {p0, v3, v4}, LF3/J;->h(J)V
+
+    invoke-interface {p1, p3, p0}, LW3/a;->a(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    return-void
+
+    :catchall_0
+    move-exception p0
+
+    goto :goto_0
+
+    :catchall_1
+    move-exception p1
+
+    :try_start_3
+    iput-object v3, p0, LF3/J;->a:Ljava/io/OutputStream;
+
+    throw p1
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    :goto_0
+    :try_start_4
+    invoke-virtual {v0}, Ljava/io/OutputStream;->close()V
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_2
+
+    goto :goto_1
+
+    :catchall_2
+    move-exception p1
+
+    invoke-virtual {p0, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :goto_1
+    throw p0
+.end method
+
+.method public final g(I)V
+    .locals 4
+
+    :goto_0
+    and-int/lit8 v0, p1, -0x80
+
+    int-to-long v0, v0
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v0, v0, v2
+
+    and-int/lit8 v1, p1, 0x7f
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, LF3/J;->a:Ljava/io/OutputStream;
+
+    or-int/lit16 v1, v1, 0x80
+
+    invoke-virtual {v0, v1}, Ljava/io/OutputStream;->write(I)V
+
+    ushr-int/lit8 p1, p1, 0x7
+
+    goto :goto_0
+
+    :cond_0
+    iget-object p0, p0, LF3/J;->a:Ljava/io/OutputStream;
+
+    invoke-virtual {p0, v1}, Ljava/io/OutputStream;->write(I)V
+
+    return-void
+.end method
+
+.method public final h(J)V
+    .locals 5
+
+    :goto_0
+    const-wide/16 v0, -0x80
+
+    and-long/2addr v0, p1
+
+    long-to-int v2, p1
+
+    const-wide/16 v3, 0x0
+
+    cmp-long v0, v0, v3
+
+    and-int/lit8 v1, v2, 0x7f
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, LF3/J;->a:Ljava/io/OutputStream;
+
+    or-int/lit16 v1, v1, 0x80
+
+    invoke-virtual {v0, v1}, Ljava/io/OutputStream;->write(I)V
+
+    const/4 v0, 0x7
+
+    ushr-long/2addr p1, v0
+
+    goto :goto_0
+
+    :cond_0
+    iget-object p0, p0, LF3/J;->a:Ljava/io/OutputStream;
+
+    invoke-virtual {p0, v1}, Ljava/io/OutputStream;->write(I)V
+
+    return-void
 .end method

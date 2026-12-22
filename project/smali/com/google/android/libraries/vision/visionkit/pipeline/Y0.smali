@@ -1,118 +1,148 @@
-.class public final Lcom/google/android/libraries/vision/visionkit/pipeline/y0;
-.super Ljava/lang/Object;
+.class public final Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;
+.super Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
 .source "SourceFile"
 
-# interfaces
-.implements Lcom/google/android/libraries/vision/visionkit/pipeline/x0;
+
+# static fields
+.field private static final zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;
+
+
+# instance fields
+.field private zzd:I
+
+.field private zze:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/h3;
+
+.field private zzf:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;
+
+.field private zzg:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/f5;
+
+.field private zzh:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;
+
+.field private zzi:B
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;
+
+    invoke-direct {v0}, Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;-><init>()V
+
+    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;->zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;
+
+    const-class v1, Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;
+
+    invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;->l(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;-><init>()V
+
+    const/4 v0, 0x2
+
+    iput-byte v0, p0, Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;->zzi:B
+
+    return-void
+.end method
 
 
 # virtual methods
-.method public final a()V
-    .locals 0
+.method public final q(ILcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)Ljava/lang/Object;
+    .locals 2
 
-    return-void
-.end method
+    add-int/lit8 p1, p1, -0x1
 
-.method public final close(JJJJJ)V
-    .locals 0
+    if-eqz p1, :cond_5
 
-    return-void
-.end method
+    const/4 v0, 0x2
 
-.method public final getAnalyticsLogs(J)[B
-    .locals 0
+    if-eq p1, v0, :cond_4
+
+    const/4 v0, 0x3
+
+    if-eq p1, v0, :cond_3
+
+    const/4 v0, 0x4
+
+    if-eq p1, v0, :cond_2
+
+    const/4 v0, 0x5
+
+    if-eq p1, v0, :cond_1
+
+    if-nez p2, :cond_0
+
+    const/4 p1, 0x0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p1, 0x1
+
+    :goto_0
+    iput-byte p1, p0, Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;->zzi:B
 
     const/4 p0, 0x0
 
-    new-array p0, p0, [B
+    return-object p0
+
+    :cond_1
+    sget-object p0, Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;->zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;
 
     return-object p0
-.end method
 
-.method public final initialize([BJJJJJ)J
-    .locals 0
+    :cond_2
+    new-instance p0, Lcom/google/android/libraries/vision/visionkit/pipeline/U0;
 
-    const-wide/16 p0, 0x1
+    sget-object p1, Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;->zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;
 
-    return-wide p0
-.end method
-
-.method public final initializeFrameBufferReleaseCallback(J)J
-    .locals 0
-
-    const-wide/16 p0, 0x1
-
-    return-wide p0
-.end method
-
-.method public final initializeFrameManager()J
-    .locals 2
-
-    const-wide/16 v0, 0x1
-
-    return-wide v0
-.end method
-
-.method public final initializeIsolationCallback()J
-    .locals 2
-
-    const-wide/16 v0, 0x1
-
-    return-wide v0
-.end method
-
-.method public final initializeResultsCallback()J
-    .locals 2
-
-    const-wide/16 v0, 0x1
-
-    return-wide v0
-.end method
-
-.method public final process(JJJ[BIIII)[B
-    .locals 0
-
-    invoke-static {}, Lcom/google/android/libraries/vision/visionkit/pipeline/O0;->t()Lcom/google/android/libraries/vision/visionkit/pipeline/O0;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D1;->c()[B
-
-    move-result-object p0
+    invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
 
     return-object p0
-.end method
 
-.method public final processBitmap(JJLandroid/graphics/Bitmap;IIII)[B
-    .locals 0
+    :cond_3
+    new-instance p0, Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;
 
-    invoke-static {}, Lcom/google/android/libraries/vision/visionkit/pipeline/O0;->t()Lcom/google/android/libraries/vision/visionkit/pipeline/O0;
+    invoke-direct {p0}, Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;-><init>()V
+
+    return-object p0
+
+    :cond_4
+    const-string p0, "zze"
+
+    const-string p1, "zzf"
+
+    const-string p2, "zzd"
+
+    const-string v0, "zzg"
+
+    const-string v1, "zzh"
+
+    filled-new-array {p2, p0, p1, v0, v1}, [Ljava/lang/Object;
 
     move-result-object p0
 
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D1;->c()[B
+    sget-object p1, Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;->zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;
+
+    new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;
+
+    const-string v0, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0001\u0001\u1009\u0000\u0002\u1009\u0001\u0003\u1409\u0002\u0004\u1009\u0003"
+
+    invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D1;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-object p2
+
+    :cond_5
+    iget-byte p0, p0, Lcom/google/android/libraries/vision/visionkit/pipeline/Y0;->zzi:B
+
+    invoke-static {p0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
 
     move-result-object p0
 
     return-object p0
-.end method
-
-.method public final start(J)V
-    .locals 0
-
-    return-void
-.end method
-
-.method public final stop(J)Z
-    .locals 0
-
-    const/4 p0, 0x1
-
-    return p0
-.end method
-
-.method public final waitUntilIdle(J)V
-    .locals 0
-
-    return-void
 .end method

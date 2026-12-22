@@ -1,35 +1,36 @@
-.class public abstract Lj0/c;
-.super Ljava/lang/Object;
+.class public final LJ0/C;
+.super LQ4/l;
 .source "SourceFile"
+
+# interfaces
+.implements LP4/a;
 
 
 # static fields
-.field public static final a:Landroid/graphics/Canvas;
+.field public static final c:LJ0/C;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .locals 2
 
-    new-instance v0, Landroid/graphics/Canvas;
+    new-instance v0, LJ0/C;
 
-    invoke-direct {v0}, Landroid/graphics/Canvas;-><init>()V
+    const/4 v1, 0x0
 
-    sput-object v0, Lj0/c;->a:Landroid/graphics/Canvas;
+    invoke-direct {v0, v1}, LQ4/l;-><init>(I)V
+
+    sput-object v0, LJ0/C;->c:LJ0/C;
 
     return-void
 .end method
 
-.method public static final a(Lj0/q;)Landroid/graphics/Canvas;
-    .locals 1
 
-    const-string v0, "null cannot be cast to non-null type androidx.compose.ui.graphics.AndroidCanvas"
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 0
 
-    invoke-static {p0, v0}, LQ4/k;->c(Ljava/lang/Object;Ljava/lang/String;)V
-
-    check-cast p0, Lj0/b;
-
-    iget-object p0, p0, Lj0/b;->a:Landroid/graphics/Canvas;
+    sget-object p0, LJ0/D;->d:LU0/n;
 
     return-object p0
 .end method

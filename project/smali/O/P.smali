@@ -1,138 +1,71 @@
-.class public final LO/p;
-.super LI4/i;
+.class public abstract synthetic LO/P;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LP4/c;
 
-
-# instance fields
-.field public c:I
-
-.field public final synthetic g:LO/s;
-
-.field public final synthetic h:Ljava/lang/Object;
-
-.field public final synthetic i:LO/e;
+# static fields
+.field public static final synthetic a:[I
 
 
 # direct methods
-.method public constructor <init>(LO/s;Ljava/lang/Object;LO/e;LG4/d;)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 4
 
-    iput-object p1, p0, LO/p;->g:LO/s;
+    invoke-static {}, LO/S;->values()[LO/S;
 
-    iput-object p2, p0, LO/p;->h:Ljava/lang/Object;
+    move-result-object v0
 
-    iput-object p3, p0, LO/p;->i:LO/e;
+    array-length v0, v0
 
-    const/4 p1, 0x1
+    new-array v0, v0, [I
 
-    invoke-direct {p0, p1, p4}, LI4/i;-><init>(ILG4/d;)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final create(LG4/d;)LG4/d;
-    .locals 3
-
-    new-instance v0, LO/p;
-
-    iget-object v1, p0, LO/p;->i:LO/e;
-
-    iget-object v2, p0, LO/p;->g:LO/s;
-
-    iget-object p0, p0, LO/p;->h:Ljava/lang/Object;
-
-    invoke-direct {v0, v2, p0, v1, p1}, LO/p;-><init>(LO/s;Ljava/lang/Object;LO/e;LG4/d;)V
-
-    return-object v0
-.end method
-
-.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
-
-    check-cast p1, LG4/d;
-
-    invoke-virtual {p0, p1}, LO/p;->create(LG4/d;)LG4/d;
-
-    move-result-object p0
-
-    check-cast p0, LO/p;
-
-    sget-object p1, LC4/n;->a:LC4/n;
-
-    invoke-virtual {p0, p1}, LO/p;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 6
-
-    sget-object v0, LH4/a;->c:LH4/a;
-
-    iget v1, p0, LO/p;->c:I
+    const/4 v1, 0x0
 
     const/4 v2, 0x1
 
-    if-eqz v1, :cond_1
+    :try_start_0
+    aput v2, v0, v1
+    :try_end_0
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_0 .. :try_end_0} :catch_0
 
-    if-ne v1, v2, :cond_0
+    :catch_0
+    const/4 v3, 0x2
 
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+    :try_start_1
+    aput v3, v0, v2
+    :try_end_1
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_1 .. :try_end_1} :catch_1
 
-    goto :goto_0
+    :catch_1
+    invoke-static {}, LO/z;->values()[LO/z;
 
-    :cond_0
-    new-instance p0, Ljava/lang/IllegalStateException;
+    move-result-object v0
 
-    const-string p1, "call to \'resume\' before \'invoke\' with coroutine"
+    array-length v0, v0
 
-    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    new-array v0, v0, [I
 
-    throw p0
+    :try_start_2
+    aput v2, v0, v1
+    :try_end_2
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_2 .. :try_end_2} :catch_2
 
-    :cond_1
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+    :catch_2
+    :try_start_3
+    aput v3, v0, v2
+    :try_end_3
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_3 .. :try_end_3} :catch_3
 
-    iget-object p1, p0, LO/p;->h:Ljava/lang/Object;
+    :catch_3
+    const/4 v1, 0x3
 
-    iget-object v1, p0, LO/p;->g:LO/s;
+    :try_start_4
+    aput v1, v0, v3
+    :try_end_4
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_4 .. :try_end_4} :catch_4
 
-    invoke-virtual {v1, p1}, LO/s;->h(Ljava/lang/Object;)V
+    :catch_4
+    sput-object v0, LO/P;->a:[I
 
-    new-instance p1, LO/k;
-
-    const/4 v3, 0x1
-
-    invoke-direct {p1, v1, v3}, LO/k;-><init>(LO/s;I)V
-
-    new-instance v3, LO/o;
-
-    iget-object v4, p0, LO/p;->i:LO/e;
-
-    const/4 v5, 0x0
-
-    invoke-direct {v3, v4, v1, v5}, LO/o;-><init>(LO/e;LO/s;LG4/d;)V
-
-    iput v2, p0, LO/p;->c:I
-
-    invoke-static {p1, v3, p0}, Landroidx/compose/material3/internal/a;->a(LP4/a;LP4/e;LI4/c;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    if-ne p0, v0, :cond_2
-
-    return-object v0
-
-    :cond_2
-    :goto_0
-    sget-object p0, LC4/n;->a:LC4/n;
-
-    return-object p0
+    return-void
 .end method

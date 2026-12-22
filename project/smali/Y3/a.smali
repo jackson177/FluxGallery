@@ -1,84 +1,60 @@
-.class public abstract Ly3/a;
+.class public final synthetic LY3/a;
 .super Ljava/lang/Object;
 .source "SourceFile"
+
+# interfaces
+.implements LW3/d;
+
+
+# static fields
+.field public static final a:LY3/a;
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 1
 
-    const-class v0, Ly3/a;
+    new-instance v0, LY3/a;
 
-    invoke-virtual {v0}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    sput-object v0, LY3/a;->a:LY3/a;
 
     return-void
 .end method
 
-.method public static a(Landroid/os/Parcel;Landroid/os/Parcelable$Creator;)Landroid/os/Parcelable;
+
+# virtual methods
+.method public final a(Ljava/lang/Object;Ljava/lang/Object;)V
     .locals 1
 
-    invoke-virtual {p0}, Landroid/os/Parcel;->readInt()I
+    check-cast p2, LW3/e;
 
-    move-result v0
+    sget-object p0, LY3/d;->e:LY3/c;
 
-    if-nez v0, :cond_0
+    new-instance p0, LW3/b;
 
-    const/4 p0, 0x0
+    new-instance p2, Ljava/lang/StringBuilder;
 
-    return-object p0
+    const-string v0, "Couldn\'t find encoder for type "
 
-    :cond_0
-    invoke-interface {p1, p0}, Landroid/os/Parcelable$Creator;->createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    move-result-object p0
-
-    check-cast p0, Landroid/os/Parcelable;
-
-    return-object p0
-.end method
-
-.method public static b(Landroid/os/Parcel;)V
-    .locals 2
-
-    invoke-virtual {p0}, Landroid/os/Parcel;->dataAvail()I
-
-    move-result p0
-
-    if-gtz p0, :cond_0
-
-    return-void
-
-    :cond_0
-    new-instance v0, Landroid/os/BadParcelableException;
-
-    const-string v1, "Parcel data not fully consumed, unread size: "
-
-    invoke-static {p0, v1}, LQ/n;->g(ILjava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-direct {v0, p0}, Landroid/os/BadParcelableException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-.end method
-
-.method public static c(Landroid/os/Parcel;Landroid/os/IInterface;)V
-    .locals 0
-
-    if-nez p1, :cond_0
-
-    const/4 p1, 0x0
-
-    invoke-virtual {p0, p1}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
-
-    return-void
-
-    :cond_0
-    invoke-interface {p1}, Landroid/os/IInterface;->asBinder()Landroid/os/IBinder;
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object p1
 
-    invoke-virtual {p0, p1}, Landroid/os/Parcel;->writeStrongBinder(Landroid/os/IBinder;)V
+    invoke-virtual {p1}, Ljava/lang/Class;->getCanonicalName()Ljava/lang/String;
 
-    return-void
+    move-result-object p1
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+
+    throw p0
 .end method

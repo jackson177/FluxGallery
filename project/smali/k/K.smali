@@ -1,17 +1,23 @@
-.class public final Lk/k;
-.super Lk/Q;
+.class public abstract Lk/K;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# instance fields
-.field public a:Z
+# direct methods
+.method public static a(Landroid/widget/AbsListView;)Z
+    .locals 0
 
-.field public b:I
+    invoke-virtual {p0}, Landroid/widget/AbsListView;->isSelectedChildViewEnabled()Z
 
-.field public c:I
+    move-result p0
 
-.field public d:Z
+    return p0
+.end method
 
-.field public e:Z
+.method public static b(Landroid/widget/AbsListView;Z)V
+    .locals 0
 
-.field public f:Z
+    invoke-virtual {p0, p1}, Landroid/widget/AbsListView;->setSelectedChildViewEnabled(Z)V
+
+    return-void
+.end method

@@ -1,313 +1,126 @@
-.class public final Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-.super Ljava/lang/Object;
+.class public final Lcom/google/android/libraries/vision/visionkit/pipeline/A;
+.super Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
 .source "SourceFile"
-
-# interfaces
-.implements Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A5;
 
 
 # static fields
-.field public static final b:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-.field public static final c:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-.field public static final d:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-.field public static final e:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-.field public static final f:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-.field public static final g:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-.field public static final h:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-.field public static final i:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-.field public static final j:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-.field public static final k:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
+.field private static final zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/A;
 
 
 # instance fields
-.field public final synthetic a:I
+.field private zbd:I
+
+.field private zbe:Z
+
+.field private zbf:Ljava/lang/String;
 
 
 # direct methods
-.method static synthetic constructor <clinit>()V
+.method static constructor <clinit>()V
     .locals 2
 
-    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;
+    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/A;
 
-    const/4 v1, 0x0
+    invoke-direct {v0}, Lcom/google/android/libraries/vision/visionkit/pipeline/A;-><init>()V
 
-    invoke-direct {v0, v1}, Lcom/google/android/libraries/vision/visionkit/pipeline/a;-><init>(I)V
+    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/A;->zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/A;
 
-    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;->b:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
+    const-class v1, Lcom/google/android/libraries/vision/visionkit/pipeline/A;
 
-    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    const/4 v1, 0x1
-
-    invoke-direct {v0, v1}, Lcom/google/android/libraries/vision/visionkit/pipeline/a;-><init>(I)V
-
-    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;->c:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    const/4 v1, 0x2
-
-    invoke-direct {v0, v1}, Lcom/google/android/libraries/vision/visionkit/pipeline/a;-><init>(I)V
-
-    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;->d:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    const/4 v1, 0x3
-
-    invoke-direct {v0, v1}, Lcom/google/android/libraries/vision/visionkit/pipeline/a;-><init>(I)V
-
-    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;->e:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    const/4 v1, 0x4
-
-    invoke-direct {v0, v1}, Lcom/google/android/libraries/vision/visionkit/pipeline/a;-><init>(I)V
-
-    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;->f:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    const/4 v1, 0x5
-
-    invoke-direct {v0, v1}, Lcom/google/android/libraries/vision/visionkit/pipeline/a;-><init>(I)V
-
-    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;->g:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    const/4 v1, 0x6
-
-    invoke-direct {v0, v1}, Lcom/google/android/libraries/vision/visionkit/pipeline/a;-><init>(I)V
-
-    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;->h:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    const/4 v1, 0x7
-
-    invoke-direct {v0, v1}, Lcom/google/android/libraries/vision/visionkit/pipeline/a;-><init>(I)V
-
-    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;->i:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    const/16 v1, 0x8
-
-    invoke-direct {v0, v1}, Lcom/google/android/libraries/vision/visionkit/pipeline/a;-><init>(I)V
-
-    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;->j:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;
-
-    const/16 v1, 0x9
-
-    invoke-direct {v0, v1}, Lcom/google/android/libraries/vision/visionkit/pipeline/a;-><init>(I)V
-
-    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;->k:Lcom/google/android/libraries/vision/visionkit/pipeline/a;
+    invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;->d(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)V
 
     return-void
 .end method
 
-.method public synthetic constructor <init>(I)V
-    .locals 0
+.method public constructor <init>()V
+    .locals 1
 
-    iput p1, p0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;->a:I
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;-><init>()V
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    const-string v0, ""
+
+    iput-object v0, p0, Lcom/google/android/libraries/vision/visionkit/pipeline/A;->zbf:Ljava/lang/String;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(I)Z
+.method public final i(ILcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)Ljava/lang/Object;
     .locals 1
 
-    iget p0, p0, Lcom/google/android/libraries/vision/visionkit/pipeline/a;->a:I
+    add-int/lit8 p1, p1, -0x1
 
-    packed-switch p0, :pswitch_data_0
-
-    const/4 p0, 0x1
-
-    if-eqz p1, :cond_0
-
-    if-eq p1, p0, :cond_0
-
-    const/4 p0, 0x0
-
-    :cond_0
-    return p0
-
-    :pswitch_0
-    const/4 p0, 0x1
-
-    if-eqz p1, :cond_1
-
-    if-eq p1, p0, :cond_1
-
-    const/4 p0, 0x0
-
-    :cond_1
-    return p0
-
-    :pswitch_1
-    const/4 p0, 0x1
-
-    if-eqz p1, :cond_2
-
-    if-eq p1, p0, :cond_2
-
-    const/4 v0, 0x2
-
-    if-eq p1, v0, :cond_2
-
-    const/4 p0, 0x0
-
-    :cond_2
-    return p0
-
-    :pswitch_2
-    if-eqz p1, :cond_3
+    if-eqz p1, :cond_4
 
     const/4 p0, 0x2
 
     if-eq p1, p0, :cond_3
 
+    const/4 p0, 0x3
+
+    if-eq p1, p0, :cond_2
+
+    const/4 p0, 0x4
+
+    if-eq p1, p0, :cond_1
+
+    const/4 p0, 0x5
+
+    if-eq p1, p0, :cond_0
+
     const/4 p0, 0x0
 
-    goto :goto_0
+    return-object p0
+
+    :cond_0
+    sget-object p0, Lcom/google/android/libraries/vision/visionkit/pipeline/A;->zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/A;
+
+    return-object p0
+
+    :cond_1
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/J6;
+
+    sget-object p1, Lcom/google/android/libraries/vision/visionkit/pipeline/A;->zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/A;
+
+    invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;-><init>(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)V
+
+    return-object p0
+
+    :cond_2
+    new-instance p0, Lcom/google/android/libraries/vision/visionkit/pipeline/A;
+
+    invoke-direct {p0}, Lcom/google/android/libraries/vision/visionkit/pipeline/A;-><init>()V
+
+    return-object p0
 
     :cond_3
-    const/4 p0, 0x1
+    const-string p0, "zbf"
 
-    :goto_0
-    return p0
+    const-string p1, "zbd"
 
-    :pswitch_3
-    const/4 p0, 0x1
+    const-string p2, "zbe"
 
-    if-eqz p1, :cond_4
+    filled-new-array {p1, p2, p0}, [Ljava/lang/Object;
 
-    if-eq p1, p0, :cond_4
+    move-result-object p0
 
-    const/4 p0, 0x0
+    sget-object p1, Lcom/google/android/libraries/vision/visionkit/pipeline/A;->zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/A;
+
+    new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/X5;
+
+    const-string v0, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001\u1007\u0000\u0002\u1008\u0001"
+
+    invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/X5;-><init>(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a5;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-object p2
 
     :cond_4
-    return p0
-
-    :pswitch_4
     const/4 p0, 0x1
 
-    if-eqz p1, :cond_5
+    invoke-static {p0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
 
-    if-eq p1, p0, :cond_5
+    move-result-object p0
 
-    const/4 v0, 0x2
-
-    if-eq p1, v0, :cond_5
-
-    const/4 v0, 0x3
-
-    if-eq p1, v0, :cond_5
-
-    const/4 v0, 0x4
-
-    if-eq p1, v0, :cond_5
-
-    const/4 p0, 0x0
-
-    :cond_5
-    return p0
-
-    :pswitch_5
-    const/4 p0, 0x1
-
-    if-eqz p1, :cond_6
-
-    if-eq p1, p0, :cond_6
-
-    const/4 v0, 0x2
-
-    if-eq p1, v0, :cond_6
-
-    const/4 v0, 0x3
-
-    if-eq p1, v0, :cond_6
-
-    const/4 v0, 0x4
-
-    if-eq p1, v0, :cond_6
-
-    const/4 p0, 0x0
-
-    :cond_6
-    return p0
-
-    :pswitch_6
-    const/4 p0, 0x1
-
-    if-eqz p1, :cond_7
-
-    if-eq p1, p0, :cond_7
-
-    const/4 v0, 0x2
-
-    if-eq p1, v0, :cond_7
-
-    const/4 p0, 0x0
-
-    :cond_7
-    return p0
-
-    :pswitch_7
-    const/4 p0, 0x1
-
-    if-eqz p1, :cond_8
-
-    if-eq p1, p0, :cond_8
-
-    const/4 p0, 0x0
-
-    :cond_8
-    return p0
-
-    :pswitch_8
-    const/4 p0, 0x1
-
-    if-eqz p1, :cond_9
-
-    if-eq p1, p0, :cond_9
-
-    const/4 v0, 0x2
-
-    if-eq p1, v0, :cond_9
-
-    const/4 p0, 0x0
-
-    :cond_9
-    return p0
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_8
-        :pswitch_7
-        :pswitch_6
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
+    return-object p0
 .end method

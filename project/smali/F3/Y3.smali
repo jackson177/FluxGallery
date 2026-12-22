@@ -1,4 +1,4 @@
-.class public final LF3/y3;
+.class public final LF3/Y3;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -7,18 +7,20 @@
 
 
 # static fields
-.field public static final a:LF3/y3;
+.field public static final a:LF3/Y3;
+
+.field public static final b:LW3/c;
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 3
 
-    new-instance v0, LF3/y3;
+    new-instance v0, LF3/Y3;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sput-object v0, LF3/y3;->a:LF3/y3;
+    sput-object v0, LF3/Y3;->a:LF3/Y3;
 
     new-instance v0, LF3/E;
 
@@ -32,38 +34,35 @@
 
     move-result-object v0
 
-    const/4 v2, 0x2
+    new-instance v1, LW3/c;
 
-    invoke-static {v0, v2}, LA0/E;->f(Ljava/util/HashMap;I)LF3/E;
-
-    move-result-object v0
-
-    invoke-static {v1, v0}, LA0/E;->n(Ljava/lang/Class;LF3/E;)Ljava/util/HashMap;
+    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
 
     move-result-object v0
 
-    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
+    const-string v2, "errorCode"
+
+    invoke-direct {v1, v2, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
+
+    sput-object v1, LF3/Y3;->b:LW3/c;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+.method public final a(Ljava/lang/Object;Ljava/lang/Object;)V
     .locals 0
 
-    if-nez p1, :cond_0
+    check-cast p1, LF3/a7;
 
     check-cast p2, LW3/e;
 
-    const/4 p0, 0x0
+    iget-object p0, p1, LF3/a7;->a:LF3/A5;
 
-    throw p0
+    sget-object p1, LF3/Y3;->b:LW3/c;
 
-    :cond_0
-    new-instance p0, Ljava/lang/ClassCastException;
+    invoke-interface {p2, p1, p0}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
 
-    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
-
-    throw p0
+    return-void
 .end method

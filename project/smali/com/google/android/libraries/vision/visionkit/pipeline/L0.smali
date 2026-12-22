@@ -1,31 +1,31 @@
-.class public final Lcom/google/android/libraries/vision/visionkit/pipeline/l0;
+.class public final Lcom/google/android/libraries/vision/visionkit/pipeline/L0;
 .super Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
 .source "SourceFile"
 
 
 # static fields
-.field private static final zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/l0;
+.field private static final zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/L0;
 
 
 # instance fields
 .field private zzd:I
 
-.field private zze:J
+.field private zze:Z
 
-.field private zzf:F
+.field private zzf:Ljava/lang/String;
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 2
 
-    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/l0;
+    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/L0;
 
-    invoke-direct {v0}, Lcom/google/android/libraries/vision/visionkit/pipeline/l0;-><init>()V
+    invoke-direct {v0}, Lcom/google/android/libraries/vision/visionkit/pipeline/L0;-><init>()V
 
-    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/l0;->zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/l0;
+    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/L0;->zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/L0;
 
-    const-class v1, Lcom/google/android/libraries/vision/visionkit/pipeline/l0;
+    const-class v1, Lcom/google/android/libraries/vision/visionkit/pipeline/L0;
 
     invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;->l(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
 
@@ -37,9 +37,9 @@
 
     invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;-><init>()V
 
-    const/high16 v0, 0x3f000000    # 0.5f
+    const-string v0, ""
 
-    iput v0, p0, Lcom/google/android/libraries/vision/visionkit/pipeline/l0;->zzf:F
+    iput-object v0, p0, Lcom/google/android/libraries/vision/visionkit/pipeline/L0;->zzf:Ljava/lang/String;
 
     return-void
 .end method
@@ -74,23 +74,23 @@
     return-object p0
 
     :cond_0
-    sget-object p0, Lcom/google/android/libraries/vision/visionkit/pipeline/l0;->zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/l0;
+    sget-object p0, Lcom/google/android/libraries/vision/visionkit/pipeline/L0;->zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/L0;
 
     return-object p0
 
     :cond_1
     new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/qb;
 
-    sget-object p1, Lcom/google/android/libraries/vision/visionkit/pipeline/l0;->zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/l0;
+    sget-object p1, Lcom/google/android/libraries/vision/visionkit/pipeline/L0;->zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/L0;
 
     invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
 
     return-object p0
 
     :cond_2
-    new-instance p0, Lcom/google/android/libraries/vision/visionkit/pipeline/l0;
+    new-instance p0, Lcom/google/android/libraries/vision/visionkit/pipeline/L0;
 
-    invoke-direct {p0}, Lcom/google/android/libraries/vision/visionkit/pipeline/l0;-><init>()V
+    invoke-direct {p0}, Lcom/google/android/libraries/vision/visionkit/pipeline/L0;-><init>()V
 
     return-object p0
 
@@ -105,11 +105,11 @@
 
     move-result-object p0
 
-    sget-object p1, Lcom/google/android/libraries/vision/visionkit/pipeline/l0;->zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/l0;
+    sget-object p1, Lcom/google/android/libraries/vision/visionkit/pipeline/L0;->zzb:Lcom/google/android/libraries/vision/visionkit/pipeline/L0;
 
     new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;
 
-    const-string v0, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001\u1002\u0000\u0002\u1001\u0001"
+    const-string v0, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001\u1007\u0000\u0002\u1008\u0001"
 
     invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D1;Ljava/lang/String;[Ljava/lang/Object;)V
 

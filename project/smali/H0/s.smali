@@ -1,69 +1,499 @@
-.class public final Lh0/s;
-.super LQ4/l;
+.class public abstract LH0/s;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LP4/a;
 
-
-# instance fields
-.field public final synthetic c:I
-
-.field public final synthetic g:Lh0/r;
+# static fields
+.field public static final synthetic a:[LW4/d;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lh0/r;I)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 28
 
-    iput p2, p0, Lh0/s;->c:I
+    new-instance v0, LQ4/m;
 
-    iput-object p1, p0, Lh0/s;->g:Lh0/r;
+    const-string v1, "stateDescription"
 
-    const/4 p1, 0x0
+    const-string v2, "getStateDescription(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Ljava/lang/String;"
 
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
+    invoke-direct {v0, v1, v2}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    sget-object v1, LQ4/w;->a:LQ4/x;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    new-instance v1, LQ4/m;
+
+    const-string v2, "progressBarRangeInfo"
+
+    const-string v3, "getProgressBarRangeInfo(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Landroidx/compose/ui/semantics/ProgressBarRangeInfo;"
+
+    invoke-direct {v1, v2, v3}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v2, LQ4/m;
+
+    const-string v3, "paneTitle"
+
+    const-string v4, "getPaneTitle(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Ljava/lang/String;"
+
+    invoke-direct {v2, v3, v4}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v3, LQ4/m;
+
+    const-string v4, "liveRegion"
+
+    const-string v5, "getLiveRegion(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)I"
+
+    invoke-direct {v3, v4, v5}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v4, LQ4/m;
+
+    const-string v5, "focused"
+
+    const-string v6, "getFocused(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Z"
+
+    invoke-direct {v4, v5, v6}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v5, LQ4/m;
+
+    const-string v6, "isContainer"
+
+    const-string v7, "isContainer(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Z"
+
+    invoke-direct {v5, v6, v7}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v6, LQ4/m;
+
+    const-string v7, "isTraversalGroup"
+
+    const-string v8, "isTraversalGroup(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Z"
+
+    invoke-direct {v6, v7, v8}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v7, LQ4/m;
+
+    const-string v8, "contentType"
+
+    const-string v9, "getContentType(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Landroidx/compose/ui/autofill/ContentType;"
+
+    invoke-direct {v7, v8, v9}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v8, LQ4/m;
+
+    const-string v9, "contentDataType"
+
+    const-string v10, "getContentDataType(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)I"
+
+    invoke-direct {v8, v9, v10}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v9, LQ4/m;
+
+    const-string v10, "traversalIndex"
+
+    const-string v11, "getTraversalIndex(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)F"
+
+    invoke-direct {v9, v10, v11}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v10, LQ4/m;
+
+    const-string v11, "horizontalScrollAxisRange"
+
+    const-string v12, "getHorizontalScrollAxisRange(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Landroidx/compose/ui/semantics/ScrollAxisRange;"
+
+    invoke-direct {v10, v11, v12}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v11, LQ4/m;
+
+    const-string v12, "verticalScrollAxisRange"
+
+    const-string v13, "getVerticalScrollAxisRange(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Landroidx/compose/ui/semantics/ScrollAxisRange;"
+
+    invoke-direct {v11, v12, v13}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v12, LQ4/m;
+
+    const-string v13, "role"
+
+    const-string v14, "getRole(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)I"
+
+    invoke-direct {v12, v13, v14}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v13, LQ4/m;
+
+    const-string v14, "testTag"
+
+    const-string v15, "getTestTag(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Ljava/lang/String;"
+
+    invoke-direct {v13, v14, v15}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v14, LQ4/m;
+
+    const-string v15, "textSubstitution"
+
+    move-object/from16 v16, v13
+
+    const-string v13, "getTextSubstitution(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Landroidx/compose/ui/text/AnnotatedString;"
+
+    invoke-direct {v14, v15, v13}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v13, LQ4/m;
+
+    const-string v15, "isShowingTextSubstitution"
+
+    move-object/from16 v17, v14
+
+    const-string v14, "isShowingTextSubstitution(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Z"
+
+    invoke-direct {v13, v15, v14}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v14, LQ4/m;
+
+    const-string v15, "editableText"
+
+    move-object/from16 v18, v13
+
+    const-string v13, "getEditableText(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Landroidx/compose/ui/text/AnnotatedString;"
+
+    invoke-direct {v14, v15, v13}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v13, LQ4/m;
+
+    const-string v15, "textSelectionRange"
+
+    move-object/from16 v19, v14
+
+    const-string v14, "getTextSelectionRange(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)J"
+
+    invoke-direct {v13, v15, v14}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v14, LQ4/m;
+
+    const-string v15, "imeAction"
+
+    move-object/from16 v20, v13
+
+    const-string v13, "getImeAction(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)I"
+
+    invoke-direct {v14, v15, v13}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v13, LQ4/m;
+
+    const-string v15, "selected"
+
+    move-object/from16 v21, v14
+
+    const-string v14, "getSelected(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Z"
+
+    invoke-direct {v13, v15, v14}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v14, LQ4/m;
+
+    const-string v15, "collectionInfo"
+
+    move-object/from16 v22, v13
+
+    const-string v13, "getCollectionInfo(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Landroidx/compose/ui/semantics/CollectionInfo;"
+
+    invoke-direct {v14, v15, v13}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v13, LQ4/m;
+
+    const-string v15, "collectionItemInfo"
+
+    move-object/from16 v23, v14
+
+    const-string v14, "getCollectionItemInfo(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Landroidx/compose/ui/semantics/CollectionItemInfo;"
+
+    invoke-direct {v13, v15, v14}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v14, LQ4/m;
+
+    const-string v15, "toggleableState"
+
+    move-object/from16 v24, v13
+
+    const-string v13, "getToggleableState(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Landroidx/compose/ui/state/ToggleableState;"
+
+    invoke-direct {v14, v15, v13}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v13, LQ4/m;
+
+    const-string v15, "isEditable"
+
+    move-object/from16 v25, v14
+
+    const-string v14, "isEditable(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Z"
+
+    invoke-direct {v13, v15, v14}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v14, LQ4/m;
+
+    const-string v15, "maxTextLength"
+
+    move-object/from16 v26, v13
+
+    const-string v13, "getMaxTextLength(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)I"
+
+    invoke-direct {v14, v15, v13}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v13, LQ4/m;
+
+    const-string v15, "customActions"
+
+    move-object/from16 v27, v14
+
+    const-string v14, "getCustomActions(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)Ljava/util/List;"
+
+    invoke-direct {v13, v15, v14}, LQ4/m;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/16 v14, 0x1a
+
+    new-array v14, v14, [LW4/d;
+
+    const/4 v15, 0x0
+
+    aput-object v0, v14, v15
+
+    const/4 v0, 0x1
+
+    aput-object v1, v14, v0
+
+    const/4 v0, 0x2
+
+    aput-object v2, v14, v0
+
+    const/4 v0, 0x3
+
+    aput-object v3, v14, v0
+
+    const/4 v0, 0x4
+
+    aput-object v4, v14, v0
+
+    const/4 v0, 0x5
+
+    aput-object v5, v14, v0
+
+    const/4 v0, 0x6
+
+    aput-object v6, v14, v0
+
+    const/4 v0, 0x7
+
+    aput-object v7, v14, v0
+
+    const/16 v0, 0x8
+
+    aput-object v8, v14, v0
+
+    const/16 v0, 0x9
+
+    aput-object v9, v14, v0
+
+    const/16 v0, 0xa
+
+    aput-object v10, v14, v0
+
+    const/16 v0, 0xb
+
+    aput-object v11, v14, v0
+
+    const/16 v0, 0xc
+
+    aput-object v12, v14, v0
+
+    const/16 v0, 0xd
+
+    aput-object v16, v14, v0
+
+    const/16 v0, 0xe
+
+    aput-object v17, v14, v0
+
+    const/16 v0, 0xf
+
+    aput-object v18, v14, v0
+
+    const/16 v0, 0x10
+
+    aput-object v19, v14, v0
+
+    const/16 v0, 0x11
+
+    aput-object v20, v14, v0
+
+    const/16 v0, 0x12
+
+    aput-object v21, v14, v0
+
+    const/16 v0, 0x13
+
+    aput-object v22, v14, v0
+
+    const/16 v0, 0x14
+
+    aput-object v23, v14, v0
+
+    const/16 v0, 0x15
+
+    aput-object v24, v14, v0
+
+    const/16 v0, 0x16
+
+    aput-object v25, v14, v0
+
+    const/16 v0, 0x17
+
+    aput-object v26, v14, v0
+
+    const/16 v0, 0x18
+
+    aput-object v27, v14, v0
+
+    const/16 v0, 0x19
+
+    aput-object v13, v14, v0
+
+    sput-object v14, LH0/s;->a:[LW4/d;
+
+    sget-object v0, LH0/q;->a:LH0/t;
+
+    sget-object v0, LH0/h;->a:LH0/t;
 
     return-void
 .end method
 
-
-# virtual methods
-.method public final invoke()Ljava/lang/Object;
+.method public static final a(Ljava/lang/String;)LH0/t;
     .locals 1
 
-    iget v0, p0, Lh0/s;->c:I
+    new-instance v0, LH0/t;
 
-    packed-switch v0, :pswitch_data_0
+    invoke-direct {v0, p0}, LH0/t;-><init>(Ljava/lang/String;)V
 
-    iget-object p0, p0, Lh0/s;->g:Lh0/r;
+    const/4 p0, 0x1
 
-    iget-object v0, p0, Lc0/n;->c:Lc0/n;
+    iput-boolean p0, v0, LH0/t;->c:Z
 
-    iget-boolean v0, v0, Lc0/n;->r:Z
+    return-object v0
+.end method
 
-    if-eqz v0, :cond_0
+.method public static final b(Ljava/lang/String;LP4/e;)LH0/t;
+    .locals 2
 
-    invoke-static {p0}, Lh0/d;->A(Lh0/r;)V
+    new-instance v0, LH0/t;
 
-    :cond_0
-    sget-object p0, LC4/n;->a:LC4/n;
+    const/4 v1, 0x1
 
-    return-object p0
+    invoke-direct {v0, p0, v1, p1}, LH0/t;-><init>(Ljava/lang/String;ZLP4/e;)V
 
-    :pswitch_0
-    iget-object p0, p0, Lh0/s;->g:Lh0/r;
+    return-object v0
+.end method
 
-    invoke-virtual {p0}, Lh0/r;->D0()Lh0/j;
+.method public static final c(LH0/u;)V
+    .locals 2
 
-    sget-object p0, LC4/n;->a:LC4/n;
+    sget-object v0, LH0/q;->a:LH0/t;
 
-    return-object p0
+    sget-object v0, LH0/q;->i:LH0/t;
 
-    nop
+    sget-object v1, LC4/n;->a:LC4/n;
 
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
+    check-cast p0, LH0/i;
+
+    invoke-virtual {p0, v0, v1}, LH0/i;->h(LH0/t;Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public static d(LH0/u;LP4/c;)V
+    .locals 3
+
+    sget-object v0, LH0/h;->a:LH0/t;
+
+    new-instance v1, LH0/a;
+
+    const/4 v2, 0x0
+
+    invoke-direct {v1, v2, p1}, LH0/a;-><init>(Ljava/lang/String;LC4/c;)V
+
+    check-cast p0, LH0/i;
+
+    invoke-virtual {p0, v0, v1}, LH0/i;->h(LH0/t;Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public static final e(LH0/u;Ljava/lang/String;)V
+    .locals 1
+
+    sget-object v0, LH0/q;->a:LH0/t;
+
+    sget-object v0, LH0/q;->a:LH0/t;
+
+    invoke-static {p1}, LA3/E2;->a(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object p1
+
+    check-cast p0, LH0/i;
+
+    invoke-virtual {p0, v0, p1}, LH0/i;->h(LH0/t;Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public static f(LH0/u;LP4/c;)V
+    .locals 3
+
+    sget-object v0, LH0/h;->g:LH0/t;
+
+    new-instance v1, LH0/a;
+
+    const/4 v2, 0x0
+
+    invoke-direct {v1, v2, p1}, LH0/a;-><init>(Ljava/lang/String;LC4/c;)V
+
+    check-cast p0, LH0/i;
+
+    invoke-virtual {p0, v0, v1}, LH0/i;->h(LH0/t;Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public static final g(LH0/u;I)V
+    .locals 3
+
+    sget-object v0, LH0/q;->s:LH0/t;
+
+    sget-object v1, LH0/s;->a:[LW4/d;
+
+    const/16 v2, 0xc
+
+    aget-object v1, v1, v2
+
+    new-instance v1, LH0/f;
+
+    invoke-direct {v1, p1}, LH0/f;-><init>(I)V
+
+    invoke-virtual {v0, p0, v1}, LH0/t;->a(LH0/u;Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public static final h(LH0/u;)V
+    .locals 3
+
+    sget-object v0, LH0/q;->l:LH0/t;
+
+    sget-object v1, LH0/s;->a:[LW4/d;
+
+    const/4 v2, 0x6
+
+    aget-object v1, v1, v2
+
+    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {v0, p0, v1}, LH0/t;->a(LH0/u;Ljava/lang/Object;)V
+
+    return-void
 .end method

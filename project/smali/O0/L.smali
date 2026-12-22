@@ -1,23 +1,35 @@
-.class public final Lo0/l;
-.super Lo0/B;
+.class public final LO0/L;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # instance fields
-.field public final c:F
+.field public final a:LO0/p;
+
+.field public final b:LO0/A;
+
+.field public final c:I
+
+.field public final d:I
+
+.field public final e:Ljava/lang/Object;
 
 
 # direct methods
-.method public constructor <init>(F)V
-    .locals 2
+.method public constructor <init>(LO0/p;LO0/A;IILjava/lang/Object;)V
+    .locals 0
 
-    const/4 v0, 0x3
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const/4 v1, 0x0
+    iput-object p1, p0, LO0/L;->a:LO0/p;
 
-    invoke-direct {p0, v0, v1, v1}, Lo0/B;-><init>(IZZ)V
+    iput-object p2, p0, LO0/L;->b:LO0/A;
 
-    iput p1, p0, Lo0/l;->c:F
+    iput p3, p0, LO0/L;->c:I
+
+    iput p4, p0, LO0/L;->d:I
+
+    iput-object p5, p0, LO0/L;->e:Ljava/lang/Object;
 
     return-void
 .end method
@@ -25,7 +37,7 @@
 
 # virtual methods
 .method public final equals(Ljava/lang/Object;)Z
-    .locals 3
+    .locals 4
 
     const/4 v0, 0x1
 
@@ -34,7 +46,7 @@
     return v0
 
     :cond_0
-    instance-of v1, p1, Lo0/l;
+    instance-of v1, p1, LO0/L;
 
     const/4 v2, 0x0
 
@@ -43,34 +55,134 @@
     return v2
 
     :cond_1
-    check-cast p1, Lo0/l;
+    check-cast p1, LO0/L;
 
-    iget p0, p0, Lo0/l;->c:F
+    iget-object v1, p1, LO0/L;->a:LO0/p;
 
-    iget p1, p1, Lo0/l;->c:F
+    iget-object v3, p0, LO0/L;->a:LO0/p;
 
-    invoke-static {p0, p1}, Ljava/lang/Float;->compare(FF)I
+    invoke-static {v3, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    move-result p0
+    move-result v1
 
-    if-eqz p0, :cond_2
+    if-nez v1, :cond_2
 
     return v2
 
     :cond_2
+    iget-object v1, p0, LO0/L;->b:LO0/A;
+
+    iget-object v3, p1, LO0/L;->b:LO0/A;
+
+    invoke-static {v1, v3}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_3
+
+    return v2
+
+    :cond_3
+    iget v1, p0, LO0/L;->c:I
+
+    iget v3, p1, LO0/L;->c:I
+
+    invoke-static {v1, v3}, LO0/w;->a(II)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    return v2
+
+    :cond_4
+    iget v1, p0, LO0/L;->d:I
+
+    iget v3, p1, LO0/L;->d:I
+
+    invoke-static {v1, v3}, LO0/x;->a(II)Z
+
+    move-result v1
+
+    if-nez v1, :cond_5
+
+    return v2
+
+    :cond_5
+    iget-object p0, p0, LO0/L;->e:Ljava/lang/Object;
+
+    iget-object p1, p1, LO0/L;->e:Ljava/lang/Object;
+
+    invoke-static {p0, p1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_6
+
+    return v2
+
+    :cond_6
     return v0
 .end method
 
 .method public final hashCode()I
-    .locals 0
+    .locals 4
 
-    iget p0, p0, Lo0/l;->c:F
+    const/4 v0, 0x0
 
-    invoke-static {p0}, Ljava/lang/Float;->hashCode(F)I
+    iget-object v1, p0, LO0/L;->a:LO0/p;
 
-    move-result p0
+    if-nez v1, :cond_0
 
-    return p0
+    move v1, v0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
+
+    move-result v1
+
+    :goto_0
+    const/16 v2, 0x1f
+
+    mul-int/2addr v1, v2
+
+    iget-object v3, p0, LO0/L;->b:LO0/A;
+
+    iget v3, v3, LO0/A;->c:I
+
+    add-int/2addr v1, v3
+
+    mul-int/2addr v1, v2
+
+    iget v3, p0, LO0/L;->c:I
+
+    invoke-static {v3, v1, v2}, Lq/j;->b(III)I
+
+    move-result v1
+
+    iget v3, p0, LO0/L;->d:I
+
+    invoke-static {v3, v1, v2}, Lq/j;->b(III)I
+
+    move-result v1
+
+    iget-object p0, p0, LO0/L;->e:Ljava/lang/Object;
+
+    if-nez p0, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
+
+    move-result v0
+
+    :goto_1
+    add-int/2addr v1, v0
+
+    return v1
 .end method
 
 .method public final toString()Ljava/lang/String;
@@ -78,15 +190,59 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    const-string v1, "HorizontalTo(x="
+    const-string v1, "TypefaceRequest(fontFamily="
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    iget p0, p0, Lo0/l;->c:F
+    iget-object v1, p0, LO0/L;->a:LO0/p;
 
-    const/16 v1, 0x29
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    invoke-static {v0, p0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->g(Ljava/lang/StringBuilder;FC)Ljava/lang/String;
+    const-string v1, ", fontWeight="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, LO0/L;->b:LO0/A;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", fontStyle="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v1, p0, LO0/L;->c:I
+
+    invoke-static {v1}, LO0/w;->b(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", fontSynthesis="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v1, p0, LO0/L;->d:I
+
+    invoke-static {v1}, LO0/x;->b(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", resourceLoaderCacheKey="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object p0, p0, LO0/L;->e:Ljava/lang/Object;
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const/16 p0, 0x29
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 

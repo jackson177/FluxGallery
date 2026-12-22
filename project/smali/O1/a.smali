@@ -1,103 +1,23 @@
-.class public final Lo1/a;
+.class public final LO1/a;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # instance fields
-.field public a:I
+.field public final a:[B
 
-.field public b:I
-
-.field public c:F
-
-.field public d:F
-
-.field public e:J
-
-.field public f:J
-
-.field public g:J
-
-.field public h:F
-
-.field public i:I
+.field public final b:I
 
 
-# virtual methods
-.method public final a(J)F
-    .locals 8
+# direct methods
+.method public constructor <init>(I[B)V
+    .locals 0
 
-    iget-wide v0, p0, Lo1/a;->e:J
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    cmp-long v2, p1, v0
+    iput-object p2, p0, LO1/a;->a:[B
 
-    const/4 v3, 0x0
+    iput p1, p0, LO1/a;->b:I
 
-    if-gez v2, :cond_0
-
-    return v3
-
-    :cond_0
-    iget-wide v4, p0, Lo1/a;->g:J
-
-    const-wide/16 v6, 0x0
-
-    cmp-long v2, v4, v6
-
-    const/high16 v6, 0x3f800000    # 1.0f
-
-    if-ltz v2, :cond_2
-
-    cmp-long v2, p1, v4
-
-    if-gez v2, :cond_1
-
-    goto :goto_0
-
-    :cond_1
-    sub-long/2addr p1, v4
-
-    iget v0, p0, Lo1/a;->h:F
-
-    sub-float v1, v6, v0
-
-    long-to-float p1, p1
-
-    iget p0, p0, Lo1/a;->i:I
-
-    int-to-float p0, p0
-
-    div-float/2addr p1, p0
-
-    invoke-static {p1, v3, v6}, Lo1/d;->b(FFF)F
-
-    move-result p0
-
-    mul-float/2addr p0, v0
-
-    add-float/2addr p0, v1
-
-    return p0
-
-    :cond_2
-    :goto_0
-    sub-long/2addr p1, v0
-
-    long-to-float p1, p1
-
-    iget p0, p0, Lo1/a;->a:I
-
-    int-to-float p0, p0
-
-    div-float/2addr p1, p0
-
-    invoke-static {p1, v3, v6}, Lo1/d;->b(FFF)F
-
-    move-result p0
-
-    const/high16 p1, 0x3f000000    # 0.5f
-
-    mul-float/2addr p0, p1
-
-    return p0
+    return-void
 .end method

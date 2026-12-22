@@ -1,98 +1,151 @@
-.class public final enum LC3/g5;
-.super Ljava/lang/Enum;
+.class public abstract LC3/G5;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements LC3/r;
-
-
-# static fields
-.field public static final enum g:LC3/g5;
-
-.field public static final synthetic h:[LC3/g5;
-
-
-# instance fields
-.field public final c:I
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 6
+.method public static a(LQ1/l;)Z
+    .locals 4
 
-    new-instance v0, LC3/g5;
+    new-instance v0, LD1/w;
 
-    const-string v1, "TYPE_UNKNOWN"
+    const/16 v1, 0x8
 
-    const/4 v2, 0x0
+    invoke-direct {v0, v1}, LD1/w;-><init>(I)V
 
-    invoke-direct {v0, v1, v2, v2}, LC3/g5;-><init>(Ljava/lang/String;II)V
+    invoke-static {p0, v0}, LO1/j;->a(LQ1/l;LD1/w;)LO1/j;
 
-    new-instance v1, LC3/g5;
+    move-result-object v1
 
-    const-string v2, "TYPE_THIN"
+    const v2, 0x52494646
 
-    const/4 v3, 0x1
+    const/4 v3, 0x0
 
-    invoke-direct {v1, v2, v3, v3}, LC3/g5;-><init>(Ljava/lang/String;II)V
+    iget v1, v1, LO1/j;->a:I
 
-    new-instance v2, LC3/g5;
+    if-eq v1, v2, :cond_0
 
-    const-string v3, "TYPE_THICK"
+    const v2, 0x52463634
 
-    const/4 v4, 0x2
+    if-eq v1, v2, :cond_0
 
-    invoke-direct {v2, v3, v4, v4}, LC3/g5;-><init>(Ljava/lang/String;II)V
+    return v3
 
-    sput-object v2, LC3/g5;->g:LC3/g5;
+    :cond_0
+    iget-object v1, v0, LD1/w;->a:[B
 
-    new-instance v3, LC3/g5;
+    const/4 v2, 0x4
 
-    const-string v4, "TYPE_GMV"
+    invoke-virtual {p0, v1, v3, v2, v3}, LQ1/l;->m([BIIZ)Z
 
-    const/4 v5, 0x3
+    invoke-virtual {v0, v3}, LD1/w;->G(I)V
 
-    invoke-direct {v3, v4, v5, v5}, LC3/g5;-><init>(Ljava/lang/String;II)V
+    invoke-virtual {v0}, LD1/w;->h()I
 
-    filled-new-array {v0, v1, v2, v3}, [LC3/g5;
+    move-result p0
 
-    move-result-object v0
+    const v0, 0x57415645
 
-    sput-object v0, LC3/g5;->h:[LC3/g5;
+    if-eq p0, v0, :cond_1
 
-    return-void
-.end method
+    new-instance v0, Ljava/lang/StringBuilder;
 
-.method public constructor <init>(Ljava/lang/String;II)V
-    .locals 0
+    const-string v1, "Unsupported form type: "
 
-    invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    iput p3, p0, LC3/g5;->c:I
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    return-void
-.end method
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-.method public static values()[LC3/g5;
-    .locals 1
+    move-result-object p0
 
-    sget-object v0, LC3/g5;->h:[LC3/g5;
+    const-string v0, "WavHeaderReader"
 
-    invoke-virtual {v0}, [LC3/g5;->clone()Ljava/lang/Object;
+    invoke-static {v0, p0}, LD1/i;->B(Ljava/lang/String;Ljava/lang/String;)V
 
-    move-result-object v0
+    return v3
 
-    check-cast v0, [LC3/g5;
-
-    return-object v0
-.end method
-
-
-# virtual methods
-.method public final a()I
-    .locals 0
-
-    iget p0, p0, LC3/g5;->c:I
+    :cond_1
+    const/4 p0, 0x1
 
     return p0
+.end method
+
+.method public static b(ILQ1/l;LD1/w;)LO1/j;
+    .locals 10
+
+    invoke-static {p1, p2}, LO1/j;->a(LQ1/l;LD1/w;)LO1/j;
+
+    move-result-object v0
+
+    :goto_0
+    iget v1, v0, LO1/j;->a:I
+
+    if-eq v1, p0, :cond_2
+
+    const-string v2, "Ignoring unknown WAV chunk: "
+
+    const-string v3, "WavHeaderReader"
+
+    invoke-static {v2, v1, v3}, LA0/E;->t(Ljava/lang/String;ILjava/lang/String;)V
+
+    const-wide/16 v2, 0x8
+
+    iget-wide v4, v0, LO1/j;->b:J
+
+    add-long/2addr v2, v4
+
+    const-wide/16 v6, 0x2
+
+    rem-long v6, v4, v6
+
+    const-wide/16 v8, 0x0
+
+    cmp-long v0, v6, v8
+
+    if-eqz v0, :cond_0
+
+    const-wide/16 v2, 0x9
+
+    add-long/2addr v2, v4
+
+    :cond_0
+    const-wide/32 v4, 0x7fffffff
+
+    cmp-long v0, v2, v4
+
+    if-gtz v0, :cond_1
+
+    long-to-int v0, v2
+
+    invoke-virtual {p1, v0}, LQ1/l;->e(I)V
+
+    invoke-static {p1, p2}, LO1/j;->a(LQ1/l;LD1/w;)LO1/j;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_1
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    const-string p1, "Chunk is too large (~2GB+) to skip; id: "
+
+    invoke-direct {p0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, LA1/M;->b(Ljava/lang/String;)LA1/M;
+
+    move-result-object p0
+
+    throw p0
+
+    :cond_2
+    return-object v0
 .end method

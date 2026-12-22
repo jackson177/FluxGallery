@@ -1,276 +1,495 @@
-.class public final La0/r;
-.super LQ4/l;
+.class public final LA0/r;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/c;
+.implements Ljava/util/List;
+.implements LR4/a;
 
 
 # instance fields
-.field public final synthetic c:I
+.field public final c:I
 
-.field public final synthetic g:I
+.field public final g:I
 
-.field public final synthetic h:Ljava/lang/Object;
+.field public final synthetic h:LA0/s;
 
 
 # direct methods
-.method public synthetic constructor <init>(IILjava/lang/Object;)V
+.method public constructor <init>(LA0/s;II)V
     .locals 0
 
-    .line 1
-    iput p2, p0, La0/r;->c:I
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p3, p0, La0/r;->h:Ljava/lang/Object;
+    iput-object p1, p0, LA0/r;->h:LA0/s;
 
-    iput p1, p0, La0/r;->g:I
+    iput p2, p0, LA0/r;->c:I
 
-    const/4 p1, 0x1
-
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
-
-    return-void
-.end method
-
-.method public constructor <init>(ILjava/util/Collection;)V
-    .locals 1
-
-    const/4 v0, 0x0
-
-    iput v0, p0, La0/r;->c:I
-
-    .line 2
-    iput p1, p0, La0/r;->g:I
-
-    iput-object p2, p0, La0/r;->h:Ljava/lang/Object;
-
-    const/4 p1, 0x1
-
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
+    iput p3, p0, LA0/r;->g:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 11
+.method public final bridge synthetic add(ILjava/lang/Object;)V
+    .locals 0
 
-    iget v0, p0, La0/r;->c:I
+    .line 1
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
 
-    packed-switch v0, :pswitch_data_0
+    const-string p1, "Operation is not supported for read-only collection"
 
-    check-cast p1, Lz/S;
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    iget-object v0, p0, La0/r;->h:Ljava/lang/Object;
+    throw p0
+.end method
 
-    check-cast v0, Ly/z;
+.method public final bridge synthetic add(Ljava/lang/Object;)Z
+    .locals 0
 
-    iget-object v0, v0, Ly/z;->a:Lx/a;
+    .line 2
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
 
-    invoke-static {}, La0/t;->c()La0/h;
+    const-string p1, "Operation is not supported for read-only collection"
 
-    move-result-object v1
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    if-eqz v1, :cond_0
+    throw p0
+.end method
 
-    invoke-virtual {v1}, La0/h;->f()LP4/c;
+.method public final addAll(ILjava/util/Collection;)Z
+    .locals 0
 
-    move-result-object v2
+    .line 1
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    const-string p1, "Operation is not supported for read-only collection"
+
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public final addAll(Ljava/util/Collection;)Z
+    .locals 0
+
+    .line 2
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    const-string p1, "Operation is not supported for read-only collection"
+
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public final clear()V
+    .locals 1
+
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    const-string v0, "Operation is not supported for read-only collection"
+
+    invoke-direct {p0, v0}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public final contains(Ljava/lang/Object;)Z
+    .locals 2
+
+    instance-of v0, p1, Lc0/n;
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_0
+
+    return v1
+
+    :cond_0
+    check-cast p1, Lc0/n;
+
+    invoke-virtual {p0, p1}, LA0/r;->indexOf(Ljava/lang/Object;)I
+
+    move-result p0
+
+    const/4 p1, -0x1
+
+    if-eq p0, p1, :cond_1
+
+    const/4 v1, 0x1
+
+    :cond_1
+    return v1
+.end method
+
+.method public final containsAll(Ljava/util/Collection;)Z
+    .locals 1
+
+    check-cast p1, Ljava/lang/Iterable;
+
+    invoke-interface {p1}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :cond_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lc0/n;
+
+    invoke-virtual {p0, v0}, LA0/r;->contains(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_1
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public final get(I)Ljava/lang/Object;
+    .locals 1
+
+    iget-object v0, p0, LA0/r;->h:LA0/s;
+
+    iget-object v0, v0, LA0/s;->c:[Ljava/lang/Object;
+
+    iget p0, p0, LA0/r;->c:I
+
+    add-int/2addr p1, p0
+
+    aget-object p0, v0, p1
+
+    const-string p1, "null cannot be cast to non-null type androidx.compose.ui.Modifier.Node"
+
+    invoke-static {p0, p1}, LQ4/k;->c(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p0, Lc0/n;
+
+    return-object p0
+.end method
+
+.method public final indexOf(Ljava/lang/Object;)I
+    .locals 5
+
+    instance-of v0, p1, Lc0/n;
+
+    const/4 v1, -0x1
+
+    if-nez v0, :cond_0
+
+    return v1
+
+    :cond_0
+    check-cast p1, Lc0/n;
+
+    iget v0, p0, LA0/r;->c:I
+
+    iget v2, p0, LA0/r;->g:I
+
+    if-gt v0, v2, :cond_2
+
+    move v3, v0
+
+    :goto_0
+    iget-object v4, p0, LA0/r;->h:LA0/s;
+
+    iget-object v4, v4, LA0/s;->c:[Ljava/lang/Object;
+
+    aget-object v4, v4, v3
+
+    invoke-static {v4, p1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_1
+
+    sub-int v1, v3, v0
+
+    goto :goto_1
+
+    :cond_1
+    if-eq v3, v2, :cond_2
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :cond_2
+    :goto_1
+    return v1
+.end method
+
+.method public final isEmpty()Z
+    .locals 0
+
+    invoke-virtual {p0}, LA0/r;->size()I
+
+    move-result p0
+
+    if-nez p0, :cond_0
+
+    const/4 p0, 0x1
 
     goto :goto_0
 
     :cond_0
-    const/4 v2, 0x0
+    const/4 p0, 0x0
 
     :goto_0
-    invoke-static {v1}, La0/t;->d(La0/h;)La0/h;
+    return p0
+.end method
 
-    move-result-object v3
+.method public final iterator()Ljava/util/Iterator;
+    .locals 3
 
-    invoke-static {v1, v3, v2}, La0/t;->f(La0/h;La0/h;LP4/c;)V
+    new-instance v0, LA0/q;
 
-    const/4 v1, 0x0
+    iget v1, p0, LA0/r;->c:I
 
-    :goto_1
-    iget v2, v0, Lx/a;->a:I
+    iget v2, p0, LA0/r;->g:I
 
-    if-ge v1, v2, :cond_2
+    iget-object p0, p0, LA0/r;->h:LA0/s;
 
-    iget v2, p0, La0/r;->g:I
+    invoke-direct {v0, p0, v1, v1, v2}, LA0/q;-><init>(LA0/s;III)V
 
-    add-int v5, v2, v1
+    return-object v0
+.end method
 
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+.method public final lastIndexOf(Ljava/lang/Object;)I
+    .locals 4
 
-    sget-wide v6, Lz/V;->a:J
+    instance-of v0, p1, Lc0/n;
 
-    iget-object v2, p1, Lz/S;->b:Lz/U;
+    const/4 v1, -0x1
 
-    iget-object v4, v2, Lz/U;->d:Ll0/b;
+    if-nez v0, :cond_0
 
-    if-nez v4, :cond_1
+    return v1
 
-    goto :goto_2
+    :cond_0
+    check-cast p1, Lc0/n;
 
-    :cond_1
-    iget-object v9, p1, Lz/S;->a:Ljava/util/ArrayList;
+    iget v0, p0, LA0/r;->g:I
 
-    new-instance v10, Lz/e0;
+    iget v2, p0, LA0/r;->c:I
 
-    iget-object v8, v2, Lz/U;->c:LH/j;
+    if-gt v2, v0, :cond_2
 
-    move-object v3, v10
+    :goto_0
+    iget-object v3, p0, LA0/r;->h:LA0/s;
 
-    invoke-direct/range {v3 .. v8}, Lz/e0;-><init>(Ll0/b;IJLH/j;)V
+    iget-object v3, v3, LA0/s;->c:[Ljava/lang/Object;
 
-    invoke-virtual {v9, v10}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    aget-object v3, v3, v0
 
-    :goto_2
-    add-int/lit8 v1, v1, 0x1
+    invoke-static {v3, p1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_1
+
+    sub-int v1, v0, v2
 
     goto :goto_1
 
+    :cond_1
+    if-eq v0, v2, :cond_2
+
+    add-int/lit8 v0, v0, -0x1
+
+    goto :goto_0
+
     :cond_2
-    sget-object p0, LC4/n;->a:LC4/n;
+    :goto_1
+    return v1
+.end method
 
-    return-object p0
+.method public final listIterator()Ljava/util/ListIterator;
+    .locals 3
 
-    :pswitch_0
-    check-cast p1, Lz/S;
+    .line 1
+    new-instance v0, LA0/q;
 
-    iget-object v0, p0, La0/r;->h:Ljava/lang/Object;
+    iget v1, p0, LA0/r;->c:I
 
-    check-cast v0, Lx/u;
+    iget v2, p0, LA0/r;->g:I
 
-    iget-object v0, v0, Lx/u;->a:Lx/a;
+    iget-object p0, p0, LA0/r;->h:LA0/s;
 
-    invoke-static {}, La0/t;->c()La0/h;
+    invoke-direct {v0, p0, v1, v1, v2}, LA0/q;-><init>(LA0/s;III)V
 
-    move-result-object v1
+    return-object v0
+.end method
 
-    if-eqz v1, :cond_3
+.method public final listIterator(I)Ljava/util/ListIterator;
+    .locals 3
 
-    invoke-virtual {v1}, La0/h;->f()LP4/c;
+    .line 2
+    new-instance v0, LA0/q;
 
-    move-result-object v2
+    iget v1, p0, LA0/r;->c:I
 
-    goto :goto_3
+    add-int/2addr p1, v1
 
-    :cond_3
-    const/4 v2, 0x0
+    iget v2, p0, LA0/r;->g:I
 
-    :goto_3
-    invoke-static {v1}, La0/t;->d(La0/h;)La0/h;
+    iget-object p0, p0, LA0/r;->h:LA0/s;
 
-    move-result-object v3
+    invoke-direct {v0, p0, p1, v1, v2}, LA0/q;-><init>(LA0/s;III)V
 
-    invoke-static {v1, v3, v2}, La0/t;->f(La0/h;La0/h;LP4/c;)V
+    return-object v0
+.end method
 
-    const/4 v1, 0x0
+.method public final bridge synthetic remove(I)Ljava/lang/Object;
+    .locals 0
 
-    :goto_4
-    iget v2, v0, Lx/a;->a:I
+    .line 1
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
 
-    if-ge v1, v2, :cond_5
+    const-string p1, "Operation is not supported for read-only collection"
 
-    iget v2, p0, La0/r;->g:I
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    add-int v5, v2, v1
+    throw p0
+.end method
 
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+.method public final remove(Ljava/lang/Object;)Z
+    .locals 0
 
-    sget-wide v6, Lz/V;->a:J
+    .line 2
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
 
-    iget-object v2, p1, Lz/S;->b:Lz/U;
+    const-string p1, "Operation is not supported for read-only collection"
 
-    iget-object v4, v2, Lz/U;->d:Ll0/b;
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    if-nez v4, :cond_4
+    throw p0
+.end method
 
-    goto :goto_5
+.method public final removeAll(Ljava/util/Collection;)Z
+    .locals 0
 
-    :cond_4
-    iget-object v9, p1, Lz/S;->a:Ljava/util/ArrayList;
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
 
-    new-instance v10, Lz/e0;
+    const-string p1, "Operation is not supported for read-only collection"
 
-    iget-object v8, v2, Lz/U;->c:LH/j;
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    move-object v3, v10
+    throw p0
+.end method
 
-    invoke-direct/range {v3 .. v8}, Lz/e0;-><init>(Ll0/b;IJLH/j;)V
+.method public final replaceAll(Ljava/util/function/UnaryOperator;)V
+    .locals 0
 
-    invoke-virtual {v9, v10}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
 
-    :goto_5
-    add-int/lit8 v1, v1, 0x1
+    const-string p1, "Operation is not supported for read-only collection"
 
-    goto :goto_4
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    :cond_5
-    sget-object p0, LC4/n;->a:LC4/n;
+    throw p0
+.end method
 
-    return-object p0
+.method public final retainAll(Ljava/util/Collection;)Z
+    .locals 0
 
-    :pswitch_1
-    check-cast p1, Lh0/r;
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
 
-    iget v0, p0, La0/r;->g:I
+    const-string p1, "Operation is not supported for read-only collection"
 
-    invoke-static {p1, v0}, Lh0/d;->C(Lh0/r;I)Ljava/lang/Boolean;
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    move-result-object p1
+    throw p0
+.end method
 
-    iget-object p0, p0, La0/r;->h:Ljava/lang/Object;
+.method public final bridge synthetic set(ILjava/lang/Object;)Ljava/lang/Object;
+    .locals 0
 
-    check-cast p0, LQ4/v;
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
 
-    iput-object p1, p0, LQ4/v;->c:Ljava/lang/Object;
+    const-string p1, "Operation is not supported for read-only collection"
 
-    if-eqz p1, :cond_6
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+    throw p0
+.end method
 
-    move-result p0
+.method public final size()I
+    .locals 1
 
-    goto :goto_6
+    iget v0, p0, LA0/r;->g:I
 
-    :cond_6
-    const/4 p0, 0x0
+    iget p0, p0, LA0/r;->c:I
 
-    :goto_6
-    invoke-static {p0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    sub-int/2addr v0, p0
+
+    return v0
+.end method
+
+.method public final sort(Ljava/util/Comparator;)V
+    .locals 0
+
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    const-string p1, "Operation is not supported for read-only collection"
+
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public final subList(II)Ljava/util/List;
+    .locals 2
+
+    new-instance v0, LA0/r;
+
+    iget v1, p0, LA0/r;->c:I
+
+    add-int/2addr p1, v1
+
+    add-int/2addr v1, p2
+
+    iget-object p0, p0, LA0/r;->h:LA0/s;
+
+    invoke-direct {v0, p0, p1, v1}, LA0/r;-><init>(LA0/s;II)V
+
+    return-object v0
+.end method
+
+.method public final toArray()[Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    invoke-static {p0}, LQ4/j;->a(Ljava/util/Collection;)[Ljava/lang/Object;
 
     move-result-object p0
 
     return-object p0
+.end method
 
-    :pswitch_2
-    check-cast p1, Ljava/util/List;
+.method public final toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+    .locals 0
 
-    iget v0, p0, La0/r;->g:I
-
-    iget-object p0, p0, La0/r;->h:Ljava/lang/Object;
-
-    check-cast p0, Ljava/util/Collection;
-
-    invoke-interface {p1, v0, p0}, Ljava/util/List;->addAll(ILjava/util/Collection;)Z
-
-    move-result p0
-
-    invoke-static {p0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    .line 2
+    invoke-static {p0, p1}, LQ4/j;->b(Ljava/util/Collection;[Ljava/lang/Object;)[Ljava/lang/Object;
 
     move-result-object p0
 
     return-object p0
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
 .end method

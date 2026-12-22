@@ -1,19 +1,8 @@
-.class public final Li4/d;
+.class public interface abstract LI4/d;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# instance fields
-.field public final a:La4/a;
-
-
-# direct methods
-.method public constructor <init>(La4/a;)V
-    .locals 0
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Li4/d;->a:La4/a;
-
-    return-void
+# virtual methods
+.method public abstract getCallerFrame()LI4/d;
 .end method

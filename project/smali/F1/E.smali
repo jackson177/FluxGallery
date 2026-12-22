@@ -1,35 +1,53 @@
-.class public final LF1/e;
+.class public final LF1/E;
 .super LF1/c;
 .source "SourceFile"
 
 
 # instance fields
-.field public final j:Landroid/content/ContentResolver;
+.field public final j:I
 
-.field public k:Landroid/net/Uri;
+.field public final k:[B
 
-.field public l:Landroid/content/res/AssetFileDescriptor;
+.field public final l:Ljava/net/DatagramPacket;
 
-.field public m:Ljava/io/FileInputStream;
+.field public m:Landroid/net/Uri;
 
-.field public n:J
+.field public n:Ljava/net/DatagramSocket;
 
-.field public o:Z
+.field public o:Ljava/net/MulticastSocket;
+
+.field public p:Ljava/net/InetAddress;
+
+.field public q:Z
+
+.field public r:I
 
 
 # direct methods
-.method public constructor <init>(Landroid/content/Context;)V
-    .locals 1
+.method public constructor <init>()V
+    .locals 4
 
-    const/4 v0, 0x0
+    const/4 v0, 0x1
 
     invoke-direct {p0, v0}, LF1/c;-><init>(Z)V
 
-    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    const/16 v0, 0x1f40
 
-    move-result-object p1
+    iput v0, p0, LF1/E;->j:I
 
-    iput-object p1, p0, LF1/e;->j:Landroid/content/ContentResolver;
+    const/16 v0, 0x7d0
+
+    new-array v1, v0, [B
+
+    iput-object v1, p0, LF1/E;->k:[B
+
+    new-instance v2, Ljava/net/DatagramPacket;
+
+    const/4 v3, 0x0
+
+    invoke-direct {v2, v1, v3, v0}, Ljava/net/DatagramPacket;-><init>([BII)V
+
+    iput-object v2, p0, LF1/E;->l:Ljava/net/DatagramPacket;
 
     return-void
 .end method
@@ -37,484 +55,180 @@
 
 # virtual methods
 .method public final close()V
-    .locals 5
+    .locals 3
 
     const/4 v0, 0x0
 
-    iput-object v0, p0, LF1/e;->k:Landroid/net/Uri;
+    iput-object v0, p0, LF1/E;->m:Landroid/net/Uri;
 
-    const/16 v1, 0x7d0
+    iget-object v1, p0, LF1/E;->o:Ljava/net/MulticastSocket;
 
-    const/4 v2, 0x0
+    if-eqz v1, :cond_0
 
     :try_start_0
-    iget-object v3, p0, LF1/e;->m:Ljava/io/FileInputStream;
+    iget-object v2, p0, LF1/E;->p:Ljava/net/InetAddress;
 
-    if-eqz v3, :cond_0
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-virtual {v3}, Ljava/io/FileInputStream;->close()V
+    invoke-virtual {v1, v2}, Ljava/net/MulticastSocket;->leaveGroup(Ljava/net/InetAddress;)V
     :try_end_0
     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v3
-
-    goto :goto_5
 
     :catch_0
-    move-exception v3
-
-    goto :goto_4
+    iput-object v0, p0, LF1/E;->o:Ljava/net/MulticastSocket;
 
     :cond_0
-    :goto_0
-    iput-object v0, p0, LF1/e;->m:Ljava/io/FileInputStream;
+    iget-object v1, p0, LF1/E;->n:Ljava/net/DatagramSocket;
 
-    :try_start_1
-    iget-object v3, p0, LF1/e;->l:Landroid/content/res/AssetFileDescriptor;
+    if-eqz v1, :cond_1
 
-    if-eqz v3, :cond_1
+    invoke-virtual {v1}, Ljava/net/DatagramSocket;->close()V
 
-    invoke-virtual {v3}, Landroid/content/res/AssetFileDescriptor;->close()V
-    :try_end_1
-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
-
-    goto :goto_1
-
-    :catchall_1
-    move-exception v1
-
-    goto :goto_3
-
-    :catch_1
-    move-exception v3
-
-    goto :goto_2
+    iput-object v0, p0, LF1/E;->n:Ljava/net/DatagramSocket;
 
     :cond_1
-    :goto_1
-    iput-object v0, p0, LF1/e;->l:Landroid/content/res/AssetFileDescriptor;
+    iput-object v0, p0, LF1/E;->p:Ljava/net/InetAddress;
 
-    iget-boolean v0, p0, LF1/e;->o:Z
+    const/4 v0, 0x0
 
-    if-eqz v0, :cond_2
+    iput v0, p0, LF1/E;->r:I
 
-    iput-boolean v2, p0, LF1/e;->o:Z
+    iget-boolean v1, p0, LF1/E;->q:Z
+
+    if-eqz v1, :cond_2
+
+    iput-boolean v0, p0, LF1/E;->q:Z
 
     invoke-virtual {p0}, LF1/c;->b()V
 
     :cond_2
     return-void
-
-    :goto_2
-    :try_start_2
-    new-instance v4, LF1/d;
-
-    invoke-direct {v4, v3, v1}, LF1/l;-><init>(Ljava/lang/Exception;I)V
-
-    throw v4
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
-
-    :goto_3
-    iput-object v0, p0, LF1/e;->l:Landroid/content/res/AssetFileDescriptor;
-
-    iget-boolean v0, p0, LF1/e;->o:Z
-
-    if-eqz v0, :cond_3
-
-    iput-boolean v2, p0, LF1/e;->o:Z
-
-    invoke-virtual {p0}, LF1/c;->b()V
-
-    :cond_3
-    throw v1
-
-    :goto_4
-    :try_start_3
-    new-instance v4, LF1/d;
-
-    invoke-direct {v4, v3, v1}, LF1/l;-><init>(Ljava/lang/Exception;I)V
-
-    throw v4
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
-
-    :goto_5
-    iput-object v0, p0, LF1/e;->m:Ljava/io/FileInputStream;
-
-    :try_start_4
-    iget-object v4, p0, LF1/e;->l:Landroid/content/res/AssetFileDescriptor;
-
-    if-eqz v4, :cond_4
-
-    invoke-virtual {v4}, Landroid/content/res/AssetFileDescriptor;->close()V
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_2
-    .catchall {:try_start_4 .. :try_end_4} :catchall_2
-
-    goto :goto_6
-
-    :catchall_2
-    move-exception v1
-
-    goto :goto_8
-
-    :catch_2
-    move-exception v3
-
-    goto :goto_7
-
-    :cond_4
-    :goto_6
-    iput-object v0, p0, LF1/e;->l:Landroid/content/res/AssetFileDescriptor;
-
-    iget-boolean v0, p0, LF1/e;->o:Z
-
-    if-eqz v0, :cond_5
-
-    iput-boolean v2, p0, LF1/e;->o:Z
-
-    invoke-virtual {p0}, LF1/c;->b()V
-
-    :cond_5
-    throw v3
-
-    :goto_7
-    :try_start_5
-    new-instance v4, LF1/d;
-
-    invoke-direct {v4, v3, v1}, LF1/l;-><init>(Ljava/lang/Exception;I)V
-
-    throw v4
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_2
-
-    :goto_8
-    iput-object v0, p0, LF1/e;->l:Landroid/content/res/AssetFileDescriptor;
-
-    iget-boolean v0, p0, LF1/e;->o:Z
-
-    if-eqz v0, :cond_6
-
-    iput-boolean v2, p0, LF1/e;->o:Z
-
-    invoke-virtual {p0}, LF1/c;->b()V
-
-    :cond_6
-    throw v1
 .end method
 
 .method public final j(LF1/m;)J
-    .locals 19
+    .locals 3
 
-    move-object/from16 v0, p0
+    iget-object v0, p1, LF1/m;->a:Landroid/net/Uri;
 
-    move-object/from16 v1, p1
+    iput-object v0, p0, LF1/E;->m:Landroid/net/Uri;
 
-    const-string v2, "Could not open file descriptor for: "
+    invoke-virtual {v0}, Landroid/net/Uri;->getHost()Ljava/lang/String;
 
-    const/16 v3, 0x7d0
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    iget-object v1, p0, LF1/E;->m:Landroid/net/Uri;
+
+    invoke-virtual {v1}, Landroid/net/Uri;->getPort()I
+
+    move-result v1
+
+    invoke-virtual {p0}, LF1/c;->c()V
 
     :try_start_0
-    iget-object v4, v1, LF1/m;->a:Landroid/net/Uri;
+    invoke-static {v0}, Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;
 
-    invoke-virtual {v4}, Landroid/net/Uri;->normalizeScheme()Landroid/net/Uri;
+    move-result-object v0
 
-    move-result-object v4
+    iput-object v0, p0, LF1/E;->p:Ljava/net/InetAddress;
 
-    iput-object v4, v0, LF1/e;->k:Landroid/net/Uri;
+    new-instance v0, Ljava/net/InetSocketAddress;
 
-    invoke-virtual/range {p0 .. p0}, LF1/c;->c()V
+    iget-object v2, p0, LF1/E;->p:Ljava/net/InetAddress;
 
-    const-string v5, "content"
+    invoke-direct {v0, v2, v1}, Ljava/net/InetSocketAddress;-><init>(Ljava/net/InetAddress;I)V
 
-    invoke-virtual {v4}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
+    iget-object v1, p0, LF1/E;->p:Ljava/net/InetAddress;
 
-    move-result-object v6
+    invoke-virtual {v1}, Ljava/net/InetAddress;->isMulticastAddress()Z
 
-    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
 
-    move-result v5
-    :try_end_0
-    .catch LF1/d; {:try_start_0 .. :try_end_0} :catch_1
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    if-eqz v1, :cond_0
 
-    iget-object v6, v0, LF1/e;->j:Landroid/content/ContentResolver;
+    new-instance v1, Ljava/net/MulticastSocket;
 
-    const/4 v7, 0x1
+    invoke-direct {v1, v0}, Ljava/net/MulticastSocket;-><init>(Ljava/net/SocketAddress;)V
 
-    if-eqz v5, :cond_0
+    iput-object v1, p0, LF1/E;->o:Ljava/net/MulticastSocket;
 
-    :try_start_1
-    new-instance v5, Landroid/os/Bundle;
+    iget-object v0, p0, LF1/E;->p:Ljava/net/InetAddress;
 
-    invoke-direct {v5}, Landroid/os/Bundle;-><init>()V
+    invoke-virtual {v1, v0}, Ljava/net/MulticastSocket;->joinGroup(Ljava/net/InetAddress;)V
 
-    const-string v8, "android.provider.extra.ACCEPT_ORIGINAL_MEDIA_FORMAT"
+    iget-object v0, p0, LF1/E;->o:Ljava/net/MulticastSocket;
 
-    invoke-virtual {v5, v8, v7}, Landroid/os/BaseBundle;->putBoolean(Ljava/lang/String;Z)V
-
-    const-string v8, "*/*"
-
-    invoke-virtual {v6, v4, v8, v5}, Landroid/content/ContentResolver;->openTypedAssetFileDescriptor(Landroid/net/Uri;Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/res/AssetFileDescriptor;
-
-    move-result-object v5
+    iput-object v0, p0, LF1/E;->n:Ljava/net/DatagramSocket;
 
     goto :goto_0
 
     :catch_0
-    move-exception v0
-
-    goto/16 :goto_5
-
-    :catch_1
-    move-exception v0
-
-    goto/16 :goto_6
-
-    :cond_0
-    const-string v5, "r"
-
-    invoke-virtual {v6, v4, v5}, Landroid/content/ContentResolver;->openAssetFileDescriptor(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/res/AssetFileDescriptor;
-
-    move-result-object v5
-
-    :goto_0
-    iput-object v5, v0, LF1/e;->l:Landroid/content/res/AssetFileDescriptor;
-
-    if-eqz v5, :cond_b
-
-    invoke-virtual {v5}, Landroid/content/res/AssetFileDescriptor;->getLength()J
-
-    move-result-wide v8
-
-    new-instance v2, Ljava/io/FileInputStream;
-
-    invoke-virtual {v5}, Landroid/content/res/AssetFileDescriptor;->getFileDescriptor()Ljava/io/FileDescriptor;
-
-    move-result-object v4
-
-    invoke-direct {v2, v4}, Ljava/io/FileInputStream;-><init>(Ljava/io/FileDescriptor;)V
-
-    iput-object v2, v0, LF1/e;->m:Ljava/io/FileInputStream;
-    :try_end_1
-    .catch LF1/d; {:try_start_1 .. :try_end_1} :catch_1
-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
-
-    const-wide/16 v10, -0x1
-
-    cmp-long v4, v8, v10
-
-    const/16 v6, 0x7d8
-
-    const/4 v12, 0x0
-
-    iget-wide v13, v1, LF1/m;->e:J
-
-    if-eqz v4, :cond_2
-
-    cmp-long v15, v13, v8
-
-    if-gtz v15, :cond_1
+    move-exception p0
 
     goto :goto_1
 
-    :cond_1
-    :try_start_2
-    new-instance v0, LF1/d;
+    :catch_1
+    move-exception p0
 
-    invoke-direct {v0, v12, v6}, LF1/l;-><init>(Ljava/lang/Exception;I)V
+    goto :goto_2
 
-    throw v0
+    :cond_0
+    new-instance v1, Ljava/net/DatagramSocket;
 
-    :cond_2
+    invoke-direct {v1, v0}, Ljava/net/DatagramSocket;-><init>(Ljava/net/SocketAddress;)V
+
+    iput-object v1, p0, LF1/E;->n:Ljava/net/DatagramSocket;
+
+    :goto_0
+    iget-object v0, p0, LF1/E;->n:Ljava/net/DatagramSocket;
+
+    iget v1, p0, LF1/E;->j:I
+
+    invoke-virtual {v0, v1}, Ljava/net/DatagramSocket;->setSoTimeout(I)V
+    :try_end_0
+    .catch Ljava/lang/SecurityException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, LF1/E;->q:Z
+
+    invoke-virtual {p0, p1}, LF1/c;->f(LF1/m;)V
+
+    const-wide/16 p0, -0x1
+
+    return-wide p0
+
     :goto_1
-    invoke-virtual {v5}, Landroid/content/res/AssetFileDescriptor;->getStartOffset()J
+    new-instance p1, LF1/D;
 
-    move-result-wide v15
+    const/16 v0, 0x7d1
 
-    move-wide/from16 v17, v8
+    invoke-direct {p1, p0, v0}, LF1/l;-><init>(Ljava/lang/Exception;I)V
 
-    add-long v7, v15, v13
-
-    invoke-virtual {v2, v7, v8}, Ljava/io/FileInputStream;->skip(J)J
-
-    move-result-wide v7
-
-    sub-long/2addr v7, v15
-
-    cmp-long v9, v7, v13
-
-    if-nez v9, :cond_a
-
-    const-wide/16 v13, 0x0
-
-    if-nez v4, :cond_5
-
-    invoke-virtual {v2}, Ljava/io/FileInputStream;->getChannel()Ljava/nio/channels/FileChannel;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/nio/channels/FileChannel;->size()J
-
-    move-result-wide v7
-
-    cmp-long v4, v7, v13
-
-    if-nez v4, :cond_3
-
-    iput-wide v10, v0, LF1/e;->n:J
-
-    goto :goto_2
-
-    :cond_3
-    invoke-virtual {v2}, Ljava/nio/channels/FileChannel;->position()J
-
-    move-result-wide v15
-
-    sub-long/2addr v7, v15
-
-    iput-wide v7, v0, LF1/e;->n:J
-
-    cmp-long v2, v7, v13
-
-    if-ltz v2, :cond_4
-
-    goto :goto_2
-
-    :cond_4
-    new-instance v0, LF1/d;
-
-    invoke-direct {v0, v12, v6}, LF1/l;-><init>(Ljava/lang/Exception;I)V
-
-    throw v0
-
-    :cond_5
-    sub-long v8, v17, v7
-
-    iput-wide v8, v0, LF1/e;->n:J
-    :try_end_2
-    .catch LF1/d; {:try_start_2 .. :try_end_2} :catch_1
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
-
-    cmp-long v2, v8, v13
-
-    if-ltz v2, :cond_9
+    throw p1
 
     :goto_2
-    iget-wide v2, v1, LF1/m;->f:J
+    new-instance p1, LF1/D;
 
-    cmp-long v4, v2, v10
+    const/16 v0, 0x7d6
 
-    if-eqz v4, :cond_7
+    invoke-direct {p1, p0, v0}, LF1/l;-><init>(Ljava/lang/Exception;I)V
 
-    iget-wide v6, v0, LF1/e;->n:J
-
-    cmp-long v8, v6, v10
-
-    if-nez v8, :cond_6
-
-    move-wide v6, v2
-
-    goto :goto_3
-
-    :cond_6
-    invoke-static {v6, v7, v2, v3}, Ljava/lang/Math;->min(JJ)J
-
-    move-result-wide v6
-
-    :goto_3
-    iput-wide v6, v0, LF1/e;->n:J
-
-    :cond_7
-    const/4 v5, 0x1
-
-    iput-boolean v5, v0, LF1/e;->o:Z
-
-    invoke-virtual/range {p0 .. p1}, LF1/c;->f(LF1/m;)V
-
-    if-eqz v4, :cond_8
-
-    goto :goto_4
-
-    :cond_8
-    iget-wide v2, v0, LF1/e;->n:J
-
-    :goto_4
-    return-wide v2
-
-    :cond_9
-    :try_start_3
-    new-instance v0, LF1/d;
-
-    invoke-direct {v0, v12, v6}, LF1/l;-><init>(Ljava/lang/Exception;I)V
-
-    throw v0
-
-    :cond_a
-    new-instance v0, LF1/d;
-
-    invoke-direct {v0, v12, v6}, LF1/l;-><init>(Ljava/lang/Exception;I)V
-
-    throw v0
-
-    :cond_b
-    new-instance v0, LF1/d;
-
-    new-instance v1, Ljava/io/IOException;
-
-    new-instance v5, Ljava/lang/StringBuilder;
-
-    invoke-direct {v5, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-direct {v1, v2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    invoke-direct {v0, v1, v3}, LF1/l;-><init>(Ljava/lang/Exception;I)V
-
-    throw v0
-    :try_end_3
-    .catch LF1/d; {:try_start_3 .. :try_end_3} :catch_1
-    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_3} :catch_0
-
-    :goto_5
-    new-instance v1, LF1/d;
-
-    instance-of v2, v0, Ljava/io/FileNotFoundException;
-
-    if-eqz v2, :cond_c
-
-    const/16 v3, 0x7d5
-
-    :cond_c
-    invoke-direct {v1, v0, v3}, LF1/l;-><init>(Ljava/lang/Exception;I)V
-
-    throw v1
-
-    :goto_6
-    throw v0
+    throw p1
 .end method
 
 .method public final l()Landroid/net/Uri;
     .locals 0
 
-    iget-object p0, p0, LF1/e;->k:Landroid/net/Uri;
+    iget-object p0, p0, LF1/E;->m:Landroid/net/Uri;
 
     return-object p0
 .end method
 
 .method public final v([BII)I
-    .locals 8
+    .locals 2
 
     if-nez p3, :cond_0
 
@@ -523,78 +237,83 @@
     return p0
 
     :cond_0
-    iget-wide v0, p0, LF1/e;->n:J
+    iget v0, p0, LF1/E;->r:I
 
-    const-wide/16 v2, 0x0
+    iget-object v1, p0, LF1/E;->l:Ljava/net/DatagramPacket;
 
-    cmp-long v2, v0, v2
-
-    const/4 v3, -0x1
-
-    if-nez v2, :cond_1
-
-    return v3
-
-    :cond_1
-    const-wide/16 v4, -0x1
-
-    cmp-long v2, v0, v4
-
-    if-nez v2, :cond_2
-
-    goto :goto_0
-
-    :cond_2
-    int-to-long v6, p3
+    if-nez v0, :cond_1
 
     :try_start_0
-    invoke-static {v0, v1, v6, v7}, Ljava/lang/Math;->min(JJ)J
+    iget-object v0, p0, LF1/E;->n:Ljava/net/DatagramSocket;
 
-    move-result-wide v0
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    long-to-int p3, v0
-
-    :goto_0
-    iget-object v0, p0, LF1/e;->m:Ljava/io/FileInputStream;
-
-    sget v1, LD1/E;->a:I
-
-    invoke-virtual {v0, p1, p2, p3}, Ljava/io/FileInputStream;->read([BII)I
-
-    move-result p1
+    invoke-virtual {v0, v1}, Ljava/net/DatagramSocket;->receive(Ljava/net/DatagramPacket;)V
     :try_end_0
+    .catch Ljava/net/SocketTimeoutException; {:try_start_0 .. :try_end_0} :catch_1
     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
 
-    if-ne p1, v3, :cond_3
+    invoke-virtual {v1}, Ljava/net/DatagramPacket;->getLength()I
 
-    return v3
+    move-result v0
 
-    :cond_3
-    iget-wide p2, p0, LF1/e;->n:J
+    iput v0, p0, LF1/E;->r:I
 
-    cmp-long v0, p2, v4
+    invoke-virtual {p0, v0}, LF1/c;->a(I)V
 
-    if-eqz v0, :cond_4
-
-    int-to-long v0, p1
-
-    sub-long/2addr p2, v0
-
-    iput-wide p2, p0, LF1/e;->n:J
-
-    :cond_4
-    invoke-virtual {p0, p1}, LF1/c;->a(I)V
-
-    return p1
+    goto :goto_2
 
     :catch_0
     move-exception p0
 
-    new-instance p1, LF1/d;
+    goto :goto_0
 
-    const/16 p2, 0x7d0
+    :catch_1
+    move-exception p0
+
+    goto :goto_1
+
+    :goto_0
+    new-instance p1, LF1/D;
+
+    const/16 p2, 0x7d1
 
     invoke-direct {p1, p0, p2}, LF1/l;-><init>(Ljava/lang/Exception;I)V
 
     throw p1
+
+    :goto_1
+    new-instance p1, LF1/D;
+
+    const/16 p2, 0x7d2
+
+    invoke-direct {p1, p0, p2}, LF1/l;-><init>(Ljava/lang/Exception;I)V
+
+    throw p1
+
+    :cond_1
+    :goto_2
+    invoke-virtual {v1}, Ljava/net/DatagramPacket;->getLength()I
+
+    move-result v0
+
+    iget v1, p0, LF1/E;->r:I
+
+    sub-int/2addr v0, v1
+
+    invoke-static {v1, p3}, Ljava/lang/Math;->min(II)I
+
+    move-result p3
+
+    iget-object v1, p0, LF1/E;->k:[B
+
+    invoke-static {v1, v0, p1, p2, p3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    iget p1, p0, LF1/E;->r:I
+
+    sub-int/2addr p1, p3
+
+    iput p1, p0, LF1/E;->r:I
+
+    return p3
 .end method

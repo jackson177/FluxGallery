@@ -1,1004 +1,636 @@
-.class public final Ls1/g;
+.class public final LS1/g;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-
-# static fields
-.field public static final j:Ljava/lang/Object;
-
-.field public static volatile k:Ls1/g;
+# interfaces
+.implements LS1/a;
 
 
 # instance fields
-.field public final a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+.field public final a:LO3/d0;
 
-.field public final b:Ln/f;
-
-.field public volatile c:I
-
-.field public final d:Landroid/os/Handler;
-
-.field public final e:Ls1/d;
-
-.field public final f:Ls1/f;
-
-.field public final g:Lz3/s;
-
-.field public final h:I
-
-.field public final i:Ls1/b;
+.field public final b:I
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 1
-
-    new-instance v0, Ljava/lang/Object;
-
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    sput-object v0, Ls1/g;->j:Ljava/lang/Object;
-
-    return-void
-.end method
-
-.method public constructor <init>(Ls1/n;)V
-    .locals 4
+.method public constructor <init>(ILO3/d0;)V
+    .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    new-instance v0, Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+    iput p1, p0, LS1/g;->b:I
 
-    invoke-direct {v0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;-><init>()V
+    iput-object p2, p0, LS1/g;->a:LO3/d0;
 
-    iput-object v0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
-
-    const/4 v1, 0x3
-
-    iput v1, p0, Ls1/g;->c:I
-
-    iget-object v1, p1, Ls1/n;->a:Ls1/f;
-
-    iput-object v1, p0, Ls1/g;->f:Ls1/f;
-
-    iget v2, p1, Ls1/n;->b:I
-
-    iput v2, p0, Ls1/g;->h:I
-
-    iget-object p1, p1, Ls1/n;->c:Ls1/b;
-
-    iput-object p1, p0, Ls1/g;->i:Ls1/b;
-
-    new-instance p1, Landroid/os/Handler;
-
-    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
-
-    move-result-object v3
-
-    invoke-direct {p1, v3}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
-
-    iput-object p1, p0, Ls1/g;->d:Landroid/os/Handler;
-
-    new-instance p1, Ln/f;
-
-    const/4 v3, 0x0
-
-    invoke-direct {p1, v3}, Ln/f;-><init>(Ljava/lang/Object;)V
-
-    iput-object p1, p0, Ls1/g;->b:Ln/f;
-
-    new-instance p1, Lz3/s;
-
-    const/16 v3, 0xc
-
-    invoke-direct {p1, v3}, Lz3/s;-><init>(I)V
-
-    iput-object p1, p0, Ls1/g;->g:Lz3/s;
-
-    new-instance p1, Ls1/d;
-
-    invoke-direct {p1, p0}, Ls1/d;-><init>(Ls1/g;)V
-
-    iput-object p1, p0, Ls1/g;->e:Ls1/d;
-
-    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
-
-    move-result-object v3
-
-    invoke-interface {v3}, Ljava/util/concurrent/locks/Lock;->lock()V
-
-    if-nez v2, :cond_0
-
-    const/4 v2, 0x0
-
-    :try_start_0
-    iput v2, p0, Ls1/g;->c:I
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception p1
-
-    iget-object p0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
-
-    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
-
-    throw p1
-
-    :cond_0
-    :goto_0
-    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
-
-    invoke-virtual {p0}, Ls1/g;->b()I
-
-    move-result v0
-
-    if-nez v0, :cond_1
-
-    :try_start_1
-    new-instance v0, Ls1/c;
-
-    invoke-direct {v0, p1}, Ls1/c;-><init>(Ls1/d;)V
-
-    invoke-interface {v1, v0}, Ls1/f;->a(LC3/t5;)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
-
-    goto :goto_1
-
-    :catchall_1
-    move-exception p1
-
-    invoke-virtual {p0, p1}, Ls1/g;->e(Ljava/lang/Throwable;)V
-
-    :cond_1
-    :goto_1
     return-void
 .end method
 
-.method public static a()Ls1/g;
-    .locals 4
+.method public static b(ILD1/w;)LS1/g;
+    .locals 19
 
-    sget-object v0, Ls1/g;->j:Ljava/lang/Object;
+    move-object/from16 v0, p1
 
-    monitor-enter v0
+    const/4 v1, 0x4
 
-    :try_start_0
-    sget-object v1, Ls1/g;->k:Ls1/g;
+    const-string v2, "initialCapacity"
 
-    if-eqz v1, :cond_0
+    invoke-static {v1, v2}, LO3/o;->d(ILjava/lang/String;)V
 
-    const/4 v2, 0x1
+    new-array v2, v1, [Ljava/lang/Object;
 
-    goto :goto_0
+    iget v3, v0, LD1/w;->c:I
 
-    :cond_0
-    const/4 v2, 0x0
+    const/4 v4, 0x0
+
+    const/4 v5, -0x2
+
+    move v6, v4
 
     :goto_0
-    const-string v3, "EmojiCompat is not initialized.\n\nYou must initialize EmojiCompat prior to referencing the EmojiCompat instance.\n\nThe most likely cause of this error is disabling the EmojiCompatInitializer\neither explicitly in AndroidManifest.xml, or by including\nandroidx.emoji2:emoji2-bundled.\n\nAutomatic initialization is typically performed by EmojiCompatInitializer. If\nyou are not expecting to initialize EmojiCompat manually in your application,\nplease check to ensure it has not been removed from your APK\'s manifest. You can\ndo this in Android Studio using Build > Analyze APK.\n\nIn the APK Analyzer, ensure that the startup entry for\nEmojiCompatInitializer and InitializationProvider is present in\n AndroidManifest.xml. If it is missing or contains tools:node=\"remove\", and you\nintend to use automatic configuration, verify:\n\n  1. Your application does not include emoji2-bundled\n  2. All modules do not contain an exclusion manifest rule for\n     EmojiCompatInitializer or InitializationProvider. For more information\n     about manifest exclusions see the documentation for the androidx startup\n     library.\n\nIf you intend to use emoji2-bundled, please call EmojiCompat.init. You can\nlearn more in the documentation for BundledEmojiCompatConfig.\n\nIf you intended to perform manual configuration, it is recommended that you call\nEmojiCompat.init immediately on application startup.\n\nIf you still cannot resolve this issue, please open a bug with your specific\nconfiguration to help improve error message."
+    invoke-virtual/range {p1 .. p1}, LD1/w;->a()I
 
-    if-eqz v2, :cond_1
+    move-result v7
 
-    monitor-exit v0
+    const/16 v8, 0x8
 
-    return-object v1
+    if-le v7, v8, :cond_13
 
-    :catchall_0
-    move-exception v1
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    goto :goto_1
+    move-result v7
 
-    :cond_1
-    new-instance v1, Ljava/lang/IllegalStateException;
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    invoke-direct {v1, v3}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    move-result v9
 
-    throw v1
+    iget v10, v0, LD1/w;->b:I
+
+    add-int/2addr v10, v9
+
+    invoke-virtual {v0, v10}, LD1/w;->F(I)V
+
+    const/4 v9, 0x1
+
+    const v11, 0x5453494c
+
+    const/4 v12, 0x2
+
+    if-ne v7, v11, :cond_0
+
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
+
+    move-result v7
+
+    invoke-static {v7, v0}, LS1/g;->b(ILD1/w;)LS1/g;
+
+    move-result-object v7
+
+    goto/16 :goto_5
+
+    :cond_0
+    const/16 v11, 0xc
+
+    const/4 v13, 0x0
+
+    sparse-switch v7, :sswitch_data_0
 
     :goto_1
-    monitor-exit v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    move-object v7, v13
 
-    throw v1
-.end method
+    goto/16 :goto_5
 
-.method public static c()Z
-    .locals 1
+    :sswitch_0
+    new-instance v7, LS1/i;
 
-    sget-object v0, Ls1/g;->k:Ls1/g;
+    invoke-virtual/range {p1 .. p1}, LD1/w;->a()I
 
-    if-eqz v0, :cond_0
+    move-result v8
 
-    const/4 v0, 0x1
+    sget-object v11, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
-    goto :goto_0
+    invoke-virtual {v0, v8, v11}, LD1/w;->s(ILjava/nio/charset/Charset;)Ljava/lang/String;
 
-    :cond_0
-    const/4 v0, 0x0
+    move-result-object v8
 
-    :goto_0
-    return v0
-.end method
+    invoke-direct {v7, v8}, LS1/i;-><init>(Ljava/lang/String;)V
 
+    goto/16 :goto_5
 
-# virtual methods
-.method public final b()I
-    .locals 1
+    :sswitch_1
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    iget-object v0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+    move-result v14
 
-    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->readLock()Ljava/util/concurrent/locks/Lock;
+    invoke-virtual {v0, v11}, LD1/w;->H(I)V
 
-    move-result-object v0
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->lock()V
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    :try_start_0
-    iget v0, p0, Ls1/g;->c:I
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    move-result v15
 
-    iget-object p0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->readLock()Ljava/util/concurrent/locks/Lock;
+    move-result v16
 
-    move-result-object p0
+    invoke-virtual {v0, v1}, LD1/w;->H(I)V
 
-    invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    return v0
+    move-result v17
 
-    :catchall_0
-    move-exception v0
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    iget-object p0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+    move-result v18
 
-    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->readLock()Ljava/util/concurrent/locks/Lock;
+    invoke-virtual {v0, v8}, LD1/w;->H(I)V
 
-    move-result-object p0
+    new-instance v7, LS1/e;
 
-    invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+    move-object v13, v7
 
-    throw v0
-.end method
+    invoke-direct/range {v13 .. v18}, LS1/e;-><init>(IIIII)V
 
-.method public final d()V
-    .locals 3
+    goto/16 :goto_5
 
-    iget v0, p0, Ls1/g;->h:I
+    :sswitch_2
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    const/4 v1, 0x0
+    move-result v7
 
-    const/4 v2, 0x1
+    invoke-virtual {v0, v8}, LD1/w;->H(I)V
 
-    if-ne v0, v2, :cond_0
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    move v0, v2
+    move-result v8
 
-    goto :goto_0
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    :cond_0
-    move v0, v1
+    move-result v13
 
-    :goto_0
-    if-eqz v0, :cond_3
+    invoke-virtual {v0, v1}, LD1/w;->H(I)V
 
-    invoke-virtual {p0}, Ls1/g;->b()I
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    move-result v0
+    invoke-virtual {v0, v11}, LD1/w;->H(I)V
 
-    if-ne v0, v2, :cond_1
+    new-instance v11, LS1/d;
 
-    return-void
+    invoke-direct {v11, v7, v8, v13}, LS1/d;-><init>(III)V
 
-    :cond_1
-    iget-object v0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+    move-object v7, v11
 
-    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
+    goto/16 :goto_5
 
-    move-result-object v0
+    :sswitch_3
+    const-string v7, "StreamFormatChunk"
 
-    invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->lock()V
+    if-ne v5, v12, :cond_2
 
-    :try_start_0
-    iget v0, p0, Ls1/g;->c:I
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+    invoke-virtual {v0, v1}, LD1/w;->H(I)V
 
-    if-nez v0, :cond_2
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    iget-object p0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+    move-result v8
 
-    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    move-result-object p0
+    move-result v11
 
-    invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
+    invoke-virtual {v0, v1}, LD1/w;->H(I)V
 
-    return-void
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
 
-    :cond_2
-    :try_start_1
-    iput v1, p0, Ls1/g;->c:I
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    move-result v14
 
-    iget-object v0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+    sparse-switch v14, :sswitch_data_1
 
-    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->unlock()V
-
-    iget-object p0, p0, Ls1/g;->e:Ls1/d;
-
-    iget-object v0, p0, Ls1/d;->a:Ls1/g;
-
-    :try_start_2
-    new-instance v1, Ls1/c;
-
-    invoke-direct {v1, p0}, Ls1/c;-><init>(Ls1/d;)V
-
-    iget-object p0, v0, Ls1/g;->f:Ls1/f;
-
-    invoke-interface {p0, v1}, Ls1/f;->a(LC3/t5;)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
-
-    goto :goto_1
-
-    :catchall_0
-    move-exception p0
-
-    invoke-virtual {v0, p0}, Ls1/g;->e(Ljava/lang/Throwable;)V
-
-    :goto_1
-    return-void
-
-    :catchall_1
-    move-exception v0
-
-    iget-object p0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
-
-    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
-
-    throw v0
-
-    :cond_3
-    new-instance p0, Ljava/lang/IllegalStateException;
-
-    const-string v0, "Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading"
-
-    invoke-direct {p0, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-.end method
-
-.method public final e(Ljava/lang/Throwable;)V
-    .locals 3
-
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    iget-object v1, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
-
-    invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
-
-    move-result-object v1
-
-    invoke-interface {v1}, Ljava/util/concurrent/locks/Lock;->lock()V
-
-    const/4 v1, 0x2
-
-    :try_start_0
-    iput v1, p0, Ls1/g;->c:I
-
-    iget-object v1, p0, Ls1/g;->b:Ln/f;
-
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
-
-    iget-object v1, p0, Ls1/g;->b:Ln/f;
-
-    invoke-virtual {v1}, Ln/f;->clear()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    iget-object v1, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
-
-    invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
-
-    move-result-object v1
-
-    invoke-interface {v1}, Ljava/util/concurrent/locks/Lock;->unlock()V
-
-    iget-object v1, p0, Ls1/g;->d:Landroid/os/Handler;
-
-    new-instance v2, Li1/a;
-
-    iget p0, p0, Ls1/g;->c:I
-
-    invoke-direct {v2, v0, p0, p1}, Li1/a;-><init>(Ljava/util/List;ILjava/lang/Throwable;)V
-
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-
-    return-void
-
-    :catchall_0
-    move-exception p1
-
-    iget-object p0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
-
-    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
-
-    throw p1
-.end method
-
-.method public final f(IIILjava/lang/CharSequence;)Ljava/lang/CharSequence;
-    .locals 11
-
-    invoke-virtual {p0}, Ls1/g;->b()I
-
-    move-result v0
-
-    const/4 v1, 0x0
-
-    const/4 v2, 0x1
-
-    if-ne v0, v2, :cond_0
-
-    move v0, v2
-
-    goto :goto_0
-
-    :cond_0
-    move v0, v1
-
-    :goto_0
-    if-eqz v0, :cond_19
-
-    if-ltz p1, :cond_18
-
-    if-ltz p2, :cond_17
-
-    if-gt p1, p2, :cond_1
-
-    move v0, v2
-
-    goto :goto_1
-
-    :cond_1
-    move v0, v1
-
-    :goto_1
-    if-eqz v0, :cond_16
-
-    const/4 v0, 0x0
-
-    if-nez p4, :cond_2
-
-    return-object v0
-
-    :cond_2
-    invoke-interface {p4}, Ljava/lang/CharSequence;->length()I
-
-    move-result v3
-
-    if-gt p1, v3, :cond_3
-
-    move v3, v2
+    move-object v15, v13
 
     goto :goto_2
 
-    :cond_3
-    move v3, v1
+    :sswitch_4
+    const-string v15, "video/mjpeg"
+
+    goto :goto_2
+
+    :sswitch_5
+    const-string v15, "video/mp43"
+
+    goto :goto_2
+
+    :sswitch_6
+    const-string v15, "video/mp42"
+
+    goto :goto_2
+
+    :sswitch_7
+    const-string v15, "video/avc"
+
+    goto :goto_2
+
+    :sswitch_8
+    const-string v15, "video/mp4v-es"
 
     :goto_2
-    if-eqz v3, :cond_15
+    if-nez v15, :cond_1
 
-    invoke-interface {p4}, Ljava/lang/CharSequence;->length()I
+    const-string v8, "Ignoring track with unsupported compression "
 
-    move-result v3
+    invoke-static {v8, v14, v7}, LA0/E;->t(Ljava/lang/String;ILjava/lang/String;)V
 
-    if-gt p2, v3, :cond_4
+    goto/16 :goto_1
 
-    move v3, v2
+    :cond_1
+    new-instance v7, LA1/q;
+
+    invoke-direct {v7}, LA1/q;-><init>()V
+
+    iput v8, v7, LA1/q;->t:I
+
+    iput v11, v7, LA1/q;->u:I
+
+    invoke-virtual {v7, v15}, LA1/q;->c(Ljava/lang/String;)V
+
+    new-instance v13, LS1/h;
+
+    new-instance v8, LA1/r;
+
+    invoke-direct {v8, v7}, LA1/r;-><init>(LA1/q;)V
+
+    invoke-direct {v13, v8}, LS1/h;-><init>(LA1/r;)V
+
+    goto/16 :goto_1
+
+    :cond_2
+    if-ne v5, v9, :cond_c
+
+    invoke-virtual/range {p1 .. p1}, LD1/w;->n()I
+
+    move-result v8
+
+    const-string v11, "audio/raw"
+
+    const-string v14, "audio/mp4a-latm"
+
+    if-eq v8, v9, :cond_7
+
+    const/16 v15, 0x55
+
+    if-eq v8, v15, :cond_6
+
+    const/16 v15, 0xff
+
+    if-eq v8, v15, :cond_5
+
+    const/16 v15, 0x2000
+
+    if-eq v8, v15, :cond_4
+
+    const/16 v15, 0x2001
+
+    if-eq v8, v15, :cond_3
+
+    move-object v15, v13
+
+    goto :goto_3
+
+    :cond_3
+    const-string v15, "audio/vnd.dts"
 
     goto :goto_3
 
     :cond_4
-    move v3, v1
+    const-string v15, "audio/ac3"
 
-    :goto_3
-    if-eqz v3, :cond_14
-
-    invoke-interface {p4}, Ljava/lang/CharSequence;->length()I
-
-    move-result v3
-
-    if-eqz v3, :cond_13
-
-    if-ne p1, p2, :cond_5
-
-    goto/16 :goto_c
+    goto :goto_3
 
     :cond_5
-    if-eq p3, v2, :cond_6
+    move-object v15, v14
 
-    move v9, v1
+    goto :goto_3
+
+    :cond_6
+    const-string v15, "audio/mpeg"
+
+    goto :goto_3
+
+    :cond_7
+    move-object v15, v11
+
+    :goto_3
+    if-nez v15, :cond_8
+
+    const-string v11, "Ignoring track with unsupported format tag "
+
+    invoke-static {v11, v8, v7}, LA0/E;->t(Ljava/lang/String;ILjava/lang/String;)V
+
+    goto/16 :goto_1
+
+    :cond_8
+    invoke-virtual/range {p1 .. p1}, LD1/w;->n()I
+
+    move-result v7
+
+    invoke-virtual/range {p1 .. p1}, LD1/w;->j()I
+
+    move-result v8
+
+    const/4 v13, 0x6
+
+    invoke-virtual {v0, v13}, LD1/w;->H(I)V
+
+    invoke-virtual/range {p1 .. p1}, LD1/w;->n()I
+
+    move-result v13
+
+    invoke-static {v13}, LD1/E;->n(I)I
+
+    move-result v13
+
+    invoke-virtual/range {p1 .. p1}, LD1/w;->a()I
+
+    move-result v16
+
+    if-lez v16, :cond_9
+
+    invoke-virtual/range {p1 .. p1}, LD1/w;->n()I
+
+    move-result v16
+
+    move/from16 v1, v16
 
     goto :goto_4
 
-    :cond_6
-    move v9, v2
+    :cond_9
+    move v1, v4
 
     :goto_4
-    iget-object p0, p0, Ls1/g;->e:Ls1/d;
+    new-array v9, v1, [B
 
-    iget-object v4, p0, Ls1/d;->b:Ll0/b;
+    invoke-virtual {v0, v9, v4, v1}, LD1/w;->f([BII)V
 
-    invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    new-instance v4, LA1/q;
 
-    instance-of p0, p4, Ls1/q;
+    invoke-direct {v4}, LA1/q;-><init>()V
 
-    if-eqz p0, :cond_7
+    invoke-static {v15}, LA1/L;->j(Ljava/lang/String;)Ljava/lang/String;
 
-    move-object p3, p4
+    move-result-object v12
 
-    check-cast p3, Ls1/q;
+    iput-object v12, v4, LA1/q;->m:Ljava/lang/String;
 
-    invoke-virtual {p3}, Ls1/q;->a()V
+    iput v7, v4, LA1/q;->B:I
 
-    :cond_7
-    const-class p3, Ls1/s;
+    iput v8, v4, LA1/q;->C:I
 
-    if-nez p0, :cond_9
+    invoke-virtual {v11, v15}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    :try_start_0
-    instance-of v2, p4, Landroid/text/Spannable;
+    move-result v7
 
-    if-eqz v2, :cond_8
+    if-eqz v7, :cond_a
 
-    goto :goto_5
+    if-eqz v13, :cond_a
 
-    :cond_8
-    instance-of v2, p4, Landroid/text/Spanned;
-
-    if-eqz v2, :cond_a
-
-    move-object v2, p4
-
-    check-cast v2, Landroid/text/Spanned;
-
-    add-int/lit8 v3, p1, -0x1
-
-    add-int/lit8 v5, p2, 0x1
-
-    invoke-interface {v2, v3, v5, p3}, Landroid/text/Spanned;->nextSpanTransition(IILjava/lang/Class;)I
-
-    move-result v2
-
-    if-gt v2, p2, :cond_a
-
-    new-instance v0, Ls1/t;
-
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    iput-boolean v1, v0, Ls1/t;->c:Z
-
-    new-instance v2, Landroid/text/SpannableString;
-
-    invoke-direct {v2, p4}, Landroid/text/SpannableString;-><init>(Ljava/lang/CharSequence;)V
-
-    iput-object v2, v0, Ls1/t;->g:Landroid/text/Spannable;
-
-    goto :goto_6
-
-    :catchall_0
-    move-exception p1
-
-    goto/16 :goto_b
-
-    :cond_9
-    :goto_5
-    new-instance v0, Ls1/t;
-
-    move-object v2, p4
-
-    check-cast v2, Landroid/text/Spannable;
-
-    invoke-direct {v0, v2}, Ls1/t;-><init>(Landroid/text/Spannable;)V
+    iput v13, v4, LA1/q;->D:I
 
     :cond_a
-    :goto_6
-    if-eqz v0, :cond_c
+    invoke-virtual {v14, v15}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    iget-object v2, v0, Ls1/t;->g:Landroid/text/Spannable;
+    move-result v7
 
-    invoke-interface {v2, p1, p2, p3}, Landroid/text/Spanned;->getSpans(IILjava/lang/Class;)[Ljava/lang/Object;
+    if-eqz v7, :cond_b
 
-    move-result-object p3
+    if-lez v1, :cond_b
 
-    check-cast p3, [Ls1/s;
+    invoke-static {v9}, LO3/H;->u(Ljava/lang/Object;)LO3/d0;
 
-    if-eqz p3, :cond_c
+    move-result-object v1
 
-    array-length v2, p3
-
-    if-lez v2, :cond_c
-
-    array-length v2, p3
-
-    :goto_7
-    if-ge v1, v2, :cond_c
-
-    aget-object v3, p3, v1
-
-    iget-object v5, v0, Ls1/t;->g:Landroid/text/Spannable;
-
-    invoke-interface {v5, v3}, Landroid/text/Spanned;->getSpanStart(Ljava/lang/Object;)I
-
-    move-result v5
-
-    iget-object v6, v0, Ls1/t;->g:Landroid/text/Spannable;
-
-    invoke-interface {v6, v3}, Landroid/text/Spanned;->getSpanEnd(Ljava/lang/Object;)I
-
-    move-result v6
-
-    if-eq v5, p2, :cond_b
-
-    invoke-virtual {v0, v3}, Ls1/t;->removeSpan(Ljava/lang/Object;)V
+    iput-object v1, v4, LA1/q;->p:Ljava/util/List;
 
     :cond_b
-    invoke-static {v5, p1}, Ljava/lang/Math;->min(II)I
+    new-instance v13, LS1/h;
 
-    move-result p1
+    new-instance v1, LA1/r;
 
-    invoke-static {v6, p2}, Ljava/lang/Math;->max(II)I
+    invoke-direct {v1, v4}, LA1/r;-><init>(LA1/q;)V
 
-    move-result p2
+    invoke-direct {v13, v1}, LS1/h;-><init>(LA1/r;)V
 
-    add-int/lit8 v1, v1, 0x1
+    goto/16 :goto_1
+
+    :cond_c
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v4, "Ignoring strf box for unsupported track type: "
+
+    invoke-direct {v1, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-static {v5}, LD1/E;->r(I)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v7, v1}, LD1/i;->U(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto/16 :goto_1
+
+    :goto_5
+    if-eqz v7, :cond_12
+
+    invoke-interface {v7}, LS1/a;->getType()I
+
+    move-result v1
+
+    const v4, 0x68727473
+
+    if-ne v1, v4, :cond_10
+
+    move-object v1, v7
+
+    check-cast v1, LS1/e;
+
+    const v4, 0x73646976
+
+    iget v1, v1, LS1/e;->a:I
+
+    if-eq v1, v4, :cond_f
+
+    const v4, 0x73647561
+
+    if-eq v1, v4, :cond_e
+
+    const v4, 0x73747874
+
+    if-eq v1, v4, :cond_d
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    const-string v5, "Found unsupported streamType fourCC: "
+
+    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-static {v1}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v4, "AviStreamHeaderChunk"
+
+    invoke-static {v4, v1}, LD1/i;->U(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 v1, -0x1
+
+    :goto_6
+    move v5, v1
 
     goto :goto_7
 
-    :cond_c
-    move v6, p1
-
-    move v7, p2
-
-    if-eq v6, v7, :cond_10
-
-    invoke-interface {p4}, Ljava/lang/CharSequence;->length()I
-
-    move-result p1
-
-    if-lt v6, p1, :cond_d
-
-    goto :goto_9
-
     :cond_d
-    new-instance v10, LQ1/u;
+    const/4 v1, 0x3
 
-    iget-object p1, v4, Ll0/b;->c:Ljava/lang/Object;
-
-    check-cast p1, Lz3/s;
-
-    const/16 p2, 0x17
-
-    invoke-direct {v10, v0, p2, p1}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
-
-    const v8, 0x7fffffff
-
-    move-object v5, p4
-
-    invoke-virtual/range {v4 .. v10}, Ll0/b;->B(Ljava/lang/CharSequence;IIIZLs1/k;)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Ls1/t;
-
-    if-eqz p1, :cond_f
-
-    iget-object p1, p1, Ls1/t;->g:Landroid/text/Spannable;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    if-eqz p0, :cond_e
-
-    check-cast p4, Ls1/q;
-
-    invoke-virtual {p4}, Ls1/q;->b()V
+    goto :goto_6
 
     :cond_e
-    move-object p4, p1
+    const/4 v5, 0x1
 
-    goto :goto_a
+    goto :goto_7
 
     :cond_f
-    if-eqz p0, :cond_11
-
-    :goto_8
-    move-object p0, p4
-
-    check-cast p0, Ls1/q;
-
-    invoke-virtual {p0}, Ls1/q;->b()V
-
-    goto :goto_a
+    const/4 v5, 0x2
 
     :cond_10
-    :goto_9
-    if-eqz p0, :cond_11
+    :goto_7
+    array-length v1, v2
+
+    add-int/lit8 v4, v6, 0x1
+
+    invoke-static {v1, v4}, LO3/C;->g(II)I
+
+    move-result v1
+
+    array-length v8, v2
+
+    if-gt v1, v8, :cond_11
 
     goto :goto_8
 
     :cond_11
-    :goto_a
-    return-object p4
+    invoke-static {v2, v1}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
 
-    :goto_b
-    if-eqz p0, :cond_12
+    move-result-object v2
 
-    check-cast p4, Ls1/q;
+    :goto_8
+    aput-object v7, v2, v6
 
-    invoke-virtual {p4}, Ls1/q;->b()V
+    move v6, v4
 
     :cond_12
-    throw p1
+    invoke-virtual {v0, v10}, LD1/w;->G(I)V
+
+    invoke-virtual {v0, v3}, LD1/w;->F(I)V
+
+    const/4 v1, 0x4
+
+    const/4 v4, 0x0
+
+    goto/16 :goto_0
 
     :cond_13
-    :goto_c
-    return-object p4
+    new-instance v0, LS1/g;
 
-    :cond_14
-    new-instance p0, Ljava/lang/IllegalArgumentException;
+    invoke-static {v6, v2}, LO3/H;->n(I[Ljava/lang/Object;)LO3/d0;
 
-    const-string p1, "end should be < than charSequence length"
+    move-result-object v1
 
-    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    move/from16 v2, p0
 
-    throw p0
+    invoke-direct {v0, v2, v1}, LS1/g;-><init>(ILO3/d0;)V
 
-    :cond_15
-    new-instance p0, Ljava/lang/IllegalArgumentException;
+    return-object v0
 
-    const-string p1, "start should be < than charSequence length"
+    :sswitch_data_0
+    .sparse-switch
+        0x66727473 -> :sswitch_3
+        0x68697661 -> :sswitch_2
+        0x68727473 -> :sswitch_1
+        0x6e727473 -> :sswitch_0
+    .end sparse-switch
 
-    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :cond_16
-    new-instance p0, Ljava/lang/IllegalArgumentException;
-
-    const-string p1, "start should be <= than end"
-
-    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :cond_17
-    new-instance p0, Ljava/lang/IllegalArgumentException;
-
-    const-string p1, "end cannot be negative"
-
-    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :cond_18
-    new-instance p0, Ljava/lang/IllegalArgumentException;
-
-    const-string p1, "start cannot be negative"
-
-    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :cond_19
-    new-instance p0, Ljava/lang/IllegalStateException;
-
-    const-string p1, "Not initialized yet"
-
-    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw p0
+    :sswitch_data_1
+    .sparse-switch
+        0x30355844 -> :sswitch_8
+        0x31435641 -> :sswitch_7
+        0x31637661 -> :sswitch_7
+        0x3234504d -> :sswitch_6
+        0x3334504d -> :sswitch_5
+        0x34363248 -> :sswitch_7
+        0x34504d46 -> :sswitch_8
+        0x44495633 -> :sswitch_8
+        0x44495658 -> :sswitch_8
+        0x47504a4d -> :sswitch_4
+        0x58564944 -> :sswitch_8
+        0x64697678 -> :sswitch_8
+        0x67706a6d -> :sswitch_4
+        0x78766964 -> :sswitch_8
+    .end sparse-switch
 .end method
 
-.method public final g(Ls1/e;)V
-    .locals 4
 
-    const-string v0, "initCallback cannot be null"
+# virtual methods
+.method public final a(Ljava/lang/Class;)LS1/a;
+    .locals 2
 
-    invoke-static {p1, v0}, LC3/C4;->a(Ljava/lang/Object;Ljava/lang/String;)V
+    const/4 v0, 0x0
 
-    iget-object v0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+    iget-object p0, p0, LS1/g;->a:LO3/d0;
 
-    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
+    invoke-virtual {p0, v0}, LO3/H;->s(I)LO3/x;
 
-    move-result-object v0
-
-    invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;->lock()V
-
-    :try_start_0
-    iget v0, p0, Ls1/g;->c:I
-
-    const/4 v1, 0x1
-
-    if-eq v0, v1, :cond_1
-
-    iget v0, p0, Ls1/g;->c:I
-
-    const/4 v1, 0x2
-
-    if-ne v0, v1, :cond_0
-
-    goto :goto_0
+    move-result-object p0
 
     :cond_0
-    iget-object v0, p0, Ls1/g;->b:Ln/f;
-
-    invoke-virtual {v0, p1}, Ln/f;->add(Ljava/lang/Object;)Z
-
-    goto :goto_1
-
-    :catchall_0
-    move-exception p1
-
-    goto :goto_2
-
-    :cond_1
-    :goto_0
-    iget-object v0, p0, Ls1/g;->d:Landroid/os/Handler;
-
-    new-instance v1, Li1/a;
-
-    iget v2, p0, Ls1/g;->c:I
-
-    filled-new-array {p1}, [Ls1/e;
-
-    move-result-object p1
-
-    invoke-static {p1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
-
-    move-result-object p1
-
-    check-cast p1, Ljava/util/List;
-
-    const/4 v3, 0x0
-
-    invoke-direct {v1, p1, v2, v3}, Li1/a;-><init>(Ljava/util/List;ILjava/lang/Throwable;)V
-
-    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    :goto_1
-    iget-object p0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
-
-    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
-
-    return-void
-
-    :goto_2
-    iget-object p0, p0, Ls1/g;->a:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
-
-    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->writeLock()Ljava/util/concurrent/locks/Lock;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Ljava/util/concurrent/locks/Lock;->unlock()V
-
-    throw p1
-.end method
-
-.method public final h(Landroid/view/inputmethod/EditorInfo;)V
-    .locals 5
-
-    invoke-virtual {p0}, Ls1/g;->b()I
+    invoke-virtual {p0}, LO3/a;->hasNext()Z
 
     move-result v0
 
-    const/4 v1, 0x1
+    if-eqz v0, :cond_1
 
-    if-ne v0, v1, :cond_3
+    invoke-virtual {p0}, LO3/a;->next()Ljava/lang/Object;
 
-    if-nez p1, :cond_0
+    move-result-object v0
 
-    goto :goto_1
+    check-cast v0, LS1/a;
 
-    :cond_0
-    iget-object v0, p1, Landroid/view/inputmethod/EditorInfo;->extras:Landroid/os/Bundle;
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    if-nez v0, :cond_1
+    move-result-object v1
 
-    new-instance v0, Landroid/os/Bundle;
+    if-ne v1, p1, :cond_0
 
-    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
-
-    iput-object v0, p1, Landroid/view/inputmethod/EditorInfo;->extras:Landroid/os/Bundle;
+    return-object v0
 
     :cond_1
-    iget-object p0, p0, Ls1/g;->e:Ls1/d;
+    const/4 p0, 0x0
 
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    return-object p0
+.end method
 
-    iget-object v0, p1, Landroid/view/inputmethod/EditorInfo;->extras:Landroid/os/Bundle;
+.method public final getType()I
+    .locals 0
 
-    iget-object v1, p0, Ls1/d;->c:LC3/f6;
+    iget p0, p0, LS1/g;->b:I
 
-    iget-object v1, v1, LC3/f6;->c:Ljava/lang/Object;
-
-    check-cast v1, Lt1/b;
-
-    const/4 v2, 0x4
-
-    invoke-virtual {v1, v2}, Lt1/c;->a(I)I
-
-    move-result v2
-
-    const/4 v3, 0x0
-
-    if-eqz v2, :cond_2
-
-    iget-object v4, v1, Lt1/c;->b:Ljava/nio/ByteBuffer;
-
-    iget v1, v1, Lt1/c;->a:I
-
-    add-int/2addr v2, v1
-
-    invoke-virtual {v4, v2}, Ljava/nio/ByteBuffer;->getInt(I)I
-
-    move-result v1
-
-    goto :goto_0
-
-    :cond_2
-    move v1, v3
-
-    :goto_0
-    const-string v2, "android.support.text.emoji.emojiCompat_metadataVersion"
-
-    invoke-virtual {v0, v2, v1}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
-
-    iget-object p1, p1, Landroid/view/inputmethod/EditorInfo;->extras:Landroid/os/Bundle;
-
-    iget-object p0, p0, Ls1/d;->a:Ls1/g;
-
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    const-string p0, "android.support.text.emoji.emojiCompat_replaceAll"
-
-    invoke-virtual {p1, p0, v3}, Landroid/os/BaseBundle;->putBoolean(Ljava/lang/String;Z)V
-
-    :cond_3
-    :goto_1
-    return-void
+    return p0
 .end method

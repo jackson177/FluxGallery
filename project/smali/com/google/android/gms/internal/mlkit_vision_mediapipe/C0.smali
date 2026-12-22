@@ -1,135 +1,140 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_mediapipe/c0;
-.super Lcom/google/android/gms/internal/mlkit_vision_mediapipe/b0;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;
+.super Lcom/google/android/gms/internal/mlkit_vision_mediapipe/h1;
 .source "SourceFile"
 
 
 # static fields
-.field public static final d:Ljava/util/Map;
+.field private static final zzd:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;
 
 
 # instance fields
-.field public final c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/q;
+.field private zze:I
+
+.field private zzf:Z
+
+.field private zzg:B
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 11
+    .locals 2
 
-    new-instance v0, Ljava/util/EnumMap;
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;
 
-    const-class v1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/q;
+    invoke-direct {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;-><init>()V
 
-    invoke-direct {v0, v1}, Ljava/util/EnumMap;-><init>(Ljava/lang/Class;)V
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;->zzd:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;
 
-    invoke-static {}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/q;->values()[Lcom/google/android/gms/internal/mlkit_vision_mediapipe/q;
+    const-class v1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;
 
-    move-result-object v1
-
-    array-length v2, v1
-
-    const/4 v3, 0x0
-
-    move v4, v3
-
-    :goto_0
-    if-ge v4, v2, :cond_1
-
-    aget-object v5, v1, v4
-
-    const/16 v6, 0xa
-
-    new-array v7, v6, [Lcom/google/android/gms/internal/mlkit_vision_mediapipe/c0;
-
-    move v8, v3
-
-    :goto_1
-    if-ge v8, v6, :cond_0
-
-    new-instance v9, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/c0;
-
-    sget-object v10, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/r;->e:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/r;
-
-    invoke-direct {v9, v8, v5, v10}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/c0;-><init>(ILcom/google/android/gms/internal/mlkit_vision_mediapipe/q;Lcom/google/android/gms/internal/mlkit_vision_mediapipe/r;)V
-
-    aput-object v9, v7, v8
-
-    add-int/lit8 v8, v8, 0x1
-
-    goto :goto_1
-
-    :cond_0
-    invoke-virtual {v0, v5, v7}, Ljava/util/EnumMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    add-int/lit8 v4, v4, 0x1
-
-    goto :goto_0
-
-    :cond_1
-    invoke-static {v0}, Ljava/util/Collections;->unmodifiableMap(Ljava/util/Map;)Ljava/util/Map;
-
-    move-result-object v0
-
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/c0;->d:Ljava/util/Map;
+    invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/i1;->e(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_mediapipe/i1;)V
 
     return-void
 .end method
 
-.method public constructor <init>(ILcom/google/android/gms/internal/mlkit_vision_mediapipe/q;Lcom/google/android/gms/internal/mlkit_vision_mediapipe/r;)V
-    .locals 0
+.method public constructor <init>()V
+    .locals 1
 
-    invoke-direct {p0, p3, p1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/b0;-><init>(Lcom/google/android/gms/internal/mlkit_vision_mediapipe/r;I)V
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/h1;-><init>()V
 
-    const-string p1, "format char"
+    const/4 v0, 0x2
 
-    invoke-static {p2, p1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/D0;->d(Ljava/lang/Object;Ljava/lang/String;)V
+    iput-byte v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;->zzg:B
 
-    iput-object p2, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/c0;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/q;
+    const/4 v0, 0x1
 
-    invoke-virtual {p3}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/r;->b()Z
+    iput-boolean v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;->zzf:Z
 
-    move-result p0
-
-    if-nez p0, :cond_1
-
-    invoke-virtual {p3}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/r;->c()Z
-
-    move-result p0
-
-    iget-char p1, p2, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/q;->c:C
-
-    if-eqz p0, :cond_0
-
-    const p0, 0xffdf
-
-    and-int/2addr p1, p0
-
-    :cond_0
-    new-instance p0, Ljava/lang/StringBuilder;
-
-    const-string p2, "%"
-
-    invoke-direct {p0, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {p3, p0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/r;->a(Ljava/lang/StringBuilder;)V
-
-    int-to-char p1, p1
-
-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    :cond_1
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(LN0/b;Ljava/lang/Object;)V
+.method public final j(ILcom/google/android/gms/internal/mlkit_vision_mediapipe/i1;)Ljava/lang/Object;
     .locals 1
 
-    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/c0;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/q;
+    add-int/lit8 p1, p1, -0x1
 
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/b0;->b:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/r;
+    if-eqz p1, :cond_5
 
-    invoke-virtual {p1, p2, v0, p0}, LN0/b;->h(Ljava/lang/Object;Lcom/google/android/gms/internal/mlkit_vision_mediapipe/q;Lcom/google/android/gms/internal/mlkit_vision_mediapipe/r;)V
+    const/4 v0, 0x2
 
-    return-void
+    if-eq p1, v0, :cond_4
+
+    const/4 v0, 0x3
+
+    if-eq p1, v0, :cond_3
+
+    const/4 v0, 0x4
+
+    if-eq p1, v0, :cond_2
+
+    const/4 v0, 0x5
+
+    if-eq p1, v0, :cond_1
+
+    if-nez p2, :cond_0
+
+    const/4 p1, 0x0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p1, 0x1
+
+    :goto_0
+    iput-byte p1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;->zzg:B
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_1
+    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;->zzd:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;
+
+    return-object p0
+
+    :cond_2
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/l0;
+
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;->zzd:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;
+
+    invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/g1;-><init>(Lcom/google/android/gms/internal/mlkit_vision_mediapipe/i1;)V
+
+    return-object p0
+
+    :cond_3
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;
+
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;-><init>()V
+
+    return-object p0
+
+    :cond_4
+    const-string p0, "zze"
+
+    const-string p1, "zzf"
+
+    filled-new-array {p0, p1}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;->zzd:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;
+
+    new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/I1;
+
+    const-string v0, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001\u1007\u0000"
+
+    invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/I1;-><init>(Lcom/google/android/gms/internal/mlkit_vision_mediapipe/z1;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-object p2
+
+    :cond_5
+    iget-byte p0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/C0;->zzg:B
+
+    invoke-static {p0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+
+    move-result-object p0
+
+    return-object p0
 .end method

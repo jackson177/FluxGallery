@@ -1,103 +1,29 @@
-.class public abstract LC3/o4;
+.class public abstract LC3/O4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # direct methods
-.method public static final a(Li0/e;)Z
-    .locals 6
+.method public static final a(Ljava/lang/String;)Z
+    .locals 1
 
-    iget-wide v0, p0, Li0/e;->e:J
+    const-string v0, "method"
 
-    invoke-static {v0, v1}, Li0/a;->b(J)F
+    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "GET"
+
+    invoke-virtual {p0, v0}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
     move-result v0
-
-    iget-wide v1, p0, Li0/e;->e:J
-
-    invoke-static {v1, v2}, Li0/a;->c(J)F
-
-    move-result v3
-
-    cmpg-float v0, v0, v3
 
     if-nez v0, :cond_0
 
-    invoke-static {v1, v2}, Li0/a;->b(J)F
+    const-string v0, "HEAD"
 
-    move-result v0
-
-    iget-wide v3, p0, Li0/e;->f:J
-
-    invoke-static {v3, v4}, Li0/a;->b(J)F
-
-    move-result v5
-
-    cmpg-float v0, v0, v5
-
-    if-nez v0, :cond_0
-
-    invoke-static {v1, v2}, Li0/a;->b(J)F
-
-    move-result v0
-
-    invoke-static {v3, v4}, Li0/a;->c(J)F
-
-    move-result v3
-
-    cmpg-float v0, v0, v3
-
-    if-nez v0, :cond_0
-
-    invoke-static {v1, v2}, Li0/a;->b(J)F
-
-    move-result v0
-
-    iget-wide v3, p0, Li0/e;->g:J
-
-    invoke-static {v3, v4}, Li0/a;->b(J)F
-
-    move-result v5
-
-    cmpg-float v0, v0, v5
-
-    if-nez v0, :cond_0
-
-    invoke-static {v1, v2}, Li0/a;->b(J)F
-
-    move-result v0
-
-    invoke-static {v3, v4}, Li0/a;->c(J)F
-
-    move-result v3
-
-    cmpg-float v0, v0, v3
-
-    if-nez v0, :cond_0
-
-    invoke-static {v1, v2}, Li0/a;->b(J)F
-
-    move-result v0
-
-    iget-wide v3, p0, Li0/e;->h:J
-
-    invoke-static {v3, v4}, Li0/a;->b(J)F
+    invoke-virtual {p0, v0}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
     move-result p0
-
-    cmpg-float p0, v0, p0
-
-    if-nez p0, :cond_0
-
-    invoke-static {v1, v2}, Li0/a;->b(J)F
-
-    move-result p0
-
-    invoke-static {v3, v4}, Li0/a;->c(J)F
-
-    move-result v0
-
-    cmpg-float p0, p0, v0
 
     if-nez p0, :cond_0
 

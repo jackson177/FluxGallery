@@ -1,55 +1,214 @@
-.class public final LB3/w3;
+.class public abstract LB3/W3;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# instance fields
-.field public final a:Ljava/lang/Long;
-
-.field public final b:LB3/D3;
-
-.field public final c:Ljava/lang/Boolean;
-
-.field public final d:Ljava/lang/Boolean;
-
-.field public final e:Ljava/lang/Boolean;
-
-
 # direct methods
-.method public synthetic constructor <init>(LB3/a0;)V
+.method public static final a(LQ4/e;)Ljava/lang/Class;
     .locals 1
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-interface {p0}, LQ4/d;->a()Ljava/lang/Class;
 
-    iget-object v0, p1, LB3/a0;->i:Ljava/lang/Object;
+    move-result-object p0
 
-    check-cast v0, Ljava/lang/Long;
+    const-string v0, "null cannot be cast to non-null type java.lang.Class<T of kotlin.jvm.JvmClassMappingKt.<get-java>>"
 
-    iput-object v0, p0, LB3/w3;->a:Ljava/lang/Long;
+    invoke-static {p0, v0}, LQ4/k;->c(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v0, p1, LB3/a0;->g:Ljava/lang/Object;
+    return-object p0
+.end method
 
-    check-cast v0, LB3/D3;
+.method public static final b(LW4/b;)Ljava/lang/Class;
+    .locals 2
 
-    iput-object v0, p0, LB3/w3;->b:LB3/D3;
+    const-string v0, "<this>"
 
-    iget-object v0, p1, LB3/a0;->h:Ljava/lang/Object;
+    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    check-cast v0, Ljava/lang/Boolean;
+    check-cast p0, LQ4/d;
 
-    iput-object v0, p0, LB3/w3;->c:Ljava/lang/Boolean;
+    invoke-interface {p0}, LQ4/d;->a()Ljava/lang/Class;
 
-    iget-object v0, p1, LB3/a0;->j:Ljava/lang/Object;
+    move-result-object p0
 
-    check-cast v0, Ljava/lang/Boolean;
+    invoke-virtual {p0}, Ljava/lang/Class;->isPrimitive()Z
 
-    iput-object v0, p0, LB3/w3;->d:Ljava/lang/Boolean;
+    move-result v0
 
-    iget-object p1, p1, LB3/a0;->k:Ljava/lang/Object;
+    if-nez v0, :cond_0
 
-    check-cast p1, Ljava/lang/Boolean;
+    return-object p0
 
-    iput-object p1, p0, LB3/w3;->e:Ljava/lang/Boolean;
+    :cond_0
+    invoke-virtual {p0}, Ljava/lang/Class;->getName()Ljava/lang/String;
 
-    return-void
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+
+    move-result v1
+
+    sparse-switch v1, :sswitch_data_0
+
+    goto/16 :goto_0
+
+    :sswitch_0
+    const-string v1, "short"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    goto/16 :goto_0
+
+    :cond_1
+    const-class p0, Ljava/lang/Short;
+
+    goto/16 :goto_0
+
+    :sswitch_1
+    const-string v1, "float"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    goto :goto_0
+
+    :cond_2
+    const-class p0, Ljava/lang/Float;
+
+    goto :goto_0
+
+    :sswitch_2
+    const-string v1, "boolean"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_3
+
+    goto :goto_0
+
+    :cond_3
+    const-class p0, Ljava/lang/Boolean;
+
+    goto :goto_0
+
+    :sswitch_3
+    const-string v1, "void"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_4
+
+    goto :goto_0
+
+    :cond_4
+    const-class p0, Ljava/lang/Void;
+
+    goto :goto_0
+
+    :sswitch_4
+    const-string v1, "long"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_5
+
+    goto :goto_0
+
+    :cond_5
+    const-class p0, Ljava/lang/Long;
+
+    goto :goto_0
+
+    :sswitch_5
+    const-string v1, "char"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6
+
+    goto :goto_0
+
+    :cond_6
+    const-class p0, Ljava/lang/Character;
+
+    goto :goto_0
+
+    :sswitch_6
+    const-string v1, "byte"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_7
+
+    goto :goto_0
+
+    :cond_7
+    const-class p0, Ljava/lang/Byte;
+
+    goto :goto_0
+
+    :sswitch_7
+    const-string v1, "int"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_8
+
+    goto :goto_0
+
+    :cond_8
+    const-class p0, Ljava/lang/Integer;
+
+    goto :goto_0
+
+    :sswitch_8
+    const-string v1, "double"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    goto :goto_0
+
+    :cond_9
+    const-class p0, Ljava/lang/Double;
+
+    :goto_0
+    return-object p0
+
+    nop
+
+    :sswitch_data_0
+    .sparse-switch
+        -0x4f08842f -> :sswitch_8
+        0x197ef -> :sswitch_7
+        0x2e6108 -> :sswitch_6
+        0x2e9356 -> :sswitch_5
+        0x32c67c -> :sswitch_4
+        0x375194 -> :sswitch_3
+        0x3db6c28 -> :sswitch_2
+        0x5d0225c -> :sswitch_1
+        0x685847c -> :sswitch_0
+    .end sparse-switch
 .end method

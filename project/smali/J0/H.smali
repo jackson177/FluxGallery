@@ -1,190 +1,186 @@
-.class public final Lj0/h;
+.class public final LJ0/H;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Lj0/I;
-
 
 # instance fields
-.field public final a:Landroid/graphics/Path;
+.field public final a:LJ0/B;
 
-.field public b:Landroid/graphics/RectF;
+.field public final b:LJ0/B;
 
-.field public c:[F
+.field public final c:LJ0/B;
+
+.field public final d:LJ0/B;
 
 
 # direct methods
-.method public constructor <init>(Landroid/graphics/Path;)V
+.method public constructor <init>(LJ0/B;LJ0/B;LJ0/B;LJ0/B;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lj0/h;->a:Landroid/graphics/Path;
+    iput-object p1, p0, LJ0/H;->a:LJ0/B;
+
+    iput-object p2, p0, LJ0/H;->b:LJ0/B;
+
+    iput-object p3, p0, LJ0/H;->c:LJ0/B;
+
+    iput-object p4, p0, LJ0/H;->d:LJ0/B;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final c()Li0/d;
+.method public final equals(Ljava/lang/Object;)Z
     .locals 4
 
-    iget-object v0, p0, Lj0/h;->b:Landroid/graphics/RectF;
-
-    if-nez v0, :cond_0
-
-    new-instance v0, Landroid/graphics/RectF;
-
-    invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
-
-    iput-object v0, p0, Lj0/h;->b:Landroid/graphics/RectF;
-
-    :cond_0
-    iget-object v0, p0, Lj0/h;->b:Landroid/graphics/RectF;
-
-    invoke-static {v0}, LQ4/k;->b(Ljava/lang/Object;)V
-
-    iget-object p0, p0, Lj0/h;->a:Landroid/graphics/Path;
-
-    const/4 v1, 0x1
-
-    invoke-virtual {p0, v0, v1}, Landroid/graphics/Path;->computeBounds(Landroid/graphics/RectF;Z)V
-
-    new-instance p0, Li0/d;
-
-    iget v1, v0, Landroid/graphics/RectF;->left:F
-
-    iget v2, v0, Landroid/graphics/RectF;->top:F
-
-    iget v3, v0, Landroid/graphics/RectF;->right:F
-
-    iget v0, v0, Landroid/graphics/RectF;->bottom:F
-
-    invoke-direct {p0, v1, v2, v3, v0}, Li0/d;-><init>(FFFF)V
-
-    return-object p0
-.end method
-
-.method public final d(FF)V
-    .locals 0
-
-    iget-object p0, p0, Lj0/h;->a:Landroid/graphics/Path;
-
-    invoke-virtual {p0, p1, p2}, Landroid/graphics/Path;->lineTo(FF)V
-
-    return-void
-.end method
-
-.method public final e(Lj0/I;Lj0/I;I)Z
-    .locals 2
-
-    if-nez p3, :cond_0
-
-    sget-object p3, Landroid/graphics/Path$Op;->DIFFERENCE:Landroid/graphics/Path$Op;
-
-    goto :goto_0
-
-    :cond_0
     const/4 v0, 0x1
 
-    if-ne p3, v0, :cond_1
+    if-ne p0, p1, :cond_0
 
-    sget-object p3, Landroid/graphics/Path$Op;->INTERSECT:Landroid/graphics/Path$Op;
+    return v0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    if-eqz p1, :cond_6
+
+    instance-of v2, p1, LJ0/H;
+
+    if-nez v2, :cond_1
 
     goto :goto_0
 
     :cond_1
-    const/4 v0, 0x4
+    check-cast p1, LJ0/H;
 
-    if-ne p3, v0, :cond_2
+    iget-object v2, p1, LJ0/H;->a:LJ0/B;
 
-    sget-object p3, Landroid/graphics/Path$Op;->REVERSE_DIFFERENCE:Landroid/graphics/Path$Op;
+    iget-object v3, p0, LJ0/H;->a:LJ0/B;
 
-    goto :goto_0
+    invoke-static {v3, v2}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_2
+
+    return v1
 
     :cond_2
-    const/4 v0, 0x2
+    iget-object v2, p0, LJ0/H;->b:LJ0/B;
 
-    if-ne p3, v0, :cond_3
+    iget-object v3, p1, LJ0/H;->b:LJ0/B;
 
-    sget-object p3, Landroid/graphics/Path$Op;->UNION:Landroid/graphics/Path$Op;
+    invoke-static {v2, v3}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    goto :goto_0
+    move-result v2
+
+    if-nez v2, :cond_3
+
+    return v1
 
     :cond_3
-    sget-object p3, Landroid/graphics/Path$Op;->XOR:Landroid/graphics/Path$Op;
+    iget-object v2, p0, LJ0/H;->c:LJ0/B;
 
-    :goto_0
-    instance-of v0, p1, Lj0/h;
+    iget-object v3, p1, LJ0/H;->c:LJ0/B;
 
-    const-string v1, "Unable to obtain android.graphics.Path"
+    invoke-static {v2, v3}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    if-eqz v0, :cond_5
+    move-result v2
 
-    check-cast p1, Lj0/h;
+    if-nez v2, :cond_4
 
-    iget-object p1, p1, Lj0/h;->a:Landroid/graphics/Path;
+    return v1
 
-    instance-of v0, p2, Lj0/h;
+    :cond_4
+    iget-object p0, p0, LJ0/H;->d:LJ0/B;
 
-    if-eqz v0, :cond_4
+    iget-object p1, p1, LJ0/H;->d:LJ0/B;
 
-    check-cast p2, Lj0/h;
-
-    iget-object p2, p2, Lj0/h;->a:Landroid/graphics/Path;
-
-    iget-object p0, p0, Lj0/h;->a:Landroid/graphics/Path;
-
-    invoke-virtual {p0, p1, p2, p3}, Landroid/graphics/Path;->op(Landroid/graphics/Path;Landroid/graphics/Path;Landroid/graphics/Path$Op;)Z
+    invoke-static {p0, p1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
     move-result p0
 
-    return p0
+    if-nez p0, :cond_5
 
-    :cond_4
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0, v1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
-
-    throw p0
+    return v1
 
     :cond_5
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
+    return v0
 
-    invoke-direct {p0, v1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
-
-    throw p0
+    :cond_6
+    :goto_0
+    return v1
 .end method
 
-.method public final f()V
-    .locals 0
+.method public final hashCode()I
+    .locals 3
 
-    iget-object p0, p0, Lj0/h;->a:Landroid/graphics/Path;
+    const/4 v0, 0x0
 
-    invoke-virtual {p0}, Landroid/graphics/Path;->reset()V
+    iget-object v1, p0, LJ0/H;->a:LJ0/B;
 
-    return-void
-.end method
+    if-eqz v1, :cond_0
 
-.method public final g(I)V
-    .locals 1
+    invoke-virtual {v1}, LJ0/B;->hashCode()I
 
-    const/4 v0, 0x1
-
-    if-ne p1, v0, :cond_0
-
-    sget-object p1, Landroid/graphics/Path$FillType;->EVEN_ODD:Landroid/graphics/Path$FillType;
+    move-result v1
 
     goto :goto_0
 
     :cond_0
-    sget-object p1, Landroid/graphics/Path$FillType;->WINDING:Landroid/graphics/Path$FillType;
+    move v1, v0
 
     :goto_0
-    iget-object p0, p0, Lj0/h;->a:Landroid/graphics/Path;
+    mul-int/lit8 v1, v1, 0x1f
 
-    invoke-virtual {p0, p1}, Landroid/graphics/Path;->setFillType(Landroid/graphics/Path$FillType;)V
+    iget-object v2, p0, LJ0/H;->b:LJ0/B;
 
-    return-void
+    if-eqz v2, :cond_1
+
+    invoke-virtual {v2}, LJ0/B;->hashCode()I
+
+    move-result v2
+
+    goto :goto_1
+
+    :cond_1
+    move v2, v0
+
+    :goto_1
+    add-int/2addr v1, v2
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-object v2, p0, LJ0/H;->c:LJ0/B;
+
+    if-eqz v2, :cond_2
+
+    invoke-virtual {v2}, LJ0/B;->hashCode()I
+
+    move-result v2
+
+    goto :goto_2
+
+    :cond_2
+    move v2, v0
+
+    :goto_2
+    add-int/2addr v1, v2
+
+    mul-int/lit8 v1, v1, 0x1f
+
+    iget-object p0, p0, LJ0/H;->d:LJ0/B;
+
+    if-eqz p0, :cond_3
+
+    invoke-virtual {p0}, LJ0/B;->hashCode()I
+
+    move-result v0
+
+    :cond_3
+    add-int/2addr v1, v0
+
+    return v1
 .end method

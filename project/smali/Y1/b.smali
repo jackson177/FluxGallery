@@ -1,23 +1,27 @@
-.class public abstract Ly1/b;
+.class public final LY1/b;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # instance fields
-.field public final a:Ljava/util/LinkedHashMap;
+.field public final a:Ljava/lang/String;
+
+.field public final b:J
+
+.field public final c:J
 
 
 # direct methods
-.method public constructor <init>()V
-    .locals 1
+.method public constructor <init>(JJLjava/lang/String;)V
+    .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    new-instance v0, Ljava/util/LinkedHashMap;
+    iput-object p5, p0, LY1/b;->a:Ljava/lang/String;
 
-    invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
+    iput-wide p1, p0, LY1/b;->b:J
 
-    iput-object v0, p0, Ly1/b;->a:Ljava/util/LinkedHashMap;
+    iput-wide p3, p0, LY1/b;->c:J
 
     return-void
 .end method

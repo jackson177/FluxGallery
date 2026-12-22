@@ -1,8 +1,23 @@
-.class public interface abstract Landroidx/lifecycle/u;
+.class public final Landroidx/lifecycle/U;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# virtual methods
-.method public abstract getLifecycle()Landroidx/lifecycle/p;
+# instance fields
+.field public final a:Ljava/util/LinkedHashMap;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, Ljava/util/LinkedHashMap;
+
+    invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
+
+    iput-object v0, p0, Landroidx/lifecycle/U;->a:Ljava/util/LinkedHashMap;
+
+    return-void
 .end method

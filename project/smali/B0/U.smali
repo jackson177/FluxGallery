@@ -1,102 +1,72 @@
-.class public final LB0/u;
-.super LQ4/l;
+.class public final LB0/U;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LP4/c;
 
-
-# instance fields
-.field public final synthetic c:I
-
-.field public final synthetic g:Lh0/b;
+# static fields
+.field public static final a:LB0/U;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lh0/b;I)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 1
 
-    iput p2, p0, LB0/u;->c:I
+    new-instance v0, LB0/U;
 
-    iput-object p1, p0, LB0/u;->g:Lh0/b;
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    const/4 p1, 0x1
-
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
+    sput-object v0, LB0/U;->a:LB0/U;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 1
+.method public final a(Landroid/view/View;Lu0/n;)V
+    .locals 0
 
-    iget v0, p0, LB0/u;->c:I
-
-    packed-switch v0, :pswitch_data_0
-
-    check-cast p1, Lh0/r;
-
-    iget-object p0, p0, LB0/u;->g:Lh0/b;
-
-    iget p0, p0, Lh0/b;->a:I
-
-    invoke-static {p1, p0}, Lh0/d;->C(Lh0/r;I)Ljava/lang/Boolean;
-
-    move-result-object p0
+    instance-of p0, p2, Lu0/a;
 
     if-eqz p0, :cond_0
 
-    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
-    move-result p0
+    move-result-object p0
+
+    check-cast p2, Lu0/a;
+
+    iget p2, p2, Lu0/a;->b:I
+
+    invoke-static {p0, p2}, Landroid/view/PointerIcon;->getSystemIcon(Landroid/content/Context;I)Landroid/view/PointerIcon;
+
+    move-result-object p0
 
     goto :goto_0
 
     :cond_0
-    const/4 p0, 0x1
+    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object p0
+
+    const/16 p2, 0x3e8
+
+    invoke-static {p0, p2}, Landroid/view/PointerIcon;->getSystemIcon(Landroid/content/Context;I)Landroid/view/PointerIcon;
+
+    move-result-object p0
 
     :goto_0
-    invoke-static {p0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    invoke-virtual {p1}, Landroid/view/View;->getPointerIcon()Landroid/view/PointerIcon;
 
-    move-result-object p0
+    move-result-object p2
 
-    return-object p0
+    invoke-static {p2, p0}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    :pswitch_0
-    check-cast p1, Lh0/r;
+    move-result p2
 
-    iget-object p0, p0, LB0/u;->g:Lh0/b;
+    if-nez p2, :cond_1
 
-    iget p0, p0, Lh0/b;->a:I
-
-    invoke-static {p1, p0}, Lh0/d;->C(Lh0/r;I)Ljava/lang/Boolean;
-
-    move-result-object p0
-
-    if-eqz p0, :cond_1
-
-    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result p0
-
-    goto :goto_1
+    invoke-virtual {p1, p0}, Landroid/view/View;->setPointerIcon(Landroid/view/PointerIcon;)V
 
     :cond_1
-    const/4 p0, 0x1
-
-    :goto_1
-    invoke-static {p0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object p0
-
-    return-object p0
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
+    return-void
 .end method

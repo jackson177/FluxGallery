@@ -1,34 +1,37 @@
-.class public final Lw1/a;
-.super Ljava/lang/Object;
+.class public final LW1/a;
+.super LA1/e;
 .source "SourceFile"
 
-# interfaces
-.implements Landroid/content/DialogInterface$OnCancelListener;
+
+# static fields
+.field public static final j:[I
 
 
 # instance fields
-.field public final synthetic c:Lw1/c;
+.field public g:Z
+
+.field public h:Z
+
+.field public i:I
 
 
 # direct methods
-.method public constructor <init>(Lw1/c;)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 4
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    const/16 v0, 0x5622
 
-    iput-object p1, p0, Lw1/a;->c:Lw1/c;
+    const v1, 0xac44
 
-    return-void
-.end method
+    const/16 v2, 0x1588
 
+    const/16 v3, 0x2b11
 
-# virtual methods
-.method public final onCancel(Landroid/content/DialogInterface;)V
-    .locals 0
+    filled-new-array {v2, v3, v0, v1}, [I
 
-    iget-object p0, p0, Lw1/a;->c:Lw1/c;
+    move-result-object v0
 
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    sput-object v0, LW1/a;->j:[I
 
     return-void
 .end method

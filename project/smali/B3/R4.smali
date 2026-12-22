@@ -1,26 +1,79 @@
-.class public abstract LB3/r4;
+.class public abstract LB3/R4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# virtual methods
-.method public abstract a(LS3/o;LS3/d;LS3/d;)Z
+# direct methods
+.method public static final a(D)J
+    .locals 2
+
+    const-wide v0, 0x100000000L
+
+    double-to-float p0, p0
+
+    invoke-static {p0, v0, v1}, LB3/R4;->d(FJ)J
+
+    move-result-wide p0
+
+    return-wide p0
 .end method
 
-.method public abstract b(LS3/o;Ljava/lang/Object;Ljava/lang/Object;)Z
+.method public static final b(I)J
+    .locals 2
+
+    const-wide v0, 0x100000000L
+
+    int-to-float p0, p0
+
+    invoke-static {p0, v0, v1}, LB3/R4;->d(FJ)J
+
+    move-result-wide v0
+
+    return-wide v0
 .end method
 
-.method public abstract c(LS3/o;LS3/n;LS3/n;)Z
+.method public static final c(J)Z
+    .locals 2
+
+    sget-object v0, LV0/m;->b:[LV0/n;
+
+    const-wide v0, 0xff00000000L
+
+    and-long/2addr p0, v0
+
+    const-wide/16 v0, 0x0
+
+    cmp-long p0, p0, v0
+
+    if-nez p0, :cond_0
+
+    const/4 p0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    :goto_0
+    return p0
 .end method
 
-.method public abstract d(LS3/o;)LS3/d;
-.end method
+.method public static final d(FJ)J
+    .locals 4
 
-.method public abstract e(LS3/o;)LS3/n;
-.end method
+    invoke-static {p0}, Ljava/lang/Float;->floatToIntBits(F)I
 
-.method public abstract f(LS3/n;LS3/n;)V
-.end method
+    move-result p0
 
-.method public abstract g(LS3/n;Ljava/lang/Thread;)V
+    int-to-long v0, p0
+
+    const-wide v2, 0xffffffffL
+
+    and-long/2addr v0, v2
+
+    or-long p0, p1, v0
+
+    sget-object p2, LV0/m;->b:[LV0/n;
+
+    return-wide p0
 .end method

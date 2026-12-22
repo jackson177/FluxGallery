@@ -1,13 +1,18 @@
-.class public interface abstract Landroidx/lifecycle/j;
+.class public final Landroidx/lifecycle/J;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements Landroidx/lifecycle/S;
+
 
 # virtual methods
-.method public getDefaultViewModelCreationExtras()Ly1/b;
+.method public final b(Ljava/lang/Class;Ly1/c;)Landroidx/lifecycle/P;
     .locals 0
 
-    sget-object p0, Ly1/a;->b:Ly1/a;
+    new-instance p0, Landroidx/lifecycle/M;
+
+    invoke-direct {p0}, Landroidx/lifecycle/M;-><init>()V
 
     return-object p0
 .end method

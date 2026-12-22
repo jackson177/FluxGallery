@@ -1,20 +1,11 @@
-.class public interface abstract LM1/y;
+.class public interface abstract LM1/Y;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # virtual methods
-.method public a(Z)V
-    .locals 0
-
-    return-void
+.method public abstract b(LA/z;LG1/a;I)I
 .end method
 
-.method public abstract b(LA1/F;)LM1/a;
-.end method
-
-.method public c(Lf4/b;)V
-    .locals 0
-
-    return-void
+.method public abstract i()V
 .end method

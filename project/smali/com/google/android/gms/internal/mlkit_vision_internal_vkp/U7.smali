@@ -1,140 +1,542 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;
-.super Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-
-# static fields
-.field private static final zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;
+# interfaces
+.implements Ljava/util/Iterator;
 
 
 # instance fields
-.field private zzd:I
+.field public final synthetic c:I
 
-.field private zze:I
+.field public g:Ljava/lang/String;
 
-.field private zzf:I
+.field public h:I
 
-.field private zzg:I
+.field public final i:Ljava/lang/CharSequence;
 
-.field private zzh:Ljava/lang/String;
+.field public j:I
 
-.field private zzi:Ljava/lang/String;
+.field public k:I
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public synthetic constructor <init>(Ljava/lang/CharSequence;Ljava/lang/Object;I)V
+    .locals 0
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;
+    iput p3, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->c:I
 
-    invoke-direct {v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;-><init>()V
+    const/4 p2, 0x2
 
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;
+    iput p2, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
 
-    const-class v1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;
+    const/4 p2, 0x0
 
-    invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;->l(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
+    iput p2, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
 
-    return-void
-.end method
+    const p2, 0x7fffffff
 
-.method public constructor <init>()V
-    .locals 1
+    iput p2, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->k:I
 
-    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;-><init>()V
+    iput-object p1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->i:Ljava/lang/CharSequence;
 
-    const-string v0, ""
-
-    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;->zzh:Ljava/lang/String;
-
-    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;->zzi:Ljava/lang/String;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final q(ILcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)Ljava/lang/Object;
-    .locals 6
+.method public final hasNext()Z
+    .locals 13
 
-    add-int/lit8 p1, p1, -0x1
+    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->c:I
 
-    if-eqz p1, :cond_4
+    packed-switch v0, :pswitch_data_0
 
-    const/4 p0, 0x2
+    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
 
-    if-eq p1, p0, :cond_3
+    const/4 v1, 0x4
 
-    const/4 p0, 0x3
+    if-eq v0, v1, :cond_e
 
-    if-eq p1, p0, :cond_2
+    add-int/lit8 v2, v0, -0x1
 
-    const/4 p0, 0x4
+    const/4 v3, 0x0
 
-    if-eq p1, p0, :cond_1
+    if-eqz v0, :cond_d
 
-    const/4 p0, 0x5
+    const/4 v0, 0x1
 
-    if-eq p1, p0, :cond_0
+    if-eqz v2, :cond_c
 
-    const/4 p0, 0x0
+    const/4 v4, 0x2
 
-    return-object p0
+    const/4 v5, 0x0
+
+    if-eq v2, v4, :cond_b
+
+    iput v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
+
+    iget v2, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
 
     :cond_0
-    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;
+    :goto_0
+    iget v4, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
 
-    return-object p0
+    const/4 v6, -0x1
+
+    const/4 v7, 0x3
+
+    if-eq v4, v6, :cond_a
+
+    iget-object v8, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->i:Ljava/lang/CharSequence;
+
+    invoke-interface {v8}, Ljava/lang/CharSequence;->length()I
+
+    move-result v9
+
+    sub-int/2addr v9, v1
+
+    :goto_1
+    if-gt v4, v9, :cond_2
+
+    move v10, v5
+
+    :goto_2
+    if-ge v10, v1, :cond_3
+
+    add-int v11, v10, v4
+
+    invoke-interface {v8, v11}, Ljava/lang/CharSequence;->charAt(I)C
+
+    move-result v11
+
+    const-string v12, "#vk "
+
+    invoke-virtual {v12, v10}, Ljava/lang/String;->charAt(I)C
+
+    move-result v12
+
+    if-eq v11, v12, :cond_1
+
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_1
 
     :cond_1
-    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/h7;
+    add-int/lit8 v10, v10, 0x1
 
-    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;
-
-    invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
-
-    return-object p0
+    goto :goto_2
 
     :cond_2
-    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;
-
-    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;-><init>()V
-
-    return-object p0
+    move v4, v6
 
     :cond_3
-    const-string v2, "zzf"
+    if-ne v4, v6, :cond_4
 
-    const-string v3, "zzg"
+    invoke-interface {v8}, Ljava/lang/CharSequence;->length()I
 
-    const-string v0, "zzd"
+    move-result v4
 
-    const-string v1, "zze"
+    iput v6, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
 
-    const-string v4, "zzh"
+    move v9, v6
 
-    const-string v5, "zzi"
-
-    filled-new-array/range {v0 .. v5}, [Ljava/lang/Object;
-
-    move-result-object p0
-
-    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u7;
-
-    new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;
-
-    const-string v0, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001\u100b\u0000\u0002\u100b\u0001\u0003\u100b\u0002\u0004\u1008\u0003\u0005\u1008\u0004"
-
-    invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D1;Ljava/lang/String;[Ljava/lang/Object;)V
-
-    return-object p2
+    goto :goto_3
 
     :cond_4
-    const/4 p0, 0x1
+    add-int/lit8 v9, v4, 0x4
 
-    invoke-static {p0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+    iput v9, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
 
-    move-result-object p0
+    :goto_3
+    if-ne v9, v2, :cond_5
 
-    return-object p0
+    add-int/lit8 v9, v9, 0x1
+
+    iput v9, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
+
+    invoke-interface {v8}, Ljava/lang/CharSequence;->length()I
+
+    move-result v4
+
+    if-le v9, v4, :cond_0
+
+    iput v6, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
+
+    goto :goto_0
+
+    :cond_5
+    if-ge v2, v4, :cond_6
+
+    invoke-interface {v8, v2}, Ljava/lang/CharSequence;->charAt(I)C
+
+    :cond_6
+    if-ge v2, v4, :cond_7
+
+    add-int/lit8 v1, v4, -0x1
+
+    invoke-interface {v8, v1}, Ljava/lang/CharSequence;->charAt(I)C
+
+    :cond_7
+    iget v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->k:I
+
+    if-ne v1, v0, :cond_8
+
+    invoke-interface {v8}, Ljava/lang/CharSequence;->length()I
+
+    move-result v4
+
+    iput v6, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
+
+    if-le v4, v2, :cond_9
+
+    add-int/lit8 v1, v4, -0x1
+
+    invoke-interface {v8, v1}, Ljava/lang/CharSequence;->charAt(I)C
+
+    goto :goto_4
+
+    :cond_8
+    add-int/2addr v1, v6
+
+    iput v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->k:I
+
+    :cond_9
+    :goto_4
+    invoke-interface {v8, v2, v4}, Ljava/lang/CharSequence;->subSequence(II)Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    goto :goto_5
+
+    :cond_a
+    iput v7, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
+
+    :goto_5
+    iput-object v3, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->g:Ljava/lang/String;
+
+    iget v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
+
+    if-eq v1, v7, :cond_b
+
+    iput v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
+
+    goto :goto_6
+
+    :cond_b
+    move v0, v5
+
+    :cond_c
+    :goto_6
+    return v0
+
+    :cond_d
+    throw v3
+
+    :cond_e
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    invoke-direct {p0}, Ljava/lang/IllegalStateException;-><init>()V
+
+    throw p0
+
+    :pswitch_0
+    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
+
+    const/4 v1, 0x4
+
+    if-eq v0, v1, :cond_1d
+
+    add-int/lit8 v2, v0, -0x1
+
+    const/4 v3, 0x0
+
+    if-eqz v0, :cond_1c
+
+    const/4 v0, 0x1
+
+    if-eqz v2, :cond_1b
+
+    const/4 v4, 0x2
+
+    const/4 v5, 0x0
+
+    if-eq v2, v4, :cond_1a
+
+    iput v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
+
+    iget v2, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
+
+    :cond_f
+    :goto_7
+    iget v4, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
+
+    const/4 v6, -0x1
+
+    const/4 v7, 0x3
+
+    if-eq v4, v6, :cond_19
+
+    iget-object v8, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->i:Ljava/lang/CharSequence;
+
+    invoke-interface {v8}, Ljava/lang/CharSequence;->length()I
+
+    move-result v9
+
+    sub-int/2addr v9, v1
+
+    :goto_8
+    if-gt v4, v9, :cond_11
+
+    move v10, v5
+
+    :goto_9
+    if-ge v10, v1, :cond_12
+
+    add-int v11, v10, v4
+
+    invoke-interface {v8, v11}, Ljava/lang/CharSequence;->charAt(I)C
+
+    move-result v11
+
+    const-string v12, "#vk "
+
+    invoke-virtual {v12, v10}, Ljava/lang/String;->charAt(I)C
+
+    move-result v12
+
+    if-eq v11, v12, :cond_10
+
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_8
+
+    :cond_10
+    add-int/lit8 v10, v10, 0x1
+
+    goto :goto_9
+
+    :cond_11
+    move v4, v6
+
+    :cond_12
+    if-ne v4, v6, :cond_13
+
+    invoke-interface {v8}, Ljava/lang/CharSequence;->length()I
+
+    move-result v4
+
+    iput v6, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
+
+    move v9, v6
+
+    goto :goto_a
+
+    :cond_13
+    add-int/lit8 v9, v4, 0x4
+
+    iput v9, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
+
+    :goto_a
+    if-ne v9, v2, :cond_14
+
+    add-int/lit8 v9, v9, 0x1
+
+    iput v9, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
+
+    invoke-interface {v8}, Ljava/lang/CharSequence;->length()I
+
+    move-result v4
+
+    if-le v9, v4, :cond_f
+
+    iput v6, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
+
+    goto :goto_7
+
+    :cond_14
+    if-ge v2, v4, :cond_15
+
+    invoke-interface {v8, v2}, Ljava/lang/CharSequence;->charAt(I)C
+
+    :cond_15
+    if-ge v2, v4, :cond_16
+
+    add-int/lit8 v1, v4, -0x1
+
+    invoke-interface {v8, v1}, Ljava/lang/CharSequence;->charAt(I)C
+
+    :cond_16
+    iget v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->k:I
+
+    if-ne v1, v0, :cond_17
+
+    invoke-interface {v8}, Ljava/lang/CharSequence;->length()I
+
+    move-result v4
+
+    iput v6, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->j:I
+
+    if-le v4, v2, :cond_18
+
+    add-int/lit8 v1, v4, -0x1
+
+    invoke-interface {v8, v1}, Ljava/lang/CharSequence;->charAt(I)C
+
+    goto :goto_b
+
+    :cond_17
+    add-int/2addr v1, v6
+
+    iput v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->k:I
+
+    :cond_18
+    :goto_b
+    invoke-interface {v8, v2, v4}, Ljava/lang/CharSequence;->subSequence(II)Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    goto :goto_c
+
+    :cond_19
+    iput v7, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
+
+    :goto_c
+    iput-object v3, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->g:Ljava/lang/String;
+
+    iget v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
+
+    if-eq v1, v7, :cond_1a
+
+    iput v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
+
+    goto :goto_d
+
+    :cond_1a
+    move v0, v5
+
+    :cond_1b
+    :goto_d
+    return v0
+
+    :cond_1c
+    throw v3
+
+    :cond_1d
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    invoke-direct {p0}, Ljava/lang/IllegalStateException;-><init>()V
+
+    throw p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method
+
+.method public final next()Ljava/lang/Object;
+    .locals 2
+
+    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->c:I
+
+    packed-switch v0, :pswitch_data_0
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x2
+
+    iput v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->g:Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->g:Ljava/lang/String;
+
+    return-object v0
+
+    :cond_0
+    new-instance p0, Ljava/util/NoSuchElementException;
+
+    invoke-direct {p0}, Ljava/util/NoSuchElementException;-><init>()V
+
+    throw p0
+
+    :pswitch_0
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    const/4 v0, 0x2
+
+    iput v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->h:I
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->g:Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->g:Ljava/lang/String;
+
+    return-object v0
+
+    :cond_1
+    new-instance p0, Ljava/util/NoSuchElementException;
+
+    invoke-direct {p0}, Ljava/util/NoSuchElementException;-><init>()V
+
+    throw p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method
+
+.method public final remove()V
+    .locals 0
+
+    iget p0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/U7;->c:I
+
+    packed-switch p0, :pswitch_data_0
+
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p0
+
+    :pswitch_0
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
 .end method

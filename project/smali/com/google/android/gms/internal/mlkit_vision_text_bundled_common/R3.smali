@@ -1,189 +1,114 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;
-.super Ljava/lang/Object;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;
+.super Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
 .source "SourceFile"
 
-# interfaces
-.implements Ljava/util/ListIterator;
-.implements Ljava/util/Iterator;
+
+# static fields
+.field private static final zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;
 
 
 # instance fields
-.field public final c:Ljava/util/ListIterator;
+.field private zbd:I
 
-.field public final synthetic g:I
+.field private zbe:F
 
-.field public final synthetic h:Ljava/util/AbstractList;
+.field private zbf:F
 
 
 # direct methods
-.method public constructor <init>(Ljava/util/AbstractList;Ljava/util/ListIterator;I)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 2
 
-    iput p3, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->g:I
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;
 
-    iput-object p1, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->h:Ljava/util/AbstractList;
+    invoke-direct {v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;-><init>()V
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;->zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;
 
-    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-class v1, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;
 
-    iput-object p2, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->c:Ljava/util/ListIterator;
+    invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;->d(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(Ljava/lang/Object;)Ljava/lang/Object;
+.method public final i(ILcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)Ljava/lang/Object;
     .locals 1
 
-    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->g:I
+    add-int/lit8 p1, p1, -0x1
 
-    packed-switch v0, :pswitch_data_0
+    if-eqz p1, :cond_4
 
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->h:Ljava/util/AbstractList;
+    const/4 p0, 0x2
 
-    check-cast p0, LF3/u;
+    if-eq p1, p0, :cond_3
 
-    iget-object p0, p0, LF3/u;->h:Ljava/lang/Object;
+    const/4 p0, 0x3
 
-    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/j3;
+    if-eq p1, p0, :cond_2
 
-    invoke-interface {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/j3;->h(Ljava/lang/Object;)Ljava/lang/String;
+    const/4 p0, 0x4
+
+    if-eq p1, p0, :cond_1
+
+    const/4 p0, 0x5
+
+    if-eq p1, p0, :cond_0
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_0
+    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;->zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;
+
+    return-object p0
+
+    :cond_1
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a3;
+
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;->zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;
+
+    invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;-><init>(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)V
+
+    return-object p0
+
+    :cond_2
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;
+
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;-><init>()V
+
+    return-object p0
+
+    :cond_3
+    const-string p0, "zbf"
+
+    const-string p1, "zbd"
+
+    const-string p2, "zbe"
+
+    filled-new-array {p1, p2, p0}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;->zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/R3;
+
+    new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/X5;
+
+    const-string v0, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001\u1001\u0000\u0002\u1001\u0001"
+
+    invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/X5;-><init>(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a5;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-object p2
+
+    :cond_4
+    const/4 p0, 0x1
+
+    invoke-static {p0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
 
     move-result-object p0
 
     return-object p0
-
-    :pswitch_0
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->h:Ljava/util/AbstractList;
-
-    check-cast p0, LF3/t;
-
-    iget-object p0, p0, LF3/t;->h:Ljava/lang/Object;
-
-    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/j3;
-
-    invoke-interface {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/j3;->h(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
-.end method
-
-.method public final add(Ljava/lang/Object;)V
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final hasNext()Z
-    .locals 0
-
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->c:Ljava/util/ListIterator;
-
-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final hasPrevious()Z
-    .locals 0
-
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->c:Ljava/util/ListIterator;
-
-    invoke-interface {p0}, Ljava/util/ListIterator;->hasPrevious()Z
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final next()Ljava/lang/Object;
-    .locals 1
-
-    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->c:Ljava/util/ListIterator;
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v0
-
-    invoke-virtual {p0, v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->a(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final nextIndex()I
-    .locals 0
-
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->c:Ljava/util/ListIterator;
-
-    invoke-interface {p0}, Ljava/util/ListIterator;->nextIndex()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final previous()Ljava/lang/Object;
-    .locals 1
-
-    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->c:Ljava/util/ListIterator;
-
-    invoke-interface {v0}, Ljava/util/ListIterator;->previous()Ljava/lang/Object;
-
-    move-result-object v0
-
-    invoke-virtual {p0, v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->a(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final previousIndex()I
-    .locals 0
-
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->c:Ljava/util/ListIterator;
-
-    invoke-interface {p0}, Ljava/util/ListIterator;->previousIndex()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final remove()V
-    .locals 0
-
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/r3;->c:Ljava/util/ListIterator;
-
-    invoke-interface {p0}, Ljava/util/Iterator;->remove()V
-
-    return-void
-.end method
-
-.method public final set(Ljava/lang/Object;)V
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
 .end method

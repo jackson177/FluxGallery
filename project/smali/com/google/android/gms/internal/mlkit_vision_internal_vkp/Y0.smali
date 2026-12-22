@@ -1,296 +1,140 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/y0;
-.super Ljava/lang/Object;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;
+.super Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
 .source "SourceFile"
-
-# interfaces
-.implements Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/u2;
-.implements LV2/d;
 
 
 # static fields
-.field public static c:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/y0;
+.field private static final zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;
 
-.field public static final g:Ljava/lang/Object;
 
-.field public static final h:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/y0;
+# instance fields
+.field private zzd:I
+
+.field private zze:F
+
+.field private zzf:I
+
+.field private zzg:B
 
 
 # direct methods
-.method static synthetic constructor <clinit>()V
-    .locals 1
+.method static constructor <clinit>()V
+    .locals 2
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/y0;
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;-><init>()V
 
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/y0;->h:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/y0;
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;
 
-    return-void
-.end method
+    const-class v1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;
 
-.method public constructor <init>(Landroid/content/Context;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K0;)V
-    .locals 4
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/F0;
-
-    new-instance p2, Lf4/j;
-
-    invoke-direct {p2, p1}, Lf4/j;-><init>(Landroid/content/Context;)V
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D0;
-
-    const/4 v1, 0x0
-
-    const/4 v2, 0x1
-
-    or-int/2addr v1, v2
-
-    int-to-byte v1, v1
-
-    or-int/lit8 v1, v1, 0x2
-
-    int-to-byte v1, v1
-
-    const/4 v3, 0x3
-
-    if-ne v1, v3, :cond_0
-
-    new-instance v1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/B0;
-
-    const-string v3, "shared-installation-id"
-
-    invoke-direct {v1, v2, v3}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/B0;-><init>(ILjava/lang/String;)V
-
-    invoke-direct {v0, p1, v1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D0;-><init>(Landroid/content/Context;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/B0;)V
-
-    invoke-direct {p0, p1, p2, v0, v3}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/F0;-><init>(Landroid/content/Context;Lf4/j;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D0;Ljava/lang/String;)V
-
-    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/z0;
-
-    invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/z0;-><init>(Landroid/content/Context;)V
-
-    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/x0;
-
-    new-instance p0, Li5/q;
-
-    invoke-direct {p0}, Li5/q;-><init>()V
-
-    sget-object p1, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
-
-    const-string p2, "unit"
-
-    invoke-static {p1, p2}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {p1}, Lj5/b;->b(Ljava/util/concurrent/TimeUnit;)I
-
-    move-result p2
-
-    iput p2, p0, Li5/q;->r:I
-
-    invoke-static {p1}, Lj5/b;->b(Ljava/util/concurrent/TimeUnit;)I
-
-    move-result p2
-
-    iput p2, p0, Li5/q;->s:I
-
-    invoke-static {p1}, Lj5/b;->b(Ljava/util/concurrent/TimeUnit;)I
-
-    move-result p1
-
-    iput p1, p0, Li5/q;->t:I
-
-    new-instance p1, Li5/r;
-
-    invoke-direct {p1, p0}, Li5/r;-><init>(Li5/q;)V
+    invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;->l(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
 
     return-void
-
-    :cond_0
-    new-instance p0, Ljava/lang/StringBuilder;
-
-    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
-
-    and-int/lit8 p1, v1, 0x1
-
-    if-nez p1, :cond_1
-
-    const-string p1, " enableFirelog"
-
-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_1
-    and-int/lit8 p1, v1, 0x2
-
-    if-nez p1, :cond_2
-
-    const-string p1, " firelogEventType"
-
-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_2
-    new-instance p1, Ljava/lang/IllegalStateException;
-
-    invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    const-string p2, "Missing required properties:"
-
-    invoke-virtual {p2, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-direct {p1, p0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw p1
 .end method
 
-.method public static final c(Ljava/lang/Object;)Z
-    .locals 0
-
-    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/s2;
-
-    iget-boolean p0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/s2;->c:Z
-
-    if-nez p0, :cond_0
-
-    const/4 p0, 0x1
-
-    return p0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    return p0
-.end method
-
-.method public static final d(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/s2;
+.method public constructor <init>()V
     .locals 1
 
-    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/s2;
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;-><init>()V
 
-    check-cast p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/s2;
+    const/4 v0, 0x2
 
-    invoke-virtual {p1}, Ljava/util/AbstractMap;->isEmpty()Z
+    iput-byte v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;->zzg:B
 
-    move-result v0
-
-    if-nez v0, :cond_1
-
-    iget-boolean v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/s2;->c:Z
-
-    if-nez v0, :cond_0
-
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/s2;->b()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/s2;
-
-    move-result-object p0
-
-    :cond_0
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/s2;->d()V
-
-    invoke-virtual {p1}, Ljava/util/AbstractMap;->isEmpty()Z
-
-    move-result v0
-
-    if-nez v0, :cond_1
-
-    invoke-virtual {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/s2;->putAll(Ljava/util/Map;)V
-
-    :cond_1
-    return-object p0
+    return-void
 .end method
 
 
 # virtual methods
-.method public a(Ljava/lang/Class;)Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;
-    .locals 2
+.method public final q(ILcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)Ljava/lang/Object;
+    .locals 1
 
-    const-class p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+    add-int/lit8 p1, p1, -0x1
 
-    invoke-virtual {p0, p1}, Ljava/lang/Class;->isAssignableFrom(Ljava/lang/Class;)Z
+    if-eqz p1, :cond_5
 
-    move-result v0
+    const/4 v0, 0x2
 
-    if-eqz v0, :cond_0
-
-    :try_start_0
-    invoke-virtual {p1, p0}, Ljava/lang/Class;->asSubclass(Ljava/lang/Class;)Ljava/lang/Class;
-
-    move-result-object p0
-
-    invoke-static {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;->e(Ljava/lang/Class;)Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
-
-    move-result-object p0
+    if-eq p1, v0, :cond_4
 
     const/4 v0, 0x3
 
-    const/4 v1, 0x0
+    if-eq p1, v0, :cond_3
 
-    invoke-virtual {p0, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;->q(ILcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)Ljava/lang/Object;
+    const/4 v0, 0x4
 
-    move-result-object p0
+    if-eq p1, v0, :cond_2
 
-    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    const/4 v0, 0x5
+
+    if-eq p1, v0, :cond_1
+
+    if-nez p2, :cond_0
+
+    const/4 p1, 0x0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p1, 0x1
+
+    :goto_0
+    iput-byte p1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;->zzg:B
+
+    const/4 p0, 0x0
 
     return-object p0
 
-    :catch_0
-    move-exception p0
+    :cond_1
+    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;
 
-    new-instance v0, Ljava/lang/RuntimeException;
+    return-object p0
 
-    invoke-virtual {p1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+    :cond_2
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/p0;
 
-    move-result-object p1
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;
 
-    const-string v1, "Unable to get message info for "
+    invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
 
-    invoke-virtual {v1, p1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    return-object p0
 
-    move-result-object p1
+    :cond_3
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;
 
-    invoke-direct {v0, p1, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;-><init>()V
 
-    throw v0
+    return-object p0
 
-    :cond_0
-    new-instance p0, Ljava/lang/IllegalArgumentException;
+    :cond_4
+    const-string p0, "zzf"
 
-    invoke-virtual {p1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+    const-string p1, "zzd"
 
-    move-result-object p1
+    const-string p2, "zze"
 
-    const-string v0, "Unsupported message type: "
+    filled-new-array {p1, p2, p0}, [Ljava/lang/Object;
 
-    invoke-virtual {v0, p1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object p0
 
-    move-result-object p1
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;
 
-    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;
 
-    throw p0
-.end method
+    const-string v0, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0001\u0001\u1501\u0000\u0002\u1004\u0001"
 
-.method public apply(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+    invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D1;Ljava/lang/String;[Ljava/lang/Object;)V
 
-    check-cast p1, [B
+    return-object p2
 
-    return-object p1
-.end method
+    :cond_5
+    iget-byte p0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Y0;->zzg:B
 
-.method public b(Ljava/lang/Class;)Z
-    .locals 0
+    invoke-static {p0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
 
-    const-class p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+    move-result-object p0
 
-    invoke-virtual {p0, p1}, Ljava/lang/Class;->isAssignableFrom(Ljava/lang/Class;)Z
-
-    move-result p0
-
-    return p0
+    return-object p0
 .end method

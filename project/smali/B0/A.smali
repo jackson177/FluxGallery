@@ -1,36 +1,56 @@
-.class public final Lb0/a;
-.super LQ4/l;
+.class public final synthetic LB0/A;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/a;
+.implements Ljava/lang/Runnable;
 
 
-# static fields
-.field public static final c:Lb0/a;
+# instance fields
+.field public final synthetic c:I
+
+.field public final synthetic g:LP4/a;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public synthetic constructor <init>(LP4/a;I)V
+    .locals 0
 
-    new-instance v0, Lb0/a;
+    iput p2, p0, LB0/A;->c:I
 
-    const/4 v1, 0x0
+    iput-object p1, p0, LB0/A;->g:LP4/a;
 
-    invoke-direct {v0, v1}, LQ4/l;-><init>(I)V
-
-    sput-object v0, Lb0/a;->c:Lb0/a;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final bridge synthetic invoke()Ljava/lang/Object;
-    .locals 0
+.method public final run()V
+    .locals 1
 
-    const/4 p0, 0x0
+    iget v0, p0, LB0/A;->c:I
 
-    return-object p0
+    packed-switch v0, :pswitch_data_0
+
+    iget-object p0, p0, LB0/A;->g:LP4/a;
+
+    invoke-interface {p0}, LP4/a;->invoke()Ljava/lang/Object;
+
+    return-void
+
+    :pswitch_0
+    iget-object p0, p0, LB0/A;->g:LP4/a;
+
+    invoke-interface {p0}, LP4/a;->invoke()Ljava/lang/Object;
+
+    return-void
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
 .end method

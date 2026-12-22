@@ -1,213 +1,160 @@
-.class public final LI1/v;
+.class public final LI1/V;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
+# static fields
+.field public static final c:LI1/V;
+
+
 # instance fields
-.field public a:I
+.field public final a:J
 
-.field public b:Z
-
-.field public c:Z
-
-.field public d:I
-
-.field public e:Ljava/lang/Object;
+.field public final b:J
 
 
 # direct methods
-.method public constructor <init>(I)V
-    .locals 1
+.method static constructor <clinit>()V
+    .locals 6
 
-    .line 1
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    new-instance v0, LI1/V;
 
-    .line 2
-    iput p1, p0, LI1/v;->a:I
+    const-wide/16 v1, 0x0
 
-    const/16 p1, 0x83
+    invoke-direct {v0, v1, v2, v1, v2}, LI1/V;-><init>(JJ)V
 
-    .line 3
-    new-array p1, p1, [B
+    new-instance v3, LI1/V;
 
-    iput-object p1, p0, LI1/v;->e:Ljava/lang/Object;
+    const-wide v4, 0x7fffffffffffffffL
 
-    const/4 p0, 0x2
+    invoke-direct {v3, v4, v5, v4, v5}, LI1/V;-><init>(JJ)V
 
-    const/4 v0, 0x1
+    new-instance v3, LI1/V;
 
-    .line 4
-    aput-byte v0, p1, p0
+    invoke-direct {v3, v4, v5, v1, v2}, LI1/V;-><init>(JJ)V
+
+    new-instance v3, LI1/V;
+
+    invoke-direct {v3, v1, v2, v4, v5}, LI1/V;-><init>(JJ)V
+
+    sput-object v0, LI1/V;->c:LI1/V;
 
     return-void
 .end method
 
-.method public constructor <init>(LI1/O;)V
-    .locals 0
+.method public constructor <init>(JJ)V
+    .locals 5
 
-    .line 5
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 6
-    iput-object p1, p0, LI1/v;->e:Ljava/lang/Object;
+    const-wide/16 v0, 0x0
+
+    cmp-long v2, p1, v0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x1
+
+    if-ltz v2, :cond_0
+
+    move v2, v4
+
+    goto :goto_0
+
+    :cond_0
+    move v2, v3
+
+    :goto_0
+    invoke-static {v2}, LD1/i;->e(Z)V
+
+    cmp-long v0, p3, v0
+
+    if-ltz v0, :cond_1
+
+    move v3, v4
+
+    :cond_1
+    invoke-static {v3}, LD1/i;->e(Z)V
+
+    iput-wide p1, p0, LI1/V;->a:J
+
+    iput-wide p3, p0, LI1/V;->b:J
 
     return-void
 .end method
 
 
 # virtual methods
-.method public a([BII)V
-    .locals 4
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 6
 
-    iget-boolean v0, p0, LI1/v;->b:Z
+    const/4 v0, 0x1
 
-    if-nez v0, :cond_0
+    if-ne p0, p1, :cond_0
 
-    return-void
+    return v0
 
     :cond_0
-    sub-int/2addr p3, p2
-
-    iget-object v0, p0, LI1/v;->e:Ljava/lang/Object;
-
-    check-cast v0, [B
-
-    array-length v1, v0
-
-    iget v2, p0, LI1/v;->d:I
-
-    add-int v3, v2, p3
-
-    if-ge v1, v3, :cond_1
-
-    add-int/2addr v2, p3
-
-    mul-int/lit8 v2, v2, 0x2
-
-    invoke-static {v0, v2}, Ljava/util/Arrays;->copyOf([BI)[B
-
-    move-result-object v0
-
-    iput-object v0, p0, LI1/v;->e:Ljava/lang/Object;
-
-    :cond_1
-    iget-object v0, p0, LI1/v;->e:Ljava/lang/Object;
-
-    check-cast v0, [B
-
-    iget v1, p0, LI1/v;->d:I
-
-    invoke-static {p1, p2, v0, v1, p3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    iget p1, p0, LI1/v;->d:I
-
-    add-int/2addr p1, p3
-
-    iput p1, p0, LI1/v;->d:I
-
-    return-void
-.end method
-
-.method public b(I)Z
-    .locals 2
-
-    iget-boolean v0, p0, LI1/v;->b:Z
-
     const/4 v1, 0x0
 
-    if-nez v0, :cond_0
+    if-eqz p1, :cond_3
 
-    return v1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    :cond_0
-    iget v0, p0, LI1/v;->d:I
+    move-result-object v2
 
-    sub-int/2addr v0, p1
+    const-class v3, LI1/V;
 
-    iput v0, p0, LI1/v;->d:I
+    if-eq v3, v2, :cond_1
 
-    iput-boolean v1, p0, LI1/v;->b:Z
+    goto :goto_1
 
-    const/4 p1, 0x1
+    :cond_1
+    check-cast p1, LI1/V;
 
-    iput-boolean p1, p0, LI1/v;->c:Z
+    iget-wide v2, p0, LI1/V;->a:J
 
-    return p1
-.end method
+    iget-wide v4, p1, LI1/V;->a:J
 
-.method public c(I)V
-    .locals 2
+    cmp-long v2, v2, v4
 
-    iget-boolean v0, p0, LI1/v;->b:Z
+    if-nez v2, :cond_2
 
-    if-lez p1, :cond_0
+    iget-wide v2, p0, LI1/V;->b:J
 
-    const/4 v1, 0x1
+    iget-wide p0, p1, LI1/V;->b:J
+
+    cmp-long p0, v2, p0
+
+    if-nez p0, :cond_2
 
     goto :goto_0
 
-    :cond_0
-    const/4 v1, 0x0
+    :cond_2
+    move v0, v1
 
     :goto_0
-    or-int/2addr v0, v1
+    return v0
 
-    iput-boolean v0, p0, LI1/v;->b:Z
-
-    iget v0, p0, LI1/v;->a:I
-
-    add-int/2addr v0, p1
-
-    iput v0, p0, LI1/v;->a:I
-
-    return-void
+    :cond_3
+    :goto_1
+    return v1
 .end method
 
-.method public d()V
-    .locals 1
-
-    const/4 v0, 0x0
-
-    iput-boolean v0, p0, LI1/v;->b:Z
-
-    iput-boolean v0, p0, LI1/v;->c:Z
-
-    return-void
-.end method
-
-.method public e(I)V
+.method public final hashCode()I
     .locals 3
 
-    iget-boolean v0, p0, LI1/v;->b:Z
+    iget-wide v0, p0, LI1/V;->a:J
 
-    const/4 v1, 0x1
+    long-to-int v0, v0
 
-    xor-int/2addr v0, v1
+    mul-int/lit8 v0, v0, 0x1f
 
-    invoke-static {v0}, LD1/i;->l(Z)V
+    iget-wide v1, p0, LI1/V;->b:J
 
-    iget v0, p0, LI1/v;->a:I
+    long-to-int p0, v1
 
-    const/4 v2, 0x0
+    add-int/2addr v0, p0
 
-    if-ne p1, v0, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    move v1, v2
-
-    :goto_0
-    iput-boolean v1, p0, LI1/v;->b:Z
-
-    if-eqz v1, :cond_1
-
-    const/4 p1, 0x3
-
-    iput p1, p0, LI1/v;->d:I
-
-    iput-boolean v2, p0, LI1/v;->c:Z
-
-    :cond_1
-    return-void
+    return v0
 .end method

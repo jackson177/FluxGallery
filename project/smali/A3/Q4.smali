@@ -1,206 +1,66 @@
-.class public abstract LA3/q4;
-.super Ljava/util/AbstractCollection;
+.class public final LA3/Q4;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Ljava/io/Serializable;
+.implements LA3/P4;
 
 
-# static fields
-.field public static final c:[Ljava/lang/Object;
+# instance fields
+.field public final a:Ljava/util/ArrayList;
 
 
 # direct methods
-.method static constructor <clinit>()V
+.method public constructor <init>(Landroid/content/Context;LA3/O4;)V
     .locals 1
 
-    const/4 v0, 0x0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    new-array v0, v0, [Ljava/lang/Object;
+    new-instance v0, Ljava/util/ArrayList;
 
-    sput-object v0, LA3/q4;->c:[Ljava/lang/Object;
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v0, p0, LA3/Q4;->a:Ljava/util/ArrayList;
+
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    new-instance p0, LA3/W4;
+
+    invoke-direct {p0, p1, p2}, LA3/W4;-><init>(Landroid/content/Context;LA3/O4;)V
+
+    invoke-virtual {v0, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final add(Ljava/lang/Object;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final addAll(Ljava/util/Collection;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final clear()V
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public abstract d([Ljava/lang/Object;)I
-.end method
-
-.method public f()I
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public h()I
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public j()[Ljava/lang/Object;
-    .locals 0
-
-    const/4 p0, 0x0
-
-    return-object p0
-.end method
-
-.method public final remove(Ljava/lang/Object;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final removeAll(Ljava/util/Collection;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final retainAll(Ljava/util/Collection;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final toArray()[Ljava/lang/Object;
+.method public final a(LG/v;)V
     .locals 1
 
-    .line 1
-    sget-object v0, LA3/q4;->c:[Ljava/lang/Object;
+    iget-object p0, p0, LA3/Q4;->a:Ljava/util/ArrayList;
 
-    invoke-virtual {p0, v0}, LA3/q4;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+    invoke-virtual {p0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
 
-    return-object p0
-.end method
-
-.method public final toArray([Ljava/lang/Object;)[Ljava/lang/Object;
-    .locals 2
-
-    .line 2
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 3
-    invoke-virtual {p0}, Ljava/util/AbstractCollection;->size()I
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    array-length v1, p1
+    if-eqz v0, :cond_0
 
-    if-ge v1, v0, :cond_1
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    invoke-virtual {p0}, LA3/q4;->j()[Ljava/lang/Object;
+    move-result-object v0
 
-    move-result-object v1
+    check-cast v0, LA3/P4;
 
-    if-nez v1, :cond_0
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object p1
-
-    .line 4
-    invoke-virtual {p1}, Ljava/lang/Class;->getComponentType()Ljava/lang/Class;
-
-    move-result-object p1
-
-    .line 5
-    invoke-static {p1, v0}, Ljava/lang/reflect/Array;->newInstance(Ljava/lang/Class;I)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, [Ljava/lang/Object;
+    invoke-interface {v0, p1}, LA3/P4;->a(LG/v;)V
 
     goto :goto_0
 
-    .line 6
     :cond_0
-    invoke-virtual {p0}, LA3/q4;->h()I
-
-    move-result v0
-
-    invoke-virtual {p0}, LA3/q4;->f()I
-
-    move-result p0
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object p1
-
-    .line 7
-    invoke-static {v1, v0, p0, p1}, Ljava/util/Arrays;->copyOfRange([Ljava/lang/Object;IILjava/lang/Class;)[Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_1
-    if-le v1, v0, :cond_2
-
-    const/4 v1, 0x0
-
-    .line 8
-    aput-object v1, p1, v0
-
-    .line 9
-    :cond_2
-    :goto_0
-    invoke-virtual {p0, p1}, LA3/q4;->d([Ljava/lang/Object;)I
-
-    return-object p1
+    return-void
 .end method

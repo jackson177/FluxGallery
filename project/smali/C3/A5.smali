@@ -1,152 +1,153 @@
-.class public abstract LC3/a5;
+.class public abstract LC3/A5;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # direct methods
-.method public static a(Ljava/util/List;)Ljava/util/ArrayList;
-    .locals 4
+.method public static a(LD1/w;II)J
+    .locals 7
 
-    const-string v0, "protocols"
+    invoke-virtual {p0, p1}, LD1/w;->G(I)V
 
-    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-virtual {p0}, LD1/w;->a()I
 
-    check-cast p0, Ljava/lang/Iterable;
+    move-result p1
 
-    new-instance v0, Ljava/util/ArrayList;
+    const/4 v0, 0x5
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    const-wide v1, -0x7fffffffffffffffL    # -4.9E-324
 
-    invoke-interface {p0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+    if-ge p1, v0, :cond_0
 
-    move-result-object p0
+    return-wide v1
 
     :cond_0
-    :goto_0
-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+    invoke-virtual {p0}, LD1/w;->h()I
 
-    move-result v1
+    move-result p1
 
-    if-eqz v1, :cond_1
+    const/high16 v0, 0x800000
 
-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    and-int/2addr v0, p1
 
-    move-result-object v1
+    if-eqz v0, :cond_1
 
-    move-object v2, v1
-
-    check-cast v2, Li5/s;
-
-    sget-object v3, Li5/s;->g:Li5/s;
-
-    if-eq v2, v3, :cond_0
-
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    goto :goto_0
+    return-wide v1
 
     :cond_1
-    new-instance p0, Ljava/util/ArrayList;
+    const v0, 0x1fff00
 
-    invoke-static {v0}, LD4/n;->j(Ljava/lang/Iterable;)I
+    and-int/2addr v0, p1
 
-    move-result v1
+    shr-int/lit8 v0, v0, 0x8
 
-    invoke-direct {p0, v1}, Ljava/util/ArrayList;-><init>(I)V
+    if-eq v0, p2, :cond_2
 
-    invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object v0
-
-    :goto_1
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_2
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Li5/s;
-
-    iget-object v1, v1, Li5/s;->c:Ljava/lang/String;
-
-    invoke-virtual {p0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    goto :goto_1
+    return-wide v1
 
     :cond_2
-    return-object p0
-.end method
+    and-int/lit8 p1, p1, 0x20
 
-.method public static b(Ljava/util/List;)[B
-    .locals 3
+    if-eqz p1, :cond_3
 
-    const-string v0, "protocols"
+    invoke-virtual {p0}, LD1/w;->u()I
 
-    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+    move-result p1
 
-    new-instance v0, Lv5/g;
+    const/4 p2, 0x7
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    if-lt p1, p2, :cond_3
 
-    invoke-static {p0}, LC3/a5;->a(Ljava/util/List;)Ljava/util/ArrayList;
+    invoke-virtual {p0}, LD1/w;->a()I
 
-    move-result-object p0
+    move-result p1
 
-    invoke-virtual {p0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+    if-lt p1, p2, :cond_3
 
-    move-result-object p0
+    invoke-virtual {p0}, LD1/w;->u()I
 
-    :goto_0
-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+    move-result p1
 
-    move-result v1
+    const/16 v0, 0x10
 
-    if-eqz v1, :cond_0
+    and-int/2addr p1, v0
 
-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    if-ne p1, v0, :cond_3
 
-    move-result-object v1
+    const/4 p1, 0x6
 
-    check-cast v1, Ljava/lang/String;
+    new-array v0, p1, [B
 
-    invoke-virtual {v1}, Ljava/lang/String;->length()I
+    const/4 v1, 0x0
 
-    move-result v2
+    invoke-virtual {p0, v0, v1, p1}, LD1/w;->f([BII)V
 
-    invoke-virtual {v0, v2}, Lv5/g;->D(I)V
+    aget-byte p0, v0, v1
 
-    invoke-virtual {v0, v1}, Lv5/g;->G(Ljava/lang/String;)V
+    int-to-long p0, p0
 
-    goto :goto_0
+    const-wide/16 v1, 0xff
 
-    :cond_0
-    iget-wide v1, v0, Lv5/g;->g:J
+    and-long/2addr p0, v1
 
-    invoke-virtual {v0, v1, v2}, Lv5/g;->l(J)[B
+    const/16 v3, 0x19
 
-    move-result-object p0
+    shl-long/2addr p0, v3
 
-    return-object p0
-.end method
+    const/4 v3, 0x1
 
-.method public static c()Z
-    .locals 2
+    aget-byte v4, v0, v3
 
-    const-string v0, "java.vm.name"
+    int-to-long v4, v4
 
-    invoke-static {v0}, Ljava/lang/System;->getProperty(Ljava/lang/String;)Ljava/lang/String;
+    and-long/2addr v4, v1
 
-    move-result-object v0
+    const/16 v6, 0x11
 
-    const-string v1, "Dalvik"
+    shl-long/2addr v4, v6
 
-    invoke-virtual {v1, v0}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    or-long/2addr p0, v4
 
-    move-result v0
+    const/4 v4, 0x2
 
-    return v0
+    aget-byte v4, v0, v4
+
+    int-to-long v4, v4
+
+    and-long/2addr v4, v1
+
+    const/16 v6, 0x9
+
+    shl-long/2addr v4, v6
+
+    or-long/2addr p0, v4
+
+    const/4 v4, 0x3
+
+    aget-byte v4, v0, v4
+
+    int-to-long v4, v4
+
+    and-long/2addr v4, v1
+
+    shl-long v3, v4, v3
+
+    or-long/2addr p0, v3
+
+    const/4 v3, 0x4
+
+    aget-byte v0, v0, v3
+
+    int-to-long v3, v0
+
+    and-long v0, v3, v1
+
+    shr-long/2addr v0, p2
+
+    or-long/2addr p0, v0
+
+    return-wide p0
+
+    :cond_3
+    return-wide v1
 .end method

@@ -1,154 +1,133 @@
-.class public final LF3/e;
-.super LF3/b;
+.class public final LF3/E;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Ljava/util/ListIterator;
+.implements LF3/H;
 
 
 # instance fields
-.field public final synthetic j:LB3/i;
+.field public final b:I
 
 
 # direct methods
-.method public constructor <init>(LB3/i;)V
+.method public constructor <init>(I)V
     .locals 0
 
-    .line 1
-    iput-object p1, p0, LF3/e;->j:LB3/i;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-direct {p0, p1}, LF3/b;-><init>(LB3/i;)V
-
-    return-void
-.end method
-
-.method public constructor <init>(LB3/i;I)V
-    .locals 1
-
-    .line 2
-    iput-object p1, p0, LF3/e;->j:LB3/i;
-
-    iget-object v0, p1, LB3/i;->h:Ljava/util/Collection;
-
-    check-cast v0, Ljava/util/List;
-
-    .line 3
-    invoke-interface {v0, p2}, Ljava/util/List;->listIterator(I)Ljava/util/ListIterator;
-
-    move-result-object p2
-
-    invoke-direct {p0, p1, p2}, LF3/b;-><init>(LB3/i;Ljava/util/ListIterator;)V
+    iput p1, p0, LF3/E;->b:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final add(Ljava/lang/Object;)V
-    .locals 2
-
-    iget-object v0, p0, LF3/e;->j:LB3/i;
-
-    invoke-virtual {v0}, Ljava/util/AbstractCollection;->isEmpty()Z
-
-    move-result v1
-
-    invoke-virtual {p0}, LF3/b;->a()V
-
-    iget-object p0, p0, LF3/b;->g:Ljava/util/Iterator;
-
-    check-cast p0, Ljava/util/ListIterator;
-
-    invoke-interface {p0, p1}, Ljava/util/ListIterator;->add(Ljava/lang/Object;)V
-
-    iget-object p0, v0, LB3/i;->l:Ljava/io/Serializable;
-
-    check-cast p0, LF3/h;
-
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    if-eqz v1, :cond_0
-
-    invoke-virtual {v0}, LB3/i;->j()V
-
-    :cond_0
-    return-void
-.end method
-
-.method public final hasPrevious()Z
+.method public final annotationType()Ljava/lang/Class;
     .locals 0
 
-    invoke-virtual {p0}, LF3/b;->a()V
-
-    iget-object p0, p0, LF3/b;->g:Ljava/util/Iterator;
-
-    check-cast p0, Ljava/util/ListIterator;
-
-    invoke-interface {p0}, Ljava/util/ListIterator;->hasPrevious()Z
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final nextIndex()I
-    .locals 0
-
-    invoke-virtual {p0}, LF3/b;->a()V
-
-    iget-object p0, p0, LF3/b;->g:Ljava/util/Iterator;
-
-    check-cast p0, Ljava/util/ListIterator;
-
-    invoke-interface {p0}, Ljava/util/ListIterator;->nextIndex()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final previous()Ljava/lang/Object;
-    .locals 0
-
-    invoke-virtual {p0}, LF3/b;->a()V
-
-    iget-object p0, p0, LF3/b;->g:Ljava/util/Iterator;
-
-    check-cast p0, Ljava/util/ListIterator;
-
-    invoke-interface {p0}, Ljava/util/ListIterator;->previous()Ljava/lang/Object;
-
-    move-result-object p0
+    const-class p0, LF3/H;
 
     return-object p0
 .end method
 
-.method public final previousIndex()I
-    .locals 0
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 3
 
-    invoke-virtual {p0}, LF3/b;->a()V
+    const/4 v0, 0x1
 
-    iget-object p0, p0, LF3/b;->g:Ljava/util/Iterator;
+    if-ne p0, p1, :cond_0
 
-    check-cast p0, Ljava/util/ListIterator;
+    return v0
 
-    invoke-interface {p0}, Ljava/util/ListIterator;->previousIndex()I
+    :cond_0
+    instance-of v1, p1, LF3/H;
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_1
+
+    return v2
+
+    :cond_1
+    check-cast p1, LF3/H;
+
+    check-cast p1, LF3/E;
+
+    iget v1, p1, LF3/E;->b:I
+
+    iget p0, p0, LF3/E;->b:I
+
+    if-ne p0, v1, :cond_2
+
+    sget-object p0, LF3/G;->c:LF3/G;
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {p0, p0}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
     move-result p0
+
+    if-eqz p0, :cond_2
+
+    return v0
+
+    :cond_2
+    return v2
+.end method
+
+.method public final hashCode()I
+    .locals 2
+
+    sget-object v0, LF3/G;->c:LF3/G;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->hashCode()I
+
+    move-result v0
+
+    const v1, 0x79ad669e
+
+    xor-int/2addr v0, v1
+
+    iget p0, p0, LF3/E;->b:I
+
+    const v1, 0xde0d66
+
+    xor-int/2addr p0, v1
+
+    add-int/2addr p0, v0
 
     return p0
 .end method
 
-.method public final set(Ljava/lang/Object;)V
-    .locals 0
+.method public final toString()Ljava/lang/String;
+    .locals 2
 
-    invoke-virtual {p0}, LF3/b;->a()V
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    iget-object p0, p0, LF3/b;->g:Ljava/util/Iterator;
+    const-string v1, "@com.google.firebase.encoders.proto.Protobuf(tag="
 
-    check-cast p0, Ljava/util/ListIterator;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-interface {p0, p1}, Ljava/util/ListIterator;->set(Ljava/lang/Object;)V
+    iget p0, p0, LF3/E;->b:I
 
-    return-void
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p0, "intEncoding="
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    sget-object p0, LF3/G;->c:LF3/G;
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const/16 p0, 0x29
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
 .end method

@@ -1,126 +1,152 @@
-.class public final Lu/c;
-.super LQ4/l;
+.class public abstract LU/c;
+.super LD4/e;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/c;
-
-
-# instance fields
-.field public final synthetic c:I
-
-.field public final synthetic g:LQ4/s;
-
-.field public final synthetic h:LQ4/l;
-
-
-# direct methods
-.method public constructor <init>(LQ4/s;LP4/c;I)V
-    .locals 0
-
-    iput p3, p0, Lu/c;->c:I
-
-    packed-switch p3, :pswitch_data_0
-
-    iput-object p1, p0, Lu/c;->g:LQ4/s;
-
-    check-cast p2, LQ4/l;
-
-    iput-object p2, p0, Lu/c;->h:LQ4/l;
-
-    const/4 p1, 0x1
-
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
-
-    return-void
-
-    :pswitch_0
-    iput-object p1, p0, Lu/c;->g:LQ4/s;
-
-    check-cast p2, LQ4/l;
-
-    iput-object p2, p0, Lu/c;->h:LQ4/l;
-
-    const/4 p1, 0x1
-
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
-
-    return-void
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x1
-        :pswitch_0
-    .end packed-switch
-.end method
+.implements Ljava/util/List;
+.implements Ljava/util/Collection;
+.implements LR4/a;
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+.method public final contains(Ljava/lang/Object;)Z
+    .locals 0
+
+    invoke-virtual {p0, p1}, LD4/e;->indexOf(Ljava/lang/Object;)I
+
+    move-result p0
+
+    const/4 p1, -0x1
+
+    if-eq p0, p1, :cond_0
+
+    const/4 p0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    :goto_0
+    return p0
+.end method
+
+.method public final containsAll(Ljava/util/Collection;)Z
     .locals 2
 
-    iget v0, p0, Lu/c;->c:I
+    check-cast p1, Ljava/lang/Iterable;
 
-    packed-switch v0, :pswitch_data_0
+    instance-of v0, p1, Ljava/util/Collection;
 
-    check-cast p1, Ljava/lang/Number;
+    const/4 v1, 0x1
 
-    invoke-virtual {p1}, Ljava/lang/Number;->floatValue()F
+    if-eqz v0, :cond_0
 
-    move-result p1
+    move-object v0, p1
 
-    iget-object v0, p0, Lu/c;->g:LQ4/s;
+    check-cast v0, Ljava/util/Collection;
 
-    iget v1, v0, LQ4/s;->c:F
+    invoke-interface {v0}, Ljava/util/Collection;->isEmpty()Z
 
-    sub-float/2addr v1, p1
+    move-result v0
 
-    iput v1, v0, LQ4/s;->c:F
+    if-eqz v0, :cond_0
 
-    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    goto :goto_0
 
-    move-result-object p1
-
-    iget-object p0, p0, Lu/c;->h:LQ4/l;
-
-    invoke-interface {p0, p1}, LP4/c;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
-
-    sget-object p0, LC4/n;->a:LC4/n;
-
-    return-object p0
-
-    :pswitch_0
-    check-cast p1, Ljava/lang/Number;
-
-    invoke-virtual {p1}, Ljava/lang/Number;->floatValue()F
-
-    move-result p1
-
-    iget-object v0, p0, Lu/c;->g:LQ4/s;
-
-    iget v1, v0, LQ4/s;->c:F
-
-    sub-float/2addr v1, p1
-
-    iput v1, v0, LQ4/s;->c:F
-
-    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    :cond_0
+    invoke-interface {p1}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
 
-    iget-object p0, p0, Lu/c;->h:LQ4/l;
+    :cond_1
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
 
-    invoke-interface {p0, p1}, LP4/c;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result v0
 
-    sget-object p0, LC4/n;->a:LC4/n;
+    if-eqz v0, :cond_2
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, LU/c;->contains(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    const/4 v1, 0x0
+
+    :cond_2
+    :goto_0
+    return v1
+.end method
+
+.method public abstract f(ILjava/lang/Object;)LU/c;
+.end method
+
+.method public abstract h(Ljava/lang/Object;)LU/c;
+.end method
+
+.method public final iterator()Ljava/util/Iterator;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, LD4/e;->listIterator(I)Ljava/util/ListIterator;
+
+    move-result-object p0
 
     return-object p0
+.end method
 
-    nop
+.method public j(Ljava/util/Collection;)LU/c;
+    .locals 0
 
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
+    invoke-virtual {p0}, LU/c;->k()LU/f;
+
+    move-result-object p0
+
+    invoke-virtual {p0, p1}, LU/f;->addAll(Ljava/util/Collection;)Z
+
+    invoke-virtual {p0}, LU/f;->h()LU/c;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public abstract k()LU/f;
+.end method
+
+.method public abstract l(LU/b;)LU/c;
+.end method
+
+.method public final listIterator()Ljava/util/ListIterator;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, LD4/e;->listIterator(I)Ljava/util/ListIterator;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public abstract m(I)LU/c;
+.end method
+
+.method public abstract n(ILjava/lang/Object;)LU/c;
+.end method
+
+.method public final subList(II)Ljava/util/List;
+    .locals 1
+
+    new-instance v0, LT/a;
+
+    invoke-direct {v0, p0, p1, p2}, LT/a;-><init>(LU/c;II)V
+
+    return-object v0
 .end method

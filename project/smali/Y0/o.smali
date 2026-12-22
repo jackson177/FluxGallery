@@ -1,254 +1,474 @@
-.class public final Ly0/o;
-.super Ljava/lang/Object;
+.class public final LY0/o;
+.super Lc0/n;
 .source "SourceFile"
 
 # interfaces
-.implements Ly0/H;
-.implements Ly0/m;
+.implements Lh0/l;
+.implements Landroid/view/ViewTreeObserver$OnGlobalFocusChangeListener;
+.implements Landroid/view/View$OnAttachStateChangeListener;
 
 
 # instance fields
-.field public final c:LV0/k;
-
-.field public final synthetic g:Ly0/m;
+.field public s:Landroid/view/View;
 
 
-# direct methods
-.method public constructor <init>(Ly0/m;LV0/k;)V
-    .locals 0
+# virtual methods
+.method public final D0()Lh0/r;
+    .locals 9
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iget-object p0, p0, Lc0/n;->c:Lc0/n;
 
-    iput-object p2, p0, Ly0/o;->c:LV0/k;
+    iget-boolean v0, p0, Lc0/n;->r:Z
 
-    iput-object p1, p0, Ly0/o;->g:Ly0/m;
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_a
+
+    iget v0, p0, Lc0/n;->i:I
+
+    and-int/lit16 v0, v0, 0x400
+
+    if-eqz v0, :cond_9
+
+    iget-object p0, p0, Lc0/n;->k:Lc0/n;
+
+    const/4 v0, 0x0
+
+    move v2, v0
+
+    :goto_0
+    if-eqz p0, :cond_9
+
+    iget v3, p0, Lc0/n;->h:I
+
+    and-int/lit16 v3, v3, 0x400
+
+    if-eqz v3, :cond_8
+
+    move-object v3, p0
+
+    move-object v4, v1
+
+    :goto_1
+    if-eqz v3, :cond_8
+
+    instance-of v5, v3, Lh0/r;
+
+    const/4 v6, 0x1
+
+    if-eqz v5, :cond_1
+
+    check-cast v3, Lh0/r;
+
+    if-eqz v2, :cond_0
+
+    return-object v3
+
+    :cond_0
+    move v2, v6
+
+    goto :goto_4
+
+    :cond_1
+    iget v5, v3, Lc0/n;->h:I
+
+    and-int/lit16 v5, v5, 0x400
+
+    if-eqz v5, :cond_7
+
+    instance-of v5, v3, LA0/n;
+
+    if-eqz v5, :cond_7
+
+    move-object v5, v3
+
+    check-cast v5, LA0/n;
+
+    iget-object v5, v5, LA0/n;->t:Lc0/n;
+
+    move v7, v0
+
+    :goto_2
+    if-eqz v5, :cond_6
+
+    iget v8, v5, Lc0/n;->h:I
+
+    and-int/lit16 v8, v8, 0x400
+
+    if-eqz v8, :cond_5
+
+    add-int/lit8 v7, v7, 0x1
+
+    if-ne v7, v6, :cond_2
+
+    move-object v3, v5
+
+    goto :goto_3
+
+    :cond_2
+    if-nez v4, :cond_3
+
+    new-instance v4, LS/d;
+
+    const/16 v8, 0x10
+
+    new-array v8, v8, [Lc0/n;
+
+    invoke-direct {v4, v8}, LS/d;-><init>([Ljava/lang/Object;)V
+
+    :cond_3
+    if-eqz v3, :cond_4
+
+    invoke-virtual {v4, v3}, LS/d;->b(Ljava/lang/Object;)V
+
+    move-object v3, v1
+
+    :cond_4
+    invoke-virtual {v4, v5}, LS/d;->b(Ljava/lang/Object;)V
+
+    :cond_5
+    :goto_3
+    iget-object v5, v5, Lc0/n;->k:Lc0/n;
+
+    goto :goto_2
+
+    :cond_6
+    if-ne v7, v6, :cond_7
+
+    goto :goto_1
+
+    :cond_7
+    :goto_4
+    invoke-static {v4}, LA0/f;->f(LS/d;)Lc0/n;
+
+    move-result-object v3
+
+    goto :goto_1
+
+    :cond_8
+    iget-object p0, p0, Lc0/n;->k:Lc0/n;
+
+    goto :goto_0
+
+    :cond_9
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    const-string v0, "Could not find focus target of embedded view wrapper"
+
+    invoke-direct {p0, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_a
+    const-string p0, "visitLocalDescendants called on an unattached node"
+
+    invoke-static {p0}, LC3/Q5;->b(Ljava/lang/String;)V
+
+    throw v1
+.end method
+
+.method public final d0(Lh0/i;)V
+    .locals 18
+
+    move-object/from16 v0, p1
+
+    const/4 v1, 0x0
+
+    invoke-interface {v0, v1}, Lh0/i;->c(Z)V
+
+    new-instance v1, LB0/r;
+
+    const-class v5, LY0/o;
+
+    const-string v6, "onEnter"
+
+    const/4 v3, 0x1
+
+    const-string v7, "onEnter-3ESFkO8(I)Landroidx/compose/ui/focus/FocusRequester;"
+
+    const/4 v8, 0x0
+
+    const/4 v9, 0x3
+
+    move-object v2, v1
+
+    move-object/from16 v4, p0
+
+    invoke-direct/range {v2 .. v9}, LB0/r;-><init>(ILjava/lang/Object;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;II)V
+
+    invoke-interface {v0, v1}, Lh0/i;->a(LB0/r;)V
+
+    new-instance v1, LB0/r;
+
+    const-class v13, LY0/o;
+
+    const-string v14, "onExit"
+
+    const/4 v11, 0x1
+
+    const-string v15, "onExit-3ESFkO8(I)Landroidx/compose/ui/focus/FocusRequester;"
+
+    const/16 v16, 0x0
+
+    const/16 v17, 0x4
+
+    move-object v10, v1
+
+    move-object/from16 v12, p0
+
+    invoke-direct/range {v10 .. v17}, LB0/r;-><init>(ILjava/lang/Object;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;II)V
+
+    invoke-interface {v0, v1}, Lh0/i;->d(LB0/r;)V
 
     return-void
 .end method
 
+.method public final onGlobalFocusChanged(Landroid/view/View;Landroid/view/View;)V
+    .locals 6
 
-# virtual methods
-.method public final B()Z
-    .locals 0
+    invoke-static {p0}, LA0/f;->v(LA0/m;)LA0/I;
 
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
+    move-result-object v0
 
-    invoke-interface {p0}, Ly0/m;->B()Z
+    iget-object v0, v0, LA0/I;->n:LB0/C;
 
-    move-result p0
+    if-nez v0, :cond_0
 
-    return p0
-.end method
-
-.method public final D(J)J
-    .locals 0
-
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
-
-    invoke-interface {p0, p1, p2}, LV0/b;->D(J)J
-
-    move-result-wide p0
-
-    return-wide p0
-.end method
-
-.method public final F(F)J
-    .locals 0
-
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
-
-    invoke-interface {p0, p1}, LV0/b;->F(F)J
-
-    move-result-wide p0
-
-    return-wide p0
-.end method
-
-.method public final G(J)J
-    .locals 0
-
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
-
-    invoke-interface {p0, p1, p2}, LV0/b;->G(J)J
-
-    move-result-wide p0
-
-    return-wide p0
-.end method
-
-.method public final I(F)F
-    .locals 0
-
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
-
-    invoke-interface {p0, p1}, LV0/b;->I(F)F
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final J(J)F
-    .locals 0
-
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
-
-    invoke-interface {p0, p1, p2}, LV0/b;->J(J)F
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final V(F)J
-    .locals 0
-
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
-
-    invoke-interface {p0, p1}, LV0/b;->V(F)J
-
-    move-result-wide p0
-
-    return-wide p0
-.end method
-
-.method public final a()F
-    .locals 0
-
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
-
-    invoke-interface {p0}, LV0/b;->a()F
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final b0(IILjava/util/Map;LP4/c;)Ly0/G;
-    .locals 0
-
-    const/4 p0, 0x0
-
-    if-gez p1, :cond_0
-
-    move p1, p0
+    return-void
 
     :cond_0
-    if-gez p2, :cond_1
+    invoke-static {p0}, LY0/k;->c(Lc0/n;)Landroid/view/View;
 
-    move p2, p0
+    move-result-object v0
+
+    invoke-static {p0}, LA0/f;->w(LA0/m;)LA0/p0;
+
+    move-result-object v1
+
+    check-cast v1, LB0/C;
+
+    invoke-virtual {v1}, LB0/C;->getFocusOwner()Lh0/g;
+
+    move-result-object v1
+
+    invoke-static {p0}, LA0/f;->w(LA0/m;)LA0/p0;
+
+    move-result-object v2
+
+    const/4 v3, 0x1
+
+    const/4 v4, 0x0
+
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p1, v2}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_1
+
+    invoke-static {v0, p1}, LY0/k;->a(Landroid/view/View;Landroid/view/View;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    move p1, v3
+
+    goto :goto_0
 
     :cond_1
-    const/high16 p0, -0x1000000
+    move p1, v4
 
-    and-int p4, p1, p0
+    :goto_0
+    if-eqz p2, :cond_2
 
-    if-nez p4, :cond_2
+    invoke-virtual {p2, v2}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
-    and-int/2addr p0, p2
+    move-result v2
 
-    if-nez p0, :cond_2
+    if-nez v2, :cond_2
 
-    new-instance p0, Ly0/n;
+    invoke-static {v0, p2}, LY0/k;->a(Landroid/view/View;Landroid/view/View;)Z
 
-    invoke-direct {p0, p1, p2, p3}, Ly0/n;-><init>(IILjava/util/Map;)V
+    move-result v0
 
-    return-object p0
+    if-eqz v0, :cond_2
+
+    move v0, v3
+
+    goto :goto_1
 
     :cond_2
-    new-instance p0, Ljava/lang/StringBuilder;
+    move v0, v4
 
-    const-string p3, "Size("
+    :goto_1
+    if-eqz p1, :cond_3
 
-    invoke-direct {p0, p3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    if-eqz v0, :cond_3
 
-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    iput-object p2, p0, LY0/o;->s:Landroid/view/View;
 
-    const-string p1, " x "
+    goto :goto_4
 
-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :cond_3
+    if-eqz v0, :cond_6
 
-    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    iput-object p2, p0, LY0/o;->s:Landroid/view/View;
 
-    const-string p1, ") is out of range. Each dimension must be between 0 and 16777215."
-
-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {p0}, LY0/o;->D0()Lh0/r;
 
     move-result-object p0
 
-    invoke-static {p0}, LC3/Q5;->b(Ljava/lang/String;)V
+    invoke-virtual {p0}, Lh0/r;->E0()Lh0/q;
 
-    const/4 p0, 0x0
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
+
+    move-result p1
+
+    if-eqz p1, :cond_8
+
+    if-eq p1, v3, :cond_8
+
+    const/4 p2, 0x2
+
+    if-eq p1, p2, :cond_8
+
+    const/4 p2, 0x3
+
+    if-ne p1, p2, :cond_5
+
+    check-cast v1, Landroidx/compose/ui/focus/b;
+
+    iget-object p1, v1, Landroidx/compose/ui/focus/b;->h:LI1/b;
+
+    :try_start_0
+    iget-boolean p2, p1, LI1/b;->a:Z
+
+    if-eqz p2, :cond_4
+
+    invoke-static {p1}, LI1/b;->a(LI1/b;)V
+
+    goto :goto_2
+
+    :catchall_0
+    move-exception p0
+
+    goto :goto_3
+
+    :cond_4
+    :goto_2
+    iput-boolean v3, p1, LI1/b;->a:Z
+
+    invoke-static {p0}, Lh0/d;->x(Lh0/r;)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    invoke-static {p1}, LI1/b;->b(LI1/b;)V
+
+    goto :goto_4
+
+    :goto_3
+    invoke-static {p1}, LI1/b;->b(LI1/b;)V
 
     throw p0
-.end method
 
-.method public final f0(I)F
-    .locals 0
+    :cond_5
+    new-instance p0, LB2/c;
 
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
+    const/4 p1, 0x2
 
-    invoke-interface {p0, p1}, LV0/b;->f0(I)F
+    invoke-direct {p0, p1}, LB2/c;-><init>(I)V
 
-    move-result p0
+    throw p0
 
-    return p0
-.end method
+    :cond_6
+    const/4 p2, 0x0
 
-.method public final getLayoutDirection()LV0/k;
-    .locals 0
+    if-eqz p1, :cond_7
 
-    iget-object p0, p0, Ly0/o;->c:LV0/k;
+    iput-object p2, p0, LY0/o;->s:Landroid/view/View;
 
-    return-object p0
-.end method
+    invoke-virtual {p0}, LY0/o;->D0()Lh0/r;
 
-.method public final k0(J)F
-    .locals 0
+    move-result-object p0
 
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
+    invoke-virtual {p0}, Lh0/r;->E0()Lh0/q;
 
-    invoke-interface {p0, p1, p2}, LV0/b;->k0(J)F
+    move-result-object p0
+
+    invoke-virtual {p0}, Lh0/q;->a()Z
 
     move-result p0
 
-    return p0
+    if-eqz p0, :cond_8
+
+    const/16 p0, 0x8
+
+    check-cast v1, Landroidx/compose/ui/focus/b;
+
+    invoke-virtual {v1, p0, v4, v4}, Landroidx/compose/ui/focus/b;->a(IZZ)Z
+
+    goto :goto_4
+
+    :cond_7
+    iput-object p2, p0, LY0/o;->s:Landroid/view/View;
+
+    :cond_8
+    :goto_4
+    return-void
 .end method
 
-.method public final l(F)I
+.method public final onViewAttachedToWindow(Landroid/view/View;)V
     .locals 0
 
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
+    invoke-virtual {p1}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
 
-    invoke-interface {p0, p1}, LV0/b;->l(F)I
+    move-result-object p1
 
-    move-result p0
+    invoke-virtual {p1, p0}, Landroid/view/ViewTreeObserver;->addOnGlobalFocusChangeListener(Landroid/view/ViewTreeObserver$OnGlobalFocusChangeListener;)V
 
-    return p0
+    return-void
 .end method
 
-.method public final l0(F)F
+.method public final onViewDetachedFromWindow(Landroid/view/View;)V
     .locals 0
 
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
+    invoke-virtual {p1}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
 
-    invoke-interface {p0, p1}, LV0/b;->l0(F)F
+    move-result-object p1
 
-    move-result p0
+    invoke-virtual {p1, p0}, Landroid/view/ViewTreeObserver;->removeOnGlobalFocusChangeListener(Landroid/view/ViewTreeObserver$OnGlobalFocusChangeListener;)V
 
-    return p0
+    return-void
 .end method
 
-.method public final q()F
-    .locals 0
+.method public final v0()V
+    .locals 1
 
-    iget-object p0, p0, Ly0/o;->g:Ly0/m;
+    invoke-static {p0}, LY0/k;->c(Lc0/n;)Landroid/view/View;
 
-    invoke-interface {p0}, LV0/b;->q()F
+    move-result-object v0
 
-    move-result p0
+    invoke-virtual {v0, p0}, Landroid/view/View;->addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
 
-    return p0
+    return-void
+.end method
+
+.method public final w0()V
+    .locals 1
+
+    invoke-static {p0}, LY0/k;->c(Lc0/n;)Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Landroid/view/View;->removeOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, LY0/o;->s:Landroid/view/View;
+
+    return-void
 .end method

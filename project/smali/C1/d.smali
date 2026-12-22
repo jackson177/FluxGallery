@@ -1,90 +1,112 @@
-.class public final Lc1/d;
+.class public abstract LC1/d;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# instance fields
-.field public a:Landroid/content/Context;
+# static fields
+.field public static final a:Ljava/lang/String;
 
-.field public b:Ljava/util/ArrayList;
+.field public static final b:Ljava/lang/String;
 
-.field public c:Ljava/util/ArrayList;
+.field public static final c:Ljava/lang/String;
 
-.field public d:Ljava/util/ArrayList;
+.field public static final d:Ljava/lang/String;
 
-.field public e:Ljava/lang/CharSequence;
-
-.field public f:Ljava/lang/CharSequence;
-
-.field public g:Landroid/app/PendingIntent;
-
-.field public h:I
-
-.field public i:Z
-
-.field public j:LQ1/u;
-
-.field public k:Z
-
-.field public l:Landroid/os/Bundle;
-
-.field public m:Ljava/lang/String;
-
-.field public n:Z
-
-.field public o:Landroid/app/Notification;
-
-.field public p:Ljava/util/ArrayList;
+.field public static final e:Ljava/lang/String;
 
 
 # direct methods
-.method public static a(Ljava/lang/String;)Ljava/lang/CharSequence;
+.method static constructor <clinit>()V
     .locals 2
 
-    if-nez p0, :cond_0
-
-    return-object p0
-
-    :cond_0
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v0
-
-    const/16 v1, 0x1400
-
-    if-le v0, v1, :cond_1
+    sget v0, LD1/E;->a:I
 
     const/4 v0, 0x0
 
-    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->subSequence(II)Ljava/lang/CharSequence;
+    const/16 v1, 0x24
 
-    move-result-object p0
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
 
-    :cond_1
-    return-object p0
+    move-result-object v0
+
+    sput-object v0, LC1/d;->a:Ljava/lang/String;
+
+    const/4 v0, 0x1
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/d;->b:Ljava/lang/String;
+
+    const/4 v0, 0x2
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/d;->c:Ljava/lang/String;
+
+    const/4 v0, 0x3
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/d;->d:Ljava/lang/String;
+
+    const/4 v0, 0x4
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/d;->e:Ljava/lang/String;
+
+    return-void
 .end method
 
+.method public static a(Landroid/text/Spanned;Ljava/lang/Object;ILandroid/os/Bundle;)Landroid/os/Bundle;
+    .locals 3
 
-# virtual methods
-.method public final b(LQ1/u;)V
-    .locals 1
+    new-instance v0, Landroid/os/Bundle;
 
-    iget-object v0, p0, Lc1/d;->j:LQ1/u;
+    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 
-    if-eq v0, p1, :cond_0
+    invoke-interface {p0, p1}, Landroid/text/Spanned;->getSpanStart(Ljava/lang/Object;)I
 
-    iput-object p1, p0, Lc1/d;->j:LQ1/u;
+    move-result v1
 
-    iget-object v0, p1, LQ1/u;->g:Ljava/lang/Object;
+    sget-object v2, LC1/d;->a:Ljava/lang/String;
 
-    check-cast v0, Lc1/d;
+    invoke-virtual {v0, v2, v1}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
 
-    if-eq v0, p0, :cond_0
+    sget-object v1, LC1/d;->b:Ljava/lang/String;
 
-    iput-object p0, p1, LQ1/u;->g:Ljava/lang/Object;
+    invoke-interface {p0, p1}, Landroid/text/Spanned;->getSpanEnd(Ljava/lang/Object;)I
 
-    invoke-virtual {p0, p1}, Lc1/d;->b(LQ1/u;)V
+    move-result v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
+
+    sget-object v1, LC1/d;->c:Ljava/lang/String;
+
+    invoke-interface {p0, p1}, Landroid/text/Spanned;->getSpanFlags(Ljava/lang/Object;)I
+
+    move-result p0
+
+    invoke-virtual {v0, v1, p0}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
+
+    sget-object p0, LC1/d;->d:Ljava/lang/String;
+
+    invoke-virtual {v0, p0, p2}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
+
+    if-eqz p3, :cond_0
+
+    sget-object p0, LC1/d;->e:Ljava/lang/String;
+
+    invoke-virtual {v0, p0, p3}, Landroid/os/Bundle;->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
 
     :cond_0
-    return-void
+    return-object v0
 .end method

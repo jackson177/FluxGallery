@@ -1,10 +1,27 @@
-.class public abstract Ln3/a;
-.super LB3/p;
+.class public abstract LN3/a;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Ln3/e;
+.implements LN3/f;
 
 
-# static fields
-.field public static final synthetic b:I
+# virtual methods
+.method public abstract a(C)Z
+.end method
+
+.method public final apply(Ljava/lang/Object;)Z
+    .locals 0
+
+    check-cast p1, Ljava/lang/Character;
+
+    invoke-virtual {p1}, Ljava/lang/Character;->charValue()C
+
+    move-result p1
+
+    invoke-virtual {p0, p1}, LN3/a;->a(C)Z
+
+    move-result p0
+
+    return p0
+.end method

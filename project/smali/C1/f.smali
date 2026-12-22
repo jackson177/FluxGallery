@@ -1,37 +1,55 @@
-.class public final Lc1/f;
+.class public final LC1/f;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
+# static fields
+.field public static final c:Ljava/lang/String;
+
+.field public static final d:Ljava/lang/String;
+
+
 # instance fields
-.field public final a:Landroid/app/NotificationManager;
+.field public final a:Ljava/lang/String;
+
+.field public final b:I
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .locals 2
 
-    new-instance v0, Ljava/util/HashSet;
+    sget v0, LD1/E;->a:I
 
-    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+    const/4 v0, 0x0
+
+    const/16 v1, 0x24
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/f;->c:Ljava/lang/String;
+
+    const/4 v0, 0x1
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/f;->d:Ljava/lang/String;
 
     return-void
 .end method
 
-.method public constructor <init>(Landroid/content/Context;)V
-    .locals 1
+.method public constructor <init>(ILjava/lang/String;)V
+    .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const-string v0, "notification"
+    iput-object p2, p0, LC1/f;->a:Ljava/lang/String;
 
-    invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Landroid/app/NotificationManager;
-
-    iput-object p1, p0, Lc1/f;->a:Landroid/app/NotificationManager;
+    iput p1, p0, LC1/f;->b:I
 
     return-void
 .end method

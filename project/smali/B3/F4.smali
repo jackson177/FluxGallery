@@ -1,44 +1,105 @@
-.class public abstract LB3/f4;
-.super Ljava/lang/Object;
+.class public final LB3/F4;
+.super Lo3/a;
 .source "SourceFile"
 
 
+# static fields
+.field public static final CREATOR:Landroid/os/Parcelable$Creator;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroid/os/Parcelable$Creator<",
+            "LB3/F4;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# instance fields
+.field public final c:I
+
+.field public final g:F
+
+.field public final h:F
+
+.field public final i:I
+
+
 # direct methods
-.method public static a(Ljava/lang/String;J)V
+.method static constructor <clinit>()V
     .locals 2
 
-    const-wide/16 v0, 0x0
+    new-instance v0, LB3/n0;
 
-    cmp-long v0, p1, v0
+    const/4 v1, 0x3
 
-    if-ltz v0, :cond_0
+    invoke-direct {v0, v1}, LB3/n0;-><init>(I)V
+
+    sput-object v0, LB3/F4;->CREATOR:Landroid/os/Parcelable$Creator;
 
     return-void
+.end method
 
-    :cond_0
-    new-instance v0, Ljava/lang/IllegalArgumentException;
+.method public constructor <init>(IFFI)V
+    .locals 0
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    iput p1, p0, LB3/F4;->c:I
 
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iput p2, p0, LB3/F4;->g:F
 
-    const-string p0, " ("
+    iput p3, p0, LB3/F4;->h:F
 
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iput p4, p0, LB3/F4;->i:I
 
-    invoke-virtual {v1, p1, p2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    return-void
+.end method
 
-    const-string p0, ") must be >= 0"
 
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+# virtual methods
+.method public final writeToParcel(Landroid/os/Parcel;I)V
+    .locals 2
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    const/16 p2, 0x4f45
 
-    move-result-object p0
+    invoke-static {p1, p2}, LC3/U4;->e(Landroid/os/Parcel;I)I
 
-    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    move-result p2
 
-    throw v0
+    const/4 v0, 0x1
+
+    const/4 v1, 0x4
+
+    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+
+    iget v0, p0, LB3/F4;->c:I
+
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+
+    const/4 v0, 0x2
+
+    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+
+    iget v0, p0, LB3/F4;->g:F
+
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeFloat(F)V
+
+    const/4 v0, 0x3
+
+    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+
+    iget v0, p0, LB3/F4;->h:F
+
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeFloat(F)V
+
+    invoke-static {p1, v1, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+
+    iget p0, p0, LB3/F4;->i:I
+
+    invoke-virtual {p1, p0}, Landroid/os/Parcel;->writeInt(I)V
+
+    invoke-static {p1, p2}, LC3/U4;->f(Landroid/os/Parcel;I)V
+
+    return-void
 .end method

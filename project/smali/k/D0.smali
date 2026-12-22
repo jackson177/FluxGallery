@@ -1,15 +1,22 @@
-.class public abstract Lk/d0;
+.class public final Lk/D0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements Lk/l;
+
+
+# instance fields
+.field public final synthetic a:Landroidx/appcompat/widget/Toolbar;
+
 
 # direct methods
-.method public static a(Landroid/content/res/Configuration;)I
+.method public synthetic constructor <init>(Landroidx/appcompat/widget/Toolbar;)V
     .locals 0
 
-    invoke-virtual {p0}, Landroid/content/res/Configuration;->getLayoutDirection()I
+    iput-object p1, p0, Lk/D0;->a:Landroidx/appcompat/widget/Toolbar;
 
-    move-result p0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    return p0
+    return-void
 .end method

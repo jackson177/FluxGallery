@@ -1,25 +1,28 @@
-.class public final synthetic LH1/q;
+.class public final synthetic LH1/Q;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LH1/G;
-.implements LH1/q0;
+.implements LD1/l;
 
 
 # instance fields
 .field public final synthetic c:I
 
-.field public final synthetic g:LA1/g0;
+.field public final synthetic g:I
+
+.field public final synthetic h:Ljava/lang/Object;
 
 
 # direct methods
-.method public synthetic constructor <init>(LA1/g0;I)V
+.method public synthetic constructor <init>(IILjava/lang/Object;)V
     .locals 0
 
-    iput p2, p0, LH1/q;->c:I
+    iput p2, p0, LH1/Q;->c:I
 
-    iput-object p1, p0, LH1/q;->g:LA1/g0;
+    iput-object p3, p0, LH1/Q;->h:Ljava/lang/Object;
+
+    iput p1, p0, LH1/Q;->g:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -28,14 +31,42 @@
 
 
 # virtual methods
-.method public final a(LA1/e0;)V
+.method public invoke(Ljava/lang/Object;)V
     .locals 1
 
-    iget v0, p0, LH1/q;->c:I
+    iget v0, p0, LH1/Q;->c:I
 
-    iget-object p0, p0, LH1/q;->g:LA1/g0;
+    check-cast p1, LA1/Q;
 
-    invoke-interface {p0, p1}, LA1/g0;->a(LA1/e0;)V
+    packed-switch v0, :pswitch_data_0
+
+    iget-object v0, p0, LH1/Q;->h:Ljava/lang/Object;
+
+    check-cast v0, LA1/F;
+
+    iget p0, p0, LH1/Q;->g:I
+
+    invoke-interface {p1, v0, p0}, LA1/Q;->g(LA1/F;I)V
 
     return-void
+
+    :pswitch_0
+    iget-object v0, p0, LH1/Q;->h:Ljava/lang/Object;
+
+    check-cast v0, LI1/O;
+
+    iget-object v0, v0, LI1/O;->a:LA1/X;
+
+    iget p0, p0, LH1/Q;->g:I
+
+    invoke-interface {p1, v0, p0}, LA1/Q;->p(LA1/X;I)V
+
+    return-void
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x1
+        :pswitch_0
+    .end packed-switch
 .end method

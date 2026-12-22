@@ -1,60 +1,51 @@
-.class public final Lg0/h;
-.super Ljava/lang/Object;
+.class public final LG0/h;
+.super LI4/c;
 .source "SourceFile"
 
-# interfaces
-.implements Lg0/b;
 
+# instance fields
+.field public c:LG0/i;
 
-# static fields
-.field public static final c:Lg0/h;
+.field public synthetic g:Ljava/lang/Object;
 
-.field public static final g:LV0/c;
+.field public final synthetic h:LG0/i;
+
+.field public i:I
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public constructor <init>(LG0/i;LI4/c;)V
+    .locals 0
 
-    new-instance v0, Lg0/h;
+    iput-object p1, p0, LG0/h;->h:LG0/i;
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    sput-object v0, Lg0/h;->c:Lg0/h;
-
-    new-instance v0, LV0/c;
-
-    const/high16 v1, 0x3f800000    # 1.0f
-
-    invoke-direct {v0, v1, v1}, LV0/c;-><init>(FF)V
-
-    sput-object v0, Lg0/h;->g:LV0/c;
+    invoke-direct {p0, p2}, LI4/c;-><init>(LG4/d;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a()LV0/b;
-    .locals 0
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
 
-    sget-object p0, Lg0/h;->g:LV0/c;
+    iput-object p1, p0, LG0/h;->g:Ljava/lang/Object;
 
-    return-object p0
-.end method
+    iget p1, p0, LG0/h;->i:I
 
-.method public final e()J
-    .locals 2
+    const/high16 v0, -0x80000000
 
-    const-wide v0, 0x7fc000007fc00000L    # 2.247117487993712E307
+    or-int/2addr p1, v0
 
-    return-wide v0
-.end method
+    iput p1, p0, LG0/h;->i:I
 
-.method public final getLayoutDirection()LV0/k;
-    .locals 0
+    iget-object p1, p0, LG0/h;->h:LG0/i;
 
-    sget-object p0, LV0/k;->c:LV0/k;
+    const/4 v0, 0x0
+
+    invoke-virtual {p1, v0, p0}, LG0/i;->b(FLI4/c;)Ljava/lang/Object;
+
+    move-result-object p0
 
     return-object p0
 .end method

@@ -1,4 +1,4 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j2;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_face_bundled/J2;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -7,18 +7,18 @@
 
 
 # static fields
-.field public static final a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j2;
+.field public static final a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/J2;
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 3
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j2;
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/J2;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j2;->a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j2;
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/J2;->a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/J2;
 
     new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
 

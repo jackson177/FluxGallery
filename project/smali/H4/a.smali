@@ -1,488 +1,85 @@
-.class public final Lh4/a;
-.super Ljava/lang/Object;
+.class public final enum LH4/a;
+.super Ljava/lang/Enum;
 .source "SourceFile"
 
 
-# instance fields
-.field public volatile a:Landroid/graphics/Bitmap;
+# static fields
+.field public static final enum c:LH4/a;
 
-.field public volatile b:Ljava/nio/ByteBuffer;
+.field public static final enum g:LH4/a;
 
-.field public final c:I
+.field public static final enum h:LH4/a;
 
-.field public final d:I
-
-.field public final e:I
+.field public static final synthetic i:[LH4/a;
 
 
 # direct methods
-.method public constructor <init>(Landroid/graphics/Bitmap;)V
-    .locals 1
+.method static constructor <clinit>()V
+    .locals 5
 
-    .line 1
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    new-instance v0, LH4/a;
 
-    invoke-static {p1}, Ln3/s;->e(Ljava/lang/Object;)V
+    const-string v1, "COROUTINE_SUSPENDED"
 
-    iput-object p1, p0, Lh4/a;->a:Landroid/graphics/Bitmap;
+    const/4 v2, 0x0
 
-    .line 2
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
+    invoke-direct {v0, v1, v2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
-    move-result v0
+    sput-object v0, LH4/a;->c:LH4/a;
 
-    iput v0, p0, Lh4/a;->c:I
+    new-instance v1, LH4/a;
 
-    .line 3
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result p1
-
-    iput p1, p0, Lh4/a;->d:I
-
-    const/4 p1, -0x1
-
-    .line 4
-    iput p1, p0, Lh4/a;->e:I
-
-    return-void
-.end method
-
-.method public constructor <init>(Ljava/nio/ByteBuffer;II)V
-    .locals 2
-
-    .line 5
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 6
-    invoke-static {p1}, Ln3/s;->e(Ljava/lang/Object;)V
-
-    iput-object p1, p0, Lh4/a;->b:Ljava/nio/ByteBuffer;
-
-    .line 7
-    invoke-virtual {p1}, Ljava/nio/Buffer;->limit()I
-
-    move-result v0
-
-    mul-int v1, p2, p3
-
-    if-le v0, v1, :cond_0
-
-    const/4 v0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v0, 0x0
-
-    :goto_0
-    const-string v1, "Image dimension, ByteBuffer size and format don\'t match. Please check if the ByteBuffer is in the decalred format."
-
-    .line 8
-    invoke-static {v1, v0}, Ln3/s;->a(Ljava/lang/String;Z)V
-
-    .line 9
-    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->rewind()Ljava/nio/Buffer;
-
-    iput p2, p0, Lh4/a;->c:I
-
-    iput p3, p0, Lh4/a;->d:I
-
-    const/16 p1, 0x11
-
-    .line 10
-    iput p1, p0, Lh4/a;->e:I
-
-    return-void
-.end method
-
-.method public static a(IIIIIJ)V
-    .locals 15
-
-    move v0, p0
-
-    move/from16 v1, p1
-
-    const-class v2, LA3/Y4;
-
-    monitor-enter v2
+    const-string v2, "UNDECIDED"
 
     const/4 v3, 0x1
 
-    int-to-byte v4, v3
+    invoke-direct {v1, v2, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
-    const/4 v5, 0x2
+    sput-object v1, LH4/a;->g:LH4/a;
 
-    or-int/2addr v4, v5
+    new-instance v2, LH4/a;
 
-    int-to-byte v4, v4
+    const-string v3, "RESUMED"
 
-    const/4 v6, 0x3
+    const/4 v4, 0x2
 
-    if-ne v4, v6, :cond_d
+    invoke-direct {v2, v3, v4}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
-    :try_start_0
-    new-instance v4, LA3/O4;
+    sput-object v2, LH4/a;->h:LH4/a;
 
-    invoke-direct {v4}, Ljava/lang/Object;-><init>()V
-
-    const-class v7, LA3/Y4;
-
-    monitor-enter v7
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_1
-
-    :try_start_1
-    sget-object v8, LA3/Y4;->a:LA3/X4;
-
-    if-nez v8, :cond_0
-
-    new-instance v8, LA3/X4;
-
-    const/4 v9, 0x0
-
-    invoke-direct {v8, v9}, LA3/X4;-><init>(I)V
-
-    sput-object v8, LA3/Y4;->a:LA3/X4;
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v0
-
-    goto/16 :goto_6
-
-    :cond_0
-    :goto_0
-    sget-object v8, LA3/Y4;->a:LA3/X4;
-
-    invoke-virtual {v8, v4}, LA1/e;->b(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, LA3/U4;
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    :try_start_2
-    monitor-exit v7
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
-
-    monitor-exit v2
-
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
-
-    move-result-wide v7
-
-    sub-long v7, v7, p5
-
-    sget-object v2, LA3/o3;->g:LA3/o3;
-
-    invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
-
-    move-result-wide v9
-
-    iget-object v11, v4, LA3/U4;->i:Ljava/util/HashMap;
-
-    invoke-virtual {v11, v2}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v12
-
-    if-nez v12, :cond_1
-
-    move-wide/from16 p5, v7
-
-    goto :goto_1
-
-    :cond_1
-    invoke-virtual {v11, v2}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v12
-
-    check-cast v12, Ljava/lang/Long;
-
-    invoke-virtual {v12}, Ljava/lang/Long;->longValue()J
-
-    move-result-wide v12
-
-    sub-long v12, v9, v12
-
-    sget-object v14, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
-
-    move-wide/from16 p5, v7
-
-    const-wide/16 v6, 0x1e
-
-    invoke-virtual {v14, v6, v7}, Ljava/util/concurrent/TimeUnit;->toMillis(J)J
-
-    move-result-wide v6
-
-    cmp-long v6, v12, v6
-
-    if-gtz v6, :cond_2
-
-    goto/16 :goto_5
-
-    :cond_2
-    :goto_1
-    invoke-static {v9, v10}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
-
-    move-result-object v6
-
-    invoke-virtual {v11, v2, v6}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    new-instance v2, LA3/h3;
-
-    invoke-direct {v2}, Ljava/lang/Object;-><init>()V
-
-    const/4 v6, -0x1
-
-    if-eq v0, v6, :cond_7
-
-    const/16 v6, 0x23
-
-    if-eq v0, v6, :cond_6
-
-    const v6, 0x32315659
-
-    if-eq v0, v6, :cond_5
-
-    const/16 v6, 0x10
-
-    if-eq v0, v6, :cond_4
-
-    const/16 v6, 0x11
-
-    if-eq v0, v6, :cond_3
-
-    sget-object v0, LA3/c3;->g:LA3/c3;
-
-    goto :goto_2
-
-    :cond_3
-    sget-object v0, LA3/c3;->i:LA3/c3;
-
-    goto :goto_2
-
-    :cond_4
-    sget-object v0, LA3/c3;->h:LA3/c3;
-
-    goto :goto_2
-
-    :cond_5
-    sget-object v0, LA3/c3;->j:LA3/c3;
-
-    goto :goto_2
-
-    :cond_6
-    sget-object v0, LA3/c3;->k:LA3/c3;
-
-    goto :goto_2
-
-    :cond_7
-    sget-object v0, LA3/c3;->l:LA3/c3;
-
-    :goto_2
-    iput-object v0, v2, LA3/h3;->d:Ljava/io/Serializable;
-
-    if-eq v1, v3, :cond_b
-
-    if-eq v1, v5, :cond_a
-
-    const/4 v0, 0x3
-
-    if-eq v1, v0, :cond_9
-
-    const/4 v0, 0x4
-
-    if-eq v1, v0, :cond_8
-
-    sget-object v0, LA3/i3;->k:LA3/i3;
-
-    goto :goto_3
-
-    :cond_8
-    sget-object v0, LA3/i3;->j:LA3/i3;
-
-    goto :goto_3
-
-    :cond_9
-    sget-object v0, LA3/i3;->i:LA3/i3;
-
-    goto :goto_3
-
-    :cond_a
-    sget-object v0, LA3/i3;->h:LA3/i3;
-
-    goto :goto_3
-
-    :cond_b
-    sget-object v0, LA3/i3;->g:LA3/i3;
-
-    :goto_3
-    iput-object v0, v2, LA3/h3;->c:Ljava/lang/Object;
-
-    const v0, 0x7fffffff
-
-    and-int v1, p4, v0
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    iput-object v1, v2, LA3/h3;->b:Ljava/lang/Integer;
-
-    and-int v1, p2, v0
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    iput-object v1, v2, LA3/h3;->f:Ljava/lang/Number;
-
-    and-int v0, p3, v0
-
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    filled-new-array {v0, v1, v2}, [LH4/a;
 
     move-result-object v0
 
-    iput-object v0, v2, LA3/h3;->e:Ljava/lang/Object;
+    sput-object v0, LH4/a;->i:[LH4/a;
 
-    const-wide v0, 0x7fffffffffffffffL
-
-    move-wide/from16 v7, p5
-
-    and-long/2addr v0, v7
-
-    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
-
-    move-result-object v0
-
-    iput-object v0, v2, LA3/h3;->a:Ljava/lang/Long;
-
-    const/4 v0, 0x0
-
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v0
-
-    iput-object v0, v2, LA3/h3;->g:Ljava/lang/Object;
-
-    new-instance v0, LA3/j3;
-
-    invoke-direct {v0, v2}, LA3/j3;-><init>(LA3/h3;)V
-
-    new-instance v1, LA0/B0;
-
-    const/4 v2, 0x1
-
-    const/4 v3, 0x0
-
-    invoke-direct {v1, v2, v3}, LA0/B0;-><init>(IZ)V
-
-    iput-object v0, v1, LA0/B0;->i:Ljava/lang/Object;
-
-    new-instance v0, LG/v;
-
-    invoke-direct {v0, v1}, LG/v;-><init>(LA0/B0;)V
-
-    iget-object v1, v4, LA3/U4;->e:LJ3/h;
-
-    invoke-virtual {v1}, LJ3/h;->e()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_c
-
-    invoke-virtual {v1}, LJ3/h;->c()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Ljava/lang/String;
-
-    goto :goto_4
-
-    :cond_c
-    sget-object v1, Ln3/f;->c:Ln3/f;
-
-    iget-object v2, v4, LA3/U4;->g:Ljava/lang/String;
-
-    invoke-virtual {v1, v2}, Ln3/f;->a(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    :goto_4
-    sget-object v2, Lf4/l;->c:Lf4/l;
-
-    new-instance v3, LA3/T4;
-
-    invoke-direct {v3, v4, v0, v1}, LA3/T4;-><init>(LA3/U4;LG/v;Ljava/lang/String;)V
-
-    invoke-virtual {v2, v3}, Lf4/l;->execute(Ljava/lang/Runnable;)V
-
-    :goto_5
     return-void
+.end method
 
-    :goto_6
-    :try_start_3
-    monitor-exit v7
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+.method public static valueOf(Ljava/lang/String;)LH4/a;
+    .locals 1
 
-    :try_start_4
-    throw v0
+    const-class v0, LH4/a;
 
-    :cond_d
-    new-instance v0, Ljava/lang/StringBuilder;
+    invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object p0
 
-    and-int/lit8 v1, v4, 0x1
+    check-cast p0, LH4/a;
 
-    if-nez v1, :cond_e
+    return-object p0
+.end method
 
-    const-string v1, " enableFirelog"
+.method public static values()[LH4/a;
+    .locals 1
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    sget-object v0, LH4/a;->i:[LH4/a;
 
-    :cond_e
-    and-int/lit8 v1, v4, 0x2
-
-    if-nez v1, :cond_f
-
-    const-string v1, " firelogEventType"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_f
-    new-instance v1, Ljava/lang/IllegalStateException;
-
-    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+    invoke-virtual {v0}, Ljava/lang/Object;->clone()Ljava/lang/Object;
 
     move-result-object v0
 
-    const-string v3, "Missing required properties:"
+    check-cast v0, [LH4/a;
 
-    invoke-virtual {v3, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-direct {v1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw v1
-
-    :goto_7
-    monitor-exit v2
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_1
-
-    throw v0
-
-    :catchall_1
-    move-exception v0
-
-    goto :goto_7
+    return-object v0
 .end method

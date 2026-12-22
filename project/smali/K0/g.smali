@@ -1,284 +1,95 @@
-.class public Lk0/g;
+.class public final LK0/g;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# instance fields
-.field public final a:Lk0/c;
-
-.field public final b:Lk0/c;
-
-.field public final c:Lk0/c;
-
-.field public final d:[F
+# static fields
+.field public static final a:LK0/g;
 
 
 # direct methods
-.method public constructor <init>(Lk0/c;Lk0/c;I)V
-    .locals 11
+.method static constructor <clinit>()V
+    .locals 1
 
-    const/4 v0, 0x2
+    new-instance v0, LK0/g;
 
-    const/4 v1, 0x1
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    const/4 v2, 0x0
-
-    const/4 v3, 0x3
-
-    .line 6
-    iget-wide v4, p1, Lk0/c;->b:J
-
-    .line 7
-    sget-wide v6, Lk0/b;->a:J
-
-    invoke-static {v4, v5, v6, v7}, Lk0/b;->a(JJ)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_0
-
-    invoke-static {p1}, Lk0/j;->a(Lk0/c;)Lk0/c;
-
-    move-result-object v4
-
-    goto :goto_0
-
-    :cond_0
-    move-object v4, p1
-
-    .line 8
-    :goto_0
-    iget-wide v8, p2, Lk0/c;->b:J
-
-    .line 9
-    invoke-static {v8, v9, v6, v7}, Lk0/b;->a(JJ)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_1
-
-    .line 10
-    invoke-static {p2}, Lk0/j;->a(Lk0/c;)Lk0/c;
-
-    move-result-object v5
-
-    goto :goto_1
-
-    :cond_1
-    move-object v5, p2
-
-    :goto_1
-    const/4 v8, 0x0
-
-    if-ne p3, v3, :cond_7
-
-    .line 11
-    iget-wide v9, p1, Lk0/c;->b:J
-
-    invoke-static {v9, v10, v6, v7}, Lk0/b;->a(JJ)Z
-
-    move-result p3
-
-    .line 12
-    iget-wide v9, p2, Lk0/c;->b:J
-
-    invoke-static {v9, v10, v6, v7}, Lk0/b;->a(JJ)Z
-
-    move-result v6
-
-    if-eqz p3, :cond_2
-
-    if-eqz v6, :cond_2
-
-    goto :goto_4
-
-    :cond_2
-    if-nez p3, :cond_3
-
-    if-eqz v6, :cond_7
-
-    :cond_3
-    if-eqz p3, :cond_4
-
-    goto :goto_2
-
-    :cond_4
-    move-object p1, p2
-
-    .line 13
-    :goto_2
-    check-cast p1, Lk0/q;
-
-    .line 14
-    sget-object v7, Lk0/j;->e:[F
-
-    iget-object p1, p1, Lk0/q;->d:Lk0/s;
-
-    if-eqz p3, :cond_5
-
-    invoke-virtual {p1}, Lk0/s;->a()[F
-
-    move-result-object p3
-
-    goto :goto_3
-
-    :cond_5
-    move-object p3, v7
-
-    :goto_3
-    if-eqz v6, :cond_6
-
-    .line 15
-    invoke-virtual {p1}, Lk0/s;->a()[F
-
-    move-result-object v7
-
-    .line 16
-    :cond_6
-    aget p1, p3, v2
-
-    aget v6, v7, v2
-
-    div-float/2addr p1, v6
-
-    .line 17
-    aget v6, p3, v1
-
-    aget v8, v7, v1
-
-    div-float/2addr v6, v8
-
-    .line 18
-    aget p3, p3, v0
-
-    aget v7, v7, v0
-
-    div-float/2addr p3, v7
-
-    new-array v8, v3, [F
-
-    aput p1, v8, v2
-
-    aput v6, v8, v1
-
-    aput p3, v8, v0
-
-    .line 19
-    :cond_7
-    :goto_4
-    invoke-direct {p0, p2, v4, v5, v8}, Lk0/g;-><init>(Lk0/c;Lk0/c;Lk0/c;[F)V
-
-    return-void
-.end method
-
-.method public constructor <init>(Lk0/c;Lk0/c;Lk0/c;[F)V
-    .locals 0
-
-    .line 1
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 2
-    iput-object p1, p0, Lk0/g;->a:Lk0/c;
-
-    .line 3
-    iput-object p2, p0, Lk0/g;->b:Lk0/c;
-
-    .line 4
-    iput-object p3, p0, Lk0/g;->c:Lk0/c;
-
-    .line 5
-    iput-object p4, p0, Lk0/g;->d:[F
+    sput-object v0, LK0/g;->a:LK0/g;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public a(J)J
-    .locals 9
+.method public final a(Landroid/graphics/Canvas;)V
+    .locals 0
 
-    invoke-static {p1, p2}, Lj0/s;->i(J)F
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->disableZ()V
 
-    move-result v0
+    return-void
+.end method
 
-    invoke-static {p1, p2}, Lj0/s;->h(J)F
+.method public final b(Landroid/graphics/Canvas;ILandroid/graphics/BlendMode;)V
+    .locals 0
 
-    move-result v1
+    invoke-virtual {p1, p2, p3}, Landroid/graphics/Canvas;->drawColor(ILandroid/graphics/BlendMode;)V
 
-    invoke-static {p1, p2}, Lj0/s;->f(J)F
+    return-void
+.end method
 
-    move-result v2
+.method public final c(Landroid/graphics/Canvas;J)V
+    .locals 0
 
-    invoke-static {p1, p2}, Lj0/s;->e(J)F
+    invoke-virtual {p1, p2, p3}, Landroid/graphics/Canvas;->drawColor(J)V
 
-    move-result v7
+    return-void
+.end method
 
-    iget-object p1, p0, Lk0/g;->b:Lk0/c;
+.method public final d(Landroid/graphics/Canvas;JLandroid/graphics/BlendMode;)V
+    .locals 0
 
-    invoke-virtual {p1, v0, v1, v2}, Lk0/c;->d(FFF)J
+    invoke-virtual {p1, p2, p3, p4}, Landroid/graphics/Canvas;->drawColor(JLandroid/graphics/BlendMode;)V
 
-    move-result-wide v3
+    return-void
+.end method
 
-    const/16 p2, 0x20
+.method public final e(Landroid/graphics/Canvas;Landroid/graphics/RectF;FFLandroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    .locals 0
 
-    shr-long v5, v3, p2
+    invoke-virtual/range {p1 .. p8}, Landroid/graphics/Canvas;->drawDoubleRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    long-to-int p2, v5
+    return-void
+.end method
 
-    invoke-static {p2}, Ljava/lang/Float;->intBitsToFloat(I)F
+.method public final f(Landroid/graphics/Canvas;Landroid/graphics/RectF;[FLandroid/graphics/RectF;[FLandroid/graphics/Paint;)V
+    .locals 0
 
-    move-result p2
+    invoke-virtual/range {p1 .. p6}, Landroid/graphics/Canvas;->drawDoubleRoundRect(Landroid/graphics/RectF;[FLandroid/graphics/RectF;[FLandroid/graphics/Paint;)V
 
-    const-wide v5, 0xffffffffL
+    return-void
+.end method
 
-    and-long/2addr v3, v5
+.method public final g(Landroid/graphics/Canvas;Landroid/graphics/RenderNode;)V
+    .locals 0
 
-    long-to-int v3, v3
+    invoke-virtual {p1, p2}, Landroid/graphics/Canvas;->drawRenderNode(Landroid/graphics/RenderNode;)V
 
-    invoke-static {v3}, Ljava/lang/Float;->intBitsToFloat(I)F
+    return-void
+.end method
 
-    move-result v3
+.method public final h(Landroid/graphics/Canvas;Landroid/graphics/text/MeasuredText;IIIIFFZLandroid/graphics/Paint;)V
+    .locals 0
 
-    invoke-virtual {p1, v0, v1, v2}, Lk0/c;->e(FFF)F
+    invoke-virtual/range {p1 .. p10}, Landroid/graphics/Canvas;->drawTextRun(Landroid/graphics/text/MeasuredText;IIIIFFZLandroid/graphics/Paint;)V
 
-    move-result p1
+    return-void
+.end method
 
-    iget-object v0, p0, Lk0/g;->d:[F
+.method public final i(Landroid/graphics/Canvas;)V
+    .locals 0
 
-    if-eqz v0, :cond_0
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->enableZ()V
 
-    const/4 v1, 0x0
-
-    aget v1, v0, v1
-
-    mul-float/2addr p2, v1
-
-    const/4 v1, 0x1
-
-    aget v1, v0, v1
-
-    mul-float/2addr v3, v1
-
-    const/4 v1, 0x2
-
-    aget v0, v0, v1
-
-    mul-float/2addr p1, v0
-
-    :cond_0
-    move v6, p1
-
-    move v4, p2
-
-    move v5, v3
-
-    iget-object v3, p0, Lk0/g;->c:Lk0/c;
-
-    iget-object v8, p0, Lk0/g;->a:Lk0/c;
-
-    invoke-virtual/range {v3 .. v8}, Lk0/c;->f(FFFFLk0/c;)J
-
-    move-result-wide p0
-
-    return-wide p0
+    return-void
 .end method

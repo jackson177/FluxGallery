@@ -1,79 +1,395 @@
-.class public final Lj0/f;
+.class public final LJ0/F;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # instance fields
-.field public final a:Landroid/graphics/Bitmap;
+.field public final a:LJ0/f;
+
+.field public final b:LJ0/J;
+
+.field public final c:Ljava/util/List;
+
+.field public final d:I
+
+.field public final e:Z
+
+.field public final f:I
+
+.field public final g:LV0/b;
+
+.field public final h:LV0/k;
+
+.field public final i:LO0/o;
+
+.field public final j:J
 
 
 # direct methods
-.method public constructor <init>(Landroid/graphics/Bitmap;)V
+.method public constructor <init>(LJ0/f;LJ0/J;Ljava/util/List;IZILV0/b;LV0/k;LO0/o;J)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lj0/f;->a:Landroid/graphics/Bitmap;
+    iput-object p1, p0, LJ0/F;->a:LJ0/f;
+
+    iput-object p2, p0, LJ0/F;->b:LJ0/J;
+
+    iput-object p3, p0, LJ0/F;->c:Ljava/util/List;
+
+    iput p4, p0, LJ0/F;->d:I
+
+    iput-boolean p5, p0, LJ0/F;->e:Z
+
+    iput p6, p0, LJ0/F;->f:I
+
+    iput-object p7, p0, LJ0/F;->g:LV0/b;
+
+    iput-object p8, p0, LJ0/F;->h:LV0/k;
+
+    iput-object p9, p0, LJ0/F;->i:LO0/o;
+
+    iput-wide p10, p0, LJ0/F;->j:J
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a()I
-    .locals 2
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 5
 
-    iget-object p0, p0, Lj0/f;->a:Landroid/graphics/Bitmap;
+    const/4 v0, 0x1
 
-    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getConfig()Landroid/graphics/Bitmap$Config;
+    if-ne p0, p1, :cond_0
+
+    return v0
+
+    :cond_0
+    instance-of v1, p1, LJ0/F;
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_1
+
+    return v2
+
+    :cond_1
+    check-cast p1, LJ0/F;
+
+    iget-object v1, p1, LJ0/F;->a:LJ0/f;
+
+    iget-object v3, p0, LJ0/F;->a:LJ0/f;
+
+    invoke-static {v3, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_2
+
+    return v2
+
+    :cond_2
+    iget-object v1, p0, LJ0/F;->b:LJ0/J;
+
+    iget-object v3, p1, LJ0/F;->b:LJ0/J;
+
+    invoke-static {v1, v3}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_3
+
+    return v2
+
+    :cond_3
+    iget-object v1, p0, LJ0/F;->c:Ljava/util/List;
+
+    iget-object v3, p1, LJ0/F;->c:Ljava/util/List;
+
+    invoke-static {v1, v3}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    return v2
+
+    :cond_4
+    iget v1, p0, LJ0/F;->d:I
+
+    iget v3, p1, LJ0/F;->d:I
+
+    if-eq v1, v3, :cond_5
+
+    return v2
+
+    :cond_5
+    iget-boolean v1, p0, LJ0/F;->e:Z
+
+    iget-boolean v3, p1, LJ0/F;->e:Z
+
+    if-eq v1, v3, :cond_6
+
+    return v2
+
+    :cond_6
+    iget v1, p0, LJ0/F;->f:I
+
+    iget v3, p1, LJ0/F;->f:I
+
+    invoke-static {v1, v3}, LB3/E4;->a(II)Z
+
+    move-result v1
+
+    if-nez v1, :cond_7
+
+    return v2
+
+    :cond_7
+    iget-object v1, p0, LJ0/F;->g:LV0/b;
+
+    iget-object v3, p1, LJ0/F;->g:LV0/b;
+
+    invoke-static {v1, v3}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_8
+
+    return v2
+
+    :cond_8
+    iget-object v1, p0, LJ0/F;->h:LV0/k;
+
+    iget-object v3, p1, LJ0/F;->h:LV0/k;
+
+    if-eq v1, v3, :cond_9
+
+    return v2
+
+    :cond_9
+    iget-object v1, p0, LJ0/F;->i:LO0/o;
+
+    iget-object v3, p1, LJ0/F;->i:LO0/o;
+
+    invoke-static {v1, v3}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_a
+
+    return v2
+
+    :cond_a
+    iget-wide v3, p0, LJ0/F;->j:J
+
+    iget-wide p0, p1, LJ0/F;->j:J
+
+    invoke-static {v3, v4, p0, p1}, LV0/a;->b(JJ)Z
+
+    move-result p0
+
+    if-nez p0, :cond_b
+
+    return v2
+
+    :cond_b
+    return v0
+.end method
+
+.method public final hashCode()I
+    .locals 3
+
+    iget-object v0, p0, LJ0/F;->a:LJ0/f;
+
+    invoke-virtual {v0}, LJ0/f;->hashCode()I
+
+    move-result v0
+
+    const/16 v1, 0x1f
+
+    mul-int/2addr v0, v1
+
+    iget-object v2, p0, LJ0/F;->b:LJ0/J;
+
+    invoke-virtual {v2}, LJ0/J;->hashCode()I
+
+    move-result v2
+
+    add-int/2addr v2, v0
+
+    mul-int/2addr v2, v1
+
+    iget-object v0, p0, LJ0/F;->c:Ljava/util/List;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->hashCode()I
+
+    move-result v0
+
+    add-int/2addr v0, v2
+
+    mul-int/2addr v0, v1
+
+    iget v2, p0, LJ0/F;->d:I
+
+    add-int/2addr v0, v2
+
+    mul-int/2addr v0, v1
+
+    iget-boolean v2, p0, LJ0/F;->e:Z
+
+    invoke-static {v0, v1, v2}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->d(IIZ)I
+
+    move-result v0
+
+    iget v2, p0, LJ0/F;->f:I
+
+    invoke-static {v2, v0, v1}, Lq/j;->b(III)I
+
+    move-result v0
+
+    iget-object v2, p0, LJ0/F;->g:LV0/b;
+
+    invoke-virtual {v2}, Ljava/lang/Object;->hashCode()I
+
+    move-result v2
+
+    add-int/2addr v2, v0
+
+    mul-int/2addr v2, v1
+
+    iget-object v0, p0, LJ0/F;->h:LV0/k;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->hashCode()I
+
+    move-result v0
+
+    add-int/2addr v0, v2
+
+    mul-int/2addr v0, v1
+
+    iget-object v2, p0, LJ0/F;->i:LO0/o;
+
+    invoke-virtual {v2}, Ljava/lang/Object;->hashCode()I
+
+    move-result v2
+
+    add-int/2addr v2, v0
+
+    mul-int/2addr v2, v1
+
+    iget-wide v0, p0, LJ0/F;->j:J
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->hashCode(J)I
+
+    move-result p0
+
+    add-int/2addr p0, v2
+
+    return p0
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 3
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "TextLayoutInput(text="
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v1, p0, LJ0/F;->a:LJ0/f;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", style="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, LJ0/F;->b:LJ0/J;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", placeholders="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, LJ0/F;->c:Ljava/util/List;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", maxLines="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v1, p0, LJ0/F;->d:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, ", softWrap="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v1, p0, LJ0/F;->e:Z
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v1, ", overflow="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v1, p0, LJ0/F;->f:I
+
+    invoke-static {v1}, LB3/E4;->b(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", density="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, LJ0/F;->g:LV0/b;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", layoutDirection="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, LJ0/F;->h:LV0/k;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", fontFamilyResolver="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, LJ0/F;->i:LO0/o;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", constraints="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-wide v1, p0, LJ0/F;->j:J
+
+    invoke-static {v1, v2}, LV0/a;->l(J)Ljava/lang/String;
 
     move-result-object p0
 
-    sget-object v0, Landroid/graphics/Bitmap$Config;->ALPHA_8:Landroid/graphics/Bitmap$Config;
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    if-ne p0, v0, :cond_0
+    const/16 p0, 0x29
 
-    const/4 p0, 0x1
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    goto :goto_0
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    :cond_0
-    sget-object v0, Landroid/graphics/Bitmap$Config;->RGB_565:Landroid/graphics/Bitmap$Config;
+    move-result-object p0
 
-    if-ne p0, v0, :cond_1
-
-    const/4 p0, 0x2
-
-    goto :goto_0
-
-    :cond_1
-    sget-object v0, Landroid/graphics/Bitmap$Config;->ARGB_4444:Landroid/graphics/Bitmap$Config;
-
-    const/4 v1, 0x0
-
-    if-ne p0, v0, :cond_3
-
-    :cond_2
-    move p0, v1
-
-    goto :goto_0
-
-    :cond_3
-    sget-object v0, Landroid/graphics/Bitmap$Config;->RGBA_F16:Landroid/graphics/Bitmap$Config;
-
-    if-ne p0, v0, :cond_4
-
-    const/4 p0, 0x3
-
-    goto :goto_0
-
-    :cond_4
-    sget-object v0, Landroid/graphics/Bitmap$Config;->HARDWARE:Landroid/graphics/Bitmap$Config;
-
-    if-ne p0, v0, :cond_2
-
-    const/4 p0, 0x4
-
-    :goto_0
-    return p0
+    return-object p0
 .end method

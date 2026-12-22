@@ -1,102 +1,79 @@
-.class public abstract LC3/o0;
+.class public final LC3/O0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LW3/d;
+
+
+# static fields
+.field public static final a:LC3/O0;
+
 
 # direct methods
-.method public static final a(F)Ljava/lang/String;
-    .locals 5
+.method static constructor <clinit>()V
+    .locals 3
 
-    invoke-static {p0}, Ljava/lang/Float;->isNaN(F)Z
+    new-instance v0, LC3/O0;
 
-    move-result v0
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    if-eqz v0, :cond_0
+    sput-object v0, LC3/O0;->a:LC3/O0;
 
-    const-string p0, "NaN"
-
-    return-object p0
-
-    :cond_0
-    invoke-static {p0}, Ljava/lang/Float;->isInfinite(F)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_2
-
-    const/4 v0, 0x0
-
-    cmpg-float p0, p0, v0
-
-    if-gez p0, :cond_1
-
-    const-string p0, "-Infinity"
-
-    goto :goto_0
-
-    :cond_1
-    const-string p0, "Infinity"
-
-    :goto_0
-    return-object p0
-
-    :cond_2
-    const/4 v0, 0x0
+    new-instance v0, LC3/q;
 
     const/4 v1, 0x1
 
-    invoke-static {v1, v0}, Ljava/lang/Math;->max(II)I
+    invoke-direct {v0, v1}, LC3/q;-><init>(I)V
 
-    move-result v0
+    const-class v1, LC3/t;
 
-    const/high16 v1, 0x41200000    # 10.0f
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
 
-    float-to-double v1, v1
+    move-result-object v0
 
-    int-to-double v3, v0
+    const/4 v2, 0x2
 
-    invoke-static {v1, v2, v3, v4}, Ljava/lang/Math;->pow(DD)D
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
 
-    move-result-wide v1
+    move-result-object v0
 
-    double-to-float v1, v1
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
 
-    mul-float/2addr p0, v1
+    move-result-object v0
 
-    float-to-int v2, p0
+    const/4 v2, 0x3
 
-    int-to-float v3, v2
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
 
-    sub-float/2addr p0, v3
+    move-result-object v0
 
-    const/high16 v3, 0x3f000000    # 0.5f
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
 
-    cmpl-float p0, p0, v3
+    move-result-object v0
 
-    if-ltz p0, :cond_3
+    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
 
-    add-int/lit8 v2, v2, 0x1
+    return-void
+.end method
 
-    :cond_3
-    int-to-float p0, v2
 
-    div-float/2addr p0, v1
+# virtual methods
+.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+    .locals 0
 
-    if-lez v0, :cond_4
+    if-nez p1, :cond_0
 
-    invoke-static {p0}, Ljava/lang/String;->valueOf(F)Ljava/lang/String;
+    check-cast p2, LW3/e;
 
-    move-result-object p0
+    const/4 p0, 0x0
 
-    goto :goto_1
+    throw p0
 
-    :cond_4
-    float-to-int p0, p0
+    :cond_0
+    new-instance p0, Ljava/lang/ClassCastException;
 
-    invoke-static {p0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
 
-    move-result-object p0
-
-    :goto_1
-    return-object p0
+    throw p0
 .end method

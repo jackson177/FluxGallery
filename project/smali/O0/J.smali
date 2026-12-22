@@ -1,25 +1,21 @@
-.class public final Lo0/j;
-.super Lo0/B;
+.class public abstract LO0/J;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # static fields
-.field public static final c:Lo0/j;
+.field public static final a:Ljava/lang/ThreadLocal;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
+    .locals 1
 
-    new-instance v0, Lo0/j;
+    new-instance v0, Ljava/lang/ThreadLocal;
 
-    const/4 v1, 0x0
+    invoke-direct {v0}, Ljava/lang/ThreadLocal;-><init>()V
 
-    const/4 v2, 0x3
-
-    invoke-direct {v0, v2, v1, v1}, Lo0/B;-><init>(IZZ)V
-
-    sput-object v0, Lo0/j;->c:Lo0/j;
+    sput-object v0, LO0/J;->a:Ljava/lang/ThreadLocal;
 
     return-void
 .end method

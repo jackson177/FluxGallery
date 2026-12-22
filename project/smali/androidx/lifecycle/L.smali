@@ -1,93 +1,179 @@
-.class public final Landroidx/lifecycle/l;
+.class public final Landroidx/lifecycle/L;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LA2/e;
+
+
+# instance fields
+.field public final a:LA2/f;
+
+.field public b:Z
+
+.field public c:Landroid/os/Bundle;
+
+.field public final d:LC4/k;
+
 
 # direct methods
-.method public static a(Landroidx/lifecycle/o;)Landroidx/lifecycle/n;
+.method public constructor <init>(LA2/f;Lb/o;)V
     .locals 1
 
-    const-string v0, "state"
+    const-string v0, "savedStateRegistry"
 
-    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p0}, Ljava/lang/Enum;->ordinal()I
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    move-result p0
+    iput-object p1, p0, Landroidx/lifecycle/L;->a:LA2/f;
 
-    const/4 v0, 0x2
-
-    if-eq p0, v0, :cond_2
-
-    const/4 v0, 0x3
-
-    if-eq p0, v0, :cond_1
-
-    const/4 v0, 0x4
-
-    if-eq p0, v0, :cond_0
-
-    const/4 p0, 0x0
-
-    goto :goto_0
-
-    :cond_0
-    sget-object p0, Landroidx/lifecycle/n;->ON_PAUSE:Landroidx/lifecycle/n;
-
-    goto :goto_0
-
-    :cond_1
-    sget-object p0, Landroidx/lifecycle/n;->ON_STOP:Landroidx/lifecycle/n;
-
-    goto :goto_0
-
-    :cond_2
-    sget-object p0, Landroidx/lifecycle/n;->ON_DESTROY:Landroidx/lifecycle/n;
-
-    :goto_0
-    return-object p0
-.end method
-
-.method public static b(Landroidx/lifecycle/o;)Landroidx/lifecycle/n;
-    .locals 1
-
-    const-string v0, "state"
-
-    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-virtual {p0}, Ljava/lang/Enum;->ordinal()I
-
-    move-result p0
+    new-instance p1, La0/v;
 
     const/4 v0, 0x1
 
-    if-eq p0, v0, :cond_2
+    invoke-direct {p1, v0, p2}, La0/v;-><init>(ILjava/lang/Object;)V
 
-    const/4 v0, 0x2
+    invoke-static {p1}, LA3/L;->b(LP4/a;)LC4/k;
 
-    if-eq p0, v0, :cond_1
+    move-result-object p1
 
-    const/4 v0, 0x3
+    iput-object p1, p0, Landroidx/lifecycle/L;->d:LC4/k;
 
-    if-eq p0, v0, :cond_0
+    return-void
+.end method
 
-    const/4 p0, 0x0
 
-    goto :goto_0
+# virtual methods
+.method public final a()Landroid/os/Bundle;
+    .locals 5
+
+    new-instance v0, Landroid/os/Bundle;
+
+    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
+
+    iget-object v1, p0, Landroidx/lifecycle/L;->c:Landroid/os/Bundle;
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v0, v1}, Landroid/os/Bundle;->putAll(Landroid/os/Bundle;)V
 
     :cond_0
-    sget-object p0, Landroidx/lifecycle/n;->ON_RESUME:Landroidx/lifecycle/n;
+    iget-object v1, p0, Landroidx/lifecycle/L;->d:LC4/k;
 
-    goto :goto_0
+    invoke-virtual {v1}, LC4/k;->getValue()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/lifecycle/M;
+
+    iget-object v1, v1, Landroidx/lifecycle/M;->b:Ljava/util/LinkedHashMap;
+
+    invoke-virtual {v1}, Ljava/util/LinkedHashMap;->entrySet()Ljava/util/Set;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
 
     :cond_1
-    sget-object p0, Landroidx/lifecycle/n;->ON_START:Landroidx/lifecycle/n;
+    :goto_0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/util/Map$Entry;
+
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/String;
+
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroidx/lifecycle/H;
+
+    iget-object v2, v2, Landroidx/lifecycle/H;->e:LA2/e;
+
+    invoke-interface {v2}, LA2/e;->a()Landroid/os/Bundle;
+
+    move-result-object v2
+
+    sget-object v4, Landroid/os/Bundle;->EMPTY:Landroid/os/Bundle;
+
+    invoke-static {v2, v4}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_1
+
+    invoke-virtual {v0, v3, v2}, Landroid/os/Bundle;->putBundle(Ljava/lang/String;Landroid/os/Bundle;)V
 
     goto :goto_0
 
     :cond_2
-    sget-object p0, Landroidx/lifecycle/n;->ON_CREATE:Landroidx/lifecycle/n;
+    const/4 v1, 0x0
 
-    :goto_0
-    return-object p0
+    iput-boolean v1, p0, Landroidx/lifecycle/L;->b:Z
+
+    return-object v0
+.end method
+
+.method public final b()V
+    .locals 3
+
+    iget-boolean v0, p0, Landroidx/lifecycle/L;->b:Z
+
+    if-nez v0, :cond_2
+
+    iget-object v0, p0, Landroidx/lifecycle/L;->a:LA2/f;
+
+    const-string v1, "androidx.lifecycle.internal.SavedStateHandlesProvider"
+
+    invoke-virtual {v0, v1}, LA2/f;->a(Ljava/lang/String;)Landroid/os/Bundle;
+
+    move-result-object v0
+
+    new-instance v1, Landroid/os/Bundle;
+
+    invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
+
+    iget-object v2, p0, Landroidx/lifecycle/L;->c:Landroid/os/Bundle;
+
+    if-eqz v2, :cond_0
+
+    invoke-virtual {v1, v2}, Landroid/os/Bundle;->putAll(Landroid/os/Bundle;)V
+
+    :cond_0
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v1, v0}, Landroid/os/Bundle;->putAll(Landroid/os/Bundle;)V
+
+    :cond_1
+    iput-object v1, p0, Landroidx/lifecycle/L;->c:Landroid/os/Bundle;
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Landroidx/lifecycle/L;->b:Z
+
+    iget-object p0, p0, Landroidx/lifecycle/L;->d:LC4/k;
+
+    invoke-virtual {p0}, LC4/k;->getValue()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroidx/lifecycle/M;
+
+    :cond_2
+    return-void
 .end method

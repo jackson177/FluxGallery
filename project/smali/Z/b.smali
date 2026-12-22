@@ -1,49 +1,226 @@
-.class public final Lz/b;
-.super LI4/c;
+.class public final LZ/b;
+.super Ljava/lang/Object;
 .source "SourceFile"
+
+# interfaces
+.implements LQ/z0;
 
 
 # instance fields
-.field public c:LG4/k;
+.field public c:LZ/n;
 
-.field public synthetic g:Ljava/lang/Object;
+.field public g:LZ/k;
 
-.field public final synthetic h:Lz/c;
+.field public h:Ljava/lang/String;
 
-.field public i:I
+.field public i:Ljava/lang/Object;
+
+.field public j:[Ljava/lang/Object;
+
+.field public k:LZ/j;
+
+.field public final l:LA0/H;
 
 
 # direct methods
-.method public constructor <init>(Lz/c;LI4/c;)V
+.method public constructor <init>(LZ/n;LZ/k;Ljava/lang/String;Ljava/lang/Object;[Ljava/lang/Object;)V
     .locals 0
 
-    iput-object p1, p0, Lz/b;->h:Lz/c;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-direct {p0, p2}, LI4/c;-><init>(LG4/d;)V
+    iput-object p1, p0, LZ/b;->c:LZ/n;
+
+    iput-object p2, p0, LZ/b;->g:LZ/k;
+
+    iput-object p3, p0, LZ/b;->h:Ljava/lang/String;
+
+    iput-object p4, p0, LZ/b;->i:Ljava/lang/Object;
+
+    iput-object p5, p0, LZ/b;->j:[Ljava/lang/Object;
+
+    new-instance p1, LA0/H;
+
+    const/16 p2, 0x1c
+
+    invoke-direct {p1, p2, p0}, LA0/H;-><init>(ILjava/lang/Object;)V
+
+    iput-object p1, p0, LZ/b;->l:LA0/H;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 1
+.method public final a()V
+    .locals 4
 
-    iput-object p1, p0, Lz/b;->g:Ljava/lang/Object;
+    iget-object v0, p0, LZ/b;->g:LZ/k;
 
-    iget p1, p0, Lz/b;->i:I
+    iget-object v1, p0, LZ/b;->k:LZ/j;
 
-    const/high16 v0, -0x80000000
+    if-nez v1, :cond_4
 
-    or-int/2addr p1, v0
+    if-eqz v0, :cond_3
 
-    iput p1, p0, Lz/b;->i:I
+    iget-object v1, p0, LZ/b;->l:LA0/H;
 
-    iget-object p1, p0, Lz/b;->h:Lz/c;
+    invoke-virtual {v1}, LA0/H;->invoke()Ljava/lang/Object;
 
-    invoke-virtual {p1, p0}, Lz/c;->j(LI4/c;)Ljava/lang/Object;
+    move-result-object v2
+
+    if-eqz v2, :cond_2
+
+    invoke-interface {v0, v2}, LZ/k;->c(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_2
+
+    new-instance p0, Ljava/lang/IllegalArgumentException;
+
+    instance-of v0, v2, La0/p;
+
+    if-eqz v0, :cond_1
+
+    check-cast v2, La0/p;
+
+    invoke-interface {v2}, La0/p;->c()LQ/L0;
+
+    move-result-object v0
+
+    sget-object v1, LQ/T;->h:LQ/T;
+
+    if-eq v0, v1, :cond_0
+
+    invoke-interface {v2}, La0/p;->c()LQ/L0;
+
+    move-result-object v0
+
+    sget-object v1, LQ/T;->k:LQ/T;
+
+    if-eq v0, v1, :cond_0
+
+    invoke-interface {v2}, La0/p;->c()LQ/L0;
+
+    move-result-object v0
+
+    sget-object v1, LQ/T;->i:LQ/T;
+
+    if-eq v0, v1, :cond_0
+
+    const-string v0, "If you use a custom SnapshotMutationPolicy for your MutableState you have to write a custom Saver"
+
+    goto :goto_0
+
+    :cond_0
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "MutableState containing "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-interface {v2}, LQ/V0;->getValue()Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, " cannot be saved using the current SaveableStateRegistry. The default implementation only supports types which can be stored inside the Bundle. Please consider implementing a custom Saver for this class and pass it as a stateSaver parameter to rememberSaveable()."
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_1
+    invoke-static {v2}, LC3/E;->a(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_0
+    invoke-direct {p0, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_2
+    iget-object v2, p0, LZ/b;->h:Ljava/lang/String;
+
+    invoke-interface {v0, v2, v1}, LZ/k;->b(Ljava/lang/String;LP4/a;)LZ/j;
+
+    move-result-object v0
+
+    iput-object v0, p0, LZ/b;->k:LZ/j;
+
+    :cond_3
+    return-void
+
+    :cond_4
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "entry("
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object p0, p0, LZ/b;->k:LZ/j;
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string p0, ") is not null"
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
-    return-object p0
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method public final b()V
+    .locals 0
+
+    iget-object p0, p0, LZ/b;->k:LZ/j;
+
+    if-eqz p0, :cond_0
+
+    check-cast p0, LA0/B0;
+
+    invoke-virtual {p0}, LA0/B0;->z()V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final c()V
+    .locals 0
+
+    invoke-virtual {p0}, LZ/b;->a()V
+
+    return-void
+.end method
+
+.method public final d()V
+    .locals 0
+
+    iget-object p0, p0, LZ/b;->k:LZ/j;
+
+    if-eqz p0, :cond_0
+
+    check-cast p0, LA0/B0;
+
+    invoke-virtual {p0}, LA0/B0;->z()V
+
+    :cond_0
+    return-void
 .end method

@@ -1,94 +1,149 @@
-.class public final LQ1/e;
+.class public final LQ1/E;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LQ1/D;
+
+# static fields
+.field public static final c:LQ1/E;
 
 
 # instance fields
-.field public final a:LQ1/g;
+.field public final a:J
 
 .field public final b:J
 
-.field public final c:J
-
-.field public final d:J
-
-.field public final e:J
-
-.field public final f:J
-
 
 # direct methods
-.method public constructor <init>(LQ1/g;JJJJJ)V
+.method static constructor <clinit>()V
+    .locals 3
+
+    new-instance v0, LQ1/E;
+
+    const-wide/16 v1, 0x0
+
+    invoke-direct {v0, v1, v2, v1, v2}, LQ1/E;-><init>(JJ)V
+
+    sput-object v0, LQ1/E;->c:LQ1/E;
+
+    return-void
+.end method
+
+.method public constructor <init>(JJ)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LQ1/e;->a:LQ1/g;
+    iput-wide p1, p0, LQ1/E;->a:J
 
-    iput-wide p2, p0, LQ1/e;->b:J
-
-    iput-wide p4, p0, LQ1/e;->c:J
-
-    iput-wide p6, p0, LQ1/e;->d:J
-
-    iput-wide p8, p0, LQ1/e;->e:J
-
-    iput-wide p10, p0, LQ1/e;->f:J
+    iput-wide p3, p0, LQ1/E;->b:J
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final b()Z
-    .locals 0
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 6
 
-    const/4 p0, 0x1
+    const/4 v0, 0x1
 
-    return p0
+    if-ne p0, p1, :cond_0
+
+    return v0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    if-eqz p1, :cond_3
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    const-class v3, LQ1/E;
+
+    if-eq v3, v2, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    check-cast p1, LQ1/E;
+
+    iget-wide v2, p0, LQ1/E;->a:J
+
+    iget-wide v4, p1, LQ1/E;->a:J
+
+    cmp-long v2, v2, v4
+
+    if-nez v2, :cond_2
+
+    iget-wide v2, p0, LQ1/E;->b:J
+
+    iget-wide p0, p1, LQ1/E;->b:J
+
+    cmp-long p0, v2, p0
+
+    if-nez p0, :cond_2
+
+    goto :goto_0
+
+    :cond_2
+    move v0, v1
+
+    :goto_0
+    return v0
+
+    :cond_3
+    :goto_1
+    return v1
 .end method
 
-.method public final f(J)LQ1/C;
-    .locals 13
+.method public final hashCode()I
+    .locals 3
 
-    iget-object v0, p0, LQ1/e;->a:LQ1/g;
+    iget-wide v0, p0, LQ1/E;->a:J
 
-    invoke-interface {v0, p1, p2}, LQ1/g;->c(J)J
+    long-to-int v0, v0
 
-    move-result-wide v1
+    mul-int/lit8 v0, v0, 0x1f
 
-    iget-wide v5, p0, LQ1/e;->c:J
+    iget-wide v1, p0, LQ1/E;->b:J
 
-    iget-wide v7, p0, LQ1/e;->d:J
+    long-to-int p0, v1
 
-    const-wide/16 v3, 0x0
+    add-int/2addr v0, p0
 
-    iget-wide v9, p0, LQ1/e;->e:J
+    return v0
+.end method
 
-    iget-wide v11, p0, LQ1/e;->f:J
+.method public final toString()Ljava/lang/String;
+    .locals 3
 
-    invoke-static/range {v1 .. v12}, LQ1/f;->a(JJJJJJ)J
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    move-result-wide v0
+    const-string v1, "[timeUs="
 
-    new-instance p0, LQ1/C;
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    new-instance v2, LQ1/E;
+    iget-wide v1, p0, LQ1/E;->a:J
 
-    invoke-direct {v2, p1, p2, v0, v1}, LQ1/E;-><init>(JJ)V
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    invoke-direct {p0, v2, v2}, LQ1/C;-><init>(LQ1/E;LQ1/E;)V
+    const-string v1, ", position="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-wide v1, p0, LQ1/E;->b:J
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string p0, "]"
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
-.end method
-
-.method public final i()J
-    .locals 2
-
-    iget-wide v0, p0, LQ1/e;->b:J
-
-    return-wide v0
 .end method

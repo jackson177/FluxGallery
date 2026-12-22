@@ -1,261 +1,33 @@
-.class public abstract synthetic LB0/s0;
-.super Ljava/lang/Object;
+.class public final LB0/S0;
+.super LI4/c;
 .source "SourceFile"
 
 
-# direct methods
-.method public static bridge synthetic A(Ljava/lang/Object;)Z
-    .locals 0
+# instance fields
+.field public synthetic c:Ljava/lang/Object;
 
-    instance-of p0, p0, Landroid/view/inputmethod/RemoveSpaceGesture;
+.field public g:I
 
-    return p0
-.end method
 
-.method public static bridge synthetic B()Ljava/lang/Class;
+# virtual methods
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 1
 
-    const-class v0, Landroid/view/inputmethod/InsertGesture;
+    iput-object p1, p0, LB0/S0;->c:Ljava/lang/Object;
 
-    return-object v0
-.end method
+    iget p1, p0, LB0/S0;->g:I
 
-.method public static bridge synthetic C(Ljava/lang/Object;)Z
-    .locals 0
+    const/high16 v0, -0x80000000
 
-    instance-of p0, p0, Landroid/view/inputmethod/JoinOrSplitGesture;
+    or-int/2addr p1, v0
 
-    return p0
-.end method
+    iput p1, p0, LB0/S0;->g:I
 
-.method public static bridge synthetic D()Ljava/lang/Class;
-    .locals 1
+    const/4 p1, 0x0
 
-    const-class v0, Landroid/view/inputmethod/RemoveSpaceGesture;
+    invoke-static {p1, p1, p0}, LB0/T0;->b(LA0/p0;LG/e;LI4/c;)V
 
-    return-object v0
-.end method
-
-.method public static bridge synthetic a(Landroid/view/ViewConfiguration;)I
-    .locals 0
-
-    invoke-virtual {p0}, Landroid/view/ViewConfiguration;->getScaledHandwritingSlop()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public static bridge synthetic b(Landroid/view/inputmethod/DeleteGesture;)I
-    .locals 0
-
-    invoke-virtual {p0}, Landroid/view/inputmethod/DeleteGesture;->getGranularity()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public static bridge synthetic c(Landroid/view/inputmethod/SelectGesture;)I
-    .locals 0
-
-    invoke-virtual {p0}, Landroid/view/inputmethod/SelectGesture;->getGranularity()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public static bridge synthetic d(Landroid/view/inputmethod/DeleteGesture;)Landroid/graphics/RectF;
-    .locals 0
-
-    invoke-virtual {p0}, Landroid/view/inputmethod/DeleteGesture;->getDeletionArea()Landroid/graphics/RectF;
-
-    move-result-object p0
+    sget-object p0, LH4/a;->c:LH4/a;
 
     return-object p0
-.end method
-
-.method public static bridge synthetic e(Landroid/view/inputmethod/SelectGesture;)Landroid/graphics/RectF;
-    .locals 0
-
-    invoke-virtual {p0}, Landroid/view/inputmethod/SelectGesture;->getSelectionArea()Landroid/graphics/RectF;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public static bridge synthetic f(Landroid/view/inputmethod/SelectRangeGesture;)Landroid/graphics/RectF;
-    .locals 0
-
-    invoke-virtual {p0}, Landroid/view/inputmethod/SelectRangeGesture;->getSelectionStartArea()Landroid/graphics/RectF;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public static bridge synthetic g(Ljava/lang/Object;)Landroid/view/inputmethod/DeleteGesture;
-    .locals 0
-
-    check-cast p0, Landroid/view/inputmethod/DeleteGesture;
-
-    return-object p0
-.end method
-
-.method public static bridge synthetic h(Ljava/lang/Object;)Landroid/view/inputmethod/DeleteRangeGesture;
-    .locals 0
-
-    check-cast p0, Landroid/view/inputmethod/DeleteRangeGesture;
-
-    return-object p0
-.end method
-
-.method public static bridge synthetic i(Ljava/lang/Object;)Landroid/view/inputmethod/InsertGesture;
-    .locals 0
-
-    check-cast p0, Landroid/view/inputmethod/InsertGesture;
-
-    return-object p0
-.end method
-
-.method public static bridge synthetic j(Ljava/lang/Object;)Landroid/view/inputmethod/JoinOrSplitGesture;
-    .locals 0
-
-    check-cast p0, Landroid/view/inputmethod/JoinOrSplitGesture;
-
-    return-object p0
-.end method
-
-.method public static bridge synthetic k(Ljava/lang/Object;)Landroid/view/inputmethod/RemoveSpaceGesture;
-    .locals 0
-
-    check-cast p0, Landroid/view/inputmethod/RemoveSpaceGesture;
-
-    return-object p0
-.end method
-
-.method public static bridge synthetic l(Ljava/lang/Object;)Landroid/view/inputmethod/SelectRangeGesture;
-    .locals 0
-
-    check-cast p0, Landroid/view/inputmethod/SelectRangeGesture;
-
-    return-object p0
-.end method
-
-.method public static bridge synthetic m()Ljava/lang/Class;
-    .locals 1
-
-    const-class v0, Landroid/view/inputmethod/SelectGesture;
-
-    return-object v0
-.end method
-
-.method public static bridge synthetic n(Landroid/view/inputmethod/CursorAnchorInfo$Builder;FFFF)V
-    .locals 0
-
-    invoke-virtual {p0, p1, p2, p3, p4}, Landroid/view/inputmethod/CursorAnchorInfo$Builder;->addVisibleLineBounds(FFFF)Landroid/view/inputmethod/CursorAnchorInfo$Builder;
-
-    return-void
-.end method
-
-.method public static bridge synthetic o(Landroid/view/inputmethod/EditorInfo;Ljava/util/List;)V
-    .locals 0
-
-    invoke-virtual {p0, p1}, Landroid/view/inputmethod/EditorInfo;->setSupportedHandwritingGestures(Ljava/util/List;)V
-
-    return-void
-.end method
-
-.method public static bridge synthetic p(Landroid/view/inputmethod/EditorInfo;Ljava/util/Set;)V
-    .locals 0
-
-    invoke-virtual {p0, p1}, Landroid/view/inputmethod/EditorInfo;->setSupportedHandwritingGesturePreviews(Ljava/util/Set;)V
-
-    return-void
-.end method
-
-.method public static bridge synthetic q(Ljava/lang/Object;)Z
-    .locals 0
-
-    instance-of p0, p0, Landroid/view/inputmethod/DeleteGesture;
-
-    return p0
-.end method
-
-.method public static bridge synthetic r(Landroid/view/ViewConfiguration;)I
-    .locals 0
-
-    invoke-virtual {p0}, Landroid/view/ViewConfiguration;->getScaledHandwritingGestureLineMargin()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public static bridge synthetic s(Landroid/view/inputmethod/SelectRangeGesture;)Landroid/graphics/RectF;
-    .locals 0
-
-    invoke-virtual {p0}, Landroid/view/inputmethod/SelectRangeGesture;->getSelectionEndArea()Landroid/graphics/RectF;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public static bridge synthetic t()Ljava/lang/Class;
-    .locals 1
-
-    const-class v0, Landroid/view/inputmethod/SelectRangeGesture;
-
-    return-object v0
-.end method
-
-.method public static bridge synthetic u(Ljava/lang/Object;)Z
-    .locals 0
-
-    instance-of p0, p0, Landroid/view/inputmethod/SelectRangeGesture;
-
-    return p0
-.end method
-
-.method public static bridge synthetic v()Ljava/lang/Class;
-    .locals 1
-
-    const-class v0, Landroid/view/inputmethod/DeleteRangeGesture;
-
-    return-object v0
-.end method
-
-.method public static bridge synthetic w(Ljava/lang/Object;)Z
-    .locals 0
-
-    instance-of p0, p0, Landroid/view/inputmethod/DeleteRangeGesture;
-
-    return p0
-.end method
-
-.method public static bridge synthetic x()Ljava/lang/Class;
-    .locals 1
-
-    const-class v0, Landroid/view/inputmethod/DeleteGesture;
-
-    return-object v0
-.end method
-
-.method public static bridge synthetic y(Ljava/lang/Object;)Z
-    .locals 0
-
-    instance-of p0, p0, Landroid/view/inputmethod/InsertGesture;
-
-    return p0
-.end method
-
-.method public static bridge synthetic z()Ljava/lang/Class;
-    .locals 1
-
-    const-class v0, Landroid/view/inputmethod/JoinOrSplitGesture;
-
-    return-object v0
 .end method

@@ -1,6 +1,8 @@
-.class public final Lt4/a;
-.super Li4/c;
+.class public abstract LT4/a;
+.super LT4/d;
 .source "SourceFile"
 
-# interfaces
-.implements Ls4/b;
+
+# virtual methods
+.method public abstract a()Ljava/util/Random;
+.end method

@@ -1,153 +1,130 @@
-.class public abstract LC3/s5;
+.class public abstract LC3/S5;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # direct methods
-.method public static a(Landroid/content/Context;)Ls1/n;
-    .locals 8
+.method public static a(Lx2/m;JJJZZ)Lx2/m;
+    .locals 2
 
-    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+    iget-object v0, p0, Lx2/m;->a:LO3/H;
+
+    const/4 v1, 0x0
+
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
-    const-string v1, "Package manager required to locate emoji font provider"
+    check-cast v0, Lx2/y;
 
-    invoke-static {v0, v1}, LC3/C4;->a(Ljava/lang/Object;Ljava/lang/String;)V
+    iget-object v0, v0, Lx2/y;->a:LO3/d0;
 
-    new-instance v1, Landroid/content/Intent;
+    invoke-virtual {v0, v1}, LO3/d0;->get(I)Ljava/lang/Object;
 
-    const-string v2, "androidx.content.action.LOAD_EMOJI_FONT"
+    move-result-object v0
 
-    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+    check-cast v0, Lx2/x;
 
-    const/4 v2, 0x0
+    new-instance v1, LA1/x;
 
-    invoke-virtual {v0, v1, v2}, Landroid/content/pm/PackageManager;->queryIntentContentProviders(Landroid/content/Intent;I)Ljava/util/List;
+    invoke-direct {v1}, LA1/x;-><init>()V
 
-    move-result-object v1
+    invoke-virtual {v1, p1, p2}, LA1/x;->e(J)V
 
-    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-virtual {v1, p3, p4}, LA1/x;->c(J)V
 
-    move-result-object v1
+    iput-boolean p7, v1, LA1/x;->c:Z
+
+    invoke-virtual {v1}, LA1/x;->a()LA1/y;
+
+    move-result-object p1
+
+    iget-object p2, v0, Lx2/x;->a:LA1/F;
+
+    invoke-virtual {p2}, LA1/F;->a()LA1/w;
+
+    move-result-object p2
+
+    invoke-virtual {p2, p1}, LA1/w;->b(LA1/y;)V
+
+    invoke-virtual {p2}, LA1/w;->a()LA1/F;
+
+    move-result-object p1
+
+    iget-object p2, v0, Lx2/x;->f:Lx2/z;
+
+    if-eqz p8, :cond_0
+
+    new-instance p3, Lx2/z;
+
+    iget-object p2, p2, Lx2/z;->a:LO3/H;
+
+    invoke-static {}, LO3/H;->t()LO3/d0;
+
+    move-result-object p4
+
+    invoke-direct {p3, p2, p4}, Lx2/z;-><init>(Ljava/util/List;Ljava/util/List;)V
+
+    move-object p2, p3
 
     :cond_0
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+    invoke-virtual {v0}, Lx2/x;->a()Lx2/w;
 
-    move-result v3
+    move-result-object p3
 
-    const/4 v4, 0x0
+    invoke-virtual {p3, p1}, Lx2/w;->b(LA1/F;)V
 
-    if-eqz v3, :cond_1
+    invoke-virtual {p3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    const-wide/16 p7, 0x0
 
-    move-result-object v3
+    cmp-long p1, p5, p7
 
-    check-cast v3, Landroid/content/pm/ResolveInfo;
+    if-lez p1, :cond_1
 
-    iget-object v3, v3, Landroid/content/pm/ResolveInfo;->providerInfo:Landroid/content/pm/ProviderInfo;
-
-    if-eqz v3, :cond_0
-
-    iget-object v5, v3, Landroid/content/pm/ProviderInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;
-
-    if-eqz v5, :cond_0
-
-    iget v5, v5, Landroid/content/pm/ApplicationInfo;->flags:I
-
-    const/4 v6, 0x1
-
-    and-int/2addr v5, v6
-
-    if-ne v5, v6, :cond_0
+    const/4 p1, 0x1
 
     goto :goto_0
 
     :cond_1
-    move-object v3, v4
+    const/4 p1, 0x0
 
     :goto_0
-    if-nez v3, :cond_2
+    invoke-static {p1}, LD1/i;->e(Z)V
 
-    :goto_1
-    move-object v2, v4
+    iput-wide p5, p3, Lx2/w;->d:J
 
-    goto :goto_3
+    iput-object p2, p3, Lx2/w;->f:Lx2/z;
 
-    :cond_2
-    :try_start_0
-    iget-object v1, v3, Landroid/content/pm/ProviderInfo;->authority:Ljava/lang/String;
+    invoke-virtual {p3}, Lx2/w;->a()Lx2/x;
 
-    iget-object v3, v3, Landroid/content/pm/ProviderInfo;->packageName:Ljava/lang/String;
+    move-result-object p1
 
-    const/16 v5, 0x40
+    invoke-virtual {p0}, Lx2/m;->a()Lx2/l;
 
-    invoke-virtual {v0, v3, v5}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+    move-result-object p0
 
-    move-result-object v0
+    new-instance p2, LA1/o;
 
-    iget-object v0, v0, Landroid/content/pm/PackageInfo;->signatures:[Landroid/content/pm/Signature;
+    filled-new-array {p1}, [Lx2/x;
 
-    new-instance v5, Ljava/util/ArrayList;
+    move-result-object p1
 
-    invoke-direct {v5}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {p2, p1}, LA1/o;-><init>([Lx2/x;)V
 
-    array-length v6, v0
+    invoke-virtual {p2}, LA1/o;->i()Lx2/y;
 
-    :goto_2
-    if-ge v2, v6, :cond_3
+    move-result-object p1
 
-    aget-object v7, v0, v2
+    invoke-static {p1}, LO3/H;->u(Ljava/lang/Object;)LO3/d0;
 
-    invoke-virtual {v7}, Landroid/content/pm/Signature;->toByteArray()[B
+    move-result-object p1
 
-    move-result-object v7
+    invoke-virtual {p0, p1}, Lx2/l;->b(Ljava/util/List;)V
 
-    invoke-virtual {v5, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {p0}, Lx2/l;->a()Lx2/m;
 
-    add-int/lit8 v2, v2, 0x1
+    move-result-object p0
 
-    goto :goto_2
-
-    :cond_3
-    invoke-static {v5}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
-
-    move-result-object v0
-
-    new-instance v2, Li1/d;
-
-    const-string v5, "emojicompat-emoji-font"
-
-    invoke-direct {v2, v1, v3, v5, v0}, Li1/d;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
-    :try_end_0
-    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
-
-    goto :goto_3
-
-    :catch_0
-    move-exception v0
-
-    const-string v1, "emoji2.text.DefaultEmojiConfig"
-
-    invoke-static {v1, v0}, Landroid/util/Log;->wtf(Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    goto :goto_1
-
-    :goto_3
-    if-nez v2, :cond_4
-
-    goto :goto_4
-
-    :cond_4
-    new-instance v4, Ls1/n;
-
-    new-instance v0, Ls1/m;
-
-    invoke-direct {v0, p0, v2}, Ls1/m;-><init>(Landroid/content/Context;Li1/d;)V
-
-    invoke-direct {v4, v0}, Ls1/n;-><init>(Ls1/f;)V
-
-    :goto_4
-    return-object v4
+    return-object p0
 .end method

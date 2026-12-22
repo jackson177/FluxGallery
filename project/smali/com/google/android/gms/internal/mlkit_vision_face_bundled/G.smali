@@ -1,217 +1,182 @@
-.class public abstract Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g;
-.super Ljava/util/AbstractCollection;
+.class public abstract Lcom/google/android/gms/internal/mlkit_vision_face_bundled/G;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements Ljava/io/Serializable;
-
-
-# static fields
-.field public static final c:[Ljava/lang/Object;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 1
+.method public static a(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/W7;)Ljava/lang/String;
+    .locals 5
 
-    const/4 v0, 0x0
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    new-array v0, v0, [Ljava/lang/Object;
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/W7;->h()I
 
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g;->c:[Ljava/lang/Object;
+    move-result v1
 
-    return-void
-.end method
-
-
-# virtual methods
-.method public final add(Ljava/lang/Object;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final addAll(Ljava/util/Collection;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final clear()V
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public abstract d([Ljava/lang/Object;)I
-.end method
-
-.method public f()I
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public h()I
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public j()[Ljava/lang/Object;
-    .locals 0
-
-    const/4 p0, 0x0
-
-    return-object p0
-.end method
-
-.method public final remove(Ljava/lang/Object;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final removeAll(Ljava/util/Collection;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final retainAll(Ljava/util/Collection;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final spliterator()Ljava/util/Spliterator;
-    .locals 1
-
-    const/16 v0, 0x510
-
-    invoke-static {p0, v0}, Ljava/util/Spliterators;->spliterator(Ljava/util/Collection;I)Ljava/util/Spliterator;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final toArray()[Ljava/lang/Object;
-    .locals 1
-
-    .line 1
-    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g;->c:[Ljava/lang/Object;
-
-    invoke-virtual {p0, v0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final toArray([Ljava/lang/Object;)[Ljava/lang/Object;
-    .locals 3
-
-    .line 2
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    .line 3
-    invoke-virtual {p0}, Ljava/util/AbstractCollection;->size()I
-
-    move-result v0
-
-    array-length v1, p1
-
-    if-ge v1, v0, :cond_2
-
-    .line 4
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g;->j()[Ljava/lang/Object;
-
-    move-result-object v2
-
-    if-nez v2, :cond_1
-
-    if-eqz v1, :cond_0
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(I)V
 
     const/4 v1, 0x0
 
-    invoke-static {p1, v1}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
+    :goto_0
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/W7;->h()I
 
-    move-result-object p1
+    move-result v2
 
-    .line 5
+    if-ge v1, v2, :cond_4
+
+    invoke-virtual {p0, v1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/W7;->d(I)B
+
+    move-result v2
+
+    const/16 v3, 0x22
+
+    if-eq v2, v3, :cond_3
+
+    const/16 v3, 0x27
+
+    if-eq v2, v3, :cond_2
+
+    const/16 v3, 0x5c
+
+    if-eq v2, v3, :cond_1
+
+    packed-switch v2, :pswitch_data_0
+
+    const/16 v4, 0x20
+
+    if-lt v2, v4, :cond_0
+
+    const/16 v4, 0x7e
+
+    if-gt v2, v4, :cond_0
+
+    int-to-char v2, v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
     :cond_0
-    invoke-static {p1, v0}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    move-result-object p1
+    ushr-int/lit8 v3, v2, 0x6
 
-    goto :goto_0
+    and-int/lit8 v3, v3, 0x3
 
-    .line 6
+    add-int/lit8 v3, v3, 0x30
+
+    int-to-char v3, v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    ushr-int/lit8 v3, v2, 0x3
+
+    and-int/lit8 v3, v3, 0x7
+
+    add-int/lit8 v3, v3, 0x30
+
+    int-to-char v3, v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    and-int/lit8 v2, v2, 0x7
+
+    add-int/lit8 v2, v2, 0x30
+
+    int-to-char v2, v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_0
+    const-string v2, "\\r"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_1
+    const-string v2, "\\f"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_2
+    const-string v2, "\\v"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_3
+    const-string v2, "\\n"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_4
+    const-string v2, "\\t"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_5
+    const-string v2, "\\b"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_6
+    const-string v2, "\\a"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
     :cond_1
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g;->h()I
+    const-string v2, "\\\\"
 
-    move-result v0
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g;->f()I
-
-    move-result p0
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object p1
-
-    .line 7
-    invoke-static {v2, v0, p0, p1}, Ljava/util/Arrays;->copyOfRange([Ljava/lang/Object;IILjava/lang/Class;)[Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
+    goto :goto_1
 
     :cond_2
-    if-le v1, v0, :cond_3
+    const-string v2, "\\\'"
 
-    const/4 v1, 0x0
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 8
-    aput-object v1, p1, v0
+    goto :goto_1
 
-    .line 9
     :cond_3
-    :goto_0
-    invoke-virtual {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g;->d([Ljava/lang/Object;)I
+    const-string v2, "\\\""
 
-    return-object p1
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :goto_1
+    add-int/lit8 v1, v1, 0x1
+
+    goto/16 :goto_0
+
+    :cond_4
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_data_0
+    .packed-switch 0x7
+        :pswitch_6
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

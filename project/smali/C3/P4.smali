@@ -1,84 +1,201 @@
-.class public abstract LC3/p4;
+.class public abstract LC3/P4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # direct methods
-.method public static final a(FF)J
-    .locals 4
+.method public static a(Ljava/lang/String;)LB3/d5;
+    .locals 8
 
-    invoke-static {p0}, Ljava/lang/Float;->floatToRawIntBits(F)I
+    const-string v0, "statusLine"
 
-    move-result p0
+    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    int-to-long v0, p0
+    const-string v0, "HTTP/1."
 
-    invoke-static {p1}, Ljava/lang/Float;->floatToRawIntBits(F)I
+    const/4 v1, 0x0
 
-    move-result p0
-
-    int-to-long p0, p0
-
-    const/16 v2, 0x20
-
-    shl-long/2addr v0, v2
-
-    const-wide v2, 0xffffffffL
-
-    and-long/2addr p0, v2
-
-    or-long/2addr p0, v0
-
-    return-wide p0
-.end method
-
-.method public static final b(J)J
-    .locals 4
-
-    const-wide v0, 0x7fc000007fc00000L    # 2.247117487993712E307
-
-    cmp-long v0, p0, v0
-
-    if-eqz v0, :cond_0
-
-    const/16 v0, 0x20
-
-    shr-long v0, p0, v0
-
-    long-to-int v0, v0
-
-    invoke-static {v0}, Ljava/lang/Float;->intBitsToFloat(I)F
+    invoke-static {p0, v0, v1}, LY4/p;->k(Ljava/lang/String;Ljava/lang/String;Z)Z
 
     move-result v0
 
-    const/high16 v1, 0x40000000    # 2.0f
+    sget-object v2, Li5/s;->g:Li5/s;
 
-    div-float/2addr v0, v1
+    const/4 v3, 0x4
 
-    const-wide v2, 0xffffffffL
+    const/16 v4, 0x20
 
-    and-long/2addr p0, v2
+    const-string v5, "Unexpected status line: "
 
-    long-to-int p0, p0
+    if-eqz v0, :cond_2
 
-    invoke-static {p0}, Ljava/lang/Float;->intBitsToFloat(I)F
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
 
-    move-result p0
+    move-result v0
 
-    div-float/2addr p0, v1
+    const/16 v1, 0x9
 
-    invoke-static {v0, p0}, LC3/m4;->a(FF)J
+    if-lt v0, v1, :cond_1
 
-    move-result-wide p0
+    const/16 v0, 0x8
 
-    return-wide p0
+    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
+
+    move-result v0
+
+    if-ne v0, v4, :cond_1
+
+    const/4 v0, 0x7
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
+
+    move-result v0
+
+    add-int/lit8 v0, v0, -0x30
+
+    if-eqz v0, :cond_3
+
+    const/4 v2, 0x1
+
+    if-ne v0, v2, :cond_0
+
+    sget-object v2, Li5/s;->h:Li5/s;
+
+    goto :goto_0
 
     :cond_0
-    new-instance p0, Ljava/lang/IllegalStateException;
+    new-instance v0, Ljava/net/ProtocolException;
 
-    const-string p1, "Size is unspecified"
+    invoke-virtual {v5, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    move-result-object p0
 
-    throw p0
+    invoke-direct {v0, p0}, Ljava/net/ProtocolException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_1
+    new-instance v0, Ljava/net/ProtocolException;
+
+    invoke-virtual {v5, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/net/ProtocolException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_2
+    const-string v0, "ICY "
+
+    invoke-static {p0, v0, v1}, LY4/p;->k(Ljava/lang/String;Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    move v1, v3
+
+    :cond_3
+    :goto_0
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    add-int/lit8 v6, v1, 0x3
+
+    if-lt v0, v6, :cond_6
+
+    :try_start_0
+    invoke-virtual {p0, v1, v6}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v7, "this as java.lang.String\u2026ing(startIndex, endIndex)"
+
+    invoke-static {v0, v7}, LQ4/k;->d(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v0
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v7
+
+    if-le v7, v6, :cond_5
+
+    invoke-virtual {p0, v6}, Ljava/lang/String;->charAt(I)C
+
+    move-result v6
+
+    if-ne v6, v4, :cond_4
+
+    add-int/2addr v1, v3
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v1, "this as java.lang.String).substring(startIndex)"
+
+    invoke-static {p0, v1}, LQ4/k;->d(Ljava/lang/Object;Ljava/lang/String;)V
+
+    goto :goto_1
+
+    :cond_4
+    new-instance v0, Ljava/net/ProtocolException;
+
+    invoke-virtual {v5, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/net/ProtocolException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_5
+    const-string p0, ""
+
+    :goto_1
+    new-instance v1, LB3/d5;
+
+    invoke-direct {v1, v2, v0, p0}, LB3/d5;-><init>(Li5/s;ILjava/lang/String;)V
+
+    return-object v1
+
+    :catch_0
+    new-instance v0, Ljava/net/ProtocolException;
+
+    invoke-virtual {v5, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/net/ProtocolException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_6
+    new-instance v0, Ljava/net/ProtocolException;
+
+    invoke-virtual {v5, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/net/ProtocolException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_7
+    new-instance v0, Ljava/net/ProtocolException;
+
+    invoke-virtual {v5, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/net/ProtocolException;-><init>(Ljava/lang/String;)V
+
+    throw v0
 .end method

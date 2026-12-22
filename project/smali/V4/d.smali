@@ -1,64 +1,136 @@
-.class public final Lv4/d;
+.class public final LV4/d;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements Ljava/util/Iterator;
+.implements LR4/a;
+
 
 # instance fields
-.field public final a:Ljava/lang/String;
+.field public final c:I
+
+.field public final g:I
+
+.field public h:Z
+
+.field public i:I
 
 
 # direct methods
-.method public constructor <init>(LF3/c8;)V
+.method public constructor <init>(III)V
     .locals 2
 
-    .line 1
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    new-instance v0, Ljava/util/ArrayList;
+    iput p3, p0, LV4/d;->c:I
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    iput p2, p0, LV4/d;->g:I
 
-    .line 2
-    iget-object v1, p1, LF3/c8;->c:Ljava/lang/String;
+    const/4 v0, 0x0
 
-    .line 3
-    iput-object v1, p0, Lv4/d;->a:Ljava/lang/String;
+    const/4 v1, 0x1
 
-    .line 4
-    new-instance p0, Lg4/a;
+    if-lez p3, :cond_0
 
-    const/16 v1, 0xe
+    if-gt p1, p2, :cond_1
 
-    .line 5
-    invoke-direct {p0, v1}, Lg4/a;-><init>(I)V
+    :goto_0
+    move v0, v1
 
-    .line 6
-    iget-object p1, p1, LF3/c8;->g:Ljava/util/ArrayList;
+    goto :goto_1
 
-    invoke-static {p1, p0}, LA3/R2;->a(Ljava/util/List;LF3/P7;)Ljava/util/AbstractList;
+    :cond_0
+    if-lt p1, p2, :cond_1
 
-    move-result-object p0
+    goto :goto_0
 
-    .line 7
-    invoke-virtual {v0, p0}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+    :cond_1
+    :goto_1
+    iput-boolean v0, p0, LV4/d;->h:Z
+
+    if-eqz v0, :cond_2
+
+    goto :goto_2
+
+    :cond_2
+    move p1, p2
+
+    :goto_2
+    iput p1, p0, LV4/d;->i:I
 
     return-void
 .end method
 
-.method public constructor <init>(Ljava/lang/String;LF3/y;)V
+
+# virtual methods
+.method public final a()I
+    .locals 2
+
+    iget v0, p0, LV4/d;->i:I
+
+    iget v1, p0, LV4/d;->g:I
+
+    if-ne v0, v1, :cond_1
+
+    iget-boolean v1, p0, LV4/d;->h:Z
+
+    if-eqz v1, :cond_0
+
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, LV4/d;->h:Z
+
+    goto :goto_0
+
+    :cond_0
+    new-instance p0, Ljava/util/NoSuchElementException;
+
+    invoke-direct {p0}, Ljava/util/NoSuchElementException;-><init>()V
+
+    throw p0
+
+    :cond_1
+    iget v1, p0, LV4/d;->c:I
+
+    add-int/2addr v1, v0
+
+    iput v1, p0, LV4/d;->i:I
+
+    :goto_0
+    return v0
+.end method
+
+.method public final hasNext()Z
+    .locals 0
+
+    iget-boolean p0, p0, LV4/d;->h:Z
+
+    return p0
+.end method
+
+.method public final bridge synthetic next()Ljava/lang/Object;
+    .locals 0
+
+    invoke-virtual {p0}, LV4/d;->a()I
+
+    move-result p0
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final remove()V
     .locals 1
 
-    .line 8
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
 
-    new-instance v0, Ljava/util/ArrayList;
+    const-string v0, "Operation is not supported for read-only collection"
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {p0, v0}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
 
-    .line 9
-    invoke-virtual {v0, p2}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
-
-    iput-object p1, p0, Lv4/d;->a:Ljava/lang/String;
-
-    return-void
+    throw p0
 .end method

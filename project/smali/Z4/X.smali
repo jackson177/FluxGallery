@@ -1,97 +1,66 @@
-.class public final enum LZ4/x;
-.super Ljava/lang/Enum;
+.class public final LZ4/X;
+.super LZ4/a0;
 .source "SourceFile"
 
 
 # static fields
-.field public static final enum c:LZ4/x;
+.field public static final synthetic k:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
 
-.field public static final enum g:LZ4/x;
 
-.field public static final enum h:LZ4/x;
+# instance fields
+.field private volatile synthetic _invoked$volatile:I
 
-.field public static final enum i:LZ4/x;
-
-.field public static final synthetic j:[LZ4/x;
+.field public final j:LZ4/V;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 6
+    .locals 2
 
-    new-instance v0, LZ4/x;
+    const-class v0, LZ4/X;
 
-    const-string v1, "DEFAULT"
+    const-string v1, "_invoked$volatile"
 
-    const/4 v2, 0x0
-
-    invoke-direct {v0, v1, v2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v0, LZ4/x;->c:LZ4/x;
-
-    new-instance v1, LZ4/x;
-
-    const-string v2, "LAZY"
-
-    const/4 v3, 0x1
-
-    invoke-direct {v1, v2, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v1, LZ4/x;->g:LZ4/x;
-
-    new-instance v2, LZ4/x;
-
-    const-string v3, "ATOMIC"
-
-    const/4 v4, 0x2
-
-    invoke-direct {v2, v3, v4}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v2, LZ4/x;->h:LZ4/x;
-
-    new-instance v3, LZ4/x;
-
-    const-string v4, "UNDISPATCHED"
-
-    const/4 v5, 0x3
-
-    invoke-direct {v3, v4, v5}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v3, LZ4/x;->i:LZ4/x;
-
-    filled-new-array {v0, v1, v2, v3}, [LZ4/x;
+    invoke-static {v0, v1}, Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;->newUpdater(Ljava/lang/Class;Ljava/lang/String;)Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
 
     move-result-object v0
 
-    sput-object v0, LZ4/x;->j:[LZ4/x;
+    sput-object v0, LZ4/X;->k:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
 
     return-void
 .end method
 
-.method public static valueOf(Ljava/lang/String;)LZ4/x;
-    .locals 1
+.method public constructor <init>(LZ4/V;)V
+    .locals 0
 
-    const-class v0, LZ4/x;
+    invoke-direct {p0}, Le5/i;-><init>()V
 
-    invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+    iput-object p1, p0, LZ4/X;->j:LZ4/V;
 
-    move-result-object p0
-
-    check-cast p0, LZ4/x;
-
-    return-object p0
+    return-void
 .end method
 
-.method public static values()[LZ4/x;
-    .locals 1
 
-    sget-object v0, LZ4/x;->j:[LZ4/x;
+# virtual methods
+.method public final c(Ljava/lang/Throwable;)V
+    .locals 3
 
-    invoke-virtual {v0}, [Ljava/lang/Object;->clone()Ljava/lang/Object;
+    const/4 v0, 0x0
 
-    move-result-object v0
+    const/4 v1, 0x1
 
-    check-cast v0, [LZ4/x;
+    sget-object v2, LZ4/X;->k:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
 
-    return-object v0
+    invoke-virtual {v2, p0, v0, v1}, Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;->compareAndSet(Ljava/lang/Object;II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object p0, p0, LZ4/X;->j:LZ4/V;
+
+    invoke-interface {p0, p1}, LZ4/V;->c(Ljava/lang/Throwable;)V
+
+    :cond_0
+    return-void
 .end method

@@ -1,48 +1,27 @@
-.class public final synthetic LH1/l;
+.class public final LH1/L;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LN3/f;
-
 
 # instance fields
-.field public final synthetic c:J
+.field public final a:LA1/e;
+
+.field public b:LH1/i;
+
+.field public c:LA1/g;
+
+.field public d:LA1/o;
+
+.field public e:Z
 
 
 # direct methods
-.method public synthetic constructor <init>(J)V
+.method public constructor <init>(LA1/e;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-wide p1, p0, LH1/l;->c:J
+    iput-object p1, p0, LH1/L;->a:LA1/e;
 
     return-void
-.end method
-
-
-# virtual methods
-.method public final apply(Ljava/lang/Object;)Z
-    .locals 2
-
-    check-cast p1, LH1/n;
-
-    iget-wide v0, p1, LH1/n;->c:J
-
-    iget-wide p0, p0, LH1/l;->c:J
-
-    cmp-long p0, v0, p0
-
-    if-gtz p0, :cond_0
-
-    const/4 p0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    :goto_0
-    return p0
 .end method

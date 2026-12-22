@@ -1,3 +1,3 @@
-.class public abstract LF3/v5;
+.class public abstract LF3/V5;
 .super Ljava/lang/Object;
 .source "SourceFile"

@@ -1,35 +1,89 @@
-.class public abstract LC3/n0;
+.class public final LC3/N0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LW3/d;
+
+
+# static fields
+.field public static final a:LC3/N0;
+
 
 # direct methods
-.method public static final a(FF)J
-    .locals 4
+.method static constructor <clinit>()V
+    .locals 3
 
-    invoke-static {p0}, Ljava/lang/Float;->floatToRawIntBits(F)I
+    new-instance v0, LC3/N0;
 
-    move-result p0
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    int-to-long v0, p0
+    sput-object v0, LC3/N0;->a:LC3/N0;
 
-    invoke-static {p1}, Ljava/lang/Float;->floatToRawIntBits(F)I
+    new-instance v0, LC3/q;
 
-    move-result p0
+    const/4 v1, 0x1
 
-    int-to-long p0, p0
+    invoke-direct {v0, v1}, LC3/q;-><init>(I)V
 
-    const/16 v2, 0x20
+    const-class v1, LC3/t;
 
-    shl-long/2addr v0, v2
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
 
-    const-wide v2, 0xffffffffL
+    move-result-object v0
 
-    and-long/2addr p0, v2
+    const/4 v2, 0x2
 
-    or-long/2addr p0, v0
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
 
-    sget v0, Li0/a;->b:I
+    move-result-object v0
 
-    return-wide p0
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x3
+
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x4
+
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+    .locals 0
+
+    if-nez p1, :cond_0
+
+    check-cast p2, LW3/e;
+
+    const/4 p0, 0x0
+
+    throw p0
+
+    :cond_0
+    new-instance p0, Ljava/lang/ClassCastException;
+
+    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
+
+    throw p0
 .end method

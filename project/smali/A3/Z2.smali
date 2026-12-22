@@ -1,69 +1,43 @@
-.class public final LA3/z2;
+.class public abstract LA3/Z2;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LW3/d;
-
-
-# static fields
-.field public static final a:LA3/z2;
-
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 3
+.method public static final a(Li0/d;FF)Z
+    .locals 2
 
-    new-instance v0, LA3/z2;
+    iget v0, p0, Li0/d;->a:F
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    iget v1, p0, Li0/d;->c:F
 
-    sput-object v0, LA3/z2;->a:LA3/z2;
+    cmpg-float v1, p1, v1
 
-    new-instance v0, LA3/b;
+    if-gtz v1, :cond_0
 
-    const/4 v1, 0x1
+    cmpg-float p1, v0, p1
 
-    invoke-direct {v0, v1}, LA3/b;-><init>(I)V
+    if-gtz p1, :cond_0
 
-    const-class v1, LA3/f;
+    iget p1, p0, Li0/d;->d:F
 
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
+    cmpg-float p1, p2, p1
 
-    move-result-object v0
+    if-gtz p1, :cond_0
 
-    const/4 v2, 0x2
+    iget p0, p0, Li0/d;->b:F
 
-    invoke-static {v0, v2}, LA0/E;->b(Ljava/util/HashMap;I)LA3/b;
+    cmpg-float p0, p0, p2
 
-    move-result-object v0
+    if-gtz p0, :cond_0
 
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
+    const/4 p0, 0x1
 
-    move-result-object v0
-
-    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 0
-
-    if-nez p1, :cond_0
-
-    check-cast p2, LW3/e;
-
-    const/4 p0, 0x0
-
-    throw p0
+    goto :goto_0
 
     :cond_0
-    new-instance p0, Ljava/lang/ClassCastException;
+    const/4 p0, 0x0
 
-    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
-
-    throw p0
+    :goto_0
+    return p0
 .end method

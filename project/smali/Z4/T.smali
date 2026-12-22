@@ -1,32 +1,19 @@
-.class public final LZ4/t;
+.class public final LZ4/T;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LG4/h;
 
-
-# static fields
-.field public static final synthetic c:LZ4/t;
-
-.field public static final synthetic g:LZ4/t;
+# instance fields
+.field public final a:LZ4/S;
 
 
 # direct methods
-.method static synthetic constructor <clinit>()V
-    .locals 1
+.method public constructor <init>(LZ4/S;)V
+    .locals 0
 
-    new-instance v0, LZ4/t;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    sput-object v0, LZ4/t;->c:LZ4/t;
-
-    new-instance v0, LZ4/t;
-
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    sput-object v0, LZ4/t;->g:LZ4/t;
+    iput-object p1, p0, LZ4/T;->a:LZ4/S;
 
     return-void
 .end method

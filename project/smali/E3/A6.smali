@@ -1,3 +1,3 @@
-.class public abstract LE3/a6;
+.class public abstract LE3/A6;
 .super Ljava/lang/Object;
 .source "SourceFile"

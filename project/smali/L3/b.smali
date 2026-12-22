@@ -1,21 +1,29 @@
-.class public interface abstract Ll3/b;
+.class public final LL3/b;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final a:Ll3/a;
+# instance fields
+.field public final a:J
+
+.field public b:J
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 1
+.method public constructor <init>()V
+    .locals 3
 
-    new-instance v0, Ll3/a;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    sget-object v0, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 
-    sput-object v0, Ll3/b;->a:Ll3/a;
+    const-wide/16 v1, 0xa
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/TimeUnit;->toMillis(J)J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, LL3/b;->a:J
 
     return-void
 .end method

@@ -1,133 +1,68 @@
-.class public final Lr/u;
-.super Ljava/lang/Object;
+.class public final LR/u;
+.super LR/C;
 .source "SourceFile"
 
 
-# instance fields
-.field public final a:F
-
-.field public final b:Lj0/T;
+# static fields
+.field public static final c:LR/u;
 
 
 # direct methods
-.method public constructor <init>(FLj0/T;)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 3
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    new-instance v0, LR/u;
 
-    iput p1, p0, Lr/u;->a:F
+    const/4 v1, 0x0
 
-    iput-object p2, p0, Lr/u;->b:Lj0/T;
+    const/4 v2, 0x3
+
+    invoke-direct {v0, v1, v1, v2}, LR/C;-><init>(III)V
+
+    sput-object v0, LR/u;->c:LR/u;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 4
+.method public final a(LP0/k;LA0/B0;LQ/G0;LA0/b0;)V
+    .locals 0
 
-    const/4 v0, 0x1
+    iget p0, p3, LQ/G0;->n:I
 
-    if-ne p0, p1, :cond_0
+    if-nez p0, :cond_0
 
-    return v0
+    invoke-virtual {p3}, LQ/G0;->z()V
+
+    const/4 p0, 0x0
+
+    iput p0, p3, LQ/G0;->t:I
+
+    invoke-virtual {p3}, LQ/G0;->m()I
+
+    move-result p1
+
+    iget p2, p3, LQ/G0;->h:I
+
+    sub-int/2addr p1, p2
+
+    iput p1, p3, LQ/G0;->u:I
+
+    iput p0, p3, LQ/G0;->i:I
+
+    iput p0, p3, LQ/G0;->j:I
+
+    iput p0, p3, LQ/G0;->o:I
+
+    return-void
 
     :cond_0
-    instance-of v1, p1, Lr/u;
+    const-string p0, "Cannot reset when inserting"
 
-    const/4 v2, 0x0
+    invoke-static {p0}, LQ/d;->w(Ljava/lang/String;)V
 
-    if-nez v1, :cond_1
+    const/4 p0, 0x0
 
-    return v2
-
-    :cond_1
-    check-cast p1, Lr/u;
-
-    iget v1, p1, Lr/u;->a:F
-
-    iget v3, p0, Lr/u;->a:F
-
-    invoke-static {v3, v1}, LV0/e;->a(FF)Z
-
-    move-result v1
-
-    if-nez v1, :cond_2
-
-    return v2
-
-    :cond_2
-    iget-object p0, p0, Lr/u;->b:Lj0/T;
-
-    iget-object p1, p1, Lr/u;->b:Lj0/T;
-
-    invoke-virtual {p0, p1}, Lj0/T;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-nez p0, :cond_3
-
-    return v2
-
-    :cond_3
-    return v0
-.end method
-
-.method public final hashCode()I
-    .locals 1
-
-    iget v0, p0, Lr/u;->a:F
-
-    invoke-static {v0}, Ljava/lang/Float;->hashCode(F)I
-
-    move-result v0
-
-    mul-int/lit8 v0, v0, 0x1f
-
-    iget-object p0, p0, Lr/u;->b:Lj0/T;
-
-    invoke-virtual {p0}, Lj0/T;->hashCode()I
-
-    move-result p0
-
-    add-int/2addr p0, v0
-
-    return p0
-.end method
-
-.method public final toString()Ljava/lang/String;
-    .locals 2
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    const-string v1, "BorderStroke(width="
-
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    iget v1, p0, Lr/u;->a:F
-
-    invoke-static {v1}, LV0/e;->b(F)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    const-string v1, ", brush="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object p0, p0, Lr/u;->b:Lj0/T;
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    const/16 p0, 0x29
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
+    throw p0
 .end method

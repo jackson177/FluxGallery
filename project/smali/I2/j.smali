@@ -1,40 +1,37 @@
-.class public final Li2/j;
+.class public final LI2/j;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LQ1/H;
 
+# instance fields
+.field public final a:Lv5/t;
 
-# static fields
-.field public static final a:Li2/j;
-
-.field public static final b:Li2/j;
-
-.field public static final c:Li2/j;
+.field public final b:LI2/g;
 
 
 # direct methods
-.method static synthetic constructor <clinit>()V
-    .locals 1
+.method public constructor <init>(JLg5/d;Lv5/t;Lv5/x;)V
+    .locals 7
 
-    new-instance v0, Li2/j;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    iput-object p4, p0, LI2/j;->a:Lv5/t;
 
-    sput-object v0, Li2/j;->a:Li2/j;
+    new-instance v6, LI2/g;
 
-    new-instance v0, Li2/j;
+    move-object v0, v6
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    move-wide v1, p1
 
-    sput-object v0, Li2/j;->b:Li2/j;
+    move-object v3, p3
 
-    new-instance v0, Li2/j;
+    move-object v4, p4
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    move-object v5, p5
 
-    sput-object v0, Li2/j;->c:Li2/j;
+    invoke-direct/range {v0 .. v5}, LI2/g;-><init>(JLg5/d;Lv5/t;Lv5/x;)V
+
+    iput-object v6, p0, LI2/j;->b:LI2/g;
 
     return-void
 .end method

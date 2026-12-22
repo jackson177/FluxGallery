@@ -1,39 +1,128 @@
-.class public final LB3/c0;
+.class public final LB3/C0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LW3/d;
 
-# instance fields
-.field public final a:LB3/b0;
 
-.field public final b:Ljava/lang/Integer;
+# static fields
+.field public static final a:LB3/C0;
 
-.field public final c:LB3/k3;
+.field public static final b:LW3/c;
+
+.field public static final c:LW3/c;
+
+.field public static final d:LW3/c;
 
 
 # direct methods
-.method public synthetic constructor <init>(LA0/B0;)V
+.method static constructor <clinit>()V
+    .locals 4
+
+    new-instance v0, LB3/C0;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    sput-object v0, LB3/C0;->a:LB3/C0;
+
+    new-instance v0, LB3/I;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1}, LB3/I;-><init>(I)V
+
+    const-class v1, LB3/L;
+
+    invoke-static {v1, v0}, LA0/E;->k(Ljava/lang/Class;LB3/I;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    new-instance v2, LW3/c;
+
+    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
+
+    move-result-object v0
+
+    const-string v3, "logEventKey"
+
+    invoke-direct {v2, v3, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
+
+    sput-object v2, LB3/C0;->b:LW3/c;
+
+    new-instance v0, LB3/I;
+
+    const/4 v2, 0x2
+
+    invoke-direct {v0, v2}, LB3/I;-><init>(I)V
+
+    invoke-static {v1, v0}, LA0/E;->k(Ljava/lang/Class;LB3/I;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    new-instance v2, LW3/c;
+
+    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
+
+    move-result-object v0
+
+    const-string v3, "eventCount"
+
+    invoke-direct {v2, v3, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
+
+    sput-object v2, LB3/C0;->c:LW3/c;
+
+    new-instance v0, LB3/I;
+
+    const/4 v2, 0x3
+
+    invoke-direct {v0, v2}, LB3/I;-><init>(I)V
+
+    invoke-static {v1, v0}, LA0/E;->k(Ljava/lang/Class;LB3/I;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    new-instance v1, LW3/c;
+
+    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
+
+    move-result-object v0
+
+    const-string v2, "inferenceDurationStats"
+
+    invoke-direct {v1, v2, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
+
+    sput-object v1, LB3/C0;->d:LW3/c;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Ljava/lang/Object;Ljava/lang/Object;)V
     .locals 1
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    check-cast p1, LB3/c0;
 
-    iget-object v0, p1, LA0/B0;->g:Ljava/lang/Object;
+    check-cast p2, LW3/e;
 
-    check-cast v0, LB3/b0;
+    iget-object p0, p1, LB3/c0;->a:LB3/b0;
 
-    iput-object v0, p0, LB3/c0;->a:LB3/b0;
+    sget-object v0, LB3/C0;->b:LW3/c;
 
-    iget-object v0, p1, LA0/B0;->h:Ljava/lang/Object;
+    invoke-interface {p2, v0, p0}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
 
-    check-cast v0, Ljava/lang/Integer;
+    sget-object p0, LB3/C0;->c:LW3/c;
 
-    iput-object v0, p0, LB3/c0;->b:Ljava/lang/Integer;
+    iget-object v0, p1, LB3/c0;->b:Ljava/lang/Integer;
 
-    iget-object p1, p1, LA0/B0;->i:Ljava/lang/Object;
+    invoke-interface {p2, p0, v0}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
 
-    check-cast p1, LB3/k3;
+    sget-object p0, LB3/C0;->d:LW3/c;
 
-    iput-object p1, p0, LB3/c0;->c:LB3/k3;
+    iget-object p1, p1, LB3/c0;->c:LB3/k3;
+
+    invoke-interface {p2, p0, p1}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
 
     return-void
 .end method

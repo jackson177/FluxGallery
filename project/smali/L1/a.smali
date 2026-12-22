@@ -1,210 +1,160 @@
-.class public final Ll1/a;
-.super Landroid/view/View$AccessibilityDelegate;
+.class public final LL1/a;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # instance fields
-.field public final a:Ll1/b;
+.field public final a:Ljava/lang/String;
+
+.field public final b:Ljava/lang/String;
+
+.field public final c:Ljava/lang/String;
+
+.field public final d:Landroid/media/MediaCodecInfo$CodecCapabilities;
+
+.field public final e:Z
+
+.field public final f:Z
 
 
 # direct methods
-.method public constructor <init>(Ll1/b;)V
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/media/MediaCodecInfo$CodecCapabilities;Z)V
     .locals 0
 
-    invoke-direct {p0}, Landroid/view/View$AccessibilityDelegate;-><init>()V
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Ll1/a;->a:Ll1/b;
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    iput-object p1, p0, LL1/a;->a:Ljava/lang/String;
+
+    iput-object p2, p0, LL1/a;->b:Ljava/lang/String;
+
+    iput-object p3, p0, LL1/a;->c:Ljava/lang/String;
+
+    iput-object p4, p0, LL1/a;->d:Landroid/media/MediaCodecInfo$CodecCapabilities;
+
+    iput-boolean p5, p0, LL1/a;->e:Z
+
+    invoke-static {p2}, LA1/L;->i(Ljava/lang/String;)Z
+
+    move-result p1
+
+    iput-boolean p1, p0, LL1/a;->f:Z
 
     return-void
+.end method
+
+.method public static a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/media/MediaCodecInfo$CodecCapabilities;ZZZZ)LL1/a;
+    .locals 6
+
+    new-instance p5, LL1/a;
+
+    if-eqz p3, :cond_1
+
+    const-string p6, "adaptive-playback"
+
+    invoke-virtual {p3, p6}, Landroid/media/MediaCodecInfo$CodecCapabilities;->isFeatureSupported(Ljava/lang/String;)Z
+
+    move-result p6
+
+    if-eqz p6, :cond_1
+
+    sget p6, LD1/E;->a:I
+
+    const/16 v0, 0x16
+
+    if-gt p6, v0, :cond_1
+
+    sget-object p6, LD1/E;->d:Ljava/lang/String;
+
+    const-string v0, "ODROID-XU3"
+
+    invoke-virtual {v0, p6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const-string v0, "Nexus 10"
+
+    invoke-virtual {v0, p6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p6
+
+    if-eqz p6, :cond_1
+
+    :cond_0
+    const-string p6, "OMX.Exynos.AVC.Decoder"
+
+    invoke-virtual {p6, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p6
+
+    if-nez p6, :cond_1
+
+    const-string p6, "OMX.Exynos.AVC.Decoder.secure"
+
+    invoke-virtual {p6, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p6
+
+    :cond_1
+    if-eqz p3, :cond_2
+
+    const-string p6, "tunneled-playback"
+
+    invoke-virtual {p3, p6}, Landroid/media/MediaCodecInfo$CodecCapabilities;->isFeatureSupported(Ljava/lang/String;)Z
+
+    move-result p6
+
+    :cond_2
+    if-nez p7, :cond_3
+
+    if-eqz p3, :cond_3
+
+    const-string p6, "secure-playback"
+
+    invoke-virtual {p3, p6}, Landroid/media/MediaCodecInfo$CodecCapabilities;->isFeatureSupported(Ljava/lang/String;)Z
+
+    :cond_3
+    sget p6, LD1/E;->a:I
+
+    const/16 p7, 0x23
+
+    if-lt p6, p7, :cond_4
+
+    if-eqz p3, :cond_4
+
+    const-string p6, "detached-surface"
+
+    invoke-virtual {p3, p6}, Landroid/media/MediaCodecInfo$CodecCapabilities;->isFeatureSupported(Ljava/lang/String;)Z
+
+    move-result p6
+
+    :cond_4
+    move-object v0, p5
+
+    move-object v1, p0
+
+    move-object v2, p1
+
+    move-object v3, p2
+
+    move-object v4, p3
+
+    move v5, p4
+
+    invoke-direct/range {v0 .. v5}, LL1/a;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/media/MediaCodecInfo$CodecCapabilities;Z)V
+
+    return-object p5
 .end method
 
 
 # virtual methods
-.method public final dispatchPopulateAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z
+.method public final toString()Ljava/lang/String;
     .locals 0
 
-    iget-object p0, p0, Ll1/a;->a:Ll1/b;
+    iget-object p0, p0, LL1/a;->a:Ljava/lang/String;
 
-    iget-object p0, p0, Ll1/b;->a:Landroid/view/View$AccessibilityDelegate;
-
-    invoke-virtual {p0, p1, p2}, Landroid/view/View$AccessibilityDelegate;->dispatchPopulateAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final getAccessibilityNodeProvider(Landroid/view/View;)Landroid/view/accessibility/AccessibilityNodeProvider;
-    .locals 0
-
-    iget-object p0, p0, Ll1/a;->a:Ll1/b;
-
-    invoke-virtual {p0, p1}, Ll1/b;->a(Landroid/view/View;)LQ1/L;
-
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    iget-object p0, p0, LQ1/L;->g:Ljava/lang/Object;
-
-    check-cast p0, Landroid/view/accessibility/AccessibilityNodeProvider;
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    :goto_0
     return-object p0
-.end method
-
-.method public final onInitializeAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V
-    .locals 0
-
-    iget-object p0, p0, Ll1/a;->a:Ll1/b;
-
-    invoke-virtual {p0, p1, p2}, Ll1/b;->b(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V
-
-    return-void
-.end method
-
-.method public final onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroid/view/accessibility/AccessibilityNodeInfo;)V
-    .locals 2
-
-    new-instance v0, Lm1/c;
-
-    invoke-direct {v0, p2}, Lm1/c;-><init>(Landroid/view/accessibility/AccessibilityNodeInfo;)V
-
-    sget-object v1, Ll1/y;->a:Ll1/q;
-
-    invoke-static {p1}, Ll1/v;->c(Landroid/view/View;)Z
-
-    move-result v1
-
-    invoke-virtual {p2, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setScreenReaderFocusable(Z)V
-
-    invoke-static {p1}, Ll1/v;->b(Landroid/view/View;)Z
-
-    move-result v1
-
-    invoke-virtual {p2, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setHeading(Z)V
-
-    invoke-static {p1}, Ll1/v;->a(Landroid/view/View;)Ljava/lang/CharSequence;
-
-    move-result-object v1
-
-    invoke-virtual {p2, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setPaneTitle(Ljava/lang/CharSequence;)V
-
-    invoke-static {p1}, Ll1/x;->a(Landroid/view/View;)Ljava/lang/CharSequence;
-
-    move-result-object v1
-
-    invoke-virtual {p2, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setStateDescription(Ljava/lang/CharSequence;)V
-
-    iget-object p0, p0, Ll1/a;->a:Ll1/b;
-
-    invoke-virtual {p0, p1, v0}, Ll1/b;->c(Landroid/view/View;Lm1/c;)V
-
-    invoke-virtual {p2}, Landroid/view/accessibility/AccessibilityNodeInfo;->getText()Ljava/lang/CharSequence;
-
-    const p0, 0x7f0900a4
-
-    invoke-virtual {p1, p0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, Ljava/util/List;
-
-    if-nez p0, :cond_0
-
-    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
-
-    move-result-object p0
-
-    :cond_0
-    const/4 p1, 0x0
-
-    :goto_0
-    invoke-interface {p0}, Ljava/util/List;->size()I
-
-    move-result p2
-
-    if-ge p1, p2, :cond_1
-
-    invoke-interface {p0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object p2
-
-    check-cast p2, Lm1/b;
-
-    invoke-virtual {v0, p2}, Lm1/c;->a(Lm1/b;)V
-
-    add-int/lit8 p1, p1, 0x1
-
-    goto :goto_0
-
-    :cond_1
-    return-void
-.end method
-
-.method public final onPopulateAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V
-    .locals 0
-
-    iget-object p0, p0, Ll1/a;->a:Ll1/b;
-
-    iget-object p0, p0, Ll1/b;->a:Landroid/view/View$AccessibilityDelegate;
-
-    invoke-virtual {p0, p1, p2}, Landroid/view/View$AccessibilityDelegate;->onPopulateAccessibilityEvent(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V
-
-    return-void
-.end method
-
-.method public final onRequestSendAccessibilityEvent(Landroid/view/ViewGroup;Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z
-    .locals 0
-
-    iget-object p0, p0, Ll1/a;->a:Ll1/b;
-
-    iget-object p0, p0, Ll1/b;->a:Landroid/view/View$AccessibilityDelegate;
-
-    invoke-virtual {p0, p1, p2, p3}, Landroid/view/View$AccessibilityDelegate;->onRequestSendAccessibilityEvent(Landroid/view/ViewGroup;Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)Z
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final performAccessibilityAction(Landroid/view/View;ILandroid/os/Bundle;)Z
-    .locals 0
-
-    iget-object p0, p0, Ll1/a;->a:Ll1/b;
-
-    invoke-virtual {p0, p1, p2, p3}, Ll1/b;->d(Landroid/view/View;ILandroid/os/Bundle;)Z
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final sendAccessibilityEvent(Landroid/view/View;I)V
-    .locals 0
-
-    iget-object p0, p0, Ll1/a;->a:Ll1/b;
-
-    iget-object p0, p0, Ll1/b;->a:Landroid/view/View$AccessibilityDelegate;
-
-    invoke-virtual {p0, p1, p2}, Landroid/view/View$AccessibilityDelegate;->sendAccessibilityEvent(Landroid/view/View;I)V
-
-    return-void
-.end method
-
-.method public final sendAccessibilityEventUnchecked(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V
-    .locals 0
-
-    iget-object p0, p0, Ll1/a;->a:Ll1/b;
-
-    iget-object p0, p0, Ll1/b;->a:Landroid/view/View$AccessibilityDelegate;
-
-    invoke-virtual {p0, p1, p2}, Landroid/view/View$AccessibilityDelegate;->sendAccessibilityEventUnchecked(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V
-
-    return-void
 .end method

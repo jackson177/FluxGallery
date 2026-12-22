@@ -1,227 +1,142 @@
-.class public final Ly2/f;
+.class public final LY2/f;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final d:Ly2/f;
-
-.field public static final e:Ly2/f;
-
-.field public static final f:Ly2/f;
-
-.field public static final g:Ly2/f;
-
-.field public static final h:Ly2/f;
-
-.field public static final i:Ly2/f;
-
-
 # instance fields
-.field public final a:[F
+.field public final a:LY2/b;
 
-.field public final b:[F
+.field public final b:LV2/b;
 
-.field public final c:[F
+.field public final c:LV2/d;
+
+.field public final d:LY2/g;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 14
+.method public constructor <init>(LY2/b;LV2/b;LV2/d;LY2/g;)V
+    .locals 0
 
-    new-instance v0, Ly2/f;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-direct {v0}, Ly2/f;-><init>()V
+    iput-object p1, p0, LY2/f;->a:LY2/b;
 
-    sput-object v0, Ly2/f;->d:Ly2/f;
+    iput-object p2, p0, LY2/f;->b:LV2/b;
 
-    iget-object v1, v0, Ly2/f;->b:[F
+    iput-object p3, p0, LY2/f;->c:LV2/d;
 
-    const/4 v2, 0x0
-
-    const v3, 0x3f0ccccd    # 0.55f
-
-    aput v3, v1, v2
-
-    const/4 v4, 0x1
-
-    const v5, 0x3f3d70a4    # 0.74f
-
-    aput v5, v1, v4
-
-    iget-object v0, v0, Ly2/f;->a:[F
-
-    const v1, 0x3eb33333    # 0.35f
-
-    aput v1, v0, v2
-
-    const/high16 v6, 0x3f800000    # 1.0f
-
-    aput v6, v0, v4
-
-    new-instance v0, Ly2/f;
-
-    invoke-direct {v0}, Ly2/f;-><init>()V
-
-    sput-object v0, Ly2/f;->e:Ly2/f;
-
-    iget-object v7, v0, Ly2/f;->b:[F
-
-    const v8, 0x3e99999a    # 0.3f
-
-    aput v8, v7, v2
-
-    const/high16 v9, 0x3f000000    # 0.5f
-
-    aput v9, v7, v4
-
-    const/4 v10, 0x2
-
-    const v11, 0x3f333333    # 0.7f
-
-    aput v11, v7, v10
-
-    iget-object v0, v0, Ly2/f;->a:[F
-
-    aput v1, v0, v2
-
-    aput v6, v0, v4
-
-    new-instance v0, Ly2/f;
-
-    invoke-direct {v0}, Ly2/f;-><init>()V
-
-    sput-object v0, Ly2/f;->f:Ly2/f;
-
-    iget-object v7, v0, Ly2/f;->b:[F
-
-    const v12, 0x3e851eb8    # 0.26f
-
-    aput v12, v7, v4
-
-    const v13, 0x3ee66666    # 0.45f
-
-    aput v13, v7, v10
-
-    iget-object v0, v0, Ly2/f;->a:[F
-
-    aput v1, v0, v2
-
-    aput v6, v0, v4
-
-    new-instance v0, Ly2/f;
-
-    invoke-direct {v0}, Ly2/f;-><init>()V
-
-    sput-object v0, Ly2/f;->g:Ly2/f;
-
-    iget-object v1, v0, Ly2/f;->b:[F
-
-    aput v3, v1, v2
-
-    aput v5, v1, v4
-
-    iget-object v0, v0, Ly2/f;->a:[F
-
-    aput v8, v0, v4
-
-    const v1, 0x3ecccccd    # 0.4f
-
-    aput v1, v0, v10
-
-    new-instance v0, Ly2/f;
-
-    invoke-direct {v0}, Ly2/f;-><init>()V
-
-    sput-object v0, Ly2/f;->h:Ly2/f;
-
-    iget-object v3, v0, Ly2/f;->b:[F
-
-    aput v8, v3, v2
-
-    aput v9, v3, v4
-
-    aput v11, v3, v10
-
-    iget-object v0, v0, Ly2/f;->a:[F
-
-    aput v8, v0, v4
-
-    aput v1, v0, v10
-
-    new-instance v0, Ly2/f;
-
-    invoke-direct {v0}, Ly2/f;-><init>()V
-
-    sput-object v0, Ly2/f;->i:Ly2/f;
-
-    iget-object v2, v0, Ly2/f;->b:[F
-
-    aput v12, v2, v4
-
-    aput v13, v2, v10
-
-    iget-object v0, v0, Ly2/f;->a:[F
-
-    aput v8, v0, v4
-
-    aput v1, v0, v10
+    iput-object p4, p0, LY2/f;->d:LY2/g;
 
     return-void
 .end method
 
-.method public constructor <init>()V
-    .locals 8
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+# virtual methods
+.method public final a(LV2/a;)V
+    .locals 6
 
-    const/4 v0, 0x3
+    iget-object v0, p0, LY2/f;->a:LY2/b;
 
-    new-array v1, v0, [F
+    iget-object v1, p0, LY2/f;->c:LV2/d;
 
-    iput-object v1, p0, Ly2/f;->a:[F
+    iget-object v2, p0, LY2/f;->b:LV2/b;
 
-    new-array v2, v0, [F
+    iget-object p0, p0, LY2/f;->d:LY2/g;
 
-    iput-object v2, p0, Ly2/f;->b:[F
+    iget-object v3, v0, LY2/b;->a:Ljava/lang/String;
 
-    new-array v0, v0, [F
+    if-eqz v3, :cond_0
 
-    iput-object v0, p0, Ly2/f;->c:[F
+    iget-object v4, p1, LV2/a;->b:LV2/c;
 
-    const/4 p0, 0x0
+    new-instance v5, LY2/b;
 
-    const/4 v3, 0x0
+    iget-object v0, v0, LY2/b;->b:[B
 
-    aput v3, v1, p0
+    invoke-direct {v5, v3, v0, v4}, LY2/b;-><init>(Ljava/lang/String;[BLV2/c;)V
 
-    const/4 v4, 0x1
+    new-instance v0, LB3/m3;
 
-    const/high16 v5, 0x3f000000    # 0.5f
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    aput v5, v1, v4
+    new-instance v3, Ljava/util/HashMap;
 
-    const/4 v6, 0x2
+    invoke-direct {v3}, Ljava/util/HashMap;-><init>()V
 
-    const/high16 v7, 0x3f800000    # 1.0f
+    iput-object v3, v0, LB3/m3;->k:Ljava/lang/Object;
 
-    aput v7, v1, v6
+    iget-object v3, p0, LY2/g;->a:Lg3/a;
 
-    aput v3, v2, p0
+    invoke-interface {v3}, Lg3/a;->c()J
 
-    aput v5, v2, v4
+    move-result-wide v3
 
-    aput v7, v2, v6
+    invoke-static {v3, v4}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
-    const v1, 0x3e75c28f    # 0.24f
+    move-result-object v3
 
-    aput v1, v0, p0
+    iput-object v3, v0, LB3/m3;->i:Ljava/lang/Object;
 
-    const p0, 0x3f051eb8    # 0.52f
+    iget-object v3, p0, LY2/g;->b:Lg3/a;
 
-    aput p0, v0, v4
+    invoke-interface {v3}, Lg3/a;->c()J
 
-    aput v1, v0, v6
+    move-result-wide v3
+
+    invoke-static {v3, v4}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v3
+
+    iput-object v3, v0, LB3/m3;->j:Ljava/lang/Object;
+
+    const-string v3, "FIREBASE_ML_SDK"
+
+    iput-object v3, v0, LB3/m3;->c:Ljava/lang/Object;
+
+    new-instance v3, LY2/d;
+
+    iget-object p1, p1, LV2/a;->a:[B
+
+    invoke-interface {v1, p1}, LV2/d;->apply(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, [B
+
+    invoke-direct {v3, v2, p1}, LY2/d;-><init>(LV2/b;[B)V
+
+    iput-object v3, v0, LB3/m3;->h:Ljava/lang/Object;
+
+    const/4 p1, 0x0
+
+    iput-object p1, v0, LB3/m3;->g:Ljava/lang/Object;
+
+    invoke-virtual {v0}, LB3/m3;->f()LY2/a;
+
+    move-result-object p1
+
+    iget-object p0, p0, LY2/g;->c:Lc3/b;
+
+    check-cast p0, Lc3/a;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    new-instance v0, LA3/T4;
+
+    invoke-direct {v0, p0, v5, p1}, LA3/T4;-><init>(Lc3/a;LY2/b;LY2/a;)V
+
+    iget-object p0, p0, Lc3/a;->b:Ljava/util/concurrent/Executor;
+
+    invoke-interface {p0, v0}, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
 
     return-void
+
+    :cond_0
+    new-instance p0, Ljava/lang/NullPointerException;
+
+    const-string p1, "Null backendName"
+
+    invoke-direct {p0, p1}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+
+    throw p0
 .end method

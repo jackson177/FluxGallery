@@ -1,7 +1,6 @@
-.class public final Lw3/f;
+.class public interface abstract LW3/f;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-
-# instance fields
-.field public a:Landroid/database/Cursor;
+# interfaces
+.implements LW3/a;

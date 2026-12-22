@@ -1,43 +1,51 @@
-.class public abstract LC3/n4;
+.class public final LC3/N4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
+# instance fields
+.field public final a:Ljava/lang/Long;
+
+.field public final b:Ljava/lang/Long;
+
+.field public final c:Ljava/lang/Long;
+
+.field public final d:Ljava/lang/Long;
+
+.field public final e:Ljava/lang/Long;
+
+.field public final f:Ljava/lang/Long;
+
+
 # direct methods
-.method public static final a(JJ)Li0/d;
-    .locals 5
+.method public synthetic constructor <init>(LB3/j3;)V
+    .locals 1
 
-    new-instance v0, Li0/d;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-static {p0, p1}, Li0/c;->e(J)F
+    iget-object v0, p1, LB3/j3;->a:Ljava/lang/Long;
 
-    move-result v1
+    iput-object v0, p0, LC3/N4;->a:Ljava/lang/Long;
 
-    invoke-static {p0, p1}, Li0/c;->f(J)F
+    iget-object v0, p1, LB3/j3;->b:Ljava/lang/Long;
 
-    move-result v2
+    iput-object v0, p0, LC3/N4;->b:Ljava/lang/Long;
 
-    invoke-static {p0, p1}, Li0/c;->e(J)F
+    iget-object v0, p1, LB3/j3;->c:Ljava/lang/Long;
 
-    move-result v3
+    iput-object v0, p0, LC3/N4;->c:Ljava/lang/Long;
 
-    invoke-static {p2, p3}, Li0/f;->d(J)F
+    iget-object v0, p1, LB3/j3;->d:Ljava/lang/Long;
 
-    move-result v4
+    iput-object v0, p0, LC3/N4;->d:Ljava/lang/Long;
 
-    add-float/2addr v4, v3
+    iget-object v0, p1, LB3/j3;->e:Ljava/lang/Long;
 
-    invoke-static {p0, p1}, Li0/c;->f(J)F
+    iput-object v0, p0, LC3/N4;->e:Ljava/lang/Long;
 
-    move-result p0
+    iget-object p1, p1, LB3/j3;->f:Ljava/lang/Long;
 
-    invoke-static {p2, p3}, Li0/f;->b(J)F
+    iput-object p1, p0, LC3/N4;->f:Ljava/lang/Long;
 
-    move-result p1
-
-    add-float/2addr p1, p0
-
-    invoke-direct {v0, v1, v2, v4, p1}, Li0/d;-><init>(FFFF)V
-
-    return-object v0
+    return-void
 .end method

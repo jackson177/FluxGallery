@@ -1,110 +1,388 @@
-.class public final LN/f1;
-.super LQ4/l;
+.class public final LN/F1;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements LP4/e;
 
 
 # instance fields
-.field public final synthetic c:Z
+.field public final a:J
 
-.field public final synthetic g:Z
+.field public final b:J
 
-.field public final synthetic h:Lv/l;
+.field public final c:J
 
-.field public final synthetic i:LN/M2;
+.field public final d:J
 
-.field public final synthetic j:Lj0/P;
+.field public final e:J
+
+.field public final f:J
+
+.field public final g:J
+
+.field public final h:J
+
+.field public final i:J
+
+.field public final j:J
+
+.field public final k:J
+
+.field public final l:J
+
+.field public final m:J
 
 
 # direct methods
-.method public constructor <init>(ZZLv/l;LN/M2;Lj0/P;)V
-    .locals 0
+.method public constructor <init>(JJJJJJJJJJJJJ)V
+    .locals 3
 
-    iput-boolean p1, p0, LN/f1;->c:Z
+    move-object v0, p0
 
-    iput-boolean p2, p0, LN/f1;->g:Z
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p3, p0, LN/f1;->h:Lv/l;
+    move-wide v1, p1
 
-    iput-object p4, p0, LN/f1;->i:LN/M2;
+    iput-wide v1, v0, LN/F1;->a:J
 
-    iput-object p5, p0, LN/f1;->j:Lj0/P;
+    move-wide v1, p3
 
-    const/4 p1, 0x2
+    iput-wide v1, v0, LN/F1;->b:J
 
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
+    move-wide v1, p5
+
+    iput-wide v1, v0, LN/F1;->c:J
+
+    move-wide v1, p7
+
+    iput-wide v1, v0, LN/F1;->d:J
+
+    move-wide v1, p9
+
+    iput-wide v1, v0, LN/F1;->e:J
+
+    move-wide v1, p11
+
+    iput-wide v1, v0, LN/F1;->f:J
+
+    move-wide/from16 v1, p13
+
+    iput-wide v1, v0, LN/F1;->g:J
+
+    move-wide/from16 v1, p15
+
+    iput-wide v1, v0, LN/F1;->h:J
+
+    move-wide/from16 v1, p17
+
+    iput-wide v1, v0, LN/F1;->i:J
+
+    move-wide/from16 v1, p19
+
+    iput-wide v1, v0, LN/F1;->j:J
+
+    move-wide/from16 v1, p21
+
+    iput-wide v1, v0, LN/F1;->k:J
+
+    move-wide/from16 v1, p23
+
+    iput-wide v1, v0, LN/F1;->l:J
+
+    move-wide/from16 v1, p25
+
+    iput-wide v1, v0, LN/F1;->m:J
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 12
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 6
 
-    move-object v9, p1
+    const/4 v0, 0x1
 
-    check-cast v9, LQ/m;
+    if-ne p0, p1, :cond_0
 
-    check-cast p2, Ljava/lang/Number;
-
-    invoke-virtual {p2}, Ljava/lang/Number;->intValue()I
-
-    move-result p1
-
-    and-int/lit8 p1, p1, 0x3
-
-    const/4 p2, 0x2
-
-    if-ne p1, p2, :cond_1
-
-    move-object p1, v9
-
-    check-cast p1, LQ/r;
-
-    invoke-virtual {p1}, LQ/r;->C()Z
-
-    move-result p2
-
-    if-nez p2, :cond_0
-
-    goto :goto_0
+    return v0
 
     :cond_0
-    invoke-virtual {p1}, LQ/r;->Q()V
+    const/4 v1, 0x0
 
-    goto :goto_1
+    if-eqz p1, :cond_f
+
+    instance-of v2, p1, LN/F1;
+
+    if-nez v2, :cond_1
+
+    goto/16 :goto_0
 
     :cond_1
+    check-cast p1, LN/F1;
+
+    iget-wide v2, p1, LN/F1;->a:J
+
+    iget-wide v4, p0, LN/F1;->a:J
+
+    invoke-static {v4, v5, v2, v3}, Lj0/s;->d(JJ)Z
+
+    move-result v2
+
+    if-nez v2, :cond_2
+
+    return v1
+
+    :cond_2
+    iget-wide v2, p0, LN/F1;->b:J
+
+    iget-wide v4, p1, LN/F1;->b:J
+
+    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
+
+    move-result v2
+
+    if-nez v2, :cond_3
+
+    return v1
+
+    :cond_3
+    iget-wide v2, p0, LN/F1;->c:J
+
+    iget-wide v4, p1, LN/F1;->c:J
+
+    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
+
+    move-result v2
+
+    if-nez v2, :cond_4
+
+    return v1
+
+    :cond_4
+    iget-wide v2, p0, LN/F1;->d:J
+
+    iget-wide v4, p1, LN/F1;->d:J
+
+    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
+
+    move-result v2
+
+    if-nez v2, :cond_5
+
+    return v1
+
+    :cond_5
+    iget-wide v2, p0, LN/F1;->e:J
+
+    iget-wide v4, p1, LN/F1;->e:J
+
+    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
+
+    move-result v2
+
+    if-nez v2, :cond_6
+
+    return v1
+
+    :cond_6
+    iget-wide v2, p0, LN/F1;->f:J
+
+    iget-wide v4, p1, LN/F1;->f:J
+
+    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
+
+    move-result v2
+
+    if-nez v2, :cond_7
+
+    return v1
+
+    :cond_7
+    iget-wide v2, p0, LN/F1;->g:J
+
+    iget-wide v4, p1, LN/F1;->g:J
+
+    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
+
+    move-result v2
+
+    if-nez v2, :cond_8
+
+    return v1
+
+    :cond_8
+    iget-wide v2, p0, LN/F1;->h:J
+
+    iget-wide v4, p1, LN/F1;->h:J
+
+    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
+
+    move-result v2
+
+    if-nez v2, :cond_9
+
+    return v1
+
+    :cond_9
+    iget-wide v2, p0, LN/F1;->i:J
+
+    iget-wide v4, p1, LN/F1;->i:J
+
+    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
+
+    move-result v2
+
+    if-nez v2, :cond_a
+
+    return v1
+
+    :cond_a
+    iget-wide v2, p0, LN/F1;->j:J
+
+    iget-wide v4, p1, LN/F1;->j:J
+
+    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
+
+    move-result v2
+
+    if-nez v2, :cond_b
+
+    return v1
+
+    :cond_b
+    iget-wide v2, p0, LN/F1;->k:J
+
+    iget-wide v4, p1, LN/F1;->k:J
+
+    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
+
+    move-result v2
+
+    if-nez v2, :cond_c
+
+    return v1
+
+    :cond_c
+    iget-wide v2, p0, LN/F1;->l:J
+
+    iget-wide v4, p1, LN/F1;->l:J
+
+    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
+
+    move-result v2
+
+    if-nez v2, :cond_d
+
+    return v1
+
+    :cond_d
+    iget-wide v2, p0, LN/F1;->m:J
+
+    iget-wide p0, p1, LN/F1;->m:J
+
+    invoke-static {v2, v3, p0, p1}, Lj0/s;->d(JJ)Z
+
+    move-result p0
+
+    if-nez p0, :cond_e
+
+    return v1
+
+    :cond_e
+    return v0
+
+    :cond_f
     :goto_0
-    sget-object v0, LN/e1;->a:LN/e1;
+    return v1
+.end method
 
-    const/4 v7, 0x0
+.method public final hashCode()I
+    .locals 4
 
-    const/4 v8, 0x0
+    sget v0, Lj0/s;->h:I
 
-    iget-boolean v1, p0, LN/f1;->c:Z
+    iget-wide v0, p0, LN/F1;->a:J
 
-    iget-boolean v2, p0, LN/f1;->g:Z
+    invoke-static {v0, v1}, Ljava/lang/Long;->hashCode(J)I
 
-    iget-object v3, p0, LN/f1;->h:Lv/l;
+    move-result v0
 
-    const/4 v4, 0x0
+    const/16 v1, 0x1f
 
-    iget-object v5, p0, LN/f1;->i:LN/M2;
+    mul-int/2addr v0, v1
 
-    iget-object v6, p0, LN/f1;->j:Lj0/P;
+    iget-wide v2, p0, LN/F1;->b:J
 
-    const/high16 v10, 0x6000000
+    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
 
-    const/16 v11, 0xc8
+    move-result v0
 
-    invoke-virtual/range {v0 .. v11}, LN/e1;->a(ZZLv/l;Lc0/o;LN/M2;Lj0/P;FFLQ/m;II)V
+    iget-wide v2, p0, LN/F1;->c:J
 
-    :goto_1
-    sget-object p0, LC4/n;->a:LC4/n;
+    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
 
-    return-object p0
+    move-result v0
+
+    iget-wide v2, p0, LN/F1;->d:J
+
+    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
+
+    move-result v0
+
+    iget-wide v2, p0, LN/F1;->e:J
+
+    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
+
+    move-result v0
+
+    iget-wide v2, p0, LN/F1;->f:J
+
+    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
+
+    move-result v0
+
+    iget-wide v2, p0, LN/F1;->g:J
+
+    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
+
+    move-result v0
+
+    iget-wide v2, p0, LN/F1;->h:J
+
+    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
+
+    move-result v0
+
+    iget-wide v2, p0, LN/F1;->i:J
+
+    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
+
+    move-result v0
+
+    iget-wide v2, p0, LN/F1;->j:J
+
+    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
+
+    move-result v0
+
+    iget-wide v2, p0, LN/F1;->k:J
+
+    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
+
+    move-result v0
+
+    iget-wide v2, p0, LN/F1;->l:J
+
+    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
+
+    move-result v0
+
+    iget-wide v1, p0, LN/F1;->m:J
+
+    invoke-static {v1, v2}, Ljava/lang/Long;->hashCode(J)I
+
+    move-result p0
+
+    add-int/2addr p0, v0
+
+    return p0
 .end method

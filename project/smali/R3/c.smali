@@ -1,106 +1,67 @@
-.class public final Lr3/c;
+.class public abstract LR3/c;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Landroid/os/Parcelable$Creator;
+
+# static fields
+.field public static final a:[B
 
 
-# virtual methods
-.method public final createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
-    .locals 7
+# direct methods
+.method static constructor <clinit>()V
+    .locals 5
 
-    invoke-static {p1}, LC3/T4;->l(Landroid/os/Parcel;)I
+    const/16 v0, 0x80
 
-    move-result p0
+    new-array v0, v0, [B
 
-    const/4 v0, 0x0
+    const/4 v1, -0x1
+
+    invoke-static {v0, v1}, Ljava/util/Arrays;->fill([BB)V
 
     const/4 v1, 0x0
 
-    move-object v2, v0
-
-    move v3, v1
-
-    move-object v1, v2
+    move v2, v1
 
     :goto_0
-    invoke-virtual {p1}, Landroid/os/Parcel;->dataPosition()I
+    const/16 v3, 0xa
 
-    move-result v4
+    if-ge v2, v3, :cond_0
 
-    if-ge v4, p0, :cond_4
+    add-int/lit8 v3, v2, 0x30
 
-    invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
+    int-to-byte v4, v2
 
-    move-result v4
+    aput-byte v4, v0, v3
 
-    int-to-char v5, v4
-
-    const/4 v6, 0x1
-
-    if-eq v5, v6, :cond_3
-
-    const/4 v6, 0x2
-
-    if-eq v5, v6, :cond_2
-
-    const/4 v6, 0x3
-
-    if-eq v5, v6, :cond_1
-
-    const/4 v6, 0x4
-
-    if-eq v5, v6, :cond_0
-
-    invoke-static {p1, v4}, LC3/T4;->k(Landroid/os/Parcel;I)V
+    add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
     :cond_0
-    invoke-static {p1, v4}, LC3/T4;->b(Landroid/os/Parcel;I)Ljava/lang/String;
+    :goto_1
+    const/16 v2, 0x1a
 
-    move-result-object v2
+    if-ge v1, v2, :cond_1
 
-    goto :goto_0
+    add-int/lit8 v2, v1, 0x41
+
+    add-int/lit8 v3, v1, 0xa
+
+    int-to-byte v3, v3
+
+    aput-byte v3, v0, v2
+
+    add-int/lit8 v2, v1, 0x61
+
+    aput-byte v3, v0, v2
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_1
 
     :cond_1
-    invoke-static {p1, v4}, LC3/T4;->b(Landroid/os/Parcel;I)Ljava/lang/String;
+    sput-object v0, LR3/c;->a:[B
 
-    move-result-object v1
-
-    goto :goto_0
-
-    :cond_2
-    invoke-static {p1, v4}, LC3/T4;->f(Landroid/os/Parcel;I)Z
-
-    move-result v3
-
-    goto :goto_0
-
-    :cond_3
-    sget-object v0, Lk3/c;->CREATOR:Landroid/os/Parcelable$Creator;
-
-    invoke-static {p1, v4, v0}, LC3/T4;->d(Landroid/os/Parcel;ILandroid/os/Parcelable$Creator;)Ljava/util/ArrayList;
-
-    move-result-object v0
-
-    goto :goto_0
-
-    :cond_4
-    invoke-static {p1, p0}, LC3/T4;->e(Landroid/os/Parcel;I)V
-
-    new-instance p0, Lr3/a;
-
-    invoke-direct {p0, v0, v3, v1, v2}, Lr3/a;-><init>(Ljava/util/ArrayList;ZLjava/lang/String;Ljava/lang/String;)V
-
-    return-object p0
-.end method
-
-.method public final synthetic newArray(I)[Ljava/lang/Object;
-    .locals 0
-
-    new-array p0, p1, [Lr3/a;
-
-    return-object p0
+    return-void
 .end method

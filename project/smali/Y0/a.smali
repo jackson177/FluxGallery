@@ -1,64 +1,136 @@
-.class public final synthetic Ly0/a;
-.super LQ4/i;
+.class public final LY0/a;
+.super LQ4/l;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/e;
+.implements LP4/c;
 
 
 # static fields
-.field public static final n:Ly0/a;
+.field public static final g:LY0/a;
+
+.field public static final h:LY0/a;
+
+.field public static final i:LY0/a;
+
+.field public static final j:LY0/a;
+
+
+# instance fields
+.field public final synthetic c:I
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 7
+.method static synthetic constructor <clinit>()V
+    .locals 3
 
-    new-instance v6, Ly0/a;
+    new-instance v0, LY0/a;
 
-    const-string v4, "min(II)I"
+    const/4 v1, 0x1
 
-    const/4 v5, 0x1
+    const/4 v2, 0x0
 
-    const/4 v1, 0x2
+    invoke-direct {v0, v1, v2}, LY0/a;-><init>(II)V
 
-    const-class v2, LS4/a;
+    sput-object v0, LY0/a;->g:LY0/a;
 
-    const-string v3, "min"
+    new-instance v0, LY0/a;
 
-    move-object v0, v6
+    const/4 v1, 0x1
 
-    invoke-direct/range {v0 .. v5}, LQ4/i;-><init>(ILjava/lang/Class;Ljava/lang/String;Ljava/lang/String;I)V
+    const/4 v2, 0x1
 
-    sput-object v6, Ly0/a;->n:Ly0/a;
+    invoke-direct {v0, v1, v2}, LY0/a;-><init>(II)V
+
+    sput-object v0, LY0/a;->h:LY0/a;
+
+    new-instance v0, LY0/a;
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x2
+
+    invoke-direct {v0, v1, v2}, LY0/a;-><init>(II)V
+
+    sput-object v0, LY0/a;->i:LY0/a;
+
+    new-instance v0, LY0/a;
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x3
+
+    invoke-direct {v0, v1, v2}, LY0/a;-><init>(II)V
+
+    sput-object v0, LY0/a;->j:LY0/a;
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(II)V
+    .locals 0
+
+    iput p2, p0, LY0/a;->c:I
+
+    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 2
 
-    check-cast p1, Ljava/lang/Number;
+    iget p0, p0, LY0/a;->c:I
 
-    invoke-virtual {p1}, Ljava/lang/Number;->intValue()I
+    packed-switch p0, :pswitch_data_0
 
-    move-result p0
+    check-cast p1, Landroid/view/View;
 
-    check-cast p2, Ljava/lang/Number;
+    sget-object p0, LC4/n;->a:LC4/n;
 
-    invoke-virtual {p2}, Ljava/lang/Number;->intValue()I
+    return-object p0
 
-    move-result p1
+    :pswitch_0
+    check-cast p1, LH0/u;
 
-    invoke-static {p0, p1}, Ljava/lang/Math;->min(II)I
+    sget-object p0, LC4/n;->a:LC4/n;
 
-    move-result p0
+    return-object p0
 
-    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    :pswitch_1
+    check-cast p1, Ly0/N;
+
+    sget-object p0, LC4/n;->a:LC4/n;
+
+    return-object p0
+
+    :pswitch_2
+    check-cast p1, LY0/i;
+
+    invoke-virtual {p1}, Landroid/view/View;->getHandler()Landroid/os/Handler;
 
     move-result-object p0
 
+    new-instance v0, LB0/m;
+
+    iget-object p1, p1, LY0/i;->s:LY0/h;
+
+    const/4 v1, 0x7
+
+    invoke-direct {v0, v1, p1}, LB0/m;-><init>(ILjava/lang/Object;)V
+
+    invoke-virtual {p0, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    sget-object p0, LC4/n;->a:LC4/n;
+
     return-object p0
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

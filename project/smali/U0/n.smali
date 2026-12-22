@@ -1,19 +1,14 @@
-.class public interface abstract Lu0/n;
+.class public interface abstract LU0/n;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final a:Lu0/m;
+# virtual methods
+.method public abstract a()J
+.end method
 
+.method public abstract b()Lj0/o;
+.end method
 
-# direct methods
-.method static constructor <clinit>()V
-    .locals 1
-
-    sget-object v0, Lu0/m;->a:Lu0/m;
-
-    sput-object v0, Lu0/n;->a:Lu0/m;
-
-    return-void
+.method public abstract c()F
 .end method

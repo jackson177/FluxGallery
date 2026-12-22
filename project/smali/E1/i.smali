@@ -1,103 +1,63 @@
-.class public final Le1/i;
+.class public final LE1/i;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # instance fields
-.field public final a:Landroid/content/res/Resources;
+.field public final a:LO3/H;
 
-.field public final b:Landroid/content/res/Resources$Theme;
+.field public final b:[I
 
 
 # direct methods
-.method public constructor <init>(Landroid/content/res/Resources;Landroid/content/res/Resources$Theme;)V
+.method public constructor <init>(LO3/d0;[II)V
     .locals 0
+
+    packed-switch p3, :pswitch_data_0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Le1/i;->a:Landroid/content/res/Resources;
+    invoke-static {p1}, LO3/H;->q(Ljava/util/Collection;)LO3/H;
 
-    iput-object p2, p0, Le1/i;->b:Landroid/content/res/Resources$Theme;
+    move-result-object p1
+
+    iput-object p1, p0, LE1/i;->a:LO3/H;
+
+    iput-object p2, p0, LE1/i;->b:[I
 
     return-void
-.end method
 
+    :pswitch_0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-# virtual methods
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 4
+    invoke-static {p1}, LO3/H;->q(Ljava/util/Collection;)LO3/H;
 
-    const/4 v0, 0x1
+    move-result-object p1
 
-    if-ne p0, p1, :cond_0
+    iput-object p1, p0, LE1/i;->a:LO3/H;
 
-    return v0
+    iput-object p2, p0, LE1/i;->b:[I
 
-    :cond_0
-    const/4 v1, 0x0
+    return-void
 
-    if-eqz p1, :cond_3
+    :pswitch_1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-static {p1}, LO3/H;->q(Ljava/util/Collection;)LO3/H;
 
-    move-result-object v2
+    move-result-object p1
 
-    const-class v3, Le1/i;
+    iput-object p1, p0, LE1/i;->a:LO3/H;
 
-    if-eq v3, v2, :cond_1
+    iput-object p2, p0, LE1/i;->b:[I
 
-    goto :goto_1
+    return-void
 
-    :cond_1
-    check-cast p1, Le1/i;
+    nop
 
-    iget-object v2, p0, Le1/i;->a:Landroid/content/res/Resources;
-
-    iget-object v3, p1, Le1/i;->a:Landroid/content/res/Resources;
-
-    invoke-virtual {v2, v3}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2
-
-    iget-object p0, p0, Le1/i;->b:Landroid/content/res/Resources$Theme;
-
-    iget-object p1, p1, Le1/i;->b:Landroid/content/res/Resources$Theme;
-
-    invoke-static {p0, p1}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_2
-
-    goto :goto_0
-
-    :cond_2
-    move v0, v1
-
-    :goto_0
-    return v0
-
-    :cond_3
-    :goto_1
-    return v1
-.end method
-
-.method public final hashCode()I
-    .locals 1
-
-    iget-object v0, p0, Le1/i;->a:Landroid/content/res/Resources;
-
-    iget-object p0, p0, Le1/i;->b:Landroid/content/res/Resources$Theme;
-
-    filled-new-array {v0, p0}, [Ljava/lang/Object;
-
-    move-result-object p0
-
-    invoke-static {p0}, Ljava/util/Objects;->hash([Ljava/lang/Object;)I
-
-    move-result p0
-
-    return p0
+    :pswitch_data_0
+    .packed-switch 0x1
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

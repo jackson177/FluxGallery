@@ -1,96 +1,112 @@
-.class public final Le/l;
-.super Ljava/lang/Object;
+.class public final LE/L;
+.super LI4/i;
 .source "SourceFile"
 
 # interfaces
-.implements Landroid/os/Parcelable;
-
-
-# static fields
-.field public static final CREATOR:Landroid/os/Parcelable$Creator;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Landroid/os/Parcelable$Creator<",
-            "Le/l;",
-            ">;"
-        }
-    .end annotation
-.end field
+.implements LP4/e;
 
 
 # instance fields
-.field public final c:Landroid/content/IntentSender;
+.field public synthetic c:Ljava/lang/Object;
 
-.field public final g:Landroid/content/Intent;
+.field public final synthetic g:Lu0/u;
 
-.field public final h:I
+.field public final synthetic h:LE/l0;
 
-.field public final i:I
+.field public final synthetic i:LI/q0;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
-
-    new-instance v0, LA1/l;
-
-    const/16 v1, 0x1b
-
-    invoke-direct {v0, v1}, LA1/l;-><init>(I)V
-
-    sput-object v0, Le/l;->CREATOR:Landroid/os/Parcelable$Creator;
-
-    return-void
-.end method
-
-.method public constructor <init>(Landroid/content/IntentSender;Landroid/content/Intent;II)V
+.method public constructor <init>(Lu0/u;LE/l0;LI/q0;LG4/d;)V
     .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iput-object p1, p0, LE/L;->g:Lu0/u;
 
-    iput-object p1, p0, Le/l;->c:Landroid/content/IntentSender;
+    iput-object p2, p0, LE/L;->h:LE/l0;
 
-    iput-object p2, p0, Le/l;->g:Landroid/content/Intent;
+    iput-object p3, p0, LE/L;->i:LI/q0;
 
-    iput p3, p0, Le/l;->h:I
+    const/4 p1, 0x2
 
-    iput p4, p0, Le/l;->i:I
+    invoke-direct {p0, p1, p4}, LI4/i;-><init>(ILG4/d;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final describeContents()I
-    .locals 0
+.method public final create(Ljava/lang/Object;LG4/d;)LG4/d;
+    .locals 3
 
-    const/4 p0, 0x0
+    new-instance v0, LE/L;
 
-    return p0
+    iget-object v1, p0, LE/L;->h:LE/l0;
+
+    iget-object v2, p0, LE/L;->i:LI/q0;
+
+    iget-object p0, p0, LE/L;->g:Lu0/u;
+
+    invoke-direct {v0, p0, v1, v2, p2}, LE/L;-><init>(Lu0/u;LE/l0;LI/q0;LG4/d;)V
+
+    iput-object p1, v0, LE/L;->c:Ljava/lang/Object;
+
+    return-object v0
 .end method
 
-.method public final writeToParcel(Landroid/os/Parcel;I)V
-    .locals 1
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
 
-    const-string v0, "dest"
+    check-cast p1, LZ4/w;
 
-    invoke-static {p1, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+    check-cast p2, LG4/d;
 
-    iget-object v0, p0, Le/l;->c:Landroid/content/IntentSender;
+    invoke-virtual {p0, p1, p2}, LE/L;->create(Ljava/lang/Object;LG4/d;)LG4/d;
 
-    invoke-virtual {p1, v0, p2}, Landroid/os/Parcel;->writeParcelable(Landroid/os/Parcelable;I)V
+    move-result-object p0
 
-    iget-object v0, p0, Le/l;->g:Landroid/content/Intent;
+    check-cast p0, LE/L;
 
-    invoke-virtual {p1, v0, p2}, Landroid/os/Parcel;->writeParcelable(Landroid/os/Parcelable;I)V
+    sget-object p1, LC4/n;->a:LC4/n;
 
-    iget p2, p0, Le/l;->h:I
+    invoke-virtual {p0, p1}, LE/L;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {p1, p2}, Landroid/os/Parcel;->writeInt(I)V
+    return-object p1
+.end method
 
-    iget p0, p0, Le/l;->i:I
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 5
 
-    invoke-virtual {p1, p0}, Landroid/os/Parcel;->writeInt(I)V
+    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
 
-    return-void
+    iget-object p1, p0, LE/L;->c:Ljava/lang/Object;
+
+    check-cast p1, LZ4/w;
+
+    sget-object v0, LZ4/x;->i:LZ4/x;
+
+    new-instance v1, LE/J;
+
+    iget-object v2, p0, LE/L;->g:Lu0/u;
+
+    iget-object v3, p0, LE/L;->h:LE/l0;
+
+    const/4 v4, 0x0
+
+    invoke-direct {v1, v2, v3, v4}, LE/J;-><init>(Lu0/u;LE/l0;LG4/d;)V
+
+    const/4 v3, 0x1
+
+    invoke-static {p1, v4, v0, v1, v3}, LZ4/y;->s(LZ4/w;LG4/a;LZ4/x;LP4/e;I)LZ4/o0;
+
+    new-instance v1, LE/K;
+
+    iget-object p0, p0, LE/L;->i:LI/q0;
+
+    invoke-direct {v1, v2, p0, v4}, LE/K;-><init>(Lu0/u;LI/q0;LG4/d;)V
+
+    invoke-static {p1, v4, v0, v1, v3}, LZ4/y;->s(LZ4/w;LG4/a;LZ4/x;LP4/e;I)LZ4/o0;
+
+    sget-object p0, LC4/n;->a:LC4/n;
+
+    return-object p0
 .end method

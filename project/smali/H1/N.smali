@@ -1,31 +1,37 @@
-.class public final LH1/n;
+.class public interface abstract LH1/N;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-
-# instance fields
-.field public final a:LH1/K;
-
-.field public final b:LA1/t;
-
-.field public final c:J
-
-.field public final d:LA0/B0;
+# interfaces
+.implements LH1/F;
 
 
-# direct methods
-.method public constructor <init>(LH1/K;LA1/t;JLA0/B0;)V
+# virtual methods
+.method public abstract a(J)Landroid/graphics/Matrix;
+.end method
+
+.method public b(II)LD1/x;
     .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    new-instance p0, LD1/x;
 
-    iput-object p1, p0, LH1/n;->a:LH1/K;
+    invoke-direct {p0, p1, p2}, LD1/x;-><init>(II)V
 
-    iput-object p2, p0, LH1/n;->b:LA1/t;
+    return-object p0
+.end method
 
-    iput-wide p3, p0, LH1/n;->c:J
+.method public toGlShaderProgram(Landroid/content/Context;Z)LH1/J;
+    .locals 1
 
-    iput-object p5, p0, LH1/n;->d:LA0/B0;
+    invoke-static {p0}, LO3/H;->u(Ljava/lang/Object;)LO3/d0;
 
-    return-void
+    move-result-object p0
+
+    sget-object v0, LO3/d0;->j:LO3/d0;
+
+    invoke-static {p1, p0, v0, p2}, LH1/i;->k(Landroid/content/Context;LO3/H;LO3/H;Z)LH1/i;
+
+    move-result-object p0
+
+    return-object p0
 .end method

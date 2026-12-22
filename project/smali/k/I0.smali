@@ -1,3 +1,3 @@
-.class public abstract Lk/i0;
-.super Landroid/content/res/Resources;
+.class public interface abstract Lk/I0;
+.super Ljava/lang/Object;
 .source "SourceFile"

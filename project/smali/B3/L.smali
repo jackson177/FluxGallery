@@ -1,12 +1,14 @@
-.class public final LB3/l;
-.super LB3/k;
+.class public interface abstract annotation LB3/L;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Ljava/io/Serializable;
+.implements Ljava/lang/annotation/Annotation;
 
 
-# instance fields
-.field public transient h:LB3/s;
-
-.field public transient i:I
+# annotations
+.annotation system Ldalvik/annotation/AnnotationDefault;
+    value = .subannotation LB3/L;
+        zzb = .enum LB3/K;->c:LB3/K;
+    .end subannotation
+.end annotation

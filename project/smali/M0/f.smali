@@ -1,43 +1,85 @@
-.class public final Lm0/f;
-.super Ljava/lang/Object;
+.class public final LM0/f;
+.super Landroid/text/style/MetricAffectingSpan;
 .source "SourceFile"
 
 
-# static fields
-.field public static final a:Lm0/f;
+# instance fields
+.field public final a:F
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 1
+.method public constructor <init>(F)V
+    .locals 0
 
-    new-instance v0, Lm0/f;
+    invoke-direct {p0}, Landroid/text/style/MetricAffectingSpan;-><init>()V
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    sput-object v0, Lm0/f;->a:Lm0/f;
+    iput p1, p0, LM0/f;->a:F
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(Landroid/graphics/RenderNode;Lj0/K;)V
-    .locals 0
+.method public final updateDrawState(Landroid/text/TextPaint;)V
+    .locals 2
 
-    if-eqz p2, :cond_0
+    invoke-virtual {p1}, Landroid/graphics/Paint;->getTextSize()F
 
-    invoke-virtual {p2}, Lj0/K;->a()Landroid/graphics/RenderEffect;
+    move-result v0
 
-    move-result-object p0
+    invoke-virtual {p1}, Landroid/graphics/Paint;->getTextScaleX()F
+
+    move-result v1
+
+    mul-float/2addr v1, v0
+
+    const/4 v0, 0x0
+
+    cmpg-float v0, v1, v0
+
+    if-nez v0, :cond_0
 
     goto :goto_0
 
     :cond_0
-    const/4 p0, 0x0
+    iget p0, p0, LM0/f;->a:F
+
+    div-float/2addr p0, v1
+
+    invoke-virtual {p1, p0}, Landroid/graphics/Paint;->setLetterSpacing(F)V
 
     :goto_0
-    invoke-static {p1, p0}, LJ1/i;->t(Landroid/graphics/RenderNode;Landroid/graphics/RenderEffect;)V
+    return-void
+.end method
 
+.method public final updateMeasureState(Landroid/text/TextPaint;)V
+    .locals 2
+
+    invoke-virtual {p1}, Landroid/graphics/Paint;->getTextSize()F
+
+    move-result v0
+
+    invoke-virtual {p1}, Landroid/graphics/Paint;->getTextScaleX()F
+
+    move-result v1
+
+    mul-float/2addr v1, v0
+
+    const/4 v0, 0x0
+
+    cmpg-float v0, v1, v0
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    iget p0, p0, LM0/f;->a:F
+
+    div-float/2addr p0, v1
+
+    invoke-virtual {p1, p0}, Landroid/graphics/Paint;->setLetterSpacing(F)V
+
+    :goto_0
     return-void
 .end method

@@ -1,299 +1,179 @@
-.class public final LO3/g;
-.super LO3/j;
+.class public final LO3/G;
+.super LO3/H;
 .source "SourceFile"
-
-# interfaces
-.implements Ljava/util/NavigableSet;
 
 
 # instance fields
-.field public final synthetic j:LO3/Y;
+.field public final transient h:I
+
+.field public final transient i:I
+
+.field public final synthetic j:LO3/H;
 
 
 # direct methods
-.method public constructor <init>(LO3/Y;Ljava/util/NavigableMap;)V
+.method public constructor <init>(LO3/H;II)V
     .locals 0
 
-    iput-object p1, p0, LO3/g;->j:LO3/Y;
+    iput-object p1, p0, LO3/G;->j:LO3/H;
 
-    invoke-direct {p0, p1, p2}, LO3/j;-><init>(LO3/Y;Ljava/util/SortedMap;)V
+    invoke-direct {p0}, Ljava/util/AbstractCollection;-><init>()V
+
+    iput p2, p0, LO3/G;->h:I
+
+    iput p3, p0, LO3/G;->i:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final ceiling(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+.method public final get(I)Ljava/lang/Object;
+    .locals 1
 
-    invoke-virtual {p0}, LO3/g;->f()Ljava/util/NavigableMap;
+    iget v0, p0, LO3/G;->i:I
 
-    move-result-object p0
+    invoke-static {p1, v0}, LB3/L3;->b(II)V
 
-    invoke-interface {p0, p1}, Ljava/util/NavigableMap;->ceilingKey(Ljava/lang/Object;)Ljava/lang/Object;
+    iget v0, p0, LO3/G;->h:I
 
-    move-result-object p0
+    add-int/2addr p1, v0
 
-    return-object p0
-.end method
+    iget-object p0, p0, LO3/G;->j:LO3/H;
 
-.method public final bridge synthetic d()Ljava/util/SortedMap;
-    .locals 0
-
-    invoke-virtual {p0}, LO3/g;->f()Ljava/util/NavigableMap;
+    invoke-interface {p0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
 
     return-object p0
 .end method
 
-.method public final descendingIterator()Ljava/util/Iterator;
+.method public final h()[Ljava/lang/Object;
     .locals 0
 
-    invoke-virtual {p0}, LO3/g;->descendingSet()Ljava/util/NavigableSet;
+    iget-object p0, p0, LO3/G;->j:LO3/H;
 
-    move-result-object p0
-
-    check-cast p0, LO3/e;
-
-    invoke-virtual {p0}, LO3/e;->iterator()Ljava/util/Iterator;
+    invoke-virtual {p0}, LO3/D;->h()[Ljava/lang/Object;
 
     move-result-object p0
 
     return-object p0
 .end method
 
-.method public final descendingSet()Ljava/util/NavigableSet;
-    .locals 2
-
-    new-instance v0, LO3/g;
-
-    invoke-virtual {p0}, LO3/g;->f()Ljava/util/NavigableMap;
-
-    move-result-object v1
-
-    invoke-interface {v1}, Ljava/util/NavigableMap;->descendingMap()Ljava/util/NavigableMap;
-
-    move-result-object v1
-
-    iget-object p0, p0, LO3/g;->j:LO3/Y;
-
-    invoke-direct {v0, p0, v1}, LO3/g;-><init>(LO3/Y;Ljava/util/NavigableMap;)V
-
-    return-object v0
-.end method
-
-.method public final f()Ljava/util/NavigableMap;
-    .locals 0
-
-    iget-object p0, p0, LO3/e;->g:Ljava/util/Map;
-
-    check-cast p0, Ljava/util/SortedMap;
-
-    check-cast p0, Ljava/util/NavigableMap;
-
-    return-object p0
-.end method
-
-.method public final floor(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
-
-    invoke-virtual {p0}, LO3/g;->f()Ljava/util/NavigableMap;
-
-    move-result-object p0
-
-    invoke-interface {p0, p1}, Ljava/util/NavigableMap;->floorKey(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final headSet(Ljava/lang/Object;Z)Ljava/util/NavigableSet;
-    .locals 2
-
-    .line 2
-    new-instance v0, LO3/g;
-
-    invoke-virtual {p0}, LO3/g;->f()Ljava/util/NavigableMap;
-
-    move-result-object v1
-
-    invoke-interface {v1, p1, p2}, Ljava/util/NavigableMap;->headMap(Ljava/lang/Object;Z)Ljava/util/NavigableMap;
-
-    move-result-object p1
-
-    iget-object p0, p0, LO3/g;->j:LO3/Y;
-
-    invoke-direct {v0, p0, p1}, LO3/g;-><init>(LO3/Y;Ljava/util/NavigableMap;)V
-
-    return-object v0
-.end method
-
-.method public final headSet(Ljava/lang/Object;)Ljava/util/SortedSet;
+.method public final iterator()Ljava/util/Iterator;
     .locals 1
 
     const/4 v0, 0x0
 
-    .line 1
-    invoke-virtual {p0, p1, v0}, LO3/g;->headSet(Ljava/lang/Object;Z)Ljava/util/NavigableSet;
+    invoke-virtual {p0, v0}, LO3/H;->s(I)LO3/x;
 
     move-result-object p0
 
     return-object p0
 .end method
 
-.method public final higher(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+.method public final j()I
+    .locals 2
 
-    invoke-virtual {p0}, LO3/g;->f()Ljava/util/NavigableMap;
+    iget-object v0, p0, LO3/G;->j:LO3/H;
 
-    move-result-object p0
-
-    invoke-interface {p0, p1}, Ljava/util/NavigableMap;->higherKey(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final lower(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
-
-    invoke-virtual {p0}, LO3/g;->f()Ljava/util/NavigableMap;
-
-    move-result-object p0
-
-    invoke-interface {p0, p1}, Ljava/util/NavigableMap;->lowerKey(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final pollFirst()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, LO3/e;->iterator()Ljava/util/Iterator;
-
-    move-result-object p0
-
-    check-cast p0, LB3/d;
-
-    invoke-virtual {p0}, LB3/d;->hasNext()Z
+    invoke-virtual {v0}, LO3/D;->k()I
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    iget v1, p0, LO3/G;->h:I
 
-    invoke-virtual {p0}, LB3/d;->next()Ljava/lang/Object;
+    add-int/2addr v0, v1
 
-    move-result-object v0
+    iget p0, p0, LO3/G;->i:I
 
-    invoke-virtual {p0}, LB3/d;->remove()V
+    add-int/2addr v0, p0
 
-    goto :goto_0
-
-    :cond_0
-    const/4 v0, 0x0
-
-    :goto_0
-    return-object v0
+    return v0
 .end method
 
-.method public final pollLast()Ljava/lang/Object;
+.method public final k()I
     .locals 1
 
-    invoke-virtual {p0}, LO3/g;->descendingIterator()Ljava/util/Iterator;
+    iget-object v0, p0, LO3/G;->j:LO3/H;
 
-    move-result-object p0
-
-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+    invoke-virtual {v0}, LO3/D;->k()I
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    iget p0, p0, LO3/G;->h:I
 
-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    add-int/2addr v0, p0
 
-    move-result-object v0
+    return v0
+.end method
 
-    invoke-interface {p0}, Ljava/util/Iterator;->remove()V
+.method public final l()Z
+    .locals 0
 
-    goto :goto_0
+    const/4 p0, 0x1
 
-    :cond_0
+    return p0
+.end method
+
+.method public final listIterator()Ljava/util/ListIterator;
+    .locals 1
+
     const/4 v0, 0x0
 
-    :goto_0
-    return-object v0
-.end method
-
-.method public final subSet(Ljava/lang/Object;ZLjava/lang/Object;Z)Ljava/util/NavigableSet;
-    .locals 2
-
-    .line 2
-    new-instance v0, LO3/g;
-
-    .line 3
-    invoke-virtual {p0}, LO3/g;->f()Ljava/util/NavigableMap;
-
-    move-result-object v1
-
-    invoke-interface {v1, p1, p2, p3, p4}, Ljava/util/NavigableMap;->subMap(Ljava/lang/Object;ZLjava/lang/Object;Z)Ljava/util/NavigableMap;
-
-    move-result-object p1
-
-    iget-object p0, p0, LO3/g;->j:LO3/Y;
-
-    invoke-direct {v0, p0, p1}, LO3/g;-><init>(LO3/Y;Ljava/util/NavigableMap;)V
-
-    return-object v0
-.end method
-
-.method public final subSet(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/SortedSet;
-    .locals 2
-
-    const/4 v0, 0x1
-
-    const/4 v1, 0x0
-
     .line 1
-    invoke-virtual {p0, p1, v0, p2, v1}, LO3/g;->subSet(Ljava/lang/Object;ZLjava/lang/Object;Z)Ljava/util/NavigableSet;
+    invoke-virtual {p0, v0}, LO3/H;->s(I)LO3/x;
 
     move-result-object p0
 
     return-object p0
 .end method
 
-.method public final tailSet(Ljava/lang/Object;Z)Ljava/util/NavigableSet;
-    .locals 2
+.method public final bridge synthetic listIterator(I)Ljava/util/ListIterator;
+    .locals 0
 
     .line 2
-    new-instance v0, LO3/g;
+    invoke-virtual {p0, p1}, LO3/H;->s(I)LO3/x;
 
-    invoke-virtual {p0}, LO3/g;->f()Ljava/util/NavigableMap;
+    move-result-object p0
 
-    move-result-object v1
-
-    invoke-interface {v1, p1, p2}, Ljava/util/NavigableMap;->tailMap(Ljava/lang/Object;Z)Ljava/util/NavigableMap;
-
-    move-result-object p1
-
-    iget-object p0, p0, LO3/g;->j:LO3/Y;
-
-    invoke-direct {v0, p0, p1}, LO3/g;-><init>(LO3/Y;Ljava/util/NavigableMap;)V
-
-    return-object v0
+    return-object p0
 .end method
 
-.method public final tailSet(Ljava/lang/Object;)Ljava/util/SortedSet;
+.method public final size()I
+    .locals 0
+
+    iget p0, p0, LO3/G;->i:I
+
+    return p0
+.end method
+
+.method public final bridge synthetic subList(II)Ljava/util/List;
+    .locals 0
+
+    invoke-virtual {p0, p1, p2}, LO3/G;->x(II)LO3/H;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final x(II)LO3/H;
     .locals 1
 
-    const/4 v0, 0x1
+    iget v0, p0, LO3/G;->i:I
 
-    .line 1
-    invoke-virtual {p0, p1, v0}, LO3/g;->tailSet(Ljava/lang/Object;Z)Ljava/util/NavigableSet;
+    invoke-static {p1, p2, v0}, LB3/L3;->e(III)V
+
+    iget v0, p0, LO3/G;->h:I
+
+    add-int/2addr p1, v0
+
+    add-int/2addr p2, v0
+
+    iget-object p0, p0, LO3/G;->j:LO3/H;
+
+    invoke-virtual {p0, p1, p2}, LO3/H;->x(II)LO3/H;
 
     move-result-object p0
 

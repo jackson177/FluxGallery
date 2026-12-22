@@ -1,298 +1,178 @@
-.class public final LN/i1;
-.super LQ4/l;
+.class public final LN/I1;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements LP4/e;
 
 
 # instance fields
-.field public final synthetic A:Lj0/P;
+.field public final a:F
 
-.field public final synthetic B:LN/M2;
+.field public final b:F
 
-.field public final synthetic C:I
+.field public final c:F
 
-.field public final synthetic D:I
+.field public final d:F
 
-.field public final synthetic E:I
+.field public final e:F
 
-.field public final synthetic F:I
-
-.field public final synthetic c:Ljava/lang/String;
-
-.field public final synthetic g:LP4/c;
-
-.field public final synthetic h:Lc0/o;
-
-.field public final synthetic i:Z
-
-.field public final synthetic j:Z
-
-.field public final synthetic k:LJ0/J;
-
-.field public final synthetic l:LP4/e;
-
-.field public final synthetic m:LP4/e;
-
-.field public final synthetic n:LP4/e;
-
-.field public final synthetic o:LP4/e;
-
-.field public final synthetic p:LP4/e;
-
-.field public final synthetic q:LP4/e;
-
-.field public final synthetic r:LP4/e;
-
-.field public final synthetic s:Z
-
-.field public final synthetic t:LM1/e0;
-
-.field public final synthetic u:LE/b0;
-
-.field public final synthetic v:LE/a0;
-
-.field public final synthetic w:Z
-
-.field public final synthetic x:I
-
-.field public final synthetic y:I
-
-.field public final synthetic z:Lv/l;
+.field public final f:F
 
 
 # direct methods
-.method public constructor <init>(Ljava/lang/String;LP4/c;Lc0/o;ZZLJ0/J;LP4/e;LP4/e;LP4/e;LP4/e;LP4/e;LP4/e;LP4/e;ZLM1/e0;LE/b0;LE/a0;ZIILv/l;Lj0/P;LN/M2;IIII)V
-    .locals 2
+.method public constructor <init>(FFFFFF)V
+    .locals 0
 
-    move-object v0, p0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    move-object v1, p1
+    iput p1, p0, LN/I1;->a:F
 
-    iput-object v1, v0, LN/i1;->c:Ljava/lang/String;
+    iput p2, p0, LN/I1;->b:F
 
-    move-object v1, p2
+    iput p3, p0, LN/I1;->c:F
 
-    iput-object v1, v0, LN/i1;->g:LP4/c;
+    iput p4, p0, LN/I1;->d:F
 
-    move-object v1, p3
+    iput p5, p0, LN/I1;->e:F
 
-    iput-object v1, v0, LN/i1;->h:Lc0/o;
-
-    move v1, p4
-
-    iput-boolean v1, v0, LN/i1;->i:Z
-
-    move v1, p5
-
-    iput-boolean v1, v0, LN/i1;->j:Z
-
-    move-object v1, p6
-
-    iput-object v1, v0, LN/i1;->k:LJ0/J;
-
-    move-object v1, p7
-
-    iput-object v1, v0, LN/i1;->l:LP4/e;
-
-    move-object v1, p8
-
-    iput-object v1, v0, LN/i1;->m:LP4/e;
-
-    move-object v1, p9
-
-    iput-object v1, v0, LN/i1;->n:LP4/e;
-
-    move-object v1, p10
-
-    iput-object v1, v0, LN/i1;->o:LP4/e;
-
-    move-object v1, p11
-
-    iput-object v1, v0, LN/i1;->p:LP4/e;
-
-    move-object v1, p12
-
-    iput-object v1, v0, LN/i1;->q:LP4/e;
-
-    move-object v1, p13
-
-    iput-object v1, v0, LN/i1;->r:LP4/e;
-
-    move/from16 v1, p14
-
-    iput-boolean v1, v0, LN/i1;->s:Z
-
-    move-object/from16 v1, p15
-
-    iput-object v1, v0, LN/i1;->t:LM1/e0;
-
-    move-object/from16 v1, p16
-
-    iput-object v1, v0, LN/i1;->u:LE/b0;
-
-    move-object/from16 v1, p17
-
-    iput-object v1, v0, LN/i1;->v:LE/a0;
-
-    move/from16 v1, p18
-
-    iput-boolean v1, v0, LN/i1;->w:Z
-
-    move/from16 v1, p19
-
-    iput v1, v0, LN/i1;->x:I
-
-    move/from16 v1, p20
-
-    iput v1, v0, LN/i1;->y:I
-
-    move-object/from16 v1, p21
-
-    iput-object v1, v0, LN/i1;->z:Lv/l;
-
-    move-object/from16 v1, p22
-
-    iput-object v1, v0, LN/i1;->A:Lj0/P;
-
-    move-object/from16 v1, p23
-
-    iput-object v1, v0, LN/i1;->B:LN/M2;
-
-    move/from16 v1, p24
-
-    iput v1, v0, LN/i1;->C:I
-
-    move/from16 v1, p25
-
-    iput v1, v0, LN/i1;->D:I
-
-    move/from16 v1, p26
-
-    iput v1, v0, LN/i1;->E:I
-
-    move/from16 v1, p27
-
-    iput v1, v0, LN/i1;->F:I
-
-    const/4 v1, 0x2
-
-    invoke-direct {p0, v1}, LQ4/l;-><init>(I)V
+    iput p6, p0, LN/I1;->f:F
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 29
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 4
 
-    move-object/from16 v0, p0
+    const/4 v0, 0x1
 
-    move-object/from16 v24, p1
+    if-ne p0, p1, :cond_0
 
-    check-cast v24, LQ/m;
+    return v0
 
-    move-object/from16 v1, p2
+    :cond_0
+    const/4 v1, 0x0
 
-    check-cast v1, Ljava/lang/Number;
+    if-eqz p1, :cond_7
 
-    invoke-virtual {v1}, Ljava/lang/Number;->intValue()I
+    instance-of v2, p1, LN/I1;
 
-    iget v1, v0, LN/i1;->C:I
+    if-nez v2, :cond_1
 
-    or-int/lit8 v1, v1, 0x1
+    goto :goto_0
 
-    invoke-static {v1}, LQ/d;->b0(I)I
+    :cond_1
+    check-cast p1, LN/I1;
 
-    move-result v25
+    iget v2, p1, LN/I1;->a:F
 
-    iget v1, v0, LN/i1;->D:I
+    iget v3, p0, LN/I1;->a:F
 
-    invoke-static {v1}, LQ/d;->b0(I)I
+    invoke-static {v3, v2}, LV0/e;->a(FF)Z
 
-    move-result v26
+    move-result v2
 
-    iget v1, v0, LN/i1;->E:I
+    if-nez v2, :cond_2
 
-    invoke-static {v1}, LQ/d;->b0(I)I
+    return v1
 
-    move-result v27
+    :cond_2
+    iget v2, p0, LN/I1;->b:F
 
-    iget-object v1, v0, LN/i1;->z:Lv/l;
+    iget v3, p1, LN/I1;->b:F
 
-    move-object/from16 v21, v1
+    invoke-static {v2, v3}, LV0/e;->a(FF)Z
 
-    iget v1, v0, LN/i1;->F:I
+    move-result v2
 
-    move/from16 v28, v1
+    if-nez v2, :cond_3
 
-    iget-object v1, v0, LN/i1;->c:Ljava/lang/String;
+    return v1
 
-    iget-object v2, v0, LN/i1;->g:LP4/c;
+    :cond_3
+    iget v2, p0, LN/I1;->c:F
 
-    iget-object v3, v0, LN/i1;->h:Lc0/o;
+    iget v3, p1, LN/I1;->c:F
 
-    iget-boolean v4, v0, LN/i1;->i:Z
+    invoke-static {v2, v3}, LV0/e;->a(FF)Z
 
-    iget-boolean v5, v0, LN/i1;->j:Z
+    move-result v2
 
-    iget-object v6, v0, LN/i1;->k:LJ0/J;
+    if-nez v2, :cond_4
 
-    iget-object v7, v0, LN/i1;->l:LP4/e;
+    return v1
 
-    iget-object v8, v0, LN/i1;->m:LP4/e;
+    :cond_4
+    iget v2, p0, LN/I1;->d:F
 
-    iget-object v9, v0, LN/i1;->n:LP4/e;
+    iget v3, p1, LN/I1;->d:F
 
-    iget-object v10, v0, LN/i1;->o:LP4/e;
+    invoke-static {v2, v3}, LV0/e;->a(FF)Z
 
-    iget-object v11, v0, LN/i1;->p:LP4/e;
+    move-result v2
 
-    iget-object v12, v0, LN/i1;->q:LP4/e;
+    if-nez v2, :cond_5
 
-    iget-object v13, v0, LN/i1;->r:LP4/e;
+    return v1
 
-    iget-boolean v14, v0, LN/i1;->s:Z
+    :cond_5
+    iget p0, p0, LN/I1;->f:F
 
-    iget-object v15, v0, LN/i1;->t:LM1/e0;
+    iget p1, p1, LN/I1;->f:F
 
-    move-object/from16 p1, v1
+    invoke-static {p0, p1}, LV0/e;->a(FF)Z
 
-    iget-object v1, v0, LN/i1;->u:LE/b0;
+    move-result p0
 
-    move-object/from16 v16, v1
+    if-nez p0, :cond_6
 
-    iget-object v1, v0, LN/i1;->v:LE/a0;
+    return v1
 
-    move-object/from16 v17, v1
+    :cond_6
+    return v0
 
-    iget-boolean v1, v0, LN/i1;->w:Z
+    :cond_7
+    :goto_0
+    return v1
+.end method
 
-    move/from16 v18, v1
+.method public final hashCode()I
+    .locals 3
 
-    iget v1, v0, LN/i1;->x:I
+    iget v0, p0, LN/I1;->a:F
 
-    move/from16 v19, v1
+    invoke-static {v0}, Ljava/lang/Float;->hashCode(F)I
 
-    iget v1, v0, LN/i1;->y:I
+    move-result v0
 
-    move/from16 v20, v1
+    const/16 v1, 0x1f
 
-    iget-object v1, v0, LN/i1;->A:Lj0/P;
+    mul-int/2addr v0, v1
 
-    move-object/from16 v22, v1
+    iget v2, p0, LN/I1;->b:F
 
-    iget-object v0, v0, LN/i1;->B:LN/M2;
+    invoke-static {v2, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->b(FII)I
 
-    move-object/from16 v23, v0
+    move-result v0
 
-    move-object/from16 v1, p1
+    iget v2, p0, LN/I1;->c:F
 
-    invoke-static/range {v1 .. v28}, LN/l1;->a(Ljava/lang/String;LP4/c;Lc0/o;ZZLJ0/J;LP4/e;LP4/e;LP4/e;LP4/e;LP4/e;LP4/e;LP4/e;ZLM1/e0;LE/b0;LE/a0;ZIILv/l;Lj0/P;LN/M2;LQ/m;IIII)V
+    invoke-static {v2, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->b(FII)I
 
-    sget-object v0, LC4/n;->a:LC4/n;
+    move-result v0
 
-    return-object v0
+    iget v2, p0, LN/I1;->d:F
+
+    invoke-static {v2, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->b(FII)I
+
+    move-result v0
+
+    iget p0, p0, LN/I1;->f:F
+
+    invoke-static {p0}, Ljava/lang/Float;->hashCode(F)I
+
+    move-result p0
+
+    add-int/2addr p0, v0
+
+    return p0
 .end method

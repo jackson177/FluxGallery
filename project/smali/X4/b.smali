@@ -1,235 +1,124 @@
-.class public abstract Lx4/b;
+.class public final LX4/b;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LX4/h;
+.implements LX4/c;
 
-# static fields
-.field public static final a:Lq4/c;
+
+# instance fields
+.field public final a:LX4/h;
+
+.field public final b:I
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public constructor <init>(LX4/h;I)V
+    .locals 0
 
-    new-instance v0, Lq4/c;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const/4 v1, 0x2
+    iput-object p1, p0, LX4/b;->a:LX4/h;
 
-    invoke-direct {v0, v1}, Lq4/c;-><init>(I)V
+    iput p2, p0, LX4/b;->b:I
 
-    sput-object v0, Lx4/b;->a:Lq4/c;
+    if-ltz p2, :cond_0
 
     return-void
-.end method
 
-.method public static a(Ljava/util/List;)Landroid/graphics/Rect;
-    .locals 6
+    :cond_0
+    new-instance p0, Ljava/lang/StringBuilder;
 
-    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    const-string p1, "count must be non-negative, but was "
+
+    invoke-direct {p0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const/16 p1, 0x2e
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
-    const/high16 v0, -0x80000000
+    new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const v1, 0x7fffffff
+    invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
-    move v2, v1
+    move-result-object p0
 
-    move v3, v2
+    invoke-direct {p1, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    move v1, v0
+    throw p1
+.end method
 
-    :goto_0
-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v4
+# virtual methods
+.method public final a(I)LX4/h;
+    .locals 1
 
-    if-eqz v4, :cond_0
+    iget v0, p0, LX4/b;->b:I
 
-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    add-int/2addr v0, p1
 
-    move-result-object v4
+    if-gez v0, :cond_0
 
-    check-cast v4, Landroid/graphics/Point;
+    new-instance v0, LX4/b;
 
-    iget v5, v4, Landroid/graphics/Point;->x:I
-
-    invoke-static {v2, v5}, Ljava/lang/Math;->min(II)I
-
-    move-result v2
-
-    iget v5, v4, Landroid/graphics/Point;->x:I
-
-    invoke-static {v0, v5}, Ljava/lang/Math;->max(II)I
-
-    move-result v0
-
-    iget v5, v4, Landroid/graphics/Point;->y:I
-
-    invoke-static {v3, v5}, Ljava/lang/Math;->min(II)I
-
-    move-result v3
-
-    iget v4, v4, Landroid/graphics/Point;->y:I
-
-    invoke-static {v1, v4}, Ljava/lang/Math;->max(II)I
-
-    move-result v1
+    invoke-direct {v0, p0, p1}, LX4/b;-><init>(LX4/h;I)V
 
     goto :goto_0
 
     :cond_0
-    new-instance p0, Landroid/graphics/Rect;
+    new-instance p1, LX4/b;
 
-    invoke-direct {p0, v2, v3, v0, v1}, Landroid/graphics/Rect;-><init>(IIII)V
+    iget-object p0, p0, LX4/b;->a:LX4/h;
 
-    return-object p0
+    invoke-direct {p1, p0, v0}, LX4/b;-><init>(LX4/h;I)V
+
+    move-object v0, p1
+
+    :goto_0
+    return-object v0
 .end method
 
-.method public static b(LF3/F0;)Ljava/util/List;
-    .locals 15
+.method public final b()LX4/h;
+    .locals 3
 
-    const/4 v0, 0x4
+    iget v0, p0, LX4/b;->b:I
 
-    new-array v0, v0, [Landroid/graphics/Point;
+    add-int/lit8 v1, v0, 0x3b
 
-    iget v1, p0, LF3/F0;->j:F
+    if-gez v1, :cond_0
 
-    float-to-double v1, v1
+    new-instance v0, LX4/n;
 
-    invoke-static {v1, v2}, Ljava/lang/Math;->toRadians(D)D
+    invoke-direct {v0, p0}, LX4/n;-><init>(LX4/h;)V
 
-    move-result-wide v1
+    goto :goto_0
 
-    invoke-static {v1, v2}, Ljava/lang/Math;->sin(D)D
+    :cond_0
+    new-instance v2, LX4/m;
 
-    move-result-wide v1
+    iget-object p0, p0, LX4/b;->a:LX4/h;
 
-    iget v3, p0, LF3/F0;->j:F
+    invoke-direct {v2, p0, v0, v1}, LX4/m;-><init>(LX4/h;II)V
 
-    float-to-double v3, v3
+    move-object v0, v2
 
-    invoke-static {v3, v4}, Ljava/lang/Math;->toRadians(D)D
+    :goto_0
+    return-object v0
+.end method
 
-    move-result-wide v3
+.method public final iterator()Ljava/util/Iterator;
+    .locals 1
 
-    invoke-static {v3, v4}, Ljava/lang/Math;->cos(D)D
+    new-instance v0, LD4/z;
 
-    move-result-wide v3
+    invoke-direct {v0, p0}, LD4/z;-><init>(LX4/b;)V
 
-    new-instance v5, Landroid/graphics/Point;
-
-    iget v6, p0, LF3/F0;->c:I
-
-    iget v7, p0, LF3/F0;->g:I
-
-    invoke-direct {v5, v6, v7}, Landroid/graphics/Point;-><init>(II)V
-
-    const/4 v8, 0x0
-
-    aput-object v5, v0, v8
-
-    new-instance v5, Landroid/graphics/Point;
-
-    int-to-double v9, v6
-
-    iget v6, p0, LF3/F0;->h:I
-
-    int-to-double v11, v6
-
-    mul-double v13, v11, v3
-
-    int-to-double v6, v7
-
-    mul-double/2addr v11, v1
-
-    add-double/2addr v11, v6
-
-    add-double/2addr v9, v13
-
-    double-to-int v6, v9
-
-    double-to-int v7, v11
-
-    invoke-direct {v5, v6, v7}, Landroid/graphics/Point;-><init>(II)V
-
-    const/4 v6, 0x1
-
-    aput-object v5, v0, v6
-
-    new-instance v7, Landroid/graphics/Point;
-
-    iget v5, v5, Landroid/graphics/Point;->x:I
-
-    int-to-double v9, v5
-
-    iget p0, p0, LF3/F0;->i:I
-
-    int-to-double v11, p0
-
-    mul-double/2addr v11, v1
-
-    aget-object v1, v0, v6
-
-    iget v1, v1, Landroid/graphics/Point;->y:I
-
-    int-to-double v1, v1
-
-    int-to-double v13, p0
-
-    mul-double/2addr v13, v3
-
-    add-double/2addr v13, v1
-
-    sub-double/2addr v9, v11
-
-    double-to-int p0, v9
-
-    double-to-int v1, v13
-
-    invoke-direct {v7, p0, v1}, Landroid/graphics/Point;-><init>(II)V
-
-    const/4 p0, 0x2
-
-    aput-object v7, v0, p0
-
-    new-instance v1, Landroid/graphics/Point;
-
-    aget-object v2, v0, v8
-
-    iget v3, v2, Landroid/graphics/Point;->x:I
-
-    aget-object p0, v0, p0
-
-    iget v4, p0, Landroid/graphics/Point;->x:I
-
-    aget-object v5, v0, v6
-
-    iget v6, v5, Landroid/graphics/Point;->x:I
-
-    sub-int/2addr v4, v6
-
-    add-int/2addr v4, v3
-
-    iget v2, v2, Landroid/graphics/Point;->y:I
-
-    iget p0, p0, Landroid/graphics/Point;->y:I
-
-    iget v3, v5, Landroid/graphics/Point;->y:I
-
-    sub-int/2addr p0, v3
-
-    add-int/2addr p0, v2
-
-    invoke-direct {v1, v4, p0}, Landroid/graphics/Point;-><init>(II)V
-
-    const/4 p0, 0x3
-
-    aput-object v1, v0, p0
-
-    invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
-
-    move-result-object p0
-
-    return-object p0
+    return-object v0
 .end method

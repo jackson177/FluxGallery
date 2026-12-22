@@ -1,89 +1,318 @@
-.class public final LD4/d;
-.super LD4/e;
+.class public abstract LD4/D;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements Ljava/util/RandomAccess;
-
-
-# instance fields
-.field public final c:LD4/e;
-
-.field public final g:I
-
-.field public final h:I
 
 
 # direct methods
-.method public constructor <init>(LD4/e;II)V
-    .locals 1
+.method public static a(Ljava/util/Set;Ljava/lang/String;)Ljava/util/LinkedHashSet;
+    .locals 6
 
-    const-string v0, "list"
+    const-string v0, "<this>"
 
-    invoke-static {p1, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-direct {p0}, LD4/e;-><init>()V
+    new-instance v0, Ljava/util/LinkedHashSet;
 
-    iput-object p1, p0, LD4/d;->c:LD4/e;
+    invoke-interface {p0}, Ljava/util/Set;->size()I
 
-    iput p2, p0, LD4/d;->g:I
+    move-result v1
 
-    invoke-virtual {p1}, LD4/a;->d()I
+    invoke-static {v1}, LD4/A;->b(I)I
 
-    move-result p1
+    move-result v1
 
-    invoke-static {p2, p3, p1}, LA3/C2;->a(III)V
+    invoke-direct {v0, v1}, Ljava/util/LinkedHashSet;-><init>(I)V
 
-    sub-int/2addr p3, p2
+    check-cast p0, Ljava/lang/Iterable;
 
-    iput p3, p0, LD4/d;->h:I
+    invoke-interface {p0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
 
-    return-void
+    move-result-object p0
+
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    :cond_0
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    const/4 v4, 0x1
+
+    if-nez v2, :cond_1
+
+    invoke-static {v3, p1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1
+
+    move v2, v4
+
+    move v4, v1
+
+    :cond_1
+    if-eqz v4, :cond_0
+
+    invoke-interface {v0, v3}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
+
+    goto :goto_0
+
+    :cond_2
+    return-object v0
 .end method
 
-
-# virtual methods
-.method public final d()I
-    .locals 0
-
-    iget p0, p0, LD4/d;->h:I
-
-    return p0
-.end method
-
-.method public final get(I)Ljava/lang/Object;
+.method public static b(Ljava/util/Set;Ljava/lang/Iterable;)Ljava/util/Set;
     .locals 3
 
-    iget v0, p0, LD4/d;->h:I
+    const-string v0, "<this>"
 
-    if-ltz p1, :cond_0
+    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    if-ge p1, v0, :cond_0
+    instance-of v0, p1, Ljava/util/Collection;
 
-    iget v0, p0, LD4/d;->g:I
+    if-eqz v0, :cond_0
 
-    add-int/2addr v0, p1
+    :goto_0
+    check-cast p1, Ljava/util/Collection;
 
-    iget-object p0, p0, LD4/d;->c:LD4/e;
+    goto :goto_1
 
-    invoke-interface {p0, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    :cond_0
+    invoke-static {p1}, LD4/l;->H(Ljava/lang/Iterable;)Ljava/util/List;
+
+    move-result-object p1
+
+    goto :goto_0
+
+    :goto_1
+    invoke-interface {p1}, Ljava/util/Collection;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    check-cast p0, Ljava/lang/Iterable;
+
+    check-cast p0, Ljava/util/Collection;
+
+    invoke-static {p0}, LD4/l;->K(Ljava/util/Collection;)Ljava/util/Set;
 
     move-result-object p0
 
     return-object p0
 
+    :cond_1
+    instance-of v0, p1, Ljava/util/Set;
+
+    if-eqz v0, :cond_4
+
+    check-cast p0, Ljava/lang/Iterable;
+
+    new-instance v0, Ljava/util/LinkedHashSet;
+
+    invoke-direct {v0}, Ljava/util/LinkedHashSet;-><init>()V
+
+    invoke-interface {p0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :cond_2
+    :goto_2
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-interface {p1, v1}, Ljava/util/Collection;->contains(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_2
+
+    invoke-interface {v0, v1}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
+
+    goto :goto_2
+
+    :cond_3
+    return-object v0
+
+    :cond_4
+    new-instance v0, Ljava/util/LinkedHashSet;
+
+    check-cast p0, Ljava/util/Collection;
+
+    invoke-direct {v0, p0}, Ljava/util/LinkedHashSet;-><init>(Ljava/util/Collection;)V
+
+    invoke-virtual {v0, p1}, Ljava/util/AbstractCollection;->removeAll(Ljava/util/Collection;)Z
+
+    return-object v0
+.end method
+
+.method public static c(Ljava/util/Set;Ljava/lang/Iterable;)Ljava/util/LinkedHashSet;
+    .locals 2
+
+    const-string v0, "<this>"
+
+    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    instance-of v0, p1, Ljava/util/Collection;
+
+    if-eqz v0, :cond_0
+
+    move-object v0, p1
+
+    check-cast v0, Ljava/util/Collection;
+
+    invoke-interface {v0}, Ljava/util/Collection;->size()I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    goto :goto_0
+
     :cond_0
-    new-instance p0, Ljava/lang/IndexOutOfBoundsException;
+    const/4 v0, 0x0
 
-    const-string v1, "index: "
+    :goto_0
+    if-eqz v0, :cond_1
 
-    const-string v2, ", size: "
+    invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
 
-    invoke-static {p1, v0, v1, v2}, LQ/n;->f(IILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result v0
 
-    move-result-object p1
+    invoke-interface {p0}, Ljava/util/Set;->size()I
 
-    invoke-direct {p0, p1}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
+    move-result v1
 
-    throw p0
+    add-int/2addr v1, v0
+
+    goto :goto_1
+
+    :cond_1
+    invoke-interface {p0}, Ljava/util/Set;->size()I
+
+    move-result v0
+
+    mul-int/lit8 v1, v0, 0x2
+
+    :goto_1
+    invoke-static {v1}, LD4/A;->b(I)I
+
+    move-result v0
+
+    new-instance v1, Ljava/util/LinkedHashSet;
+
+    invoke-direct {v1, v0}, Ljava/util/LinkedHashSet;-><init>(I)V
+
+    check-cast p0, Ljava/util/Collection;
+
+    invoke-virtual {v1, p0}, Ljava/util/AbstractCollection;->addAll(Ljava/util/Collection;)Z
+
+    invoke-static {p1, v1}, LD4/r;->l(Ljava/lang/Iterable;Ljava/util/AbstractCollection;)V
+
+    return-object v1
+.end method
+
+.method public static d(Ljava/util/Set;Ljava/lang/Object;)Ljava/util/LinkedHashSet;
+    .locals 2
+
+    const-string v0, "<this>"
+
+    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+
+    new-instance v0, Ljava/util/LinkedHashSet;
+
+    invoke-interface {p0}, Ljava/util/Set;->size()I
+
+    move-result v1
+
+    add-int/lit8 v1, v1, 0x1
+
+    invoke-static {v1}, LD4/A;->b(I)I
+
+    move-result v1
+
+    invoke-direct {v0, v1}, Ljava/util/LinkedHashSet;-><init>(I)V
+
+    check-cast p0, Ljava/util/Collection;
+
+    invoke-virtual {v0, p0}, Ljava/util/AbstractCollection;->addAll(Ljava/util/Collection;)Z
+
+    invoke-virtual {v0, p1}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+
+    return-object v0
+.end method
+
+.method public static varargs e([Ljava/lang/Object;)Ljava/util/Set;
+    .locals 4
+
+    array-length v0, p0
+
+    if-eqz v0, :cond_1
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    if-eq v0, v2, :cond_0
+
+    new-instance v0, Ljava/util/LinkedHashSet;
+
+    array-length v2, p0
+
+    invoke-static {v2}, LD4/A;->b(I)I
+
+    move-result v2
+
+    invoke-direct {v0, v2}, Ljava/util/LinkedHashSet;-><init>(I)V
+
+    array-length v2, p0
+
+    :goto_0
+    if-ge v1, v2, :cond_2
+
+    aget-object v3, p0, v1
+
+    invoke-interface {v0, v3}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    aget-object p0, p0, v1
+
+    invoke-static {p0}, Ljava/util/Collections;->singleton(Ljava/lang/Object;)Ljava/util/Set;
+
+    move-result-object v0
+
+    const-string p0, "singleton(...)"
+
+    invoke-static {v0, p0}, LQ4/k;->d(Ljava/lang/Object;Ljava/lang/String;)V
+
+    goto :goto_1
+
+    :cond_1
+    sget-object v0, LD4/w;->c:LD4/w;
+
+    :cond_2
+    :goto_1
+    return-object v0
 .end method

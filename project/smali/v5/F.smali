@@ -1,40 +1,21 @@
-.class public final Lv5/f;
+.class public interface abstract Lv5/F;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Lv5/F;
+.implements Ljava/io/Closeable;
+.implements Ljava/io/Flushable;
 
 
 # virtual methods
-.method public final close()V
-    .locals 0
-
-    return-void
+.method public abstract close()V
 .end method
 
-.method public final d()Lv5/J;
-    .locals 0
-
-    sget-object p0, Lv5/J;->d:Lv5/I;
-
-    return-object p0
+.method public abstract d()Lv5/J;
 .end method
 
-.method public final flush()V
-    .locals 0
-
-    return-void
+.method public abstract flush()V
 .end method
 
-.method public final m(Lv5/g;J)V
-    .locals 0
-
-    const-string p0, "source"
-
-    invoke-static {p1, p0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-virtual {p1, p2, p3}, Lv5/g;->w(J)V
-
-    return-void
+.method public abstract m(Lv5/g;J)V
 .end method

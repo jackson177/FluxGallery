@@ -1,195 +1,94 @@
-.class public final Lz4/c;
-.super Ljava/lang/Object;
+.class public final LZ4/C;
+.super Le5/q;
 .source "SourceFile"
 
 
+# static fields
+.field public static final synthetic j:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
+
+
 # instance fields
-.field public final a:Ljava/lang/String;
-
-.field public final b:Ljava/lang/String;
-
-.field public final c:Ljava/lang/String;
-
-.field public final d:Z
+.field private volatile synthetic _decision$volatile:I
 
 
 # direct methods
-.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 2
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    const-class v0, LZ4/C;
 
-    iput-object p1, p0, Lz4/c;->a:Ljava/lang/String;
+    const-string v1, "_decision$volatile"
 
-    iput-object p2, p0, Lz4/c;->b:Ljava/lang/String;
+    invoke-static {v0, v1}, Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;->newUpdater(Ljava/lang/Class;Ljava/lang/String;)Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
 
-    iput-object p3, p0, Lz4/c;->c:Ljava/lang/String;
+    move-result-object v0
 
-    iput-boolean p4, p0, Lz4/c;->d:Z
+    sput-object v0, LZ4/C;->j:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 4
+.method public final y(Ljava/lang/Object;)V
+    .locals 0
+
+    invoke-virtual {p0, p1}, LZ4/C;->z(Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public final z(Ljava/lang/Object;)V
+    .locals 3
+
+    :cond_0
+    sget-object v0, LZ4/C;->j:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
+
+    invoke-virtual {v0, p0}, Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;->get(Ljava/lang/Object;)I
+
+    move-result v1
+
+    if-eqz v1, :cond_2
 
     const/4 v0, 0x1
 
-    if-ne p1, p0, :cond_0
+    if-ne v1, v0, :cond_1
 
-    return v0
+    iget-object p0, p0, Le5/q;->i:LG4/d;
 
-    :cond_0
-    instance-of v1, p1, Lz4/c;
-
-    const/4 v2, 0x0
-
-    if-eqz v1, :cond_1
-
-    check-cast p1, Lz4/c;
-
-    iget-object v1, p1, Lz4/c;->a:Ljava/lang/String;
-
-    iget-object v3, p0, Lz4/c;->a:Ljava/lang/String;
-
-    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1
-
-    iget-object v1, p0, Lz4/c;->b:Ljava/lang/String;
-
-    iget-object v3, p1, Lz4/c;->b:Ljava/lang/String;
-
-    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1
-
-    iget-object v1, p0, Lz4/c;->c:Ljava/lang/String;
-
-    iget-object v3, p1, Lz4/c;->c:Ljava/lang/String;
-
-    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1
-
-    iget-boolean p0, p0, Lz4/c;->d:Z
-
-    iget-boolean p1, p1, Lz4/c;->d:Z
-
-    if-ne p0, p1, :cond_1
-
-    return v0
-
-    :cond_1
-    return v2
-.end method
-
-.method public final hashCode()I
-    .locals 3
-
-    iget-object v0, p0, Lz4/c;->a:Ljava/lang/String;
-
-    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
-
-    move-result v0
-
-    const v1, 0xf4243
-
-    xor-int/2addr v0, v1
-
-    mul-int/2addr v0, v1
-
-    iget-object v2, p0, Lz4/c;->b:Ljava/lang/String;
-
-    invoke-virtual {v2}, Ljava/lang/String;->hashCode()I
-
-    move-result v2
-
-    xor-int/2addr v0, v2
-
-    mul-int/2addr v0, v1
-
-    iget-object v2, p0, Lz4/c;->c:Ljava/lang/String;
-
-    invoke-virtual {v2}, Ljava/lang/String;->hashCode()I
-
-    move-result v2
-
-    xor-int/2addr v0, v2
-
-    const/4 v2, 0x1
-
-    iget-boolean p0, p0, Lz4/c;->d:Z
-
-    if-eq v2, p0, :cond_0
-
-    const/16 p0, 0x4d5
-
-    goto :goto_0
-
-    :cond_0
-    const/16 p0, 0x4cf
-
-    :goto_0
-    mul-int/2addr v0, v1
-
-    xor-int/2addr p0, v0
-
-    return p0
-.end method
-
-.method public final toString()Ljava/lang/String;
-    .locals 2
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    const-string v1, "VkpTextRecognizerOptions{configLabel="
-
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    iget-object v1, p0, Lz4/c;->a:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v1, ", modelDir="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v1, p0, Lz4/c;->b:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v1, ", languageHint="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v1, p0, Lz4/c;->c:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v1, ", enableLowLatencyInBackground="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-boolean p0, p0, Lz4/c;->d:Z
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    const-string p0, "}"
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {p0}, LA3/n3;->b(LG4/d;)LG4/d;
 
     move-result-object p0
 
-    return-object p0
+    invoke-static {p1}, LZ4/y;->u(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    const/4 v0, 0x0
+
+    invoke-static {p0, p1, v0}, Le5/a;->i(LG4/d;Ljava/lang/Object;LP4/c;)V
+
+    return-void
+
+    :cond_1
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    const-string p1, "Already resumed"
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_2
+    const/4 v1, 0x0
+
+    const/4 v2, 0x2
+
+    invoke-virtual {v0, p0, v1, v2}, Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;->compareAndSet(Ljava/lang/Object;II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    return-void
 .end method

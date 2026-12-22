@@ -1,83 +1,151 @@
-.class public final Lq3/c;
-.super Lo3/a;
+.class public abstract synthetic LQ3/c;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # static fields
-.field public static final CREATOR:Landroid/os/Parcelable$Creator;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Landroid/os/Parcelable$Creator<",
-            "Lq3/c;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-
-# instance fields
-.field public final c:I
-
-.field public final g:Z
+.field public static final synthetic a:[I
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .locals 3
 
-    new-instance v0, Le2/b;
+    invoke-static {}, Ljava/math/RoundingMode;->values()[Ljava/math/RoundingMode;
 
-    const/16 v1, 0x13
+    move-result-object v0
 
-    invoke-direct {v0, v1}, Le2/b;-><init>(I)V
+    array-length v0, v0
 
-    sput-object v0, Lq3/c;->CREATOR:Landroid/os/Parcelable$Creator;
+    new-array v0, v0, [I
 
-    return-void
-.end method
+    sput-object v0, LQ3/c;->a:[I
 
-.method public constructor <init>(IZ)V
-    .locals 0
+    :try_start_0
+    sget-object v1, Ljava/math/RoundingMode;->UNNECESSARY:Ljava/math/RoundingMode;
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
 
-    iput p1, p0, Lq3/c;->c:I
+    move-result v1
 
-    iput-boolean p2, p0, Lq3/c;->g:Z
+    const/4 v2, 0x1
 
-    return-void
-.end method
+    aput v2, v0, v1
+    :try_end_0
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_0 .. :try_end_0} :catch_0
 
+    :catch_0
+    :try_start_1
+    sget-object v0, LQ3/c;->a:[I
 
-# virtual methods
-.method public final writeToParcel(Landroid/os/Parcel;I)V
-    .locals 2
+    sget-object v1, Ljava/math/RoundingMode;->DOWN:Ljava/math/RoundingMode;
 
-    const/16 p2, 0x4f45
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
 
-    invoke-static {p1, p2}, LC3/U4;->e(Landroid/os/Parcel;I)I
+    move-result v1
 
-    move-result p2
+    const/4 v2, 0x2
 
-    const/4 v0, 0x1
+    aput v2, v0, v1
+    :try_end_1
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_1 .. :try_end_1} :catch_1
 
-    const/4 v1, 0x4
+    :catch_1
+    :try_start_2
+    sget-object v0, LQ3/c;->a:[I
 
-    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+    sget-object v1, Ljava/math/RoundingMode;->FLOOR:Ljava/math/RoundingMode;
 
-    iget v0, p0, Lq3/c;->c:I
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
 
-    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+    move-result v1
 
-    const/4 v0, 0x2
+    const/4 v2, 0x3
 
-    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+    aput v2, v0, v1
+    :try_end_2
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_2 .. :try_end_2} :catch_2
 
-    iget-boolean p0, p0, Lq3/c;->g:Z
+    :catch_2
+    :try_start_3
+    sget-object v0, LQ3/c;->a:[I
 
-    invoke-virtual {p1, p0}, Landroid/os/Parcel;->writeInt(I)V
+    sget-object v1, Ljava/math/RoundingMode;->UP:Ljava/math/RoundingMode;
 
-    invoke-static {p1, p2}, LC3/U4;->f(Landroid/os/Parcel;I)V
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
 
+    move-result v1
+
+    const/4 v2, 0x4
+
+    aput v2, v0, v1
+    :try_end_3
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_3 .. :try_end_3} :catch_3
+
+    :catch_3
+    :try_start_4
+    sget-object v0, LQ3/c;->a:[I
+
+    sget-object v1, Ljava/math/RoundingMode;->CEILING:Ljava/math/RoundingMode;
+
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v1
+
+    const/4 v2, 0x5
+
+    aput v2, v0, v1
+    :try_end_4
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_4 .. :try_end_4} :catch_4
+
+    :catch_4
+    :try_start_5
+    sget-object v0, LQ3/c;->a:[I
+
+    sget-object v1, Ljava/math/RoundingMode;->HALF_DOWN:Ljava/math/RoundingMode;
+
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v1
+
+    const/4 v2, 0x6
+
+    aput v2, v0, v1
+    :try_end_5
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_5 .. :try_end_5} :catch_5
+
+    :catch_5
+    :try_start_6
+    sget-object v0, LQ3/c;->a:[I
+
+    sget-object v1, Ljava/math/RoundingMode;->HALF_UP:Ljava/math/RoundingMode;
+
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v1
+
+    const/4 v2, 0x7
+
+    aput v2, v0, v1
+    :try_end_6
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_6 .. :try_end_6} :catch_6
+
+    :catch_6
+    :try_start_7
+    sget-object v0, LQ3/c;->a:[I
+
+    sget-object v1, Ljava/math/RoundingMode;->HALF_EVEN:Ljava/math/RoundingMode;
+
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v1
+
+    const/16 v2, 0x8
+
+    aput v2, v0, v1
+    :try_end_7
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_7 .. :try_end_7} :catch_7
+
+    :catch_7
     return-void
 .end method

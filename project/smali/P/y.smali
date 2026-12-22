@@ -1,88 +1,47 @@
-.class public final Lp/y;
-.super LQ4/l;
+.class public abstract LP/y;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LP4/e;
 
-
-# instance fields
-.field public final synthetic c:Ljava/lang/Object;
-
-.field public final synthetic g:Lc0/o;
-
-.field public final synthetic h:Lq/C;
-
-.field public final synthetic i:Ljava/lang/String;
-
-.field public final synthetic j:LP4/f;
-
-.field public final synthetic k:I
-
-.field public final synthetic l:I
+# static fields
+.field public static final a:LJ0/J;
 
 
 # direct methods
-.method public constructor <init>(Ljava/lang/Object;Lc0/o;Lq/C;Ljava/lang/String;LP4/f;II)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 14
 
-    iput-object p1, p0, Lp/y;->c:Ljava/lang/Object;
+    new-instance v12, LU0/g;
 
-    iput-object p2, p0, Lp/y;->g:Lc0/o;
+    sget v0, LU0/f;->a:F
 
-    iput-object p3, p0, Lp/y;->h:Lq/C;
+    const/4 v1, 0x0
 
-    iput-object p4, p0, Lp/y;->i:Ljava/lang/String;
+    invoke-direct {v12, v1, v0}, LU0/g;-><init>(IF)V
 
-    iput-object p5, p0, Lp/y;->j:LP4/f;
+    sget-object v0, LJ0/J;->d:LJ0/J;
 
-    iput p6, p0, Lp/y;->k:I
+    sget-object v11, LO/t;->a:LJ0/w;
 
-    iput p7, p0, Lp/y;->l:I
+    const-wide/16 v7, 0x0
 
-    const/4 p1, 0x2
+    const-wide/16 v9, 0x0
 
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
+    const-wide/16 v1, 0x0
+
+    const-wide/16 v3, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const v13, 0xe7ffff
+
+    invoke-static/range {v0 .. v13}, LJ0/J;->a(LJ0/J;JJLO0/A;LO0/p;JJLJ0/w;LU0/g;I)LJ0/J;
+
+    move-result-object v0
+
+    sput-object v0, LP/y;->a:LJ0/J;
 
     return-void
-.end method
-
-
-# virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 8
-
-    move-object v5, p1
-
-    check-cast v5, LQ/m;
-
-    check-cast p2, Ljava/lang/Number;
-
-    invoke-virtual {p2}, Ljava/lang/Number;->intValue()I
-
-    iget p1, p0, Lp/y;->k:I
-
-    or-int/lit8 p1, p1, 0x1
-
-    invoke-static {p1}, LQ/d;->b0(I)I
-
-    move-result v6
-
-    iget-object v2, p0, Lp/y;->h:Lq/C;
-
-    iget v7, p0, Lp/y;->l:I
-
-    iget-object v0, p0, Lp/y;->c:Ljava/lang/Object;
-
-    iget-object v1, p0, Lp/y;->g:Lc0/o;
-
-    iget-object v3, p0, Lp/y;->i:Ljava/lang/String;
-
-    iget-object v4, p0, Lp/y;->j:LP4/f;
-
-    invoke-static/range {v0 .. v7}, LC3/X4;->a(Ljava/lang/Object;Lc0/o;Lq/C;Ljava/lang/String;LP4/f;LQ/m;II)V
-
-    sget-object p0, LC4/n;->a:LC4/n;
-
-    return-object p0
 .end method

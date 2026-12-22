@@ -1,27 +1,32 @@
-.class public final Le/i;
-.super Le/c;
+.class public final LE/I;
+.super Ljava/lang/Object;
 .source "SourceFile"
+
+# interfaces
+.implements LI/n;
 
 
 # instance fields
-.field public final synthetic a:Le/j;
-
-.field public final synthetic b:Ljava/lang/String;
-
-.field public final synthetic c:Lf/a;
+.field public final synthetic c:J
 
 
 # direct methods
-.method public constructor <init>(Le/j;Ljava/lang/String;Lf/a;)V
+.method public constructor <init>(J)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Le/i;->a:Le/j;
-
-    iput-object p2, p0, Le/i;->b:Ljava/lang/String;
-
-    iput-object p3, p0, Le/i;->c:Lf/a;
+    iput-wide p1, p0, LE/I;->c:J
 
     return-void
+.end method
+
+
+# virtual methods
+.method public final a()J
+    .locals 2
+
+    iget-wide v0, p0, LE/I;->c:J
+
+    return-wide v0
 .end method

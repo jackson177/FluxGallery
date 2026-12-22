@@ -1,64 +1,38 @@
-.class public abstract LB3/d4;
+.class public abstract LB3/D4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # direct methods
-.method public static a(II)I
-    .locals 5
+.method public static final a(FJ)J
+    .locals 1
 
-    int-to-long v0, p0
+    invoke-static {p0}, Ljava/lang/Float;->isNaN(F)Z
 
-    int-to-long v2, p1
+    move-result v0
 
-    add-long/2addr v0, v2
+    if-nez v0, :cond_1
 
-    long-to-int v2, v0
+    const/high16 v0, 0x3f800000    # 1.0f
 
-    int-to-long v3, v2
+    cmpl-float v0, p0, v0
 
-    cmp-long v0, v0, v3
-
-    if-nez v0, :cond_0
-
-    const/4 v0, 0x1
+    if-ltz v0, :cond_0
 
     goto :goto_0
 
     :cond_0
-    const/4 v0, 0x0
+    invoke-static {p1, p2}, Lj0/s;->e(J)F
 
-    :goto_0
-    if-eqz v0, :cond_1
+    move-result v0
 
-    return v2
+    mul-float/2addr v0, p0
+
+    invoke-static {v0, p1, p2}, Lj0/s;->c(FJ)J
+
+    move-result-wide p1
 
     :cond_1
-    new-instance v0, Ljava/lang/ArithmeticException;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v2, "overflow: checkedAdd("
-
-    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string p0, ", "
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string p0, ")"
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-direct {v0, p0}, Ljava/lang/ArithmeticException;-><init>(Ljava/lang/String;)V
-
-    throw v0
+    :goto_0
+    return-wide p1
 .end method

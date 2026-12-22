@@ -1,4 +1,4 @@
-.class public final LN/i2;
+.class public final LN/I2;
 .super LQ4/l;
 .source "SourceFile"
 
@@ -7,54 +7,54 @@
 
 
 # instance fields
-.field public final synthetic c:F
+.field public final synthetic c:Lc0/o;
 
-.field public final synthetic g:LP4/c;
+.field public final synthetic g:Lj0/P;
 
-.field public final synthetic h:Lc0/o;
+.field public final synthetic h:J
 
-.field public final synthetic i:Z
+.field public final synthetic i:F
 
-.field public final synthetic j:LV4/b;
+.field public final synthetic j:Lr/u;
 
-.field public final synthetic k:I
+.field public final synthetic k:Z
 
-.field public final synthetic l:LP4/a;
+.field public final synthetic l:Lv/l;
 
-.field public final synthetic m:LN/R1;
+.field public final synthetic m:Z
 
-.field public final synthetic n:Lv/l;
+.field public final synthetic n:LP4/a;
 
-.field public final synthetic o:I
+.field public final synthetic o:F
 
-.field public final synthetic p:I
+.field public final synthetic p:LY/a;
 
 
 # direct methods
-.method public constructor <init>(FLP4/c;Lc0/o;ZLV4/b;ILP4/a;LN/R1;Lv/l;II)V
+.method public constructor <init>(Lc0/o;Lj0/P;JFLr/u;ZLv/l;ZLP4/a;FLY/a;)V
     .locals 0
 
-    iput p1, p0, LN/i2;->c:F
+    iput-object p1, p0, LN/I2;->c:Lc0/o;
 
-    iput-object p2, p0, LN/i2;->g:LP4/c;
+    iput-object p2, p0, LN/I2;->g:Lj0/P;
 
-    iput-object p3, p0, LN/i2;->h:Lc0/o;
+    iput-wide p3, p0, LN/I2;->h:J
 
-    iput-boolean p4, p0, LN/i2;->i:Z
+    iput p5, p0, LN/I2;->i:F
 
-    iput-object p5, p0, LN/i2;->j:LV4/b;
+    iput-object p6, p0, LN/I2;->j:Lr/u;
 
-    iput p6, p0, LN/i2;->k:I
+    iput-boolean p7, p0, LN/I2;->k:Z
 
-    iput-object p7, p0, LN/i2;->l:LP4/a;
+    iput-object p8, p0, LN/I2;->l:Lv/l;
 
-    iput-object p8, p0, LN/i2;->m:LN/R1;
+    iput-boolean p9, p0, LN/I2;->m:Z
 
-    iput-object p9, p0, LN/i2;->n:Lv/l;
+    iput-object p10, p0, LN/I2;->n:LP4/a;
 
-    iput p10, p0, LN/i2;->o:I
+    iput p11, p0, LN/I2;->o:F
 
-    iput p11, p0, LN/i2;->p:I
+    iput-object p12, p0, LN/I2;->p:LY/a;
 
     const/4 p1, 0x2
 
@@ -66,46 +66,190 @@
 
 # virtual methods
 .method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 12
+    .locals 13
 
-    move-object v9, p1
-
-    check-cast v9, LQ/m;
+    check-cast p1, LQ/m;
 
     check-cast p2, Ljava/lang/Number;
 
     invoke-virtual {p2}, Ljava/lang/Number;->intValue()I
 
-    iget p1, p0, LN/i2;->o:I
+    move-result p2
 
-    or-int/lit8 p1, p1, 0x1
+    and-int/lit8 p2, p2, 0x3
 
-    invoke-static {p1}, LQ/d;->b0(I)I
+    const/4 v0, 0x2
 
-    move-result v10
+    if-ne p2, v0, :cond_1
 
-    iget-object v6, p0, LN/i2;->l:LP4/a;
+    move-object p2, p1
 
-    iget v11, p0, LN/i2;->p:I
+    check-cast p2, LQ/r;
 
-    iget v0, p0, LN/i2;->c:F
+    invoke-virtual {p2}, LQ/r;->C()Z
 
-    iget-object v1, p0, LN/i2;->g:LP4/c;
+    move-result v0
 
-    iget-object v2, p0, LN/i2;->h:Lc0/o;
+    if-nez v0, :cond_0
 
-    iget-boolean v3, p0, LN/i2;->i:Z
+    goto :goto_0
 
-    iget-object v4, p0, LN/i2;->j:LV4/b;
+    :cond_0
+    invoke-virtual {p2}, LQ/r;->Q()V
 
-    iget v5, p0, LN/i2;->k:I
+    goto/16 :goto_2
 
-    iget-object v7, p0, LN/i2;->m:LN/R1;
+    :cond_1
+    :goto_0
+    sget-object p2, LN/q0;->a:LQ/W0;
 
-    iget-object v8, p0, LN/i2;->n:Lv/l;
+    sget-object p2, Landroidx/compose/material3/MinimumInteractiveModifier;->a:Landroidx/compose/material3/MinimumInteractiveModifier;
 
-    invoke-static/range {v0 .. v11}, LN/z2;->f(FLP4/c;Lc0/o;ZLV4/b;ILP4/a;LN/R1;Lv/l;LQ/m;II)V
+    iget-object v0, p0, LN/I2;->c:Lc0/o;
 
+    invoke-interface {v0, p2}, Lc0/o;->i(Lc0/o;)Lc0/o;
+
+    move-result-object v1
+
+    iget-wide v2, p0, LN/I2;->h:J
+
+    iget p2, p0, LN/I2;->i:F
+
+    invoke-static {v2, v3, p2, p1}, LN/J2;->d(JFLQ/m;)J
+
+    move-result-wide v3
+
+    sget-object p2, LB0/A0;->f:LQ/W0;
+
+    check-cast p1, LQ/r;
+
+    invoke-virtual {p1, p2}, LQ/r;->k(LQ/p0;)Ljava/lang/Object;
+
+    move-result-object p2
+
+    iget v0, p0, LN/I2;->o:F
+
+    check-cast p2, LV0/b;
+
+    invoke-interface {p2, v0}, LV0/b;->I(F)F
+
+    move-result v6
+
+    iget-object v2, p0, LN/I2;->g:Lj0/P;
+
+    iget-object v5, p0, LN/I2;->j:Lr/u;
+
+    invoke-static/range {v1 .. v6}, LN/J2;->c(Lc0/o;Lj0/P;JLr/u;F)Lc0/o;
+
+    move-result-object v7
+
+    const/4 p2, 0x0
+
+    const/4 v0, 0x7
+
+    const/4 v1, 0x0
+
+    invoke-static {p2, p1, v1, v0}, LN/D1;->a(FLQ/m;II)Lr/Y;
+
+    move-result-object v10
+
+    iget-object v9, p0, LN/I2;->l:Lv/l;
+
+    iget-boolean v11, p0, LN/I2;->m:Z
+
+    iget-boolean v8, p0, LN/I2;->k:Z
+
+    iget-object v12, p0, LN/I2;->n:LP4/a;
+
+    invoke-static/range {v7 .. v12}, Landroidx/compose/foundation/selection/b;->a(Lc0/o;ZLv/l;Lr/Y;ZLP4/a;)Lc0/o;
+
+    move-result-object p2
+
+    sget-object v0, Lc0/b;->c:Lc0/g;
+
+    const/4 v2, 0x1
+
+    invoke-static {v0, v2}, Lw/n;->e(Lc0/c;Z)Ly0/F;
+
+    move-result-object v0
+
+    iget v3, p1, LQ/r;->P:I
+
+    invoke-virtual {p1}, LQ/r;->m()LQ/m0;
+
+    move-result-object v4
+
+    invoke-static {p1, p2}, Lc0/a;->d(LQ/m;Lc0/o;)Lc0/o;
+
+    move-result-object p2
+
+    sget-object v5, LA0/k;->a:LA0/j;
+
+    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v5, LA0/j;->b:LA0/i;
+
+    invoke-virtual {p1}, LQ/r;->a0()V
+
+    iget-boolean v6, p1, LQ/r;->O:Z
+
+    if-eqz v6, :cond_2
+
+    invoke-virtual {p1, v5}, LQ/r;->l(LP4/a;)V
+
+    goto :goto_1
+
+    :cond_2
+    invoke-virtual {p1}, LQ/r;->j0()V
+
+    :goto_1
+    sget-object v5, LA0/j;->f:LA0/h;
+
+    invoke-static {v5, p1, v0}, LQ/d;->X(LP4/e;LQ/m;Ljava/lang/Object;)V
+
+    sget-object v0, LA0/j;->e:LA0/h;
+
+    invoke-static {v0, p1, v4}, LQ/d;->X(LP4/e;LQ/m;Ljava/lang/Object;)V
+
+    sget-object v0, LA0/j;->g:LA0/h;
+
+    iget-boolean v4, p1, LQ/r;->O:Z
+
+    if-nez v4, :cond_3
+
+    invoke-virtual {p1}, LQ/r;->L()Ljava/lang/Object;
+
+    move-result-object v4
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    invoke-static {v4, v5}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_4
+
+    :cond_3
+    invoke-static {v3, p1, v3, v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->j(ILQ/r;ILA0/h;)V
+
+    :cond_4
+    sget-object v0, LA0/j;->d:LA0/h;
+
+    invoke-static {v0, p1, p2}, LQ/d;->X(LP4/e;LQ/m;Ljava/lang/Object;)V
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p2
+
+    iget-object p0, p0, LN/I2;->p:LY/a;
+
+    invoke-virtual {p0, p1, p2}, LY/a;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-virtual {p1, v2}, LQ/r;->p(Z)V
+
+    :goto_2
     sget-object p0, LC4/n;->a:LC4/n;
 
     return-object p0

@@ -1,71 +1,125 @@
-.class public final Ls2/b;
+.class public final LS2/b;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LS2/f;
+
 
 # instance fields
-.field public a:Ljava/lang/String;
+.field public final a:LG2/s;
 
-.field public b:Ljava/lang/String;
+.field public final b:LQ2/j;
 
-.field public c:Ljava/util/Set;
+.field public final c:I
 
-.field public d:Ljava/lang/String;
-
-.field public e:Ljava/lang/String;
-
-.field public f:I
-
-.field public g:Z
-
-.field public h:I
-
-.field public i:Z
-
-.field public j:I
-
-.field public k:I
-
-.field public l:I
-
-.field public m:I
-
-.field public n:F
-
-.field public o:I
-
-.field public p:Z
+.field public final d:Z
 
 
 # direct methods
-.method public static a(IILjava/lang/String;Ljava/lang/String;)I
-    .locals 1
+.method public constructor <init>(LG2/s;LQ2/j;IZ)V
+    .locals 0
 
-    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    move-result v0
+    iput-object p1, p0, LS2/b;->a:LG2/s;
 
-    if-nez v0, :cond_2
+    iput-object p2, p0, LS2/b;->b:LQ2/j;
 
-    const/4 v0, -0x1
+    iput p3, p0, LS2/b;->c:I
 
-    if-ne p0, v0, :cond_0
+    iput-boolean p4, p0, LS2/b;->d:Z
+
+    if-lez p3, :cond_0
+
+    return-void
+
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalArgumentException;
+
+    const-string p1, "durationMillis must be > 0."
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+
+# virtual methods
+.method public final a()V
+    .locals 8
+
+    new-instance v0, LJ2/a;
+
+    iget-object v1, p0, LS2/b;->a:LG2/s;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    iget-object v6, p0, LS2/b;->b:LQ2/j;
+
+    invoke-virtual {v6}, LQ2/j;->a()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v1
+
+    invoke-virtual {v6}, LQ2/j;->b()LQ2/i;
+
+    move-result-object v2
+
+    iget-object v2, v2, LQ2/i;->x:LR2/f;
+
+    instance-of v7, v6, LQ2/p;
+
+    if-eqz v7, :cond_1
+
+    move-object v3, v6
+
+    check-cast v3, LQ2/p;
+
+    iget-boolean v3, v3, LQ2/p;->g:Z
+
+    if-nez v3, :cond_0
+
+    goto :goto_1
+
+    :cond_0
+    const/4 v3, 0x0
+
+    :goto_0
+    move v4, v3
+
+    goto :goto_2
+
+    :cond_1
+    :goto_1
+    const/4 v3, 0x1
 
     goto :goto_0
 
-    :cond_0
-    invoke-virtual {p2, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    :goto_2
+    iget-boolean v5, p0, LS2/b;->d:Z
 
-    move-result p2
+    iget v3, p0, LS2/b;->c:I
 
-    if-eqz p2, :cond_1
+    invoke-direct/range {v0 .. v5}, LJ2/a;-><init>(Landroid/graphics/drawable/Drawable;LR2/f;IZZ)V
 
-    add-int v0, p0, p1
+    if-eqz v7, :cond_2
 
-    :cond_1
-    return v0
+    goto :goto_3
 
     :cond_2
-    :goto_0
-    return p0
+    instance-of p0, v6, LQ2/e;
+
+    if-eqz p0, :cond_3
+
+    :goto_3
+    return-void
+
+    :cond_3
+    new-instance p0, LB2/c;
+
+    const/4 v0, 0x2
+
+    invoke-direct {p0, v0}, LB2/c;-><init>(I)V
+
+    throw p0
 .end method

@@ -1,69 +1,35 @@
-.class public final LA3/u2;
+.class public abstract LA3/U2;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LW3/d;
-
-
-# static fields
-.field public static final a:LA3/u2;
-
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 3
+.method public static a(Ljava/lang/Object;Ljava/lang/Object;)Z
+    .locals 2
 
-    new-instance v0, LA3/u2;
+    const/4 v0, 0x1
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    if-eq p0, p1, :cond_2
 
-    sput-object v0, LA3/u2;->a:LA3/u2;
+    const/4 v1, 0x0
 
-    new-instance v0, LA3/b;
+    if-eqz p0, :cond_1
 
-    const/4 v1, 0x1
+    invoke-virtual {p0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
-    invoke-direct {v0, v1}, LA3/b;-><init>(I)V
+    move-result p0
 
-    const-class v1, LA3/f;
+    if-eqz p0, :cond_0
 
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    const/4 v2, 0x2
-
-    invoke-static {v0, v2}, LA0/E;->b(Ljava/util/HashMap;I)LA3/b;
-
-    move-result-object v0
-
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 0
-
-    if-nez p1, :cond_0
-
-    check-cast p2, LW3/e;
-
-    const/4 p0, 0x0
-
-    throw p0
+    goto :goto_0
 
     :cond_0
-    new-instance p0, Ljava/lang/ClassCastException;
+    return v1
 
-    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
+    :cond_1
+    move v0, v1
 
-    throw p0
+    :cond_2
+    :goto_0
+    return v0
 .end method

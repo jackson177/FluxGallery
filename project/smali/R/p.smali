@@ -1,367 +1,479 @@
-.class public final Lr/p;
-.super Lc0/n;
+.class public final LR/p;
+.super LR/C;
 .source "SourceFile"
 
-# interfaces
-.implements LA0/o;
-.implements LA0/l0;
 
+# static fields
+.field public static final c:LR/p;
 
-# instance fields
-.field public s:J
 
-.field public t:Lj0/o;
+# direct methods
+.method static constructor <clinit>()V
+    .locals 4
 
-.field public u:F
+    new-instance v0, LR/p;
 
-.field public v:Lj0/P;
+    const/4 v1, 0x0
 
-.field public w:J
+    const/4 v2, 0x2
 
-.field public x:LV0/k;
+    const/4 v3, 0x1
 
-.field public y:Lj0/H;
+    invoke-direct {v0, v3, v1, v2}, LR/C;-><init>(III)V
 
-.field public z:Lj0/P;
-
-
-# virtual methods
-.method public final g(LA0/K;)V
-    .locals 15
-
-    move-object v0, p0
-
-    move-object/from16 v12, p1
-
-    iget-object v1, v0, Lr/p;->v:Lj0/P;
-
-    sget-object v2, Lj0/J;->a:Lg4/a;
-
-    if-ne v1, v2, :cond_1
-
-    iget-wide v1, v0, Lr/p;->s:J
-
-    sget-wide v3, Lj0/s;->g:J
-
-    invoke-static {v1, v2, v3, v4}, Lj0/s;->d(JJ)Z
-
-    move-result v1
-
-    if-nez v1, :cond_0
-
-    iget-wide v2, v0, Lr/p;->s:J
-
-    const/4 v8, 0x0
-
-    const/16 v9, 0x7e
-
-    const-wide/16 v4, 0x0
-
-    const-wide/16 v6, 0x0
-
-    move-object/from16 v1, p1
-
-    invoke-static/range {v1 .. v9}, Ll0/f;->h0(Ll0/f;JJJFI)V
-
-    :cond_0
-    iget-object v1, v0, Lr/p;->t:Lj0/o;
-
-    if-eqz v1, :cond_8
-
-    iget v6, v0, Lr/p;->u:F
-
-    const/4 v7, 0x0
-
-    const/16 v8, 0x76
-
-    const-wide/16 v2, 0x0
-
-    const-wide/16 v4, 0x0
-
-    move-object/from16 v0, p1
-
-    invoke-static/range {v0 .. v8}, Ll0/f;->i0(Ll0/d;Lj0/o;JJFLl0/g;I)V
-
-    goto/16 :goto_2
-
-    :cond_1
-    new-instance v1, LQ4/v;
-
-    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
-
-    iget-object v2, v12, LA0/K;->c:Ll0/c;
-
-    invoke-interface {v2}, Ll0/f;->e()J
-
-    move-result-wide v3
-
-    iget-wide v5, v0, Lr/p;->w:J
-
-    invoke-static {v3, v4, v5, v6}, Li0/f;->a(JJ)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_2
-
-    invoke-virtual/range {p1 .. p1}, LA0/K;->getLayoutDirection()LV0/k;
-
-    move-result-object v3
-
-    iget-object v4, v0, Lr/p;->x:LV0/k;
-
-    if-ne v3, v4, :cond_2
-
-    iget-object v3, v0, Lr/p;->z:Lj0/P;
-
-    iget-object v4, v0, Lr/p;->v:Lj0/P;
-
-    invoke-static {v3, v4}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_2
-
-    iget-object v3, v0, Lr/p;->y:Lj0/H;
-
-    invoke-static {v3}, LQ4/k;->b(Ljava/lang/Object;)V
-
-    iput-object v3, v1, LQ4/v;->c:Ljava/lang/Object;
-
-    goto :goto_0
-
-    :cond_2
-    new-instance v3, LA/l;
-
-    const/16 v4, 0x9
-
-    invoke-direct {v3, v1, p0, v12, v4}, LA/l;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
-
-    invoke-static {p0, v3}, LA0/f;->s(Lc0/n;LP4/a;)V
-
-    :goto_0
-    iget-object v3, v1, LQ4/v;->c:Ljava/lang/Object;
-
-    check-cast v3, Lj0/H;
-
-    iput-object v3, v0, Lr/p;->y:Lj0/H;
-
-    invoke-interface {v2}, Ll0/f;->e()J
-
-    move-result-wide v2
-
-    iput-wide v2, v0, Lr/p;->w:J
-
-    invoke-virtual/range {p1 .. p1}, LA0/K;->getLayoutDirection()LV0/k;
-
-    move-result-object v2
-
-    iput-object v2, v0, Lr/p;->x:LV0/k;
-
-    iget-object v2, v0, Lr/p;->v:Lj0/P;
-
-    iput-object v2, v0, Lr/p;->z:Lj0/P;
-
-    iget-object v1, v1, LQ4/v;->c:Ljava/lang/Object;
-
-    invoke-static {v1}, LQ4/k;->b(Ljava/lang/Object;)V
-
-    check-cast v1, Lj0/H;
-
-    iget-wide v2, v0, Lr/p;->s:J
-
-    sget-wide v4, Lj0/s;->g:J
-
-    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
-
-    move-result v2
-
-    if-nez v2, :cond_3
-
-    iget-wide v2, v0, Lr/p;->s:J
-
-    invoke-static {v12, v1, v2, v3}, Lj0/J;->n(Ll0/f;Lj0/H;J)V
-
-    :cond_3
-    iget-object v2, v0, Lr/p;->t:Lj0/o;
-
-    if-eqz v2, :cond_8
-
-    iget v8, v0, Lr/p;->u:F
-
-    sget-object v9, Ll0/i;->a:Ll0/i;
-
-    instance-of v0, v1, Lj0/F;
-
-    const/4 v10, 0x0
-
-    const/4 v11, 0x3
-
-    if-eqz v0, :cond_4
-
-    check-cast v1, Lj0/F;
-
-    iget-object v0, v1, Lj0/F;->a:Li0/d;
-
-    iget v1, v0, Li0/d;->b:F
-
-    iget v3, v0, Li0/d;->a:F
-
-    invoke-static {v3, v1}, LC3/m4;->a(FF)J
-
-    move-result-wide v3
-
-    invoke-virtual {v0}, Li0/d;->d()F
-
-    move-result v1
-
-    invoke-virtual {v0}, Li0/d;->c()F
-
-    move-result v0
-
-    invoke-static {v1, v0}, LC3/p4;->a(FF)J
-
-    move-result-wide v5
-
-    move-object/from16 v0, p1
-
-    move-object v1, v2
-
-    move-wide v2, v3
-
-    move-wide v4, v5
-
-    move v6, v8
-
-    move-object v7, v9
-
-    move-object v8, v10
-
-    move v9, v11
-
-    invoke-virtual/range {v0 .. v9}, LA0/K;->d(Lj0/o;JJFLl0/g;Lj0/k;I)V
-
-    goto :goto_2
-
-    :cond_4
-    instance-of v0, v1, Lj0/G;
-
-    if-eqz v0, :cond_6
-
-    check-cast v1, Lj0/G;
-
-    iget-object v3, v1, Lj0/G;->b:Lj0/h;
-
-    if-eqz v3, :cond_5
-
-    move-object/from16 v0, p1
-
-    move-object v1, v3
-
-    :goto_1
-    move v3, v8
-
-    move-object v4, v9
-
-    move-object v5, v10
-
-    move v6, v11
-
-    invoke-virtual/range {v0 .. v6}, LA0/K;->u(Lj0/I;Lj0/o;FLl0/g;Lj0/k;I)V
-
-    goto :goto_2
-
-    :cond_5
-    iget-object v0, v1, Lj0/G;->a:Li0/e;
-
-    iget-wide v3, v0, Li0/e;->h:J
-
-    invoke-static {v3, v4}, Li0/a;->b(J)F
-
-    move-result v1
-
-    iget v3, v0, Li0/e;->b:F
-
-    iget v4, v0, Li0/e;->a:F
-
-    invoke-static {v4, v3}, LC3/m4;->a(FF)J
-
-    move-result-wide v3
-
-    invoke-virtual {v0}, Li0/e;->b()F
-
-    move-result v5
-
-    invoke-virtual {v0}, Li0/e;->a()F
-
-    move-result v0
-
-    invoke-static {v5, v0}, LC3/p4;->a(FF)J
-
-    move-result-wide v5
-
-    invoke-static {v1, v1}, LC3/n0;->a(FF)J
-
-    move-result-wide v13
-
-    move-object/from16 v0, p1
-
-    move-object v1, v2
-
-    move-wide v2, v3
-
-    move-wide v4, v5
-
-    move-wide v6, v13
-
-    invoke-virtual/range {v0 .. v11}, LA0/K;->f(Lj0/o;JJJFLl0/g;Lj0/k;I)V
-
-    goto :goto_2
-
-    :cond_6
-    instance-of v0, v1, Lj0/E;
-
-    if-eqz v0, :cond_7
-
-    check-cast v1, Lj0/E;
-
-    iget-object v1, v1, Lj0/E;->a:Lj0/h;
-
-    move-object/from16 v0, p1
-
-    goto :goto_1
-
-    :cond_7
-    new-instance v0, LB2/c;
-
-    const/4 v1, 0x2
-
-    invoke-direct {v0, v1}, LB2/c;-><init>(I)V
-
-    throw v0
-
-    :cond_8
-    :goto_2
-    invoke-virtual/range {p1 .. p1}, LA0/K;->b()V
+    sput-object v0, LR/p;->c:LR/p;
 
     return-void
 .end method
 
-.method public final m0()V
-    .locals 2
 
-    const-wide v0, 0x7fc000007fc00000L    # 2.247117487993712E307
+# virtual methods
+.method public final a(LP0/k;LA0/B0;LQ/G0;LA0/b0;)V
+    .locals 19
 
-    iput-wide v0, p0, Lr/p;->w:J
+    move-object/from16 v0, p3
+
+    const/4 v1, 0x0
+
+    move-object/from16 v2, p1
+
+    invoke-virtual {v2, v1}, LP0/k;->b(I)I
+
+    move-result v2
+
+    iget v3, v0, LQ/G0;->n:I
+
+    const/4 v4, 0x1
+
+    if-nez v3, :cond_0
+
+    move v3, v4
+
+    goto :goto_0
+
+    :cond_0
+    move v3, v1
+
+    :goto_0
+    const/4 v5, 0x0
+
+    if-eqz v3, :cond_e
+
+    if-ltz v2, :cond_1
+
+    move v3, v4
+
+    goto :goto_1
+
+    :cond_1
+    move v3, v1
+
+    :goto_1
+    const-string v6, "Parameter offset is out of bounds"
+
+    if-eqz v3, :cond_d
+
+    if-nez v2, :cond_2
+
+    goto/16 :goto_8
+
+    :cond_2
+    iget v3, v0, LQ/G0;->t:I
+
+    iget v7, v0, LQ/G0;->v:I
+
+    iget v8, v0, LQ/G0;->u:I
+
+    move v9, v3
+
+    :goto_2
+    if-lez v2, :cond_4
+
+    iget-object v10, v0, LQ/G0;->b:[I
+
+    invoke-virtual {v0, v9}, LQ/G0;->p(I)I
+
+    move-result v11
+
+    mul-int/lit8 v11, v11, 0x5
+
+    add-int/lit8 v11, v11, 0x3
+
+    aget v10, v10, v11
+
+    add-int/2addr v9, v10
+
+    if-gt v9, v8, :cond_3
+
+    add-int/lit8 v2, v2, -0x1
+
+    goto :goto_2
+
+    :cond_3
+    invoke-static {v6}, LQ/d;->w(Ljava/lang/String;)V
+
+    throw v5
+
+    :cond_4
+    iget-object v2, v0, LQ/G0;->b:[I
+
+    invoke-virtual {v0, v9}, LQ/G0;->p(I)I
+
+    move-result v6
+
+    mul-int/lit8 v6, v6, 0x5
+
+    add-int/lit8 v6, v6, 0x3
+
+    aget v2, v2, v6
+
+    iget-object v6, v0, LQ/G0;->b:[I
+
+    iget v8, v0, LQ/G0;->t:I
+
+    invoke-virtual {v0, v8}, LQ/G0;->p(I)I
+
+    move-result v8
+
+    invoke-virtual {v0, v6, v8}, LQ/G0;->f([II)I
+
+    move-result v6
+
+    iget-object v8, v0, LQ/G0;->b:[I
+
+    invoke-virtual {v0, v9}, LQ/G0;->p(I)I
+
+    move-result v10
+
+    invoke-virtual {v0, v8, v10}, LQ/G0;->f([II)I
+
+    move-result v8
+
+    iget-object v10, v0, LQ/G0;->b:[I
+
+    add-int/2addr v9, v2
+
+    invoke-virtual {v0, v9}, LQ/G0;->p(I)I
+
+    move-result v11
+
+    invoke-virtual {v0, v10, v11}, LQ/G0;->f([II)I
+
+    move-result v10
+
+    sub-int v11, v10, v8
+
+    iget v12, v0, LQ/G0;->t:I
+
+    sub-int/2addr v12, v4
+
+    invoke-static {v12, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result v12
+
+    invoke-virtual {v0, v11, v12}, LQ/G0;->s(II)V
+
+    invoke-virtual {v0, v2}, LQ/G0;->r(I)V
+
+    iget-object v12, v0, LQ/G0;->b:[I
+
+    invoke-virtual {v0, v9}, LQ/G0;->p(I)I
+
+    move-result v13
+
+    mul-int/lit8 v13, v13, 0x5
+
+    invoke-virtual {v0, v3}, LQ/G0;->p(I)I
+
+    move-result v14
+
+    mul-int/lit8 v14, v14, 0x5
+
+    mul-int/lit8 v15, v2, 0x5
+
+    add-int/2addr v15, v13
+
+    invoke-static {v14, v13, v15, v12, v12}, LD4/k;->e(III[I[I)V
+
+    if-lez v11, :cond_5
+
+    iget-object v13, v0, LQ/G0;->c:[Ljava/lang/Object;
+
+    add-int v14, v8, v11
+
+    invoke-virtual {v0, v14}, LQ/G0;->g(I)I
+
+    move-result v14
+
+    add-int/2addr v10, v11
+
+    invoke-virtual {v0, v10}, LQ/G0;->g(I)I
+
+    move-result v10
+
+    invoke-static {v6, v14, v10, v13, v13}, LD4/k;->f(III[Ljava/lang/Object;[Ljava/lang/Object;)V
+
+    :cond_5
+    add-int/2addr v8, v11
+
+    sub-int v6, v8, v6
+
+    iget v10, v0, LQ/G0;->k:I
+
+    iget v13, v0, LQ/G0;->l:I
+
+    iget-object v14, v0, LQ/G0;->c:[Ljava/lang/Object;
+
+    array-length v14, v14
+
+    iget v15, v0, LQ/G0;->m:I
+
+    add-int v1, v3, v2
+
+    move v5, v3
+
+    :goto_3
+    if-ge v5, v1, :cond_7
+
+    invoke-virtual {v0, v5}, LQ/G0;->p(I)I
+
+    move-result v4
+
+    invoke-virtual {v0, v12, v4}, LQ/G0;->f([II)I
+
+    move-result v16
+
+    move/from16 p4, v1
+
+    sub-int v1, v16, v6
+
+    move/from16 v16, v6
+
+    if-ge v15, v4, :cond_6
+
+    const/4 v6, 0x0
+
+    goto :goto_4
+
+    :cond_6
+    move v6, v10
+
+    :goto_4
+    invoke-static {v1, v6, v13, v14}, LQ/G0;->h(IIII)I
+
+    move-result v1
+
+    iget v6, v0, LQ/G0;->k:I
+
+    move/from16 v17, v10
+
+    iget v10, v0, LQ/G0;->l:I
+
+    move/from16 v18, v13
+
+    iget-object v13, v0, LQ/G0;->c:[Ljava/lang/Object;
+
+    array-length v13, v13
+
+    invoke-static {v1, v6, v10, v13}, LQ/G0;->h(IIII)I
+
+    move-result v1
+
+    mul-int/lit8 v4, v4, 0x5
+
+    add-int/lit8 v4, v4, 0x4
+
+    aput v1, v12, v4
+
+    add-int/lit8 v5, v5, 0x1
+
+    move/from16 v1, p4
+
+    move/from16 v6, v16
+
+    move/from16 v10, v17
+
+    move/from16 v13, v18
+
+    const/4 v4, 0x1
+
+    goto :goto_3
+
+    :cond_7
+    add-int v1, v9, v2
+
+    invoke-virtual/range {p3 .. p3}, LQ/G0;->n()I
+
+    move-result v4
+
+    iget-object v5, v0, LQ/G0;->d:Ljava/util/ArrayList;
+
+    invoke-static {v5, v9, v4}, LQ/d;->p(Ljava/util/ArrayList;II)I
+
+    move-result v5
+
+    new-instance v6, Ljava/util/ArrayList;
+
+    invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
+
+    if-ltz v5, :cond_8
+
+    :goto_5
+    iget-object v10, v0, LQ/G0;->d:Ljava/util/ArrayList;
+
+    invoke-virtual {v10}, Ljava/util/ArrayList;->size()I
+
+    move-result v10
+
+    if-ge v5, v10, :cond_8
+
+    iget-object v10, v0, LQ/G0;->d:Ljava/util/ArrayList;
+
+    invoke-virtual {v10, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v10
+
+    check-cast v10, LQ/c;
+
+    invoke-virtual {v0, v10}, LQ/G0;->c(LQ/c;)I
+
+    move-result v12
+
+    if-lt v12, v9, :cond_8
+
+    if-ge v12, v1, :cond_8
+
+    invoke-virtual {v6, v10}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    iget-object v10, v0, LQ/G0;->d:Ljava/util/ArrayList;
+
+    invoke-virtual {v10, v5}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+
+    goto :goto_5
+
+    :cond_8
+    sub-int v1, v3, v9
+
+    invoke-virtual {v6}, Ljava/util/ArrayList;->size()I
+
+    move-result v5
+
+    const/4 v10, 0x0
+
+    :goto_6
+    if-ge v10, v5, :cond_a
+
+    invoke-virtual {v6, v10}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v12
+
+    check-cast v12, LQ/c;
+
+    invoke-virtual {v0, v12}, LQ/G0;->c(LQ/c;)I
+
+    move-result v13
+
+    add-int/2addr v13, v1
+
+    iget v14, v0, LQ/G0;->g:I
+
+    if-lt v13, v14, :cond_9
+
+    sub-int v14, v4, v13
+
+    neg-int v14, v14
+
+    iput v14, v12, LQ/c;->a:I
+
+    goto :goto_7
+
+    :cond_9
+    iput v13, v12, LQ/c;->a:I
+
+    :goto_7
+    iget-object v14, v0, LQ/G0;->d:Ljava/util/ArrayList;
+
+    invoke-static {v14, v13, v4}, LQ/d;->p(Ljava/util/ArrayList;II)I
+
+    move-result v13
+
+    iget-object v14, v0, LQ/G0;->d:Ljava/util/ArrayList;
+
+    invoke-virtual {v14, v13, v12}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+
+    add-int/lit8 v10, v10, 0x1
+
+    goto :goto_6
+
+    :cond_a
+    invoke-virtual {v0, v9, v2}, LQ/G0;->B(II)Z
+
+    move-result v1
+
+    if-nez v1, :cond_c
+
+    iget v1, v0, LQ/G0;->u:I
+
+    invoke-virtual {v0, v7, v1, v3}, LQ/G0;->l(III)V
+
+    if-lez v11, :cond_b
+
+    const/4 v1, 0x1
+
+    sub-int/2addr v9, v1
+
+    invoke-virtual {v0, v8, v11, v9}, LQ/G0;->C(III)V
+
+    :cond_b
+    :goto_8
+    return-void
+
+    :cond_c
+    const-string v0, "Unexpectedly removed anchors"
+
+    invoke-static {v0}, LQ/d;->w(Ljava/lang/String;)V
 
     const/4 v0, 0x0
 
-    iput-object v0, p0, Lr/p;->x:LV0/k;
+    throw v0
 
-    iput-object v0, p0, Lr/p;->y:Lj0/H;
+    :cond_d
+    move-object v0, v5
 
-    iput-object v0, p0, Lr/p;->z:Lj0/P;
+    invoke-static {v6}, LQ/d;->w(Ljava/lang/String;)V
 
-    invoke-static {p0}, LA0/f;->n(LA0/o;)V
+    throw v0
 
-    return-void
+    :cond_e
+    move-object v0, v5
+
+    const-string v1, "Cannot move a group while inserting"
+
+    invoke-static {v1}, LQ/d;->w(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method public final b(I)Ljava/lang/String;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-static {p1, v0}, LB3/h4;->a(II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const-string p0, "offset"
+
+    goto :goto_0
+
+    :cond_0
+    invoke-super {p0, p1}, LR/C;->b(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    :goto_0
+    return-object p0
 .end method

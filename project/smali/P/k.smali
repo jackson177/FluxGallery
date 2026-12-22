@@ -1,7 +1,25 @@
-.class public final Lp/k;
+.class public abstract LP/k;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Lp/j;
-.implements Lp/u;
+
+# static fields
+.field public static final a:F
+
+.field public static final b:F
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    const-wide/high16 v0, 0x4044000000000000L    # 40.0
+
+    double-to-float v0, v0
+
+    sput v0, LP/k;->a:F
+
+    sput v0, LP/k;->b:F
+
+    return-void
+.end method

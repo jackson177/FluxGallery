@@ -1,61 +1,35 @@
-.class public abstract LO3/w;
-.super Ljava/lang/Object;
+.class public final LO3/W;
+.super LO3/o;
 .source "SourceFile"
 
 
-# static fields
-.field public static final a:LO3/u;
-
-.field public static final b:LO3/v;
-
-.field public static final c:LO3/v;
+# instance fields
+.field public final synthetic g:LO3/a0;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public constructor <init>(LO3/a0;)V
+    .locals 1
 
-    new-instance v0, LO3/u;
+    const/4 v0, 0x7
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0, v0}, LO3/o;-><init>(I)V
 
-    sput-object v0, LO3/w;->a:LO3/u;
-
-    new-instance v0, LO3/v;
-
-    const/4 v1, -0x1
-
-    invoke-direct {v0, v1}, LO3/v;-><init>(I)V
-
-    sput-object v0, LO3/w;->b:LO3/v;
-
-    new-instance v0, LO3/v;
-
-    const/4 v1, 0x1
-
-    invoke-direct {v0, v1}, LO3/v;-><init>(I)V
-
-    sput-object v0, LO3/w;->c:LO3/v;
+    iput-object p1, p0, LO3/W;->g:LO3/a0;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public abstract a(II)LO3/w;
-.end method
+.method public final e()Ljava/util/Map;
+    .locals 1
 
-.method public abstract b(JJ)LO3/w;
-.end method
+    new-instance v0, Ljava/util/TreeMap;
 
-.method public abstract c(Ljava/lang/Object;Ljava/lang/Object;Ljava/util/Comparator;)LO3/w;
-.end method
+    iget-object p0, p0, LO3/W;->g:LO3/a0;
 
-.method public abstract d(ZZ)LO3/w;
-.end method
+    invoke-direct {v0, p0}, Ljava/util/TreeMap;-><init>(Ljava/util/Comparator;)V
 
-.method public abstract e(ZZ)LO3/w;
-.end method
-
-.method public abstract f()I
+    return-object v0
 .end method

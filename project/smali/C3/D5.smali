@@ -1,51 +1,36 @@
-.class public abstract LC3/d5;
+.class public abstract LC3/D5;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # direct methods
-.method public static final a(JLt/c0;)V
+.method public static final a(Ly/r;Lt/c0;)I
     .locals 2
 
     sget-object v0, Lt/c0;->c:Lt/c0;
 
-    const v1, 0x7fffffff
+    if-ne p1, v0, :cond_0
 
-    if-ne p2, v0, :cond_1
+    iget-wide p0, p0, Ly/r;->u:J
 
-    invoke-static {p0, p1}, LV0/a;->g(J)I
+    const-wide v0, 0xffffffffL
 
-    move-result p0
+    and-long/2addr p0, v0
 
-    if-eq p0, v1, :cond_0
+    :goto_0
+    long-to-int p0, p0
+
+    goto :goto_1
+
+    :cond_0
+    iget-wide p0, p0, Ly/r;->u:J
+
+    const/16 v0, 0x20
+
+    shr-long/2addr p0, v0
 
     goto :goto_0
 
-    :cond_0
-    new-instance p0, Ljava/lang/IllegalStateException;
-
-    const-string p1, "Vertically scrollable component was measured with an infinity maximum height constraints, which is disallowed. One of the common reasons is nesting layouts like LazyColumn and Column(Modifier.verticalScroll()). If you want to add a header before the list of items please add a header as a separate item() before the main items() inside the LazyColumn scope. There are could be other reasons for this to happen: your ComposeView was added into a LinearLayout with some weight, you applied Modifier.wrapContentSize(unbounded = true) or wrote a custom layout. Please try to remove the source of infinite constraints in the hierarchy above the scrolling container."
-
-    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :cond_1
-    invoke-static {p0, p1}, LV0/a;->h(J)I
-
-    move-result p0
-
-    if-eq p0, v1, :cond_2
-
-    :goto_0
-    return-void
-
-    :cond_2
-    new-instance p0, Ljava/lang/IllegalStateException;
-
-    const-string p1, "Horizontally scrollable component was measured with an infinity maximum width constraints, which is disallowed. One of the common reasons is nesting layouts like LazyRow and Row(Modifier.horizontalScroll()). If you want to add a header before the list of items please add a header as a separate item() before the main items() inside the LazyRow scope. There are could be other reasons for this to happen: your ComposeView was added into a LinearLayout with some weight, you applied Modifier.wrapContentSize(unbounded = true) or wrote a custom layout. Please try to remove the source of infinite constraints in the hierarchy above the scrolling container."
-
-    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw p0
+    :goto_1
+    return p0
 .end method

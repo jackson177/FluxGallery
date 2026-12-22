@@ -1,41 +1,45 @@
-.class public final Lt4/b;
-.super LA1/e;
+.class public final LT4/b;
+.super LT4/a;
 .source "SourceFile"
 
 
 # instance fields
-.field public final g:Lf4/g;
+.field public final h:LB0/l0;
 
 
 # direct methods
-.method public constructor <init>(Lf4/g;)V
-    .locals 1
+.method public constructor <init>()V
+    .locals 2
 
-    const/4 v0, 0x3
+    invoke-direct {p0}, LT4/d;-><init>()V
 
-    invoke-direct {p0, v0}, LA1/e;-><init>(I)V
+    new-instance v0, LB0/l0;
 
-    iput-object p1, p0, Lt4/b;->g:Lf4/g;
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1}, LB0/l0;-><init>(I)V
+
+    iput-object v0, p0, LT4/b;->h:LB0/l0;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final bridge synthetic a(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 2
+.method public final a()Ljava/util/Random;
+    .locals 1
 
-    check-cast p1, Lu4/a;
+    iget-object p0, p0, LT4/b;->h:LB0/l0;
 
-    new-instance v0, Lt4/c;
+    invoke-virtual {p0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
 
-    invoke-static {}, LE3/z7;->a()LE3/x7;
+    move-result-object p0
 
-    move-result-object v1
+    const-string v0, "get(...)"
 
-    iget-object p0, p0, Lt4/b;->g:Lf4/g;
+    invoke-static {p0, v0}, LQ4/k;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-direct {v0, p0, p1, v1}, Lt4/c;-><init>(Lf4/g;Lu4/a;LE3/x7;)V
+    check-cast p0, Ljava/util/Random;
 
-    return-object v0
+    return-object p0
 .end method

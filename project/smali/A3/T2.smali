@@ -1,59 +1,102 @@
-.class public final LA3/t2;
+.class public abstract LA3/T2;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LW3/d;
-
-
-# static fields
-.field public static final a:LA3/t2;
-
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public static a(Ljava/util/AbstractList;)Ljava/lang/String;
+    .locals 3
 
-    new-instance v0, LA3/t2;
+    invoke-interface {p0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    move-result-object p0
 
-    sput-object v0, LA3/t2;->a:LA3/t2;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    new-instance v0, LA3/b;
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const/4 v1, 0x1
+    :try_start_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
-    invoke-direct {v0, v1}, LA3/b;-><init>(I)V
+    move-result v1
 
-    const-class v1, LA3/f;
+    if-eqz v1, :cond_2
 
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
+    invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
 
-    return-void
-.end method
+    instance-of v2, v1, Ljava/lang/CharSequence;
 
+    if-eqz v2, :cond_0
 
-# virtual methods
-.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 0
+    check-cast v1, Ljava/lang/CharSequence;
 
-    if-nez p1, :cond_0
-
-    check-cast p2, LW3/e;
-
-    const/4 p0, 0x0
-
-    throw p0
+    goto :goto_0
 
     :cond_0
-    new-instance p0, Ljava/lang/ClassCastException;
+    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
-    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
+    move-result-object v1
 
-    throw p0
+    :goto_0
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/Appendable;
+
+    :goto_1
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    const-string v1, "\n"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/Appendable;
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {v1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    instance-of v2, v1, Ljava/lang/CharSequence;
+
+    if-eqz v2, :cond_1
+
+    check-cast v1, Ljava/lang/CharSequence;
+
+    goto :goto_2
+
+    :cond_1
+    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    :goto_2
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/Appendable;
+    :try_end_0
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_1
+
+    :catch_0
+    move-exception p0
+
+    goto :goto_3
+
+    :cond_2
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :goto_3
+    new-instance v0, Ljava/lang/AssertionError;
+
+    invoke-direct {v0, p0}, Ljava/lang/AssertionError;-><init>(Ljava/lang/Object;)V
+
+    throw v0
 .end method

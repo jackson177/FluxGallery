@@ -1,145 +1,102 @@
-.class public final LM1/s;
-.super LM1/o;
+.class public final LM1/S;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-
-# static fields
-.field public static final e:Ljava/lang/Object;
+# interfaces
+.implements LM1/y;
 
 
 # instance fields
-.field public final c:Ljava/lang/Object;
+.field public final a:LG/v;
 
-.field public final d:Ljava/lang/Object;
+.field public final b:LH1/m;
+
+.field public final c:LK1/c;
+
+.field public final d:Lf4/b;
+
+.field public final e:I
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 1
+.method public constructor <init>(LG/v;LQ1/r;)V
+    .locals 4
 
-    new-instance v0, Ljava/lang/Object;
+    new-instance v0, LH1/m;
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    const/4 v1, 0x5
 
-    sput-object v0, LM1/s;->e:Ljava/lang/Object;
+    invoke-direct {v0, v1, p2}, LH1/m;-><init>(ILjava/lang/Object;)V
 
-    return-void
-.end method
+    new-instance p2, LK1/c;
 
-.method public constructor <init>(LA1/X;Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 0
+    invoke-direct {p2}, LK1/c;-><init>()V
 
-    invoke-direct {p0, p1}, LM1/o;-><init>(LA1/X;)V
+    new-instance v1, Lf4/b;
 
-    iput-object p2, p0, LM1/s;->c:Ljava/lang/Object;
+    const/4 v2, 0x3
 
-    iput-object p3, p0, LM1/s;->d:Ljava/lang/Object;
+    const/4 v3, 0x0
+
+    invoke-direct {v1, v2, v3}, Lf4/b;-><init>(IZ)V
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LM1/S;->a:LG/v;
+
+    iput-object v0, p0, LM1/S;->b:LH1/m;
+
+    iput-object p2, p0, LM1/S;->c:LK1/c;
+
+    iput-object v1, p0, LM1/S;->d:Lf4/b;
+
+    const/high16 p1, 0x100000
+
+    iput p1, p0, LM1/S;->e:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final b(Ljava/lang/Object;)I
-    .locals 1
+.method public final b(LA1/F;)LM1/a;
+    .locals 9
 
-    sget-object v0, LM1/s;->e:Ljava/lang/Object;
+    iget-object v0, p1, LA1/F;->b:LA1/C;
 
-    invoke-virtual {v0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result v0
+    new-instance v0, LM1/T;
 
-    if-eqz v0, :cond_0
+    iget-object v3, p0, LM1/S;->a:LG/v;
 
-    iget-object v0, p0, LM1/s;->d:Ljava/lang/Object;
+    iget-object v4, p0, LM1/S;->b:LH1/m;
 
-    if-eqz v0, :cond_0
+    iget-object v1, p0, LM1/S;->c:LK1/c;
 
-    move-object p1, v0
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    :cond_0
-    iget-object p0, p0, LM1/o;->b:LA1/X;
+    iget-object v1, p1, LA1/F;->b:LA1/C;
 
-    invoke-virtual {p0, p1}, LA1/X;->b(Ljava/lang/Object;)I
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result p0
+    iget-object v1, p1, LA1/F;->b:LA1/C;
 
-    return p0
-.end method
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-.method public final f(ILA1/V;Z)LA1/V;
-    .locals 1
+    sget-object v5, LK1/j;->a:LK1/h;
 
-    iget-object v0, p0, LM1/o;->b:LA1/X;
+    iget-object v6, p0, LM1/S;->d:Lf4/b;
 
-    invoke-virtual {v0, p1, p2, p3}, LA1/X;->f(ILA1/V;Z)LA1/V;
+    iget v7, p0, LM1/S;->e:I
 
-    iget-object p1, p2, LA1/V;->b:Ljava/lang/Object;
+    const/4 v8, 0x0
 
-    iget-object p0, p0, LM1/s;->d:Ljava/lang/Object;
+    move-object v1, v0
 
-    invoke-static {p1, p0}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+    move-object v2, p1
 
-    move-result p0
+    invoke-direct/range {v1 .. v8}, LM1/T;-><init>(LA1/F;LG/v;LH1/m;LK1/j;Lf4/b;IZ)V
 
-    if-eqz p0, :cond_0
-
-    if-eqz p3, :cond_0
-
-    sget-object p0, LM1/s;->e:Ljava/lang/Object;
-
-    iput-object p0, p2, LA1/V;->b:Ljava/lang/Object;
-
-    :cond_0
-    return-object p2
-.end method
-
-.method public final l(I)Ljava/lang/Object;
-    .locals 1
-
-    iget-object v0, p0, LM1/o;->b:LA1/X;
-
-    invoke-virtual {v0, p1}, LA1/X;->l(I)Ljava/lang/Object;
-
-    move-result-object p1
-
-    sget v0, LD1/E;->a:I
-
-    iget-object p0, p0, LM1/s;->d:Ljava/lang/Object;
-
-    invoke-static {p1, p0}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_0
-
-    sget-object p1, LM1/s;->e:Ljava/lang/Object;
-
-    :cond_0
-    return-object p1
-.end method
-
-.method public final m(ILA1/W;J)LA1/W;
-    .locals 1
-
-    iget-object v0, p0, LM1/o;->b:LA1/X;
-
-    invoke-virtual {v0, p1, p2, p3, p4}, LA1/X;->m(ILA1/W;J)LA1/W;
-
-    iget-object p1, p2, LA1/W;->a:Ljava/lang/Object;
-
-    iget-object p0, p0, LM1/s;->c:Ljava/lang/Object;
-
-    invoke-static {p1, p0}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_0
-
-    sget-object p0, LA1/W;->p:Ljava/lang/Object;
-
-    iput-object p0, p2, LA1/W;->a:Ljava/lang/Object;
-
-    :cond_0
-    return-object p2
+    return-object v0
 .end method

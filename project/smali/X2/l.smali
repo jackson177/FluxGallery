@@ -1,485 +1,325 @@
-.class public final Lx2/l;
-.super Ljava/lang/Object;
+.class public final LX2/l;
+.super LX2/s;
 .source "SourceFile"
 
 
 # instance fields
-.field public a:Z
+.field public final a:J
 
-.field public b:Z
+.field public final b:J
 
-.field public c:Ljava/lang/Object;
+.field public final c:LX2/j;
 
-.field public d:Ljava/lang/Object;
+.field public final d:Ljava/lang/Integer;
 
-.field public e:Ljava/lang/Object;
+.field public final e:Ljava/lang/String;
+
+.field public final f:Ljava/util/ArrayList;
 
 
-# virtual methods
-.method public a()Lx2/m;
-    .locals 7
+# direct methods
+.method public constructor <init>(JJLX2/j;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/ArrayList;)V
+    .locals 1
 
-    new-instance v6, Lx2/m;
+    sget-object v0, LX2/w;->c:LX2/w;
 
-    iget-object v0, p0, Lx2/l;->c:Ljava/lang/Object;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    move-object v1, v0
+    iput-wide p1, p0, LX2/l;->a:J
 
-    check-cast v1, LO3/H;
+    iput-wide p3, p0, LX2/l;->b:J
 
-    iget-boolean v4, p0, Lx2/l;->a:Z
+    iput-object p5, p0, LX2/l;->c:LX2/j;
 
-    iget-boolean v5, p0, Lx2/l;->b:Z
+    iput-object p6, p0, LX2/l;->d:Ljava/lang/Integer;
 
-    iget-object v0, p0, Lx2/l;->d:Ljava/lang/Object;
+    iput-object p7, p0, LX2/l;->e:Ljava/lang/String;
 
-    move-object v2, v0
-
-    check-cast v2, LH1/m0;
-
-    iget-object p0, p0, Lx2/l;->e:Ljava/lang/Object;
-
-    move-object v3, p0
-
-    check-cast v3, Lx2/z;
-
-    move-object v0, v6
-
-    invoke-direct/range {v0 .. v5}, Lx2/m;-><init>(Ljava/util/List;LH1/m0;Lx2/z;ZZ)V
-
-    return-object v6
-.end method
-
-.method public b(Ljava/util/List;)V
-    .locals 2
-
-    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
-
-    move-result v0
-
-    xor-int/lit8 v0, v0, 0x1
-
-    const-string v1, "The composition must contain at least one EditedMediaItemSequence."
-
-    invoke-static {v1, v0}, LD1/i;->d(Ljava/lang/Object;Z)V
-
-    invoke-static {p1}, LO3/H;->q(Ljava/util/Collection;)LO3/H;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lx2/l;->c:Ljava/lang/Object;
+    iput-object p8, p0, LX2/l;->f:Ljava/util/ArrayList;
 
     return-void
 .end method
 
-.method public c()Lz4/b;
-    .locals 13
 
-    iget-boolean v0, p0, Lx2/l;->a:Z
+# virtual methods
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 7
 
-    sget-object v1, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/i3;->c:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/i3;
+    const/4 v0, 0x1
+
+    if-ne p1, p0, :cond_0
+
+    return v0
+
+    :cond_0
+    instance-of v1, p1, LX2/s;
 
     const/4 v2, 0x0
 
-    if-eqz v0, :cond_0
+    if-eqz v1, :cond_4
 
-    new-instance p0, Lz4/b;
+    check-cast p1, LX2/s;
 
-    invoke-direct {p0, v2, v1}, Lz4/b;-><init>(ILcom/google/android/gms/internal/mlkit_vision_text_bundled_common/k3;)V
+    check-cast p1, LX2/l;
 
-    return-object p0
+    iget-wide v3, p1, LX2/l;->a:J
 
-    :cond_0
-    iget-object v0, p0, Lx2/l;->e:Ljava/lang/Object;
+    iget-wide v5, p0, LX2/l;->a:J
 
-    check-cast v0, Lz4/d;
+    cmp-long v1, v5, v3
 
-    const/4 v3, 0x1
+    if-nez v1, :cond_3
 
-    if-nez v0, :cond_9
+    iget-wide v3, p1, LX2/l;->b:J
 
-    iget-object v0, p0, Lx2/l;->c:Ljava/lang/Object;
+    iget-wide v5, p0, LX2/l;->b:J
 
-    check-cast v0, Landroid/content/Context;
+    cmp-long v1, v5, v3
 
-    invoke-static {v0}, Lcom/google/android/libraries/vision/visionkit/pipeline/AndroidAssetUtil;->a(Landroid/content/Context;)Z
+    if-nez v1, :cond_3
 
-    move-result v0
+    iget-object v1, p1, LX2/l;->c:LX2/j;
 
-    if-nez v0, :cond_1
+    iget-object v3, p0, LX2/l;->c:LX2/j;
 
-    const-string v0, "PipelineManager"
+    invoke-virtual {v3, v1}, LX2/j;->equals(Ljava/lang/Object;)Z
 
-    const-string v4, "Failed to initiate native asset manager."
+    move-result v1
 
-    invoke-static {v0, v4}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+    if-eqz v1, :cond_3
 
-    :cond_1
-    new-instance v0, Lz4/d;
+    iget-object v1, p1, LX2/l;->d:Ljava/lang/Integer;
 
-    iget-object v4, p0, Lx2/l;->d:Ljava/lang/Object;
+    iget-object v3, p0, LX2/l;->d:Ljava/lang/Integer;
 
-    check-cast v4, Lz4/c;
+    if-nez v3, :cond_1
 
-    invoke-static {}, Lcom/google/android/libraries/vision/visionkit/pipeline/u;->p()Lcom/google/android/libraries/vision/visionkit/pipeline/t;
-
-    move-result-object v5
-
-    iget-boolean v6, v4, Lz4/c;->d:Z
-
-    const/4 v7, 0x4
-
-    if-eqz v6, :cond_2
-
-    move v6, v7
+    if-nez v1, :cond_3
 
     goto :goto_0
 
-    :cond_2
-    move v6, v2
+    :cond_1
+    invoke-virtual {v3, v1}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3
 
     :goto_0
-    invoke-static {}, Lcom/google/android/libraries/vision/visionkit/pipeline/K;->p()Lcom/google/android/libraries/vision/visionkit/pipeline/J;
+    iget-object v1, p1, LX2/l;->e:Ljava/lang/String;
 
-    move-result-object v8
+    iget-object v3, p0, LX2/l;->e:Ljava/lang/String;
 
-    invoke-static {}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;->o()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/D1;
+    if-nez v3, :cond_2
 
-    move-result-object v9
+    if-nez v1, :cond_3
 
-    invoke-virtual {v9}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
+    goto :goto_1
 
-    iget-object v10, v9, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    :cond_2
+    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    check-cast v10, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;
+    move-result v1
 
-    iget-object v11, v4, Lz4/c;->b:Ljava/lang/String;
+    if-eqz v1, :cond_3
 
-    invoke-static {v10, v11}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;->p(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;Ljava/lang/String;)V
+    :goto_1
+    iget-object p1, p1, LX2/l;->f:Ljava/util/ArrayList;
 
-    invoke-virtual {v9}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
+    iget-object p0, p0, LX2/l;->f:Ljava/util/ArrayList;
 
-    iget-object v10, v9, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    invoke-virtual {p0, p1}, Ljava/util/ArrayList;->equals(Ljava/lang/Object;)Z
 
-    check-cast v10, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;
+    move-result p0
 
-    iget-object v11, v4, Lz4/c;->a:Ljava/lang/String;
+    if-eqz p0, :cond_3
 
-    invoke-static {v10, v11}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;->q(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;Ljava/lang/String;)V
+    sget-object p0, LX2/w;->c:LX2/w;
 
-    invoke-virtual {v9}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
+    invoke-virtual {p0, p0}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
-    iget-object v10, v9, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    move-result p0
 
-    check-cast v10, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;
+    if-eqz p0, :cond_3
 
-    invoke-static {v10}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;->r(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;)V
-
-    invoke-virtual {v9}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
-
-    iget-object v10, v9, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
-
-    check-cast v10, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;
-
-    invoke-static {v10}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;->t(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;)V
-
-    iget-object v4, v4, Lz4/c;->c:Ljava/lang/String;
-
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v10
-
-    if-nez v10, :cond_3
-
-    invoke-static {}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/n4;->o()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/m4;
-
-    move-result-object v10
-
-    invoke-static {}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/q4;->o()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/o4;
-
-    move-result-object v11
-
-    invoke-virtual {v11}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
-
-    iget-object v12, v11, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
-
-    check-cast v12, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/q4;
-
-    invoke-static {v12, v4}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/q4;->p(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/q4;Ljava/lang/String;)V
-
-    invoke-virtual {v10}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
-
-    iget-object v4, v10, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
-
-    check-cast v4, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/n4;
-
-    invoke-virtual {v11}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->a()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
-
-    move-result-object v11
-
-    check-cast v11, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/q4;
-
-    invoke-static {v4, v11}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/n4;->p(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/n4;Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/q4;)V
-
-    invoke-virtual {v9}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
-
-    iget-object v4, v9, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
-
-    check-cast v4, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;
-
-    invoke-virtual {v10}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->a()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
-
-    move-result-object v10
-
-    check-cast v10, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/n4;
-
-    invoke-static {v4, v10}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;->s(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/n4;)V
+    goto :goto_2
 
     :cond_3
-    invoke-virtual {v8}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
+    move v0, v2
 
-    iget-object v4, v8, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
-
-    check-cast v4, Lcom/google/android/libraries/vision/visionkit/pipeline/K;
-
-    invoke-virtual {v9}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->a()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
-
-    move-result-object v9
-
-    check-cast v9, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;
-
-    invoke-static {v4, v9}, Lcom/google/android/libraries/vision/visionkit/pipeline/K;->q(Lcom/google/android/libraries/vision/visionkit/pipeline/K;Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/F1;)V
-
-    if-eqz v6, :cond_7
-
-    const/4 v4, 0x2
-
-    if-eq v6, v3, :cond_6
-
-    const/4 v9, 0x3
-
-    if-eq v6, v4, :cond_5
-
-    if-eq v6, v9, :cond_8
-
-    if-eq v6, v7, :cond_4
-
-    move v7, v2
-
-    goto :goto_1
+    :goto_2
+    return v0
 
     :cond_4
-    const/4 v7, 0x5
+    return v2
+.end method
+
+.method public final hashCode()I
+    .locals 7
+
+    iget-wide v0, p0, LX2/l;->a:J
+
+    const/16 v2, 0x20
+
+    ushr-long v3, v0, v2
+
+    xor-long/2addr v0, v3
+
+    long-to-int v0, v0
+
+    const v1, 0xf4243
+
+    xor-int/2addr v0, v1
+
+    mul-int/2addr v0, v1
+
+    iget-wide v3, p0, LX2/l;->b:J
+
+    ushr-long v5, v3, v2
+
+    xor-long v2, v5, v3
+
+    long-to-int v2, v2
+
+    xor-int/2addr v0, v2
+
+    mul-int/2addr v0, v1
+
+    iget-object v2, p0, LX2/l;->c:LX2/j;
+
+    invoke-virtual {v2}, LX2/j;->hashCode()I
+
+    move-result v2
+
+    xor-int/2addr v0, v2
+
+    mul-int/2addr v0, v1
+
+    const/4 v2, 0x0
+
+    iget-object v3, p0, LX2/l;->d:Ljava/lang/Integer;
+
+    if-nez v3, :cond_0
+
+    move v3, v2
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {v3}, Ljava/lang/Integer;->hashCode()I
+
+    move-result v3
+
+    :goto_0
+    xor-int/2addr v0, v3
+
+    mul-int/2addr v0, v1
+
+    iget-object v3, p0, LX2/l;->e:Ljava/lang/String;
+
+    if-nez v3, :cond_1
 
     goto :goto_1
 
-    :cond_5
-    move v7, v9
+    :cond_1
+    invoke-virtual {v3}, Ljava/lang/String;->hashCode()I
 
-    goto :goto_1
+    move-result v2
 
-    :cond_6
-    move v7, v4
-
-    goto :goto_1
-
-    :cond_7
-    move v7, v3
-
-    :cond_8
     :goto_1
-    invoke-static {}, Lcom/google/android/libraries/vision/visionkit/pipeline/C;->o()Lcom/google/android/libraries/vision/visionkit/pipeline/B;
+    xor-int/2addr v0, v2
 
-    move-result-object v4
+    mul-int/2addr v0, v1
 
-    invoke-virtual {v4}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
+    iget-object p0, p0, LX2/l;->f:Ljava/util/ArrayList;
 
-    iget-object v6, v4, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    invoke-virtual {p0}, Ljava/util/ArrayList;->hashCode()I
 
-    check-cast v6, Lcom/google/android/libraries/vision/visionkit/pipeline/C;
+    move-result p0
 
-    invoke-static {v6, v7}, Lcom/google/android/libraries/vision/visionkit/pipeline/C;->p(Lcom/google/android/libraries/vision/visionkit/pipeline/C;I)V
+    xor-int/2addr p0, v0
 
-    invoke-virtual {v8}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
+    mul-int/2addr p0, v1
 
-    iget-object v6, v8, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    sget-object v0, LX2/w;->c:LX2/w;
 
-    check-cast v6, Lcom/google/android/libraries/vision/visionkit/pipeline/K;
+    invoke-virtual {v0}, Ljava/lang/Object;->hashCode()I
 
-    invoke-virtual {v4}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->a()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    move-result v0
 
-    move-result-object v4
+    xor-int/2addr p0, v0
 
-    check-cast v4, Lcom/google/android/libraries/vision/visionkit/pipeline/C;
+    return p0
+.end method
 
-    invoke-static {v6, v4}, Lcom/google/android/libraries/vision/visionkit/pipeline/K;->s(Lcom/google/android/libraries/vision/visionkit/pipeline/K;Lcom/google/android/libraries/vision/visionkit/pipeline/C;)V
+.method public final toString()Ljava/lang/String;
+    .locals 3
 
-    invoke-static {}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/Y2;->o()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/W2;
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    move-result-object v4
+    const-string v1, "LogRequest{requestTimeMs="
 
-    invoke-virtual {v4}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    iget-object v6, v4, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    iget-wide v1, p0, LX2/l;->a:J
 
-    check-cast v6, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/Y2;
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    invoke-static {v6}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/Y2;->p(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/Y2;)V
+    const-string v1, ", requestUptimeMs="
 
-    invoke-virtual {v8}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v6, v8, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    iget-wide v1, p0, LX2/l;->b:J
 
-    check-cast v6, Lcom/google/android/libraries/vision/visionkit/pipeline/K;
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->a()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    const-string v1, ", clientInfo="
 
-    move-result-object v4
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    check-cast v4, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/Y2;
+    iget-object v1, p0, LX2/l;->c:LX2/j;
 
-    invoke-static {v6, v4}, Lcom/google/android/libraries/vision/visionkit/pipeline/K;->r(Lcom/google/android/libraries/vision/visionkit/pipeline/K;Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/Y2;)V
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v5}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
+    const-string v1, ", logSource="
 
-    iget-object v4, v5, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    check-cast v4, Lcom/google/android/libraries/vision/visionkit/pipeline/u;
+    iget-object v1, p0, LX2/l;->d:Ljava/lang/Integer;
 
-    invoke-virtual {v8}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->a()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    move-result-object v6
+    const-string v1, ", logSourceName="
 
-    check-cast v6, Lcom/google/android/libraries/vision/visionkit/pipeline/K;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v4, v6}, Lcom/google/android/libraries/vision/visionkit/pipeline/u;->r(Lcom/google/android/libraries/vision/visionkit/pipeline/u;Lcom/google/android/libraries/vision/visionkit/pipeline/K;)V
+    iget-object v1, p0, LX2/l;->e:Ljava/lang/String;
 
-    invoke-static {}, Lcom/google/android/libraries/vision/visionkit/pipeline/a0;->o()Lcom/google/android/libraries/vision/visionkit/pipeline/Z;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v4
+    const-string v1, ", logEvents="
 
-    invoke-virtual {v4}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v6, v4, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    iget-object p0, p0, LX2/l;->f:Ljava/util/ArrayList;
 
-    check-cast v6, Lcom/google/android/libraries/vision/visionkit/pipeline/a0;
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    invoke-static {v6}, Lcom/google/android/libraries/vision/visionkit/pipeline/a0;->p(Lcom/google/android/libraries/vision/visionkit/pipeline/a0;)V
+    const-string p0, ", qosTier="
 
-    invoke-virtual {v5}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->d()V
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v6, v5, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->g:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    sget-object p0, LX2/w;->c:LX2/w;
 
-    check-cast v6, Lcom/google/android/libraries/vision/visionkit/pipeline/u;
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->a()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
+    const-string p0, "}"
 
-    move-result-object v4
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    check-cast v4, Lcom/google/android/libraries/vision/visionkit/pipeline/a0;
-
-    invoke-static {v6, v4}, Lcom/google/android/libraries/vision/visionkit/pipeline/u;->q(Lcom/google/android/libraries/vision/visionkit/pipeline/u;Lcom/google/android/libraries/vision/visionkit/pipeline/a0;)V
-
-    invoke-virtual {v5}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;->a()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
-
-    move-result-object v4
-
-    check-cast v4, Lcom/google/android/libraries/vision/visionkit/pipeline/u;
-
-    invoke-direct {v0, v4}, Lcom/google/android/libraries/vision/visionkit/pipeline/alt/b;-><init>(Lcom/google/android/libraries/vision/visionkit/pipeline/u;)V
-
-    iput-object v0, p0, Lx2/l;->e:Ljava/lang/Object;
-
-    :cond_9
-    :try_start_0
-    iget-object v0, p0, Lx2/l;->e:Ljava/lang/Object;
-
-    check-cast v0, Lz4/d;
-
-    invoke-static {v0}, Ln3/s;->e(Ljava/lang/Object;)V
-
-    iget-object v4, v0, Lcom/google/android/libraries/vision/visionkit/pipeline/alt/b;->b:Lcom/google/android/libraries/vision/visionkit/pipeline/alt/a;
-
-    iget-wide v5, v0, Lcom/google/android/libraries/vision/visionkit/pipeline/alt/b;->c:J
-    :try_end_0
-    .catch Lcom/google/android/libraries/vision/visionkit/pipeline/alt/PipelineException; {:try_start_0 .. :try_end_0} :catch_1
-
-    const-wide/16 v7, 0x0
-
-    cmp-long v7, v5, v7
-
-    if-eqz v7, :cond_a
-
-    :try_start_1
-    invoke-interface {v4, v5, v6}, Lcom/google/android/libraries/vision/visionkit/pipeline/alt/a;->start(J)V
-
-    iget-wide v5, v0, Lcom/google/android/libraries/vision/visionkit/pipeline/alt/b;->c:J
-
-    invoke-interface {v4, v5, v6}, Lcom/google/android/libraries/vision/visionkit/pipeline/alt/a;->waitUntilIdle(J)V
-    :try_end_1
-    .catch Lcom/google/android/libraries/vision/visionkit/pipeline/alt/PipelineException; {:try_start_1 .. :try_end_1} :catch_0
-
-    iput-boolean v3, p0, Lx2/l;->a:Z
-
-    new-instance p0, Lz4/b;
-
-    invoke-direct {p0, v2, v1}, Lz4/b;-><init>(ILcom/google/android/gms/internal/mlkit_vision_text_bundled_common/k3;)V
-
-    return-object p0
-
-    :catch_0
-    move-exception p0
-
-    :try_start_2
-    iget-wide v0, v0, Lcom/google/android/libraries/vision/visionkit/pipeline/alt/b;->c:J
-
-    invoke-interface {v4, v0, v1}, Lcom/google/android/libraries/vision/visionkit/pipeline/alt/a;->stop(J)Z
-
-    throw p0
-
-    :cond_a
-    new-instance p0, Lcom/google/android/libraries/vision/visionkit/pipeline/alt/PipelineException;
-
-    const-string v0, "Pipeline has been closed or was not initialized"
-
-    const/16 v1, 0x9
-
-    invoke-direct {p0, v1, v0}, Lcom/google/android/libraries/vision/visionkit/pipeline/alt/PipelineException;-><init>(ILjava/lang/String;)V
-
-    throw p0
-    :try_end_2
-    .catch Lcom/google/android/libraries/vision/visionkit/pipeline/alt/PipelineException; {:try_start_2 .. :try_end_2} :catch_1
-
-    :catch_1
-    move-exception p0
-
-    new-instance v0, Landroid/os/RemoteException;
-
-    invoke-virtual {p0}, Lcom/google/android/libraries/vision/visionkit/pipeline/alt/PipelineException;->getRootCauseMessage()Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/k3;
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
-
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/k3;->b()Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, Ljava/lang/String;
-
-    const-string v1, "Failed to initialize detector. "
-
-    invoke-virtual {v1, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-direct {v0, p0}, Landroid/os/RemoteException;-><init>(Ljava/lang/String;)V
-
-    new-instance p0, Lz4/b;
-
-    new-instance v1, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/l3;
-
-    invoke-direct {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/l3;-><init>(Ljava/lang/Object;)V
-
-    invoke-direct {p0, v3, v1}, Lz4/b;-><init>(ILcom/google/android/gms/internal/mlkit_vision_text_bundled_common/k3;)V
 
     return-object p0
 .end method

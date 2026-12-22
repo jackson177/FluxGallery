@@ -1,69 +1,53 @@
-.class public abstract Lk0/h;
+.class public final LK0/h;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # static fields
-.field public static final a:Ln/t;
+.field public static final a:LK0/h;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 9
+    .locals 1
 
-    sget-object v0, Lk0/d;->c:Lk0/q;
+    new-instance v0, LK0/h;
 
-    iget v1, v0, Lk0/c;->c:I
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    shl-int/lit8 v2, v1, 0x6
-
-    or-int/2addr v1, v2
-
-    new-instance v2, Lk0/e;
-
-    const/4 v3, 0x1
-
-    invoke-direct {v2, v0, v0, v3}, Lk0/g;-><init>(Lk0/c;Lk0/c;I)V
-
-    sget-object v3, Lk0/d;->t:Lk0/l;
-
-    iget v4, v3, Lk0/c;->c:I
-
-    shl-int/lit8 v4, v4, 0x6
-
-    iget v5, v0, Lk0/c;->c:I
-
-    or-int/2addr v4, v5
-
-    new-instance v6, Lk0/g;
-
-    const/4 v7, 0x0
-
-    invoke-direct {v6, v0, v3, v7}, Lk0/g;-><init>(Lk0/c;Lk0/c;I)V
-
-    shl-int/lit8 v5, v5, 0x6
-
-    iget v8, v3, Lk0/c;->c:I
-
-    or-int/2addr v5, v8
-
-    new-instance v8, Lk0/g;
-
-    invoke-direct {v8, v3, v0, v7}, Lk0/g;-><init>(Lk0/c;Lk0/c;I)V
-
-    sget-object v0, Ln/j;->a:Ln/t;
-
-    new-instance v0, Ln/t;
-
-    invoke-direct {v0}, Ln/t;-><init>()V
-
-    invoke-virtual {v0, v1, v2}, Ln/t;->i(ILjava/lang/Object;)V
-
-    invoke-virtual {v0, v4, v6}, Ln/t;->i(ILjava/lang/Object;)V
-
-    invoke-virtual {v0, v5, v8}, Ln/t;->i(ILjava/lang/Object;)V
-
-    sput-object v0, Lk0/h;->a:Ln/t;
+    sput-object v0, LK0/h;->a:LK0/h;
 
     return-void
+.end method
+
+
+# virtual methods
+.method public final a(Landroid/graphics/Canvas;FFFF)Z
+    .locals 0
+
+    invoke-virtual {p1, p2, p3, p4, p5}, Landroid/graphics/Canvas;->quickReject(FFFF)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final b(Landroid/graphics/Canvas;Landroid/graphics/Path;)Z
+    .locals 0
+
+    invoke-virtual {p1, p2}, Landroid/graphics/Canvas;->quickReject(Landroid/graphics/Path;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final c(Landroid/graphics/Canvas;Landroid/graphics/RectF;)Z
+    .locals 0
+
+    invoke-virtual {p1, p2}, Landroid/graphics/Canvas;->quickReject(Landroid/graphics/RectF;)Z
+
+    move-result p0
+
+    return p0
 .end method

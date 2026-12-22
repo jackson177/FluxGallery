@@ -1,48 +1,42 @@
-.class public final synthetic Lcom/flux/gallery/x0;
+.class public final synthetic Lcom/flux/gallery/X0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/e;
+.implements LP4/c;
 
 
 # instance fields
-.field public final synthetic c:Lcom/flux/gallery/Gallery;
+.field public final synthetic c:Z
 
-.field public final synthetic g:Lc/g;
+.field public final synthetic g:LQ/c0;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/flux/gallery/Gallery;Lc/g;)V
+.method public synthetic constructor <init>(LQ/c0;Z)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/flux/gallery/x0;->c:Lcom/flux/gallery/Gallery;
+    iput-boolean p2, p0, Lcom/flux/gallery/X0;->c:Z
 
-    iput-object p2, p0, Lcom/flux/gallery/x0;->g:Lc/g;
+    iput-object p1, p0, Lcom/flux/gallery/X0;->g:LQ/c0;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 1
 
-    check-cast p1, Ljava/util/List;
+    check-cast p1, Lx/n;
 
-    check-cast p2, Ljava/lang/Boolean;
+    iget-boolean v0, p0, Lcom/flux/gallery/X0;->c:Z
 
-    invoke-virtual {p2}, Ljava/lang/Boolean;->booleanValue()Z
+    iget-object p0, p0, Lcom/flux/gallery/X0;->g:LQ/c0;
 
-    move-result p2
-
-    iget-object v0, p0, Lcom/flux/gallery/x0;->c:Lcom/flux/gallery/Gallery;
-
-    iget-object p0, p0, Lcom/flux/gallery/x0;->g:Lc/g;
-
-    invoke-static {v0, p0, p1, p2}, Lcom/flux/gallery/MainKt;->f(Lcom/flux/gallery/Gallery;Lc/g;Ljava/util/List;Z)LC4/n;
+    invoke-static {v0, p0, p1}, Lcom/flux/gallery/VideoKt$Project$4;->l(ZLQ/c0;Lx/n;)LC4/n;
 
     move-result-object p0
 

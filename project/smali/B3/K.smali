@@ -1,144 +1,63 @@
-.class public abstract LB3/k;
-.super Ljava/lang/Object;
+.class public final enum LB3/K;
+.super Ljava/lang/Enum;
 .source "SourceFile"
 
 
-# instance fields
-.field public transient c:LB3/f;
+# static fields
+.field public static final enum c:LB3/K;
 
-.field public transient g:LB3/e;
+.field public static final synthetic g:[LB3/K;
 
 
 # direct methods
-.method public constructor <init>()V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 5
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    new-instance v0, LB3/K;
+
+    const-string v1, "DEFAULT"
+
+    const/4 v2, 0x0
+
+    invoke-direct {v0, v1, v2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, LB3/K;->c:LB3/K;
+
+    new-instance v1, LB3/K;
+
+    const-string v2, "SIGNED"
+
+    const/4 v3, 0x1
+
+    invoke-direct {v1, v2, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+
+    new-instance v2, LB3/K;
+
+    const-string v3, "FIXED"
+
+    const/4 v4, 0x2
+
+    invoke-direct {v2, v3, v4}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+
+    filled-new-array {v0, v1, v2}, [LB3/K;
+
+    move-result-object v0
+
+    sput-object v0, LB3/K;->g:[LB3/K;
 
     return-void
 .end method
 
-
-# virtual methods
-.method public final a()Ljava/util/Map;
-    .locals 3
-
-    iget-object v0, p0, LB3/k;->g:LB3/e;
-
-    if-nez v0, :cond_0
-
-    move-object v0, p0
-
-    check-cast v0, LB3/l;
-
-    new-instance v1, LB3/e;
-
-    iget-object v2, v0, LB3/l;->h:LB3/s;
-
-    invoke-direct {v1, v0, v2}, LB3/e;-><init>(LB3/l;LB3/s;)V
-
-    iput-object v1, p0, LB3/k;->g:LB3/e;
-
-    return-object v1
-
-    :cond_0
-    return-object v0
-.end method
-
-.method public final b()Ljava/util/Set;
-    .locals 3
-
-    iget-object v0, p0, LB3/k;->c:LB3/f;
-
-    if-nez v0, :cond_0
-
-    move-object v0, p0
-
-    check-cast v0, LB3/l;
-
-    new-instance v1, LB3/f;
-
-    iget-object v2, v0, LB3/l;->h:LB3/s;
-
-    invoke-direct {v1, v0, v2}, LB3/f;-><init>(LB3/l;LB3/s;)V
-
-    iput-object v1, p0, LB3/k;->c:LB3/f;
-
-    return-object v1
-
-    :cond_0
-    return-object v0
-.end method
-
-.method public final equals(Ljava/lang/Object;)Z
+.method public static values()[LB3/K;
     .locals 1
 
-    if-ne p1, p0, :cond_0
+    sget-object v0, LB3/K;->g:[LB3/K;
 
-    const/4 p0, 0x1
+    invoke-virtual {v0}, [LB3/K;->clone()Ljava/lang/Object;
 
-    goto :goto_0
+    move-result-object v0
 
-    :cond_0
-    instance-of v0, p1, LB3/k;
+    check-cast v0, [LB3/K;
 
-    if-nez v0, :cond_1
-
-    const/4 p0, 0x0
-
-    :goto_0
-    return p0
-
-    :cond_1
-    check-cast p1, LB3/k;
-
-    invoke-virtual {p0}, LB3/k;->a()Ljava/util/Map;
-
-    move-result-object p0
-
-    invoke-virtual {p1}, LB3/k;->a()Ljava/util/Map;
-
-    move-result-object p1
-
-    invoke-virtual {p0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final hashCode()I
-    .locals 0
-
-    invoke-virtual {p0}, LB3/k;->a()Ljava/util/Map;
-
-    move-result-object p0
-
-    check-cast p0, LB3/e;
-
-    iget-object p0, p0, LB3/e;->h:LB3/s;
-
-    invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final toString()Ljava/lang/String;
-    .locals 0
-
-    invoke-virtual {p0}, LB3/k;->a()Ljava/util/Map;
-
-    move-result-object p0
-
-    check-cast p0, LB3/e;
-
-    iget-object p0, p0, LB3/e;->h:LB3/s;
-
-    invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
+    return-object v0
 .end method

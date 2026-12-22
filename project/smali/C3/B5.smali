@@ -1,55 +1,82 @@
-.class public abstract LC3/b5;
+.class public abstract LC3/B5;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
+# static fields
+.field public static a:Ljava/lang/Boolean;
+
+.field public static b:Ljava/lang/Boolean;
+
+.field public static c:Ljava/lang/Boolean;
+
+.field public static d:Ljava/lang/Boolean;
+
+
 # direct methods
-.method public static final a(Lc0/o;FJLj0/P;)Lc0/o;
-    .locals 1
+.method public static a(Landroid/content/Context;)Z
+    .locals 2
 
-    new-instance v0, Lj0/T;
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
-    invoke-direct {v0, p2, p3}, Lj0/T;-><init>(J)V
+    move-result-object v0
 
-    new-instance p2, Landroidx/compose/foundation/BorderModifierNodeElement;
+    sget-object v1, LC3/B5;->a:Ljava/lang/Boolean;
 
-    invoke-direct {p2, p1, v0, p4}, Landroidx/compose/foundation/BorderModifierNodeElement;-><init>(FLj0/o;Lj0/P;)V
+    if-nez v1, :cond_0
 
-    invoke-interface {p0, p2}, Lc0/o;->i(Lc0/o;)Lc0/o;
+    const-string v1, "android.hardware.type.watch"
+
+    invoke-virtual {v0, v1}, Landroid/content/pm/PackageManager;->hasSystemFeature(Ljava/lang/String;)Z
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    sput-object v0, LC3/B5;->a:Ljava/lang/Boolean;
+
+    :cond_0
+    sget-object v0, LC3/B5;->a:Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    sget-object v0, LC3/B5;->b:Ljava/lang/Boolean;
+
+    if-nez v0, :cond_1
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object p0
 
-    return-object p0
-.end method
+    const-string v0, "cn.google"
 
-.method public static final b(FJ)J
-    .locals 2
-
-    invoke-static {p1, p2}, Li0/a;->b(J)F
-
-    move-result v0
-
-    sub-float/2addr v0, p0
-
-    const/4 v1, 0x0
-
-    invoke-static {v1, v0}, Ljava/lang/Math;->max(FF)F
-
-    move-result v0
-
-    invoke-static {p1, p2}, Li0/a;->c(J)F
-
-    move-result p1
-
-    sub-float/2addr p1, p0
-
-    invoke-static {v1, p1}, Ljava/lang/Math;->max(FF)F
+    invoke-virtual {p0, v0}, Landroid/content/pm/PackageManager;->hasSystemFeature(Ljava/lang/String;)Z
 
     move-result p0
 
-    invoke-static {v0, p0}, LC3/n0;->a(FF)J
+    invoke-static {p0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    move-result-wide p0
+    move-result-object p0
 
-    return-wide p0
+    sput-object p0, LC3/B5;->b:Ljava/lang/Boolean;
+
+    :cond_1
+    sget-object p0, LC3/B5;->b:Ljava/lang/Boolean;
+
+    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_2
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_2
+    const/4 p0, 0x0
+
+    return p0
 .end method

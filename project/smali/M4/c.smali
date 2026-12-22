@@ -1,108 +1,111 @@
-.class public abstract Lm4/c;
+.class public final LM4/c;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements Ljava/util/Iterator;
+.implements LR4/a;
+
 
 # instance fields
-.field public final a:F
+.field public c:Ljava/lang/String;
+
+.field public g:Z
+
+.field public final synthetic h:LD4/s;
 
 
 # direct methods
-.method public constructor <init>(LH1/f0;)V
+.method public constructor <init>(LD4/s;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iget p1, p1, LH1/f0;->g:F
-
-    iput p1, p0, Lm4/c;->a:F
+    iput-object p1, p0, LM4/c;->h:LD4/s;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 4
-
-    const/4 v0, 0x1
-
-    if-ne p1, p0, :cond_0
-
-    return v0
-
-    :cond_0
-    instance-of v1, p1, Lm4/c;
-
-    const/4 v2, 0x0
-
-    if-nez v1, :cond_1
-
-    return v2
-
-    :cond_1
-    check-cast p1, Lm4/c;
-
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v1
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v3
-
-    invoke-virtual {v1, v3}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_2
-
-    iget p0, p0, Lm4/c;->a:F
-
-    iget p1, p1, Lm4/c;->a:F
-
-    invoke-static {p0, p1}, Ljava/lang/Float;->compare(FF)I
-
-    move-result p0
-
-    if-nez p0, :cond_2
-
-    const/4 p0, 0x0
-
-    invoke-static {p0, p0}, Ln3/s;->i(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_2
-
-    return v0
-
-    :cond_2
-    return v2
-.end method
-
-.method public final hashCode()I
+.method public final hasNext()Z
     .locals 2
 
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iget-object v0, p0, LM4/c;->c:Ljava/lang/String;
+
+    const/4 v1, 0x1
+
+    if-nez v0, :cond_0
+
+    iget-boolean v0, p0, LM4/c;->g:Z
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, LM4/c;->h:LD4/s;
+
+    iget-object v0, v0, LD4/s;->b:Ljava/lang/Object;
+
+    check-cast v0, Ljava/io/BufferedReader;
+
+    invoke-virtual {v0}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
 
     move-result-object v0
 
-    iget p0, p0, Lm4/c;->a:F
+    iput-object v0, p0, LM4/c;->c:Ljava/lang/String;
 
-    invoke-static {p0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    if-nez v0, :cond_0
 
-    move-result-object p0
+    iput-boolean v1, p0, LM4/c;->g:Z
+
+    :cond_0
+    iget-object p0, p0, LM4/c;->c:Ljava/lang/String;
+
+    if-eqz p0, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v1, 0x0
+
+    :goto_0
+    return v1
+.end method
+
+.method public final next()Ljava/lang/Object;
+    .locals 2
+
+    invoke-virtual {p0}, LM4/c;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, LM4/c;->c:Ljava/lang/String;
 
     const/4 v1, 0x0
 
-    filled-new-array {v0, p0, v1}, [Ljava/lang/Object;
+    iput-object v1, p0, LM4/c;->c:Ljava/lang/String;
 
-    move-result-object p0
+    invoke-static {v0}, LQ4/k;->b(Ljava/lang/Object;)V
 
-    invoke-static {p0}, Ljava/util/Arrays;->hashCode([Ljava/lang/Object;)I
+    return-object v0
 
-    move-result p0
+    :cond_0
+    new-instance p0, Ljava/util/NoSuchElementException;
 
-    return p0
+    invoke-direct {p0}, Ljava/util/NoSuchElementException;-><init>()V
+
+    throw p0
+.end method
+
+.method public final remove()V
+    .locals 1
+
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    const-string v0, "Operation is not supported for read-only collection"
+
+    invoke-direct {p0, v0}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw p0
 .end method

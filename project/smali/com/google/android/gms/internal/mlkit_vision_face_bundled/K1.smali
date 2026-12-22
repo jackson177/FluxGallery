@@ -1,4 +1,4 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_face_bundled/k1;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K1;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -7,18 +7,18 @@
 
 
 # static fields
-.field public static final a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/k1;
+.field public static final a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K1;
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 3
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/k1;
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K1;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/k1;->a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/k1;
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K1;->a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K1;
 
     new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
 
@@ -33,6 +33,142 @@
     move-result-object v0
 
     const/4 v2, 0x2
+
+    invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x3
+
+    invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x4
+
+    invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x5
+
+    invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x6
+
+    invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x7
+
+    invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/16 v2, 0x8
+
+    invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/16 v2, 0x9
+
+    invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/16 v2, 0xa
+
+    invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/16 v2, 0xb
+
+    invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    new-instance v2, Ljava/util/HashMap;
+
+    invoke-direct {v2, v0}, Ljava/util/HashMap;-><init>(Ljava/util/Map;)V
+
+    invoke-static {v2}, Ljava/util/Collections;->unmodifiableMap(Ljava/util/Map;)Ljava/util/Map;
+
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    const/16 v2, 0xc
+
+    invoke-direct {v0, v2}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;-><init>(I)V
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/16 v2, 0xd
+
+    invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/16 v2, 0xe
+
+    invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LQ/n;->n(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/16 v2, 0xf
 
     invoke-static {v0, v2}, LQ/n;->e(Ljava/util/HashMap;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r;
 

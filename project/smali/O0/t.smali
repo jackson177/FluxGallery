@@ -1,94 +1,110 @@
-.class public final Lo0/t;
-.super Lo0/B;
+.class public final LO0/t;
+.super LI4/i;
 .source "SourceFile"
+
+# interfaces
+.implements LP4/e;
 
 
 # instance fields
-.field public final c:F
+.field public c:I
+
+.field public final synthetic g:LO0/i;
 
 
 # direct methods
-.method public constructor <init>(F)V
-    .locals 2
+.method public constructor <init>(LO0/i;LG4/d;)V
+    .locals 0
 
-    const/4 v0, 0x3
+    iput-object p1, p0, LO0/t;->g:LO0/i;
 
-    const/4 v1, 0x0
+    const/4 p1, 0x2
 
-    invoke-direct {p0, v0, v1, v1}, Lo0/B;-><init>(IZZ)V
-
-    iput p1, p0, Lo0/t;->c:F
+    invoke-direct {p0, p1, p2}, LI4/i;-><init>(ILG4/d;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 3
-
-    const/4 v0, 0x1
-
-    if-ne p0, p1, :cond_0
-
-    return v0
-
-    :cond_0
-    instance-of v1, p1, Lo0/t;
-
-    const/4 v2, 0x0
-
-    if-nez v1, :cond_1
-
-    return v2
-
-    :cond_1
-    check-cast p1, Lo0/t;
-
-    iget p0, p0, Lo0/t;->c:F
-
-    iget p1, p1, Lo0/t;->c:F
-
-    invoke-static {p0, p1}, Ljava/lang/Float;->compare(FF)I
-
-    move-result p0
-
-    if-eqz p0, :cond_2
-
-    return v2
-
-    :cond_2
-    return v0
-.end method
-
-.method public final hashCode()I
+.method public final create(Ljava/lang/Object;LG4/d;)LG4/d;
     .locals 0
 
-    iget p0, p0, Lo0/t;->c:F
+    new-instance p1, LO0/t;
 
-    invoke-static {p0}, Ljava/lang/Float;->hashCode(F)I
+    iget-object p0, p0, LO0/t;->g:LO0/i;
 
-    move-result p0
+    invoke-direct {p1, p0, p2}, LO0/t;-><init>(LO0/i;LG4/d;)V
 
-    return p0
+    return-object p1
 .end method
 
-.method public final toString()Ljava/lang/String;
-    .locals 2
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    check-cast p1, LZ4/w;
 
-    const-string v1, "RelativeHorizontalTo(dx="
+    check-cast p2, LG4/d;
 
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    iget p0, p0, Lo0/t;->c:F
-
-    const/16 v1, 0x29
-
-    invoke-static {v0, p0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->g(Ljava/lang/StringBuilder;FC)Ljava/lang/String;
+    invoke-virtual {p0, p1, p2}, LO0/t;->create(Ljava/lang/Object;LG4/d;)LG4/d;
 
     move-result-object p0
+
+    check-cast p0, LO0/t;
+
+    sget-object p1, LC4/n;->a:LC4/n;
+
+    invoke-virtual {p0, p1}, LO0/t;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 3
+
+    sget-object v0, LH4/a;->c:LH4/a;
+
+    iget v1, p0, LO0/t;->c:I
+
+    const/4 v2, 0x1
+
+    if-eqz v1, :cond_1
+
+    if-ne v1, v2, :cond_0
+
+    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+
+    goto :goto_0
+
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    const-string p1, "call to \'resume\' before \'invoke\' with coroutine"
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_1
+    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+
+    iput v2, p0, LO0/t;->c:I
+
+    iget-object p1, p0, LO0/t;->g:LO0/i;
+
+    invoke-virtual {p1, p0}, LO0/i;->a(LI4/c;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    if-ne p0, v0, :cond_2
+
+    return-object v0
+
+    :cond_2
+    :goto_0
+    sget-object p0, LC4/n;->a:LC4/n;
 
     return-object p0
 .end method

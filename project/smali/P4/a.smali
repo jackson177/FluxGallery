@@ -1,16 +1,11 @@
-.class public final Lp4/a;
-.super Li4/c;
+.class public interface abstract LP4/a;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Lm4/b;
+.implements LC4/c;
 
 
 # virtual methods
-.method public final c()[Lk3/c;
-    .locals 0
-
-    sget-object p0, Lf4/i;->a:[Lk3/c;
-
-    return-object p0
+.method public abstract invoke()Ljava/lang/Object;
 .end method

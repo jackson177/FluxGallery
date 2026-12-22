@@ -1,79 +1,61 @@
-.class public final LA3/c2;
+.class public abstract LA3/C2;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LW3/d;
-
-
-# static fields
-.field public static final a:LA3/c2;
-
 
 # direct methods
-.method static constructor <clinit>()V
+.method public static a(III)V
     .locals 3
 
-    new-instance v0, LA3/c2;
+    const-string v0, "fromIndex: "
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    if-ltz p0, :cond_1
 
-    sput-object v0, LA3/c2;->a:LA3/c2;
+    if-gt p1, p2, :cond_1
 
-    new-instance v0, LA3/b;
-
-    const/4 v1, 0x1
-
-    invoke-direct {v0, v1}, LA3/b;-><init>(I)V
-
-    const-class v1, LA3/f;
-
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    const/4 v2, 0x2
-
-    invoke-static {v0, v2}, LA0/E;->b(Ljava/util/HashMap;I)LA3/b;
-
-    move-result-object v0
-
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    const/4 v2, 0x3
-
-    invoke-static {v0, v2}, LA0/E;->b(Ljava/util/HashMap;I)LA3/b;
-
-    move-result-object v0
-
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
+    if-gt p0, p1, :cond_0
 
     return-void
-.end method
-
-
-# virtual methods
-.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 0
-
-    if-nez p1, :cond_0
-
-    check-cast p2, LW3/e;
-
-    const/4 p0, 0x0
-
-    throw p0
 
     :cond_0
-    new-instance p0, Ljava/lang/ClassCastException;
+    new-instance p2, Ljava/lang/IllegalArgumentException;
 
-    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
+    const-string v1, " > toIndex: "
 
-    throw p0
+    invoke-static {p0, p1, v0, v1}, LQ/n;->f(IILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {p2, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p2
+
+    :cond_1
+    new-instance v1, Ljava/lang/IndexOutOfBoundsException;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p0, ", toIndex: "
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p0, ", size: "
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v1, p0}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
+
+    throw v1
 .end method

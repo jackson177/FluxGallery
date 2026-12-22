@@ -1,122 +1,347 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;
-.super Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+.super Ljava/lang/Object;
 .source "SourceFile"
+
+# interfaces
+.implements Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/e2;
 
 
 # static fields
-.field private static final zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;
+.field public static final b:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+.field public static final c:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+.field public static final d:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+.field public static final e:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+.field public static final f:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+.field public static final g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+.field public static final h:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+.field public static final i:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
 
 
 # instance fields
-.field private zzd:I
-
-.field private zze:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/ba;
-
-.field private zzf:I
-
-.field private zzg:I
+.field public final synthetic a:I
 
 
 # direct methods
-.method static constructor <clinit>()V
+.method static synthetic constructor <clinit>()V
     .locals 2
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
 
-    invoke-direct {v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;-><init>()V
+    const/4 v1, 0x0
 
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;
+    invoke-direct {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;-><init>(I)V
 
-    const-class v1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;->b:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
 
-    invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;->l(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;-><init>(I)V
+
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;->c:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    const/4 v1, 0x2
+
+    invoke-direct {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;-><init>(I)V
+
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;->d:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    const/4 v1, 0x3
+
+    invoke-direct {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;-><init>(I)V
+
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;->e:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    const/4 v1, 0x4
+
+    invoke-direct {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;-><init>(I)V
+
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;->f:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    const/4 v1, 0x5
+
+    invoke-direct {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;-><init>(I)V
+
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    const/4 v1, 0x6
+
+    invoke-direct {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;-><init>(I)V
+
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;->h:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    const/4 v1, 0x7
+
+    invoke-direct {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;-><init>(I)V
+
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;->i:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(I)V
+    .locals 0
+
+    iput p1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;->a:I
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final q(ILcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)Ljava/lang/Object;
-    .locals 6
+.method public final a(I)Z
+    .locals 1
 
-    add-int/lit8 p1, p1, -0x1
+    iget p0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Aa;->a:I
 
-    if-eqz p1, :cond_4
+    packed-switch p0, :pswitch_data_0
 
-    const/4 p0, 0x2
+    const/4 p0, 0x1
 
-    if-eq p1, p0, :cond_3
-
-    const/4 p0, 0x3
-
-    if-eq p1, p0, :cond_2
-
-    const/4 p0, 0x4
-
-    if-eq p1, p0, :cond_1
-
-    const/4 p0, 0x5
+    if-eqz p1, :cond_0
 
     if-eq p1, p0, :cond_0
 
+    const/4 v0, 0x2
+
+    if-eq p1, v0, :cond_0
+
+    const/4 v0, 0x3
+
+    if-eq p1, v0, :cond_0
+
     const/4 p0, 0x0
 
-    return-object p0
-
     :cond_0
-    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;
+    return p0
 
-    return-object p0
-
-    :cond_1
-    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/y9;
-
-    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;
-
-    invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
-
-    return-object p0
-
-    :cond_2
-    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;
-
-    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;-><init>()V
-
-    return-object p0
-
-    :cond_3
-    sget-object v3, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/f;->m:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/f;
-
-    sget-object v5, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/P7;->r:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/P7;
-
-    const-string v2, "zzf"
-
-    const-string v4, "zzg"
-
-    const-string v0, "zzd"
-
-    const-string v1, "zze"
-
-    filled-new-array/range {v0 .. v5}, [Ljava/lang/Object;
-
-    move-result-object p0
-
-    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/aa;
-
-    new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;
-
-    const-string v0, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001\u1009\u0000\u0002\u180c\u0001\u0003\u180c\u0002"
-
-    invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D1;Ljava/lang/String;[Ljava/lang/Object;)V
-
-    return-object p2
-
-    :cond_4
+    :pswitch_0
     const/4 p0, 0x1
 
-    invoke-static {p0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+    if-eqz p1, :cond_1
 
-    move-result-object p0
+    if-eq p1, p0, :cond_1
 
-    return-object p0
+    const/4 v0, 0x2
+
+    if-eq p1, v0, :cond_1
+
+    const/4 p0, 0x0
+
+    :cond_1
+    return p0
+
+    :pswitch_1
+    packed-switch p1, :pswitch_data_1
+
+    const/4 p0, 0x0
+
+    goto :goto_0
+
+    :pswitch_2
+    const/4 p0, 0x1
+
+    :goto_0
+    return p0
+
+    :pswitch_3
+    const/4 p0, 0x1
+
+    if-eqz p1, :cond_2
+
+    if-eq p1, p0, :cond_2
+
+    const/4 v0, 0x2
+
+    if-eq p1, v0, :cond_2
+
+    const/4 p0, 0x0
+
+    :cond_2
+    return p0
+
+    :pswitch_4
+    const/4 p0, 0x1
+
+    if-eqz p1, :cond_3
+
+    if-eq p1, p0, :cond_3
+
+    const/4 v0, 0x2
+
+    if-eq p1, v0, :cond_3
+
+    const/4 v0, 0x3
+
+    if-eq p1, v0, :cond_3
+
+    const/4 p0, 0x0
+
+    :cond_3
+    return p0
+
+    :pswitch_5
+    packed-switch p1, :pswitch_data_2
+
+    const/4 p0, 0x0
+
+    goto :goto_1
+
+    :pswitch_6
+    const/4 p0, 0x1
+
+    :goto_1
+    return p0
+
+    :pswitch_7
+    const/4 p0, 0x1
+
+    if-eqz p1, :cond_4
+
+    if-eq p1, p0, :cond_4
+
+    const/4 v0, 0x2
+
+    if-eq p1, v0, :cond_4
+
+    sparse-switch p1, :sswitch_data_0
+
+    const/4 p0, 0x0
+
+    :cond_4
+    :sswitch_0
+    return p0
+
+    :pswitch_8
+    packed-switch p1, :pswitch_data_3
+
+    const/4 p0, 0x0
+
+    goto :goto_2
+
+    :pswitch_9
+    const/4 p0, 0x1
+
+    :goto_2
+    return p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_8
+        :pswitch_7
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
+
+    :pswitch_data_1
+    .packed-switch 0x0
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+        :pswitch_2
+    .end packed-switch
+
+    :pswitch_data_2
+    .packed-switch 0x0
+        :pswitch_6
+        :pswitch_6
+        :pswitch_6
+        :pswitch_6
+        :pswitch_6
+        :pswitch_6
+        :pswitch_6
+        :pswitch_6
+        :pswitch_6
+        :pswitch_6
+        :pswitch_6
+        :pswitch_6
+        :pswitch_6
+    .end packed-switch
+
+    :sswitch_data_0
+    .sparse-switch
+        0x4 -> :sswitch_0
+        0x8 -> :sswitch_0
+        0x10 -> :sswitch_0
+        0x20 -> :sswitch_0
+        0x40 -> :sswitch_0
+        0x80 -> :sswitch_0
+        0x100 -> :sswitch_0
+        0x200 -> :sswitch_0
+        0x400 -> :sswitch_0
+        0x800 -> :sswitch_0
+        0x1000 -> :sswitch_0
+    .end sparse-switch
+
+    :pswitch_data_3
+    .packed-switch 0x0
+        :pswitch_9
+        :pswitch_9
+        :pswitch_9
+        :pswitch_9
+        :pswitch_9
+        :pswitch_9
+        :pswitch_9
+    .end packed-switch
 .end method

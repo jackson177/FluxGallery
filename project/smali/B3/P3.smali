@@ -1,71 +1,43 @@
-.class public final LB3/p3;
-.super LB3/a;
+.class public abstract LB3/P3;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LB3/g4;
 
+# direct methods
+.method public static final a(Landroid/content/Context;)LO0/q;
+    .locals 4
 
-# virtual methods
-.method public final j(Lv3/b;LB3/P1;)LB3/P2;
-    .locals 2
+    new-instance v0, LO0/q;
 
-    invoke-virtual {p0}, LB3/a;->f()Landroid/os/Parcel;
+    new-instance v1, LO0/b;
 
-    move-result-object v0
+    const/4 v2, 0x0
 
-    invoke-static {v0, p1}, LB3/A;->a(Landroid/os/Parcel;Lv3/a;)V
+    invoke-direct {v1, p0, v2}, LO0/b;-><init>(Landroid/content/Context;I)V
 
-    const/4 p1, 0x1
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    invoke-virtual {v0, p1}, Landroid/os/Parcel;->writeInt(I)V
+    const/16 v3, 0x1f
 
-    const/4 v1, 0x0
+    if-lt v2, v3, :cond_0
 
-    invoke-virtual {p2, v0, v1}, LB3/P1;->writeToParcel(Landroid/os/Parcel;I)V
+    sget-object v2, LO0/B;->a:LO0/B;
 
-    invoke-virtual {p0, v0, p1}, LB3/a;->h(Landroid/os/Parcel;I)Landroid/os/Parcel;
+    invoke-virtual {v2, p0}, LO0/B;->a(Landroid/content/Context;)I
 
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/os/Parcel;->readStrongBinder()Landroid/os/IBinder;
-
-    move-result-object p1
-
-    if-nez p1, :cond_0
-
-    const/4 p1, 0x0
+    move-result p0
 
     goto :goto_0
 
     :cond_0
-    const-string p2, "com.google.android.gms.vision.face.internal.client.INativeFaceDetector"
-
-    invoke-interface {p1, p2}, Landroid/os/IBinder;->queryLocalInterface(Ljava/lang/String;)Landroid/os/IInterface;
-
-    move-result-object v0
-
-    instance-of v1, v0, LB3/P2;
-
-    if-eqz v1, :cond_1
-
-    move-object p1, v0
-
-    check-cast p1, LB3/P2;
-
-    goto :goto_0
-
-    :cond_1
-    new-instance v0, LB3/P2;
-
-    const/4 v1, 0x0
-
-    invoke-direct {v0, p1, p2, v1}, LB3/a;-><init>(Landroid/os/IBinder;Ljava/lang/String;I)V
-
-    move-object p1, v0
+    const/4 p0, 0x0
 
     :goto_0
-    invoke-virtual {p0}, Landroid/os/Parcel;->recycle()V
+    new-instance v2, LO0/d;
 
-    return-object p1
+    invoke-direct {v2, p0}, LO0/d;-><init>(I)V
+
+    invoke-direct {v0, v1, v2}, LO0/q;-><init>(LO0/b;LO0/d;)V
+
+    return-object v0
 .end method

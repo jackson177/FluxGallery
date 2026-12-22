@@ -1,66 +1,42 @@
-.class public final Lk0/a;
+.class public final synthetic LK0/a;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-
-# static fields
-.field public static final b:Lk0/a;
+# interfaces
+.implements Landroid/text/Layout$TextInclusionStrategy;
 
 
 # instance fields
-.field public final a:[F
+.field public final synthetic a:LP4/e;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
-
-    const/16 v0, 0x9
-
-    new-array v0, v0, [F
-
-    fill-array-data v0, :array_0
-
-    new-instance v1, Lk0/a;
-
-    invoke-direct {v1, v0}, Lk0/a;-><init>([F)V
-
-    sput-object v1, Lk0/a;->b:Lk0/a;
-
-    return-void
-
-    nop
-
-    :array_0
-    .array-data 4
-        0x3f652546    # 0.8951f
-        -0x40bff2e5    # -0.7502f
-        0x3d1f559b    # 0.0389f
-        0x3e886595    # 0.2664f
-        0x3fdb53f8    # 1.7135f
-        -0x4273b646    # -0.0685f
-        -0x41dab9f5    # -0.1614f
-        0x3d1652bd    # 0.0367f
-        0x3f83c9ef    # 1.0296f
-    .end array-data
-.end method
-
-.method public constructor <init>([F)V
+.method public synthetic constructor <init>(LP4/e;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lk0/a;->a:[F
+    iput-object p1, p0, LK0/a;->a:LP4/e;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final toString()Ljava/lang/String;
+.method public final isSegmentInside(Landroid/graphics/RectF;Landroid/graphics/RectF;)Z
     .locals 0
 
-    const-string p0, "Bradford"
+    iget-object p0, p0, LK0/a;->a:LP4/e;
 
-    return-object p0
+    invoke-interface {p0, p1, p2}, LP4/e;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/Boolean;
+
+    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p0
+
+    return p0
 .end method

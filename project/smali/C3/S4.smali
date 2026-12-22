@@ -1,637 +1,114 @@
-.class public abstract LC3/s4;
+.class public final LC3/S4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
+# instance fields
+.field public final a:LC3/R4;
+
+.field public final b:Ljava/lang/Integer;
+
+
 # direct methods
-.method public static a(Li5/l;)Li5/c;
-    .locals 25
+.method public synthetic constructor <init>(LG/v;)V
+    .locals 1
 
-    move-object/from16 v0, p0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const-string v1, "headers"
+    iget-object v0, p1, LG/v;->h:Ljava/lang/Object;
 
-    invoke-static {v0, v1}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+    check-cast v0, LC3/R4;
 
-    invoke-virtual/range {p0 .. p0}, Li5/l;->size()I
+    iput-object v0, p0, LC3/S4;->a:LC3/R4;
 
-    move-result v1
+    iget-object p1, p1, LG/v;->g:Ljava/lang/Object;
 
-    const/4 v6, 0x0
+    check-cast p1, Ljava/lang/Integer;
 
-    const/4 v7, 0x1
+    iput-object p1, p0, LC3/S4;->b:Ljava/lang/Integer;
 
-    const/4 v8, 0x0
+    return-void
+.end method
 
-    const/4 v9, 0x0
 
-    const/4 v10, 0x0
+# virtual methods
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 4
 
-    const/4 v11, -0x1
+    const/4 v0, 0x1
 
-    const/4 v12, -0x1
+    if-ne p1, p0, :cond_0
 
-    const/4 v13, 0x0
-
-    const/4 v14, 0x0
-
-    const/4 v15, 0x0
-
-    const/16 v16, -0x1
-
-    const/16 v17, -0x1
-
-    const/16 v18, 0x0
-
-    const/16 v19, 0x0
-
-    const/16 v20, 0x0
-
-    :goto_0
-    if-ge v6, v1, :cond_1a
-
-    invoke-virtual {v0, v6}, Li5/l;->f(I)Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {v0, v6}, Li5/l;->j(I)Ljava/lang/String;
-
-    move-result-object v3
-
-    const-string v2, "Cache-Control"
-
-    invoke-static {v5, v2}, LY4/p;->f(Ljava/lang/String;Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_1
-
-    if-eqz v8, :cond_0
-
-    :goto_1
-    const/4 v7, 0x0
-
-    goto :goto_2
+    return v0
 
     :cond_0
-    move-object v8, v3
+    instance-of v1, p1, LC3/S4;
 
-    goto :goto_2
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_1
+
+    return v2
 
     :cond_1
-    const-string v2, "Pragma"
+    check-cast p1, LC3/S4;
 
-    invoke-static {v5, v2}, LY4/p;->f(Ljava/lang/String;Ljava/lang/String;)Z
+    iget-object v1, p1, LC3/S4;->a:LC3/R4;
 
-    move-result v2
+    iget-object v3, p0, LC3/S4;->a:LC3/R4;
 
-    if-eqz v2, :cond_19
+    invoke-static {v3, v1}, Ln3/s;->i(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    goto :goto_1
+    move-result v1
 
-    :goto_2
-    const/4 v2, 0x0
+    if-eqz v1, :cond_2
 
-    :goto_3
-    invoke-virtual {v3}, Ljava/lang/String;->length()I
+    iget-object p0, p0, LC3/S4;->b:Ljava/lang/Integer;
 
-    move-result v5
+    iget-object p1, p1, LC3/S4;->b:Ljava/lang/Integer;
 
-    if-ge v2, v5, :cond_18
+    invoke-static {p0, p1}, Ln3/s;->i(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    invoke-virtual {v3}, Ljava/lang/String;->length()I
+    move-result p0
 
-    move-result v5
+    if-eqz p0, :cond_2
 
-    move v4, v2
+    const/4 p0, 0x0
 
-    :goto_4
-    if-ge v4, v5, :cond_3
+    invoke-static {p0, p0}, Ln3/s;->i(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    invoke-virtual {v3, v4}, Ljava/lang/String;->charAt(I)C
+    move-result p1
 
-    move-result v0
+    if-eqz p1, :cond_2
 
-    move/from16 v22, v1
+    invoke-static {p0, p0}, Ln3/s;->i(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    const-string v1, "=,;"
+    move-result p0
 
-    invoke-static {v1, v0}, LY4/i;->p(Ljava/lang/CharSequence;C)Z
+    if-eqz p0, :cond_2
 
-    move-result v0
-
-    if-eqz v0, :cond_2
-
-    goto :goto_5
+    return v0
 
     :cond_2
-    const/4 v0, 0x1
+    return v2
+.end method
 
-    add-int/2addr v4, v0
+.method public final hashCode()I
+    .locals 2
 
-    move-object/from16 v0, p0
+    iget-object v0, p0, LC3/S4;->b:Ljava/lang/Integer;
 
-    move/from16 v1, v22
+    const/4 v1, 0x0
 
-    goto :goto_4
+    iget-object p0, p0, LC3/S4;->a:LC3/R4;
 
-    :cond_3
-    move/from16 v22, v1
+    filled-new-array {p0, v0, v1, v1}, [Ljava/lang/Object;
 
-    invoke-virtual {v3}, Ljava/lang/String;->length()I
+    move-result-object p0
 
-    move-result v4
+    invoke-static {p0}, Ljava/util/Arrays;->hashCode([Ljava/lang/Object;)I
 
-    :goto_5
-    invoke-virtual {v3, v2, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result p0
 
-    move-result-object v0
-
-    const-string v1, "this as java.lang.String\u2026ing(startIndex, endIndex)"
-
-    invoke-static {v0, v1}, LQ4/k;->d(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {v0}, LY4/i;->S(Ljava/lang/String;)Ljava/lang/CharSequence;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v3}, Ljava/lang/String;->length()I
-
-    move-result v2
-
-    if-eq v4, v2, :cond_4
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->charAt(I)C
-
-    move-result v2
-
-    const/16 v5, 0x2c
-
-    if-eq v2, v5, :cond_4
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->charAt(I)C
-
-    move-result v2
-
-    const/16 v5, 0x3b
-
-    if-ne v2, v5, :cond_5
-
-    :cond_4
-    move/from16 v23, v7
-
-    const/4 v2, 0x1
-
-    goto/16 :goto_c
-
-    :cond_5
-    const/4 v2, 0x1
-
-    add-int/2addr v4, v2
-
-    sget-object v2, Lj5/b;->a:[B
-
-    invoke-virtual {v3}, Ljava/lang/String;->length()I
-
-    move-result v2
-
-    :goto_6
-    if-ge v4, v2, :cond_7
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->charAt(I)C
-
-    move-result v5
-
-    move/from16 v23, v2
-
-    const/16 v2, 0x20
-
-    if-eq v5, v2, :cond_6
-
-    const/16 v2, 0x9
-
-    if-eq v5, v2, :cond_6
-
-    const/4 v2, 0x1
-
-    goto :goto_7
-
-    :cond_6
-    const/4 v2, 0x1
-
-    add-int/2addr v4, v2
-
-    move/from16 v2, v23
-
-    goto :goto_6
-
-    :cond_7
-    const/4 v2, 0x1
-
-    invoke-virtual {v3}, Ljava/lang/String;->length()I
-
-    move-result v4
-
-    :goto_7
-    invoke-virtual {v3}, Ljava/lang/String;->length()I
-
-    move-result v5
-
-    if-ge v4, v5, :cond_9
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->charAt(I)C
-
-    move-result v5
-
-    move/from16 v23, v7
-
-    const/16 v7, 0x22
-
-    if-ne v5, v7, :cond_8
-
-    add-int/2addr v4, v2
-
-    const/4 v5, 0x4
-
-    const/4 v2, 0x0
-
-    invoke-static {v3, v7, v4, v2, v5}, LY4/i;->v(Ljava/lang/CharSequence;CIZI)I
-
-    move-result v5
-
-    invoke-virtual {v3, v4, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-static {v4, v1}, LQ4/k;->d(Ljava/lang/Object;Ljava/lang/String;)V
-
-    const/4 v1, 0x1
-
-    add-int/2addr v5, v1
-
-    move v2, v5
-
-    goto :goto_d
-
-    :cond_8
-    :goto_8
-    const/4 v2, 0x0
-
-    goto :goto_9
-
-    :cond_9
-    move/from16 v23, v7
-
-    goto :goto_8
-
-    :goto_9
-    invoke-virtual {v3}, Ljava/lang/String;->length()I
-
-    move-result v5
-
-    move v7, v4
-
-    :goto_a
-    if-ge v7, v5, :cond_b
-
-    invoke-virtual {v3, v7}, Ljava/lang/String;->charAt(I)C
-
-    move-result v2
-
-    move/from16 v24, v5
-
-    const-string v5, ",;"
-
-    invoke-static {v5, v2}, LY4/i;->p(Ljava/lang/CharSequence;C)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_a
-
-    const/4 v2, 0x1
-
-    goto :goto_b
-
-    :cond_a
-    const/4 v2, 0x1
-
-    add-int/2addr v7, v2
-
-    move/from16 v5, v24
-
-    const/4 v2, 0x0
-
-    goto :goto_a
-
-    :cond_b
-    const/4 v2, 0x1
-
-    invoke-virtual {v3}, Ljava/lang/String;->length()I
-
-    move-result v7
-
-    :goto_b
-    invoke-virtual {v3, v4, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-static {v4, v1}, LQ4/k;->d(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {v4}, LY4/i;->S(Ljava/lang/String;)Ljava/lang/CharSequence;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    move v2, v7
-
-    goto :goto_d
-
-    :goto_c
-    add-int/2addr v4, v2
-
-    move v2, v4
-
-    const/4 v4, 0x0
-
-    :goto_d
-    const-string v1, "no-cache"
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_c
-
-    move-object/from16 v0, p0
-
-    move/from16 v1, v22
-
-    move/from16 v7, v23
-
-    const/4 v9, 0x1
-
-    goto/16 :goto_3
-
-    :cond_c
-    const-string v1, "no-store"
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_d
-
-    move-object/from16 v0, p0
-
-    move/from16 v1, v22
-
-    move/from16 v7, v23
-
-    const/4 v10, 0x1
-
-    goto/16 :goto_3
-
-    :cond_d
-    const-string v1, "max-age"
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_f
-
-    const/4 v1, -0x1
-
-    invoke-static {v1, v4}, Lj5/b;->x(ILjava/lang/String;)I
-
-    move-result v11
-
-    :cond_e
-    :goto_e
-    move-object/from16 v0, p0
-
-    move/from16 v1, v22
-
-    move/from16 v7, v23
-
-    goto/16 :goto_3
-
-    :cond_f
-    const/4 v1, -0x1
-
-    const-string v5, "s-maxage"
-
-    invoke-virtual {v5, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_10
-
-    invoke-static {v1, v4}, Lj5/b;->x(ILjava/lang/String;)I
-
-    move-result v12
-
-    goto :goto_e
-
-    :cond_10
-    const-string v1, "private"
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_11
-
-    move-object/from16 v0, p0
-
-    move/from16 v1, v22
-
-    move/from16 v7, v23
-
-    const/4 v13, 0x1
-
-    goto/16 :goto_3
-
-    :cond_11
-    const-string v1, "public"
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_12
-
-    move-object/from16 v0, p0
-
-    move/from16 v1, v22
-
-    move/from16 v7, v23
-
-    const/4 v14, 0x1
-
-    goto/16 :goto_3
-
-    :cond_12
-    const-string v1, "must-revalidate"
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_13
-
-    move-object/from16 v0, p0
-
-    move/from16 v1, v22
-
-    move/from16 v7, v23
-
-    const/4 v15, 0x1
-
-    goto/16 :goto_3
-
-    :cond_13
-    const-string v1, "max-stale"
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_14
-
-    const v0, 0x7fffffff
-
-    invoke-static {v0, v4}, Lj5/b;->x(ILjava/lang/String;)I
-
-    move-result v16
-
-    goto :goto_e
-
-    :cond_14
-    const-string v1, "min-fresh"
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_15
-
-    const/4 v1, -0x1
-
-    invoke-static {v1, v4}, Lj5/b;->x(ILjava/lang/String;)I
-
-    move-result v17
-
-    goto :goto_e
-
-    :cond_15
-    const/4 v1, -0x1
-
-    const-string v4, "only-if-cached"
-
-    invoke-virtual {v4, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_16
-
-    move-object/from16 v0, p0
-
-    move/from16 v1, v22
-
-    move/from16 v7, v23
-
-    const/16 v18, 0x1
-
-    goto/16 :goto_3
-
-    :cond_16
-    const-string v4, "no-transform"
-
-    invoke-virtual {v4, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_17
-
-    move-object/from16 v0, p0
-
-    move/from16 v1, v22
-
-    move/from16 v7, v23
-
-    const/16 v19, 0x1
-
-    goto/16 :goto_3
-
-    :cond_17
-    const-string v4, "immutable"
-
-    invoke-virtual {v4, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_e
-
-    move-object/from16 v0, p0
-
-    move/from16 v1, v22
-
-    move/from16 v7, v23
-
-    const/16 v20, 0x1
-
-    goto/16 :goto_3
-
-    :cond_18
-    move/from16 v22, v1
-
-    move/from16 v23, v7
-
-    :goto_f
-    const/4 v1, -0x1
-
-    const/4 v0, 0x1
-
-    goto :goto_10
-
-    :cond_19
-    move/from16 v22, v1
-
-    goto :goto_f
-
-    :goto_10
-    add-int/2addr v6, v0
-
-    move-object/from16 v0, p0
-
-    move/from16 v1, v22
-
-    goto/16 :goto_0
-
-    :cond_1a
-    if-nez v7, :cond_1b
-
-    const/16 v21, 0x0
-
-    goto :goto_11
-
-    :cond_1b
-    move-object/from16 v21, v8
-
-    :goto_11
-    new-instance v0, Li5/c;
-
-    move-object v8, v0
-
-    invoke-direct/range {v8 .. v21}, Li5/c;-><init>(ZZIIZZZIIZZZLjava/lang/String;)V
-
-    return-object v0
+    return p0
 .end method

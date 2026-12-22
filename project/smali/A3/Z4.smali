@@ -1,7 +1,19 @@
-.class public abstract LA3/z4;
+.class public abstract LA3/Z4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # static fields
-.field public static a:Lo0/f;
+.field public static final synthetic a:I
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    return-void
+.end method

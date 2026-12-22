@@ -1,925 +1,767 @@
-.class public final enum Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-.super Ljava/lang/Enum;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_face_bundled/D8;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-
-# static fields
-.field public static final enum g:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-.field public static final enum h:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-.field public static final i:[Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-.field public static final synthetic j:[Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
+# interfaces
+.implements Lcom/google/android/gms/internal/mlkit_vision_face_bundled/I8;
 
 
 # instance fields
-.field public final c:I
+.field public final a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/O7;
+
+.field public final b:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/B7;
+
+.field public final c:Z
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 73
+.method public constructor <init>(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/B7;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/O7;)V
+    .locals 1
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/b8;->a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/B7;
 
-    move-object v6, v0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    sget-object v47, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->j:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
+    iput-object p1, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/D8;->b:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/B7;
+
+    instance-of p1, p2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;
+
+    iput-boolean p1, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/D8;->c:Z
+
+    iput-object p2, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/D8;->a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/O7;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Ljava/lang/Object;)V
+    .locals 0
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/D8;->b:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/B7;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/B7;->g(Ljava/lang/Object;)V
+
+    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/b8;->a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/B7;
+
+    invoke-static {p1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/B7;->f(Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public final b(Ljava/lang/Object;Ljava/lang/Object;)V
+    .locals 0
+
+    invoke-static {p1, p2}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/J8;->w(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    iget-boolean p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/D8;->c:Z
+
+    if-eqz p0, :cond_0
+
+    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/b8;->a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/B7;
+
+    invoke-static {p1, p2}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/J8;->v(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final c()Ljava/lang/Object;
+    .locals 2
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/D8;->a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/O7;
+
+    instance-of v0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;
+
+    const/4 v0, 0x4
+
+    invoke-virtual {p0, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;->k(ILcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;
+
+    return-object p0
+
+    :cond_0
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;
+
+    const/4 v0, 0x5
+
+    invoke-virtual {p0, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;->k(ILcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/f8;
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/f8;->d()Lcom/google/android/gms/internal/mlkit_vision_face_bundled/O7;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final d(Ljava/lang/Object;)Z
+    .locals 0
+
+    check-cast p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;
+
+    iget-object p0, p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;->zzb:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;->g()Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final e(Ljava/lang/Object;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/v8;)V
+    .locals 8
+
+    move-object p0, p1
+
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;->zzb:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;->c()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    check-cast p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;
+
+    iget-object p0, p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;->zzc:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;
+
+    const/4 p1, 0x0
+
+    :goto_0
+    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->a:I
+
+    if-ge p1, v0, :cond_1
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->b:[I
+
+    aget v0, v0, p1
+
+    const/4 v1, 0x3
+
+    ushr-int/2addr v0, v1
+
+    iget-object v2, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->c:[Ljava/lang/Object;
+
+    aget-object v2, v2, p1
+
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    instance-of v3, v2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/W7;
+
+    const/16 v4, 0xc
+
+    const/4 v5, 0x2
+
+    const/16 v6, 0xb
+
+    iget-object v7, p2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/v8;->c:Ljava/lang/Object;
+
+    check-cast v7, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;
+
+    if-eqz v3, :cond_0
+
+    check-cast v2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/W7;
+
+    invoke-virtual {v7, v6}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->l(I)V
+
+    invoke-virtual {v7, v5, v0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->k(II)V
+
+    invoke-virtual {v7, v1, v2}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->d(ILcom/google/android/gms/internal/mlkit_vision_face_bundled/W7;)V
+
+    invoke-virtual {v7, v4}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->l(I)V
+
+    goto :goto_1
+
+    :cond_0
+    check-cast v2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/O7;
+
+    invoke-virtual {v7, v6}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->l(I)V
+
+    invoke-virtual {v7, v5, v0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->k(II)V
+
+    const/16 v0, 0x1a
+
+    invoke-virtual {v7, v0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->l(I)V
+
+    check-cast v2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;
+
+    invoke-virtual {v2}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;->l()I
+
+    move-result v0
+
+    invoke-virtual {v7, v0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->l(I)V
+
+    invoke-virtual {v2, v7}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;->j(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;)V
+
+    invoke-virtual {v7, v4}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->l(I)V
+
+    :goto_1
+    add-int/lit8 p1, p1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    return-void
+
+    :cond_2
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/util/Map$Entry;
+
+    invoke-interface {p0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h8;
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Y8;
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Y8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Z8;
+
+    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Z8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Z8;
+
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    const-string p1, "Found invalid MessageSet item."
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public final f(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;Ljava/lang/Object;)Z
+    .locals 2
+
+    iget-object v0, p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;->zzc:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;
+
+    move-object v1, p2
+
+    check-cast v1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;
+
+    iget-object v1, v1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;->zzc:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;
+
+    invoke-virtual {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_0
+    iget-boolean p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/D8;->c:Z
+
+    if-eqz p0, :cond_1
+
+    check-cast p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;
+
+    iget-object p0, p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;->zzb:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;
+
+    check-cast p2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;
+
+    iget-object p1, p2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;->zzb:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;
+
+    invoke-virtual {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+
+    :cond_1
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public final g(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;)I
+    .locals 8
+
+    iget-object v0, p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;->zzc:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;
+
+    iget v1, v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->d:I
+
+    const/4 v2, -0x1
 
     const/4 v3, 0x0
 
-    const/4 v4, 0x1
+    if-ne v1, v2, :cond_1
 
-    const-string v1, "DOUBLE"
+    move v1, v3
 
-    const/4 v2, 0x0
-
-    move-object/from16 v5, v47
-
-    invoke-direct/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v8, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object v7, v8
-
-    sget-object v48, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->i:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const-string v9, "FLOAT"
-
-    const/4 v10, 0x1
-
-    const/4 v11, 0x1
-
-    const/4 v12, 0x1
-
-    move-object/from16 v13, v48
-
-    invoke-direct/range {v8 .. v13}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object v8, v0
-
-    sget-object v60, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->h:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const/4 v3, 0x2
-
-    const-string v1, "INT64"
-
-    const/4 v2, 0x2
-
-    move-object/from16 v5, v60
-
-    invoke-direct/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v10, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object v9, v10
-
-    const/4 v12, 0x3
-
-    const/4 v13, 0x3
-
-    const-string v11, "UINT64"
-
-    const/4 v14, 0x1
-
-    move-object/from16 v15, v60
-
-    invoke-direct/range {v10 .. v15}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object v10, v0
-
-    sget-object v59, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->g:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const/4 v3, 0x4
-
-    const-string v1, "INT32"
-
-    const/4 v2, 0x4
-
-    move-object/from16 v5, v59
-
-    invoke-direct/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v12, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object v11, v12
-
-    const/4 v14, 0x5
-
-    const/4 v15, 0x5
-
-    const-string v13, "FIXED64"
-
-    const/16 v16, 0x1
-
-    move-object/from16 v17, v60
-
-    invoke-direct/range {v12 .. v17}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v13, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object v12, v13
-
-    const-string v14, "FIXED32"
-
-    const/16 v16, 0x6
-
-    const/16 v17, 0x1
-
-    move/from16 v15, v16
-
-    move-object/from16 v18, v59
-
-    invoke-direct/range {v13 .. v18}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object v13, v0
-
-    sget-object v55, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->k:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const/4 v3, 0x7
-
-    const-string v1, "BOOL"
-
-    move v2, v3
-
-    move-object/from16 v5, v55
-
-    invoke-direct/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v15, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object v14, v15
-
-    sget-object v38, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->l:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const/16 v18, 0x8
-
-    const/16 v19, 0x1
-
-    const-string v16, "STRING"
-
-    move/from16 v17, v18
-
-    move-object/from16 v20, v38
-
-    invoke-direct/range {v15 .. v20}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object v15, v0
-
-    sget-object v66, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->o:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const/16 v3, 0x9
-
-    const-string v1, "MESSAGE"
-
-    move v2, v3
-
-    move-object/from16 v5, v66
-
-    invoke-direct/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v17, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v16, v17
-
-    sget-object v45, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->m:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const/16 v21, 0x1
-
-    const-string v18, "BYTES"
-
-    const/16 v20, 0xa
-
-    move/from16 v19, v20
-
-    move-object/from16 v22, v45
-
-    invoke-direct/range {v17 .. v22}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v18, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v17, v18
-
-    const-string v19, "UINT32"
-
-    const/16 v21, 0xb
-
-    const/16 v22, 0x1
-
-    move/from16 v20, v21
-
-    move-object/from16 v23, v59
-
-    invoke-direct/range {v18 .. v23}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v18, v0
-
-    sget-object v72, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->n:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const/16 v3, 0xc
-
-    const-string v1, "ENUM"
-
-    move v2, v3
-
-    move-object/from16 v5, v72
-
-    invoke-direct/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v20, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v19, v20
-
-    const-string v21, "SFIXED32"
-
-    const/16 v23, 0xd
-
-    const/16 v24, 0x1
-
-    move/from16 v22, v23
-
-    move-object/from16 v25, v59
-
-    invoke-direct/range {v20 .. v25}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v21, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v20, v21
-
-    const-string v22, "SFIXED64"
-
-    const/16 v24, 0xe
-
-    const/16 v25, 0x1
-
-    move/from16 v23, v24
-
-    move-object/from16 v26, v60
-
-    invoke-direct/range {v21 .. v26}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v22, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v21, v22
-
-    const-string v23, "SINT32"
-
-    const/16 v25, 0xf
-
-    const/16 v26, 0x1
-
-    move/from16 v24, v25
-
-    move-object/from16 v27, v59
-
-    invoke-direct/range {v22 .. v27}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v23, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v22, v23
-
-    const-string v24, "SINT64"
-
-    const/16 v26, 0x10
-
-    const/16 v27, 0x1
-
-    move/from16 v25, v26
-
-    move-object/from16 v28, v60
-
-    invoke-direct/range {v23 .. v28}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v24, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v23, v24
-
-    const/16 v28, 0x1
-
-    const-string v25, "GROUP"
-
-    const/16 v27, 0x11
-
-    move/from16 v26, v27
-
-    move-object/from16 v29, v66
-
-    invoke-direct/range {v24 .. v29}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v25, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v24, v25
-
-    const-string v26, "DOUBLE_LIST"
-
-    const/16 v28, 0x12
-
-    const/16 v29, 0x2
-
-    move/from16 v27, v28
-
-    move-object/from16 v30, v47
-
-    invoke-direct/range {v25 .. v30}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v25, v0
-
-    const-string v1, "FLOAT_LIST"
-
-    const/16 v3, 0x13
-
-    const/4 v4, 0x2
-
-    move v2, v3
-
-    move-object/from16 v5, v48
-
-    invoke-direct/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v27, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v26, v27
-
-    const-string v28, "INT64_LIST"
-
-    const/16 v30, 0x14
-
-    const/16 v31, 0x2
-
-    move/from16 v29, v30
-
-    move-object/from16 v32, v60
-
-    invoke-direct/range {v27 .. v32}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v28, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v27, v28
-
-    const-string v29, "UINT64_LIST"
-
-    const/16 v31, 0x15
-
-    const/16 v32, 0x2
-
-    move/from16 v30, v31
-
-    move-object/from16 v33, v60
-
-    invoke-direct/range {v28 .. v33}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v29, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v28, v29
-
-    const-string v30, "INT32_LIST"
-
-    const/16 v32, 0x16
-
-    const/16 v33, 0x2
-
-    move/from16 v31, v32
-
-    move-object/from16 v34, v59
-
-    invoke-direct/range {v29 .. v34}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v30, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v29, v30
-
-    const-string v31, "FIXED64_LIST"
-
-    const/16 v33, 0x17
-
-    const/16 v34, 0x2
-
-    move/from16 v32, v33
-
-    move-object/from16 v35, v60
-
-    invoke-direct/range {v30 .. v35}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v31, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v30, v31
-
-    const-string v32, "FIXED32_LIST"
-
-    const/16 v34, 0x18
-
-    const/16 v35, 0x2
-
-    move/from16 v33, v34
-
-    move-object/from16 v36, v59
-
-    invoke-direct/range {v31 .. v36}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v32, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v31, v32
-
-    const-string v33, "BOOL_LIST"
-
-    const/16 v35, 0x19
-
-    const/16 v36, 0x2
-
-    move/from16 v34, v35
-
-    move-object/from16 v37, v55
-
-    invoke-direct/range {v32 .. v37}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v32, v0
-
-    const-string v1, "STRING_LIST"
-
-    const/16 v3, 0x1a
-
-    move v2, v3
-
-    move-object/from16 v5, v38
-
-    invoke-direct/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v39, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v33, v39
-
-    const/16 v43, 0x2
-
-    const-string v40, "MESSAGE_LIST"
-
-    const/16 v42, 0x1b
-
-    move/from16 v41, v42
-
-    move-object/from16 v44, v66
-
-    invoke-direct/range {v39 .. v44}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v34, v0
-
-    const-string v1, "BYTES_LIST"
-
-    const/16 v3, 0x1c
-
-    move v2, v3
-
-    move-object/from16 v5, v45
-
-    invoke-direct/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v36, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v35, v36
-
-    const-string v37, "UINT32_LIST"
-
-    const/16 v39, 0x1d
-
-    const/16 v40, 0x2
-
-    move/from16 v38, v39
-
-    move-object/from16 v41, v59
-
-    invoke-direct/range {v36 .. v41}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v39, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v36, v39
-
-    const-string v40, "ENUM_LIST"
-
-    const/16 v42, 0x1e
-
-    move/from16 v41, v42
-
-    move-object/from16 v44, v72
-
-    invoke-direct/range {v39 .. v44}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v38, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v37, v38
-
-    const-string v39, "SFIXED32_LIST"
-
-    const/16 v41, 0x1f
-
-    const/16 v42, 0x2
-
-    move/from16 v40, v41
-
-    move-object/from16 v43, v59
-
-    invoke-direct/range {v38 .. v43}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v39, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v38, v39
-
-    const-string v40, "SFIXED64_LIST"
-
-    const/16 v42, 0x20
-
-    const/16 v43, 0x2
-
-    move/from16 v41, v42
-
-    move-object/from16 v44, v60
-
-    invoke-direct/range {v39 .. v44}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v40, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v39, v40
-
-    const-string v41, "SINT32_LIST"
-
-    const/16 v43, 0x21
-
-    const/16 v44, 0x2
-
-    move/from16 v42, v43
-
-    move-object/from16 v45, v59
-
-    invoke-direct/range {v40 .. v45}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v41, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v40, v41
-
-    const-string v42, "SINT64_LIST"
-
-    const/16 v44, 0x22
-
-    const/16 v45, 0x2
-
-    move/from16 v43, v44
-
-    move-object/from16 v46, v60
-
-    invoke-direct/range {v41 .. v46}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v41, v0
-
-    const-string v43, "DOUBLE_LIST_PACKED"
-
-    const/16 v45, 0x23
-
-    const/16 v46, 0x3
-
-    move-object/from16 v42, v0
-
-    move/from16 v44, v45
-
-    invoke-direct/range {v42 .. v47}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;->g:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v42, v0
-
-    const-string v1, "FLOAT_LIST_PACKED"
-
-    const/16 v3, 0x24
-
-    const/4 v4, 0x3
-
-    move v2, v3
-
-    move-object/from16 v5, v48
-
-    invoke-direct/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v49, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v43, v49
-
-    const-string v50, "INT64_LIST_PACKED"
-
-    const/16 v52, 0x25
-
-    const/16 v53, 0x3
-
-    move/from16 v51, v52
-
-    move-object/from16 v54, v60
-
-    invoke-direct/range {v49 .. v54}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v49, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v44, v49
-
-    const-string v50, "UINT64_LIST_PACKED"
-
-    const/16 v52, 0x26
-
-    move/from16 v51, v52
-
-    invoke-direct/range {v49 .. v54}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v49, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v45, v49
-
-    const-string v50, "INT32_LIST_PACKED"
-
-    const/16 v52, 0x27
-
-    move/from16 v51, v52
-
-    move-object/from16 v54, v59
-
-    invoke-direct/range {v49 .. v54}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v49, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v46, v49
-
-    const-string v50, "FIXED64_LIST_PACKED"
-
-    const/16 v52, 0x28
-
-    move/from16 v51, v52
-
-    move-object/from16 v54, v60
-
-    invoke-direct/range {v49 .. v54}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v49, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v47, v49
-
-    const-string v50, "FIXED32_LIST_PACKED"
-
-    const/16 v52, 0x29
-
-    move/from16 v51, v52
-
-    move-object/from16 v54, v59
-
-    invoke-direct/range {v49 .. v54}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v49, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v48, v49
-
-    const-string v50, "BOOL_LIST_PACKED"
-
-    const/16 v52, 0x2a
-
-    move/from16 v51, v52
-
-    move-object/from16 v54, v55
-
-    invoke-direct/range {v49 .. v54}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v50, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v49, v50
-
-    const-string v51, "UINT32_LIST_PACKED"
-
-    const/16 v53, 0x2b
-
-    const/16 v54, 0x3
-
-    move/from16 v52, v53
-
-    move-object/from16 v55, v59
-
-    invoke-direct/range {v50 .. v55}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v67, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v50, v67
-
-    const/16 v71, 0x3
-
-    const-string v68, "ENUM_LIST_PACKED"
-
-    const/16 v70, 0x2c
-
-    move/from16 v69, v70
-
-    invoke-direct/range {v67 .. v72}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v52, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v51, v52
-
-    const-string v53, "SFIXED32_LIST_PACKED"
-
-    const/16 v55, 0x2d
-
-    const/16 v56, 0x3
-
-    move/from16 v54, v55
-
-    move-object/from16 v57, v59
-
-    invoke-direct/range {v52 .. v57}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v53, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v52, v53
-
-    const-string v54, "SFIXED64_LIST_PACKED"
-
-    const/16 v56, 0x2e
-
-    const/16 v57, 0x3
-
-    move/from16 v55, v56
-
-    move-object/from16 v58, v60
-
-    invoke-direct/range {v53 .. v58}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v54, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v53, v54
-
-    const-string v55, "SINT32_LIST_PACKED"
-
-    const/16 v57, 0x2f
-
-    const/16 v58, 0x3
-
-    move/from16 v56, v57
-
-    invoke-direct/range {v54 .. v59}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v54, v0
-
-    const-string v56, "SINT64_LIST_PACKED"
-
-    const/16 v58, 0x30
-
-    const/16 v59, 0x3
-
-    move-object/from16 v55, v0
-
-    move/from16 v57, v58
-
-    invoke-direct/range {v55 .. v60}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;->h:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    new-instance v61, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v55, v61
-
-    const/16 v65, 0x2
-
-    const-string v62, "GROUP_LIST"
-
-    const/16 v64, 0x31
-
-    move/from16 v63, v64
-
-    invoke-direct/range {v61 .. v66}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-object/from16 v56, v0
-
-    sget-object v5, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const/16 v3, 0x32
-
-    const/4 v4, 0x4
-
-    const-string v1, "MAP"
-
-    move v2, v3
-
-    invoke-direct/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;-><init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-
-    filled-new-array/range {v6 .. v56}, [Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-result-object v0
-
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;->j:[Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    invoke-static {}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;->values()[Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    move-result-object v0
-
-    array-length v1, v0
-
-    new-array v2, v1, [Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    sput-object v2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;->i:[Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
-
-    const/4 v2, 0x0
+    move v2, v1
 
     :goto_0
-    if-ge v2, v1, :cond_0
+    iget v4, v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->a:I
 
-    aget-object v3, v0, v2
+    if-ge v2, v4, :cond_0
 
-    iget v4, v3, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;->c:I
+    iget-object v4, v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->b:[I
 
-    sget-object v5, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;->i:[Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
+    aget v4, v4, v2
 
-    aput-object v3, v5, v4
+    ushr-int/lit8 v4, v4, 0x3
+
+    iget-object v5, v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->c:[Ljava/lang/Object;
+
+    aget-object v5, v5, v2
+
+    check-cast v5, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/W7;
+
+    const/16 v6, 0x8
+
+    invoke-static {v6}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->r(I)I
+
+    move-result v6
+
+    add-int/2addr v6, v6
+
+    const/16 v7, 0x10
+
+    invoke-static {v7}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->r(I)I
+
+    move-result v7
+
+    invoke-static {v4}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->r(I)I
+
+    move-result v4
+
+    add-int/2addr v4, v7
+
+    const/16 v7, 0x18
+
+    invoke-static {v7}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/X7;->r(I)I
+
+    move-result v7
+
+    invoke-virtual {v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/W7;->h()I
+
+    move-result v5
+
+    invoke-static {v5, v5, v7}, LQ/n;->b(III)I
+
+    move-result v5
+
+    add-int/2addr v6, v4
+
+    add-int/2addr v6, v5
+
+    add-int/2addr v1, v6
 
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
     :cond_0
-    return-void
+    iput v1, v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->d:I
+
+    :cond_1
+    iget-boolean p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/D8;->c:Z
+
+    if-eqz p0, :cond_4
+
+    check-cast p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;
+
+    iget-object p0, p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;->zzb:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;->a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K8;
+
+    iget p1, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K8;->g:I
+
+    move v0, v3
+
+    :goto_1
+    if-ge v3, p1, :cond_2
+
+    invoke-virtual {p0, v3}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K8;->d(I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/L8;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/L8;->getKey()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h8;
+
+    invoke-virtual {v2}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/L8;->getValue()Ljava/lang/Object;
+
+    move-result-object v2
+
+    iget-object v5, v4, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Y8;
+
+    iget-object v5, v5, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Y8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Z8;
+
+    sget-object v5, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Z8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Z8;
+
+    invoke-static {v4, v2}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;->a(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h8;Ljava/lang/Object;)I
+
+    move-result v2
+
+    add-int/2addr v0, v2
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_1
+
+    :cond_2
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K8;->b()Ljava/util/Set;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_2
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_3
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/util/Map$Entry;
+
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h8;
+
+    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object p1
+
+    iget-object v3, v2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Y8;
+
+    iget-object v3, v3, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Y8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Z8;
+
+    sget-object v3, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Z8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/Z8;
+
+    invoke-static {v2, p1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;->a(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h8;Ljava/lang/Object;)I
+
+    move-result p1
+
+    add-int/2addr v0, p1
+
+    goto :goto_2
+
+    :cond_3
+    add-int/2addr v1, v0
+
+    :cond_4
+    return v1
 .end method
 
-.method public constructor <init>(Ljava/lang/String;IIILcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;)V
-    .locals 0
+.method public final h(Ljava/lang/Object;[BIILcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;)V
+    .locals 16
 
-    invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+    move-object/from16 v6, p2
 
-    iput p3, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;->c:I
+    move/from16 v7, p4
 
-    add-int/lit8 p0, p4, -0x1
+    move-object/from16 v8, p5
 
-    const/4 p1, 0x1
+    move-object/from16 v0, p1
 
-    if-eq p0, p1, :cond_1
+    check-cast v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;
 
-    const/4 p2, 0x3
+    iget-object v1, v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;->zzc:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;
 
-    if-eq p0, p2, :cond_0
+    sget-object v2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->f:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;
 
-    goto :goto_0
+    if-ne v1, v2, :cond_0
+
+    invoke-static {}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->b()Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;
+
+    move-result-object v1
+
+    iput-object v1, v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;->zzc:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;
 
     :cond_0
-    invoke-virtual {p5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    move-object v9, v1
+
+    move-object/from16 v0, p1
+
+    check-cast v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;
+
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;->o()Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;
+
+    move-result-object v10
+
+    move/from16 v0, p3
+
+    const/4 v1, 0x0
+
+    :goto_0
+    if-ge v0, v7, :cond_a
+
+    invoke-static {v6, v0, v8}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/y;->j([BILcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;)I
+
+    move-result v2
+
+    iget v0, v8, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;->a:I
+
+    const/16 v3, 0xb
+
+    move-object/from16 v12, p0
+
+    iget-object v4, v12, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/D8;->a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/O7;
+
+    const/4 v5, 0x2
+
+    iget-object v13, v8, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;->e:Ljava/lang/Object;
+
+    check-cast v13, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/a8;
+
+    if-eq v0, v3, :cond_3
+
+    and-int/lit8 v3, v0, 0x7
+
+    if-ne v3, v5, :cond_2
+
+    ushr-int/lit8 v1, v0, 0x3
+
+    invoke-virtual {v13, v4, v1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/a8;->a(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/O7;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/i8;
+
+    move-result-object v13
+
+    if-eqz v13, :cond_1
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/F8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/F8;
+
+    iget-object v1, v13, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/i8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K7;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/F8;->a(Ljava/lang/Class;)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/I8;
+
+    move-result-object v0
+
+    invoke-static {v0, v6, v2, v7, v8}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/y;->e(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/I8;[BIILcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;)I
+
+    move-result v0
+
+    iget-object v1, v8, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;->c:Ljava/lang/Object;
+
+    iget-object v2, v13, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/i8;->d:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h8;
+
+    invoke-virtual {v10, v2, v1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;->f(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h8;Ljava/lang/Object;)V
+
+    :goto_1
+    move-object v1, v13
 
     goto :goto_0
 
     :cond_1
-    invoke-virtual {p5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    move-object/from16 v1, p2
 
-    :goto_0
-    if-ne p4, p1, :cond_2
+    move/from16 v3, p4
 
-    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
+    move-object v4, v9
 
-    invoke-virtual {p5}, Ljava/lang/Enum;->ordinal()I
+    move-object/from16 v5, p5
+
+    invoke-static/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/y;->i(I[BIILcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;Lcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;)I
+
+    move-result v0
+
+    goto :goto_1
 
     :cond_2
+    invoke-static {v0, v6, v2, v7, v8}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/y;->p(I[BIILcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;)I
+
+    move-result v0
+
+    goto :goto_0
+
+    :cond_3
+    const/4 v0, 0x0
+
+    const/4 v3, 0x0
+
+    :goto_2
+    if-ge v2, v7, :cond_8
+
+    invoke-static {v6, v2, v8}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/y;->j([BILcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;)I
+
+    move-result v2
+
+    iget v14, v8, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;->a:I
+
+    ushr-int/lit8 v15, v14, 0x3
+
+    and-int/lit8 v11, v14, 0x7
+
+    if-eq v15, v5, :cond_6
+
+    const/4 v5, 0x3
+
+    if-eq v15, v5, :cond_4
+
+    goto :goto_4
+
+    :cond_4
+    if-eqz v1, :cond_5
+
+    sget-object v5, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/F8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/F8;
+
+    iget-object v11, v1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/i8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K7;
+
+    invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v11
+
+    invoke-virtual {v5, v11}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/F8;->a(Ljava/lang/Class;)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/I8;
+
+    move-result-object v5
+
+    invoke-static {v5, v6, v2, v7, v8}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/y;->e(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/I8;[BIILcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;)I
+
+    move-result v2
+
+    iget-object v5, v8, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;->c:Ljava/lang/Object;
+
+    iget-object v11, v1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/i8;->d:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h8;
+
+    invoke-virtual {v10, v11, v5}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;->f(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h8;Ljava/lang/Object;)V
+
+    :goto_3
+    const/4 v5, 0x2
+
+    goto :goto_2
+
+    :cond_5
+    const/4 v5, 0x2
+
+    if-ne v11, v5, :cond_7
+
+    invoke-static {v6, v2, v8}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/y;->a([BILcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;)I
+
+    move-result v2
+
+    iget-object v3, v8, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;->c:Ljava/lang/Object;
+
+    check-cast v3, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/W7;
+
+    goto :goto_3
+
+    :cond_6
+    if-nez v11, :cond_7
+
+    invoke-static {v6, v2, v8}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/y;->j([BILcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;)I
+
+    move-result v2
+
+    iget v0, v8, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;->a:I
+
+    invoke-virtual {v13, v4, v0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/a8;->a(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/O7;I)Lcom/google/android/gms/internal/mlkit_vision_face_bundled/i8;
+
+    move-result-object v1
+
+    goto :goto_3
+
+    :cond_7
+    :goto_4
+    const/16 v5, 0xc
+
+    if-eq v14, v5, :cond_8
+
+    invoke-static {v14, v6, v2, v7, v8}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/y;->p(I[BIILcom/google/android/gms/internal/mlkit_vision_face_bundled/R7;)I
+
+    move-result v2
+
+    goto :goto_3
+
+    :cond_8
+    if-eqz v3, :cond_9
+
+    shl-int/lit8 v0, v0, 0x3
+
+    const/4 v4, 0x2
+
+    or-int/2addr v0, v4
+
+    invoke-virtual {v9, v0, v3}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->c(ILjava/lang/Object;)V
+
+    :cond_9
+    move v0, v2
+
+    goto/16 :goto_0
+
+    :cond_a
+    if-ne v0, v7, :cond_b
+
     return-void
+
+    :cond_b
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/q8;
+
+    const-string v1, "Failed to parse the message."
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
 .end method
 
-.method public static values()[Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
+.method public final i(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;)I
     .locals 1
 
-    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;->j:[Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
+    iget-object v0, p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j8;->zzc:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;
 
-    invoke-virtual {v0}, [Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;->clone()Ljava/lang/Object;
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/P8;->hashCode()I
 
-    move-result-object v0
+    move-result v0
 
-    check-cast v0, [Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;
+    iget-boolean p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/D8;->c:Z
 
-    return-object v0
-.end method
+    if-eqz p0, :cond_0
 
+    check-cast p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;
 
-# virtual methods
-.method public final a()I
-    .locals 0
+    iget-object p0, p1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/g8;->zzb:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;
 
-    iget p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/d8;->c:I
+    mul-int/lit8 v0, v0, 0x35
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c8;->a:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K8;
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/K8;->hashCode()I
+
+    move-result p0
+
+    add-int/2addr p0, v0
 
     return p0
+
+    :cond_0
+    return v0
 .end method

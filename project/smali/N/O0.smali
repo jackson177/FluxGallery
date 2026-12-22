@@ -1,42 +1,30 @@
-.class public final LN/o0;
+.class public final LN/O0;
 .super LQ4/l;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/e;
+.implements LP4/c;
 
 
 # instance fields
-.field public final synthetic c:I
+.field public final synthetic c:F
 
-.field public final synthetic g:Ljava/lang/String;
+.field public final synthetic g:J
 
-.field public final synthetic h:Lc0/o;
-
-.field public final synthetic i:J
-
-.field public final synthetic j:I
-
-.field public final synthetic k:Ljava/lang/Object;
+.field public final synthetic h:LN/P1;
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/lang/Object;Ljava/lang/String;Lc0/o;JII)V
+.method public constructor <init>(FJLN/P1;)V
     .locals 0
 
-    iput p7, p0, LN/o0;->c:I
+    iput p1, p0, LN/O0;->c:F
 
-    iput-object p1, p0, LN/o0;->k:Ljava/lang/Object;
+    iput-wide p2, p0, LN/O0;->g:J
 
-    iput-object p2, p0, LN/o0;->g:Ljava/lang/String;
+    iput-object p4, p0, LN/O0;->h:LN/P1;
 
-    iput-object p3, p0, LN/o0;->h:Lc0/o;
-
-    iput-wide p4, p0, LN/o0;->i:J
-
-    iput p6, p0, LN/o0;->j:I
-
-    const/4 p1, 0x2
+    const/4 p1, 0x1
 
     invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
 
@@ -45,86 +33,84 @@
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 8
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 6
 
-    iget v0, p0, LN/o0;->c:I
+    check-cast p1, LO/w;
 
-    packed-switch v0, :pswitch_data_0
+    sget-object v0, LN/Q1;->c:LN/Q1;
 
-    move-object v6, p1
+    iget v1, p0, LN/O0;->c:F
 
-    check-cast v6, LQ/m;
+    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
-    check-cast p2, Ljava/lang/Number;
+    move-result-object v2
 
-    invoke-virtual {p2}, Ljava/lang/Number;->intValue()I
+    iget-object v3, p1, LO/w;->a:Ljava/util/LinkedHashMap;
 
-    iget p1, p0, LN/o0;->j:I
+    invoke-interface {v3, v0, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    or-int/lit8 p1, p1, 0x1
+    iget-wide v2, p0, LN/O0;->g:J
 
-    invoke-static {p1}, LQ/d;->b0(I)I
+    const-wide v4, 0xffffffffL
 
-    move-result v7
+    and-long/2addr v2, v4
 
-    iget-object p1, p0, LN/o0;->k:Ljava/lang/Object;
+    long-to-int v0, v2
 
-    move-object v1, p1
+    int-to-float v2, v0
 
-    check-cast v1, Ln0/b;
+    const/4 v3, 0x2
 
-    iget-object v2, p0, LN/o0;->g:Ljava/lang/String;
+    int-to-float v3, v3
 
-    iget-object v3, p0, LN/o0;->h:Lc0/o;
+    div-float v3, v1, v3
 
-    iget-wide v4, p0, LN/o0;->i:J
+    cmpl-float v3, v2, v3
 
-    invoke-static/range {v1 .. v7}, LN/p0;->a(Ln0/b;Ljava/lang/String;Lc0/o;JLQ/m;I)V
+    iget-object p1, p1, LO/w;->a:Ljava/util/LinkedHashMap;
 
+    if-lez v3, :cond_0
+
+    iget-object p0, p0, LN/O0;->h:LN/P1;
+
+    iget-boolean p0, p0, LN/P1;->a:Z
+
+    if-nez p0, :cond_0
+
+    sget-object p0, LN/Q1;->h:LN/Q1;
+
+    const/high16 v3, 0x40000000    # 2.0f
+
+    div-float v3, v1, v3
+
+    invoke-static {v3}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v3
+
+    invoke-interface {p1, p0, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_0
+    if-eqz v0, :cond_1
+
+    sget-object p0, LN/Q1;->g:LN/Q1;
+
+    sub-float/2addr v1, v2
+
+    const/4 v0, 0x0
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->max(FF)F
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v0
+
+    invoke-interface {p1, p0, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_1
     sget-object p0, LC4/n;->a:LC4/n;
 
     return-object p0
-
-    :pswitch_0
-    move-object v5, p1
-
-    check-cast v5, LQ/m;
-
-    check-cast p2, Ljava/lang/Number;
-
-    invoke-virtual {p2}, Ljava/lang/Number;->intValue()I
-
-    iget p1, p0, LN/o0;->j:I
-
-    or-int/lit8 p1, p1, 0x1
-
-    invoke-static {p1}, LQ/d;->b0(I)I
-
-    move-result v6
-
-    iget-object p1, p0, LN/o0;->k:Ljava/lang/Object;
-
-    move-object v0, p1
-
-    check-cast v0, Lo0/f;
-
-    iget-object v1, p0, LN/o0;->g:Ljava/lang/String;
-
-    iget-object v2, p0, LN/o0;->h:Lc0/o;
-
-    iget-wide v3, p0, LN/o0;->i:J
-
-    invoke-static/range {v0 .. v6}, LN/p0;->b(Lo0/f;Ljava/lang/String;Lc0/o;JLQ/m;I)V
-
-    sget-object p0, LC4/n;->a:LC4/n;
-
-    return-object p0
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
 .end method

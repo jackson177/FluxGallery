@@ -1,64 +1,81 @@
-.class public final Lv/l;
-.super Ljava/lang/Object;
+.class public final LV/l;
+.super LD4/a;
 .source "SourceFile"
 
 
 # instance fields
-.field public final a:Lc5/A;
+.field public final c:LV/c;
 
 
 # direct methods
-.method public constructor <init>()V
-    .locals 4
+.method public constructor <init>(LV/c;)V
+    .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    sget-object v0, Lb5/a;->g:Lb5/a;
-
-    const/4 v1, 0x0
-
-    const/16 v2, 0x10
-
-    const/4 v3, 0x1
-
-    invoke-static {v1, v2, v0, v3}, Lc5/B;->a(IILb5/a;I)Lc5/A;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lv/l;->a:Lc5/A;
+    iput-object p1, p0, LV/l;->c:LV/c;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(Lv/k;LG4/d;)Ljava/lang/Object;
+.method public final contains(Ljava/lang/Object;)Z
     .locals 0
 
-    iget-object p0, p0, Lv/l;->a:Lc5/A;
+    iget-object p0, p0, LV/l;->c:LV/c;
 
-    invoke-virtual {p0, p1, p2}, Lc5/A;->emit(Ljava/lang/Object;LG4/d;)Ljava/lang/Object;
+    invoke-virtual {p0, p1}, LD4/f;->containsValue(Ljava/lang/Object;)Z
 
-    move-result-object p0
+    move-result p0
 
-    sget-object p1, LH4/a;->c:LH4/a;
-
-    if-ne p0, p1, :cond_0
-
-    return-object p0
-
-    :cond_0
-    sget-object p0, LC4/n;->a:LC4/n;
-
-    return-object p0
+    return p0
 .end method
 
-.method public final b(Lv/k;)V
+.method public final d()I
     .locals 0
 
-    iget-object p0, p0, Lv/l;->a:Lc5/A;
+    iget-object p0, p0, LV/l;->c:LV/c;
 
-    invoke-virtual {p0, p1}, Lc5/A;->p(Ljava/lang/Object;)Z
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    return-void
+    iget p0, p0, LV/c;->g:I
+
+    return p0
+.end method
+
+.method public final iterator()Ljava/util/Iterator;
+    .locals 6
+
+    new-instance v0, LV/k;
+
+    iget-object p0, p0, LV/l;->c:LV/c;
+
+    const/16 v1, 0x8
+
+    new-array v2, v1, [LV/n;
+
+    const/4 v3, 0x0
+
+    :goto_0
+    if-ge v3, v1, :cond_0
+
+    new-instance v4, LV/o;
+
+    const/4 v5, 0x2
+
+    invoke-direct {v4, v5}, LV/o;-><init>(I)V
+
+    aput-object v4, v2, v3
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    iget-object p0, p0, LV/c;->c:LV/m;
+
+    invoke-direct {v0, p0, v2}, LV/d;-><init>(LV/m;[LV/n;)V
+
+    return-object v0
 .end method

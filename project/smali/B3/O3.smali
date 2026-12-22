@@ -1,90 +1,45 @@
-.class public final enum LB3/o3;
-.super Ljava/lang/Enum;
+.class public abstract LB3/O3;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements LB3/J;
-
-
-# static fields
-.field public static final enum g:LB3/o3;
-
-.field public static final synthetic h:[LB3/o3;
-
-
-# instance fields
-.field public final c:I
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 5
+.method public static final a(LO0/G;Landroid/content/Context;)Landroid/graphics/Typeface;
+    .locals 6
 
-    new-instance v0, LB3/o3;
+    iget v1, p0, LO0/G;->a:I
 
-    const-string v1, "UNKNOWN_CONTOURS"
+    sget-object p0, Le1/j;->a:Ljava/lang/ThreadLocal;
 
-    const/4 v2, 0x0
+    invoke-virtual {p1}, Landroid/content/Context;->isRestricted()Z
 
-    invoke-direct {v0, v1, v2, v2}, LB3/o3;-><init>(Ljava/lang/String;II)V
+    move-result p0
 
-    new-instance v1, LB3/o3;
+    if-eqz p0, :cond_0
 
-    const-string v2, "NO_CONTOURS"
+    const/4 p0, 0x0
 
-    const/4 v3, 0x1
+    goto :goto_0
 
-    invoke-direct {v1, v2, v3, v3}, LB3/o3;-><init>(Ljava/lang/String;II)V
+    :cond_0
+    new-instance v2, Landroid/util/TypedValue;
 
-    sput-object v1, LB3/o3;->g:LB3/o3;
+    invoke-direct {v2}, Landroid/util/TypedValue;-><init>()V
 
-    new-instance v2, LB3/o3;
+    const/4 v3, 0x0
 
-    const-string v3, "ALL_CONTOURS"
+    const/4 v4, 0x0
 
-    const/4 v4, 0x2
+    const/4 v5, 0x0
 
-    invoke-direct {v2, v3, v4, v4}, LB3/o3;-><init>(Ljava/lang/String;II)V
+    move-object v0, p1
 
-    filled-new-array {v0, v1, v2}, [LB3/o3;
+    invoke-static/range {v0 .. v5}, Le1/j;->a(Landroid/content/Context;ILandroid/util/TypedValue;ILe1/b;Z)Landroid/graphics/Typeface;
 
-    move-result-object v0
+    move-result-object p0
 
-    sput-object v0, LB3/o3;->h:[LB3/o3;
+    :goto_0
+    invoke-static {p0}, LQ4/k;->b(Ljava/lang/Object;)V
 
-    return-void
-.end method
-
-.method public constructor <init>(Ljava/lang/String;II)V
-    .locals 0
-
-    invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    iput p3, p0, LB3/o3;->c:I
-
-    return-void
-.end method
-
-.method public static values()[LB3/o3;
-    .locals 1
-
-    sget-object v0, LB3/o3;->h:[LB3/o3;
-
-    invoke-virtual {v0}, [LB3/o3;->clone()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, [LB3/o3;
-
-    return-object v0
-.end method
-
-
-# virtual methods
-.method public final a()I
-    .locals 0
-
-    iget p0, p0, LB3/o3;->c:I
-
-    return p0
+    return-object p0
 .end method

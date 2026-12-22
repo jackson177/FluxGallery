@@ -1,31 +1,26 @@
-.class public final Ls2/e;
+.class public interface abstract LS2/e;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# instance fields
-.field public final a:Ljava/lang/String;
-
-.field public final b:I
-
-.field public final c:Ljava/lang/String;
-
-.field public final d:Ljava/util/Set;
+# static fields
+.field public static final a:LS2/c;
 
 
 # direct methods
-.method public constructor <init>(Ljava/lang/String;ILjava/lang/String;Ljava/util/Set;)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 1
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    new-instance v0, LS2/c;
 
-    iput p2, p0, Ls2/e;->b:I
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Ls2/e;->a:Ljava/lang/String;
-
-    iput-object p3, p0, Ls2/e;->c:Ljava/lang/String;
-
-    iput-object p4, p0, Ls2/e;->d:Ljava/util/Set;
+    sput-object v0, LS2/e;->a:LS2/c;
 
     return-void
+.end method
+
+
+# virtual methods
+.method public abstract a(LG2/s;LQ2/j;)LS2/f;
 .end method

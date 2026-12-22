@@ -1,6 +1,3 @@
-.class public interface abstract Le3/c;
+.class public abstract LE3/C;
 .super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements Ljava/io/Closeable;

@@ -1,51 +1,59 @@
-.class public final Le0/b;
-.super LI4/c;
+.class public abstract LE0/b;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# instance fields
-.field public c:Le0/c;
-
-.field public g:Lb5/b;
-
-.field public synthetic h:Ljava/lang/Object;
-
-.field public final synthetic i:Le0/c;
-
-.field public j:I
-
-
 # direct methods
-.method public constructor <init>(Le0/c;LI4/c;)V
+.method public static a(Landroid/view/contentcapture/ContentCaptureSession;Landroid/view/autofill/AutofillId;J)Landroid/view/autofill/AutofillId;
     .locals 0
 
-    iput-object p1, p0, Le0/b;->i:Le0/c;
-
-    invoke-direct {p0, p2}, LI4/c;-><init>(LG4/d;)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 1
-
-    iput-object p1, p0, Le0/b;->h:Ljava/lang/Object;
-
-    iget p1, p0, Le0/b;->j:I
-
-    const/high16 v0, -0x80000000
-
-    or-int/2addr p1, v0
-
-    iput p1, p0, Le0/b;->j:I
-
-    iget-object p1, p0, Le0/b;->i:Le0/c;
-
-    invoke-virtual {p1, p0}, Le0/c;->c(LI4/c;)Ljava/lang/Object;
+    invoke-virtual {p0, p1, p2, p3}, Landroid/view/contentcapture/ContentCaptureSession;->newAutofillId(Landroid/view/autofill/AutofillId;J)Landroid/view/autofill/AutofillId;
 
     move-result-object p0
 
     return-object p0
+.end method
+
+.method public static b(Landroid/view/contentcapture/ContentCaptureSession;Landroid/view/View;)Landroid/view/ViewStructure;
+    .locals 0
+
+    invoke-virtual {p0, p1}, Landroid/view/contentcapture/ContentCaptureSession;->newViewStructure(Landroid/view/View;)Landroid/view/ViewStructure;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static c(Landroid/view/contentcapture/ContentCaptureSession;Landroid/view/autofill/AutofillId;J)Landroid/view/ViewStructure;
+    .locals 0
+
+    invoke-virtual {p0, p1, p2, p3}, Landroid/view/contentcapture/ContentCaptureSession;->newVirtualViewStructure(Landroid/view/autofill/AutofillId;J)Landroid/view/ViewStructure;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static d(Landroid/view/contentcapture/ContentCaptureSession;Landroid/view/ViewStructure;)V
+    .locals 0
+
+    invoke-virtual {p0, p1}, Landroid/view/contentcapture/ContentCaptureSession;->notifyViewAppeared(Landroid/view/ViewStructure;)V
+
+    return-void
+.end method
+
+.method public static e(Landroid/view/contentcapture/ContentCaptureSession;Landroid/view/autofill/AutofillId;Ljava/lang/CharSequence;)V
+    .locals 0
+
+    invoke-virtual {p0, p1, p2}, Landroid/view/contentcapture/ContentCaptureSession;->notifyViewTextChanged(Landroid/view/autofill/AutofillId;Ljava/lang/CharSequence;)V
+
+    return-void
+.end method
+
+.method public static f(Landroid/view/contentcapture/ContentCaptureSession;Landroid/view/autofill/AutofillId;[J)V
+    .locals 0
+
+    invoke-virtual {p0, p1, p2}, Landroid/view/contentcapture/ContentCaptureSession;->notifyViewsDisappeared(Landroid/view/autofill/AutofillId;[J)V
+
+    return-void
 .end method

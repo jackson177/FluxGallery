@@ -1,198 +1,152 @@
-.class public abstract Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/m3;
-.super Ljava/util/AbstractCollection;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;
+.super Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
 .source "SourceFile"
-
-# interfaces
-.implements Ljava/io/Serializable;
 
 
 # static fields
-.field public static final c:[Ljava/lang/Object;
+.field private static final zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;
+
+
+# instance fields
+.field private zbd:I
+
+.field private zbe:Ljava/lang/String;
+
+.field private zbf:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/E5;
+
+.field private zbg:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/B3;
+
+.field private zbh:B
 
 
 # direct methods
 .method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;
+
+    invoke-direct {v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;-><init>()V
+
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;->zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;
+
+    const-class v1, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;
+
+    invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;->d(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)V
+
+    return-void
+.end method
+
+.method public constructor <init>()V
     .locals 1
 
-    const/4 v0, 0x0
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;-><init>()V
 
-    new-array v0, v0, [Ljava/lang/Object;
+    const/4 v0, 0x2
 
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/m3;->c:[Ljava/lang/Object;
+    iput-byte v0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;->zbh:B
+
+    const-string v0, "InOrderOutputStreamHandler"
+
+    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;->zbe:Ljava/lang/String;
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/W5;->i:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/W5;
+
+    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;->zbf:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/E5;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final add(Ljava/lang/Object;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final addAll(Ljava/util/Collection;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final clear()V
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public abstract d([Ljava/lang/Object;)I
-.end method
-
-.method public abstract f()I
-.end method
-
-.method public abstract h()I
-.end method
-
-.method public abstract j()[Ljava/lang/Object;
-.end method
-
-.method public final remove(Ljava/lang/Object;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final removeAll(Ljava/util/Collection;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final retainAll(Ljava/util/Collection;)Z
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final spliterator()Ljava/util/Spliterator;
+.method public final i(ILcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)Ljava/lang/Object;
     .locals 1
 
-    const/16 v0, 0x510
+    add-int/lit8 p1, p1, -0x1
 
-    invoke-static {p0, v0}, Ljava/util/Spliterators;->spliterator(Ljava/util/Collection;I)Ljava/util/Spliterator;
+    if-eqz p1, :cond_5
 
-    move-result-object p0
+    const/4 v0, 0x2
 
-    return-object p0
-.end method
+    if-eq p1, v0, :cond_4
 
-.method public final toArray()[Ljava/lang/Object;
-    .locals 1
+    const/4 v0, 0x3
 
-    .line 1
-    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/m3;->c:[Ljava/lang/Object;
+    if-eq p1, v0, :cond_3
 
-    invoke-virtual {p0, v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/m3;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+    const/4 v0, 0x4
 
-    move-result-object p0
+    if-eq p1, v0, :cond_2
 
-    return-object p0
-.end method
+    const/4 v0, 0x5
 
-.method public final toArray([Ljava/lang/Object;)[Ljava/lang/Object;
-    .locals 3
+    if-eq p1, v0, :cond_1
 
-    .line 2
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    if-nez p2, :cond_0
 
-    .line 3
-    invoke-virtual {p0}, Ljava/util/AbstractCollection;->size()I
-
-    move-result v0
-
-    array-length v1, p1
-
-    if-ge v1, v0, :cond_2
-
-    .line 4
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/m3;->j()[Ljava/lang/Object;
-
-    move-result-object v2
-
-    if-nez v2, :cond_1
-
-    if-eqz v1, :cond_0
-
-    const/4 v1, 0x0
-
-    invoke-static {p1, v1}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
-
-    move-result-object p1
-
-    .line 5
-    :cond_0
-    invoke-static {p1, v0}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
-
-    move-result-object p1
+    const/4 p1, 0x0
 
     goto :goto_0
 
-    .line 6
+    :cond_0
+    const/4 p1, 0x1
+
+    :goto_0
+    iput-byte p1, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;->zbh:B
+
+    const/4 p0, 0x0
+
+    return-object p0
+
     :cond_1
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/m3;->h()I
-
-    move-result v0
-
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/m3;->f()I
-
-    move-result p0
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object p1
-
-    .line 7
-    invoke-static {v2, v0, p0, p1}, Ljava/util/Arrays;->copyOfRange([Ljava/lang/Object;IILjava/lang/Class;)[Ljava/lang/Object;
-
-    move-result-object p0
+    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;->zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;
 
     return-object p0
 
     :cond_2
-    if-le v1, v0, :cond_3
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a3;
 
-    const/4 v1, 0x0
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;->zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;
 
-    .line 8
-    aput-object v1, p1, v0
+    invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;-><init>(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)V
 
-    .line 9
+    return-object p0
+
     :cond_3
-    :goto_0
-    invoke-virtual {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/m3;->d([Ljava/lang/Object;)I
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;
 
-    return-object p1
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;-><init>()V
+
+    return-object p0
+
+    :cond_4
+    const-string p0, "zbd"
+
+    const-string p1, "zbe"
+
+    const-string p2, "zbf"
+
+    const-string v0, "zbg"
+
+    filled-new-array {p0, p1, p2, v0}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;->zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;
+
+    new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/X5;
+
+    const-string v0, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0001\u0001\u1008\u0000\u0002\u001a\u0003\u1409\u0001"
+
+    invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/X5;-><init>(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a5;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-object p2
+
+    :cond_5
+    iget-byte p0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/M3;->zbh:B
+
+    invoke-static {p0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+
+    move-result-object p0
+
+    return-object p0
 .end method

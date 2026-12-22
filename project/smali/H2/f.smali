@@ -1,17 +1,19 @@
-.class public interface abstract Lh2/f;
-.super Ljava/lang/Object;
+.class public final LH2/f;
+.super LA3/m3;
 .source "SourceFile"
 
-# interfaces
-.implements LQ1/D;
+
+# instance fields
+.field public final a:Landroid/net/Uri;
 
 
-# virtual methods
-.method public abstract c(J)J
-.end method
+# direct methods
+.method public constructor <init>(Landroid/net/Uri;)V
+    .locals 0
 
-.method public abstract e()J
-.end method
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-.method public abstract h()I
+    iput-object p1, p0, LH2/f;->a:Landroid/net/Uri;
+
+    return-void
 .end method

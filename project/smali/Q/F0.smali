@@ -1,123 +1,122 @@
-.class public final Lq/f0;
+.class public final LQ/F0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Lq/e0;
+.implements Ljava/lang/Iterable;
+.implements LR4/a;
 
 
 # instance fields
-.field public final a:Ljava/lang/Object;
+.field public final c:LQ/E0;
 
-.field public final b:Ljava/lang/Object;
+.field public final g:I
+
+.field public final h:I
 
 
 # direct methods
-.method public constructor <init>(Ljava/lang/Object;Ljava/lang/Object;)V
+.method public constructor <init>(LQ/E0;II)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lq/f0;->a:Ljava/lang/Object;
+    iput-object p1, p0, LQ/F0;->c:LQ/E0;
 
-    iput-object p2, p0, Lq/f0;->b:Ljava/lang/Object;
+    iput p2, p0, LQ/F0;->g:I
+
+    iput p3, p0, LQ/F0;->h:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final b()Ljava/lang/Object;
-    .locals 0
+.method public final iterator()Ljava/util/Iterator;
+    .locals 5
 
-    iget-object p0, p0, Lq/f0;->a:Ljava/lang/Object;
+    iget-object v0, p0, LQ/F0;->c:LQ/E0;
 
-    return-object p0
-.end method
+    iget v1, v0, LQ/E0;->l:I
 
-.method public final c()Ljava/lang/Object;
-    .locals 0
+    iget v2, p0, LQ/F0;->h:I
 
-    iget-object p0, p0, Lq/f0;->b:Ljava/lang/Object;
+    if-ne v1, v2, :cond_3
 
-    return-object p0
-.end method
+    iget-object v1, v0, LQ/E0;->n:Ljava/util/HashMap;
 
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 2
+    const/4 v2, 0x0
 
-    instance-of v0, p1, Lq/e0;
+    iget p0, p0, LQ/F0;->g:I
 
-    if-eqz v0, :cond_0
+    if-eqz v1, :cond_2
 
-    check-cast p1, Lq/e0;
+    iget-boolean v3, v0, LQ/E0;->k:Z
 
-    invoke-interface {p1}, Lq/e0;->b()Ljava/lang/Object;
+    if-nez v3, :cond_1
 
-    move-result-object v0
+    if-ltz p0, :cond_0
 
-    iget-object v1, p0, Lq/f0;->a:Ljava/lang/Object;
+    iget v3, v0, LQ/E0;->g:I
 
-    invoke-static {v1, v0}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+    if-ge p0, v3, :cond_0
 
-    move-result v0
+    iget-object v4, v0, LQ/E0;->m:Ljava/util/ArrayList;
 
-    if-eqz v0, :cond_0
+    invoke-static {v4, p0, v3}, LQ/d;->W(Ljava/util/ArrayList;II)I
 
-    invoke-interface {p1}, Lq/e0;->c()Ljava/lang/Object;
+    move-result v3
 
-    move-result-object p1
+    if-ltz v3, :cond_0
 
-    iget-object p0, p0, Lq/f0;->b:Ljava/lang/Object;
+    invoke-virtual {v4, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
-    invoke-static {p0, p1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+    move-result-object v2
 
-    move-result p0
-
-    if-eqz p0, :cond_0
-
-    const/4 p0, 0x1
-
-    goto :goto_0
+    check-cast v2, LQ/c;
 
     :cond_0
-    const/4 p0, 0x0
+    if-eqz v2, :cond_2
 
-    :goto_0
-    return p0
-.end method
+    invoke-virtual {v1, v2}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-.method public final hashCode()I
-    .locals 2
+    move-result-object v1
 
-    const/4 v0, 0x0
-
-    iget-object v1, p0, Lq/f0;->a:Ljava/lang/Object;
-
-    if-eqz v1, :cond_0
-
-    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
-
-    move-result v1
+    check-cast v1, LQ/L;
 
     goto :goto_0
-
-    :cond_0
-    move v1, v0
-
-    :goto_0
-    mul-int/lit8 v1, v1, 0x1f
-
-    iget-object p0, p0, Lq/f0;->b:Ljava/lang/Object;
-
-    if-eqz p0, :cond_1
-
-    invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
-
-    move-result v0
 
     :cond_1
-    add-int/2addr v1, v0
+    const-string p0, "use active SlotWriter to crate an anchor for location instead"
 
-    return v1
+    invoke-static {p0}, LQ/d;->w(Ljava/lang/String;)V
+
+    throw v2
+
+    :cond_2
+    :goto_0
+    new-instance v1, LQ/K;
+
+    add-int/lit8 v2, p0, 0x1
+
+    iget-object v3, v0, LQ/E0;->c:[I
+
+    mul-int/lit8 v4, p0, 0x5
+
+    add-int/lit8 v4, v4, 0x3
+
+    aget v3, v3, v4
+
+    add-int/2addr v3, p0
+
+    invoke-direct {v1, v0, v2, v3}, LQ/K;-><init>(LQ/E0;II)V
+
+    return-object v1
+
+    :cond_3
+    new-instance p0, Ljava/util/ConcurrentModificationException;
+
+    invoke-direct {p0}, Ljava/util/ConcurrentModificationException;-><init>()V
+
+    throw p0
 .end method

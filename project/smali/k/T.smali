@@ -1,46 +1,91 @@
-.class public final Lk/t;
+.class public final Lk/T;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/widget/AdapterView$OnItemSelectedListener;
 
 
 # instance fields
-.field public final synthetic c:Landroid/widget/TextView;
+.field public final synthetic c:I
 
-.field public final synthetic g:Landroid/graphics/Typeface;
-
-.field public final synthetic h:I
+.field public final synthetic g:Ljava/lang/Object;
 
 
 # direct methods
-.method public constructor <init>(Landroid/widget/TextView;Landroid/graphics/Typeface;I)V
+.method public synthetic constructor <init>(ILjava/lang/Object;)V
     .locals 0
+
+    iput p1, p0, Lk/T;->c:I
+
+    iput-object p2, p0, Lk/T;->g:Ljava/lang/Object;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lk/t;->c:Landroid/widget/TextView;
+    return-void
+.end method
 
-    iput-object p2, p0, Lk/t;->g:Landroid/graphics/Typeface;
+.method private final a(Landroid/widget/AdapterView;)V
+    .locals 0
 
-    iput p3, p0, Lk/t;->h:I
+    return-void
+.end method
+
+.method private final b(Landroid/widget/AdapterView;)V
+    .locals 0
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 2
+.method public final onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
+    .locals 0
 
-    iget-object v0, p0, Lk/t;->g:Landroid/graphics/Typeface;
+    iget p1, p0, Lk/T;->c:I
 
-    iget v1, p0, Lk/t;->h:I
+    packed-switch p1, :pswitch_data_0
 
-    iget-object p0, p0, Lk/t;->c:Landroid/widget/TextView;
+    iget-object p0, p0, Lk/T;->g:Ljava/lang/Object;
 
-    invoke-virtual {p0, v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
+    check-cast p0, Landroidx/appcompat/widget/SearchView;
+
+    invoke-virtual {p0, p3}, Landroidx/appcompat/widget/SearchView;->l(I)V
+
+    return-void
+
+    :pswitch_0
+    const/4 p1, -0x1
+
+    if-eq p3, p1, :cond_0
+
+    iget-object p0, p0, Lk/T;->g:Ljava/lang/Object;
+
+    check-cast p0, Lk/f0;
+
+    iget-object p0, p0, Lk/f0;->h:Lk/e0;
+
+    if-eqz p0, :cond_0
+
+    const/4 p1, 0x0
+
+    invoke-virtual {p0, p1}, Lk/N;->setListSelectionHidden(Z)V
+
+    :cond_0
+    return-void
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method
+
+.method public final onNothingSelected(Landroid/widget/AdapterView;)V
+    .locals 0
+
+    iget p0, p0, Lk/T;->c:I
 
     return-void
 .end method

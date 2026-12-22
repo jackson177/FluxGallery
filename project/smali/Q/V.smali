@@ -1,129 +1,160 @@
-.class public final Lq/v;
-.super Ljava/lang/Object;
+.class public final LQ/V;
+.super LQ4/l;
 .source "SourceFile"
+
+# interfaces
+.implements LP4/c;
 
 
 # instance fields
-.field public a:D
+.field public final synthetic c:I
 
-.field public b:D
+.field public final synthetic g:LQ4/l;
 
 
 # direct methods
-.method public constructor <init>(DD)V
+.method public constructor <init>(ILP4/c;)V
     .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iput p1, p0, LQ/V;->c:I
 
-    iput-wide p1, p0, Lq/v;->a:D
+    packed-switch p1, :pswitch_data_0
 
-    iput-wide p3, p0, Lq/v;->b:D
+    check-cast p2, LQ4/l;
+
+    iput-object p2, p0, LQ/V;->g:LQ4/l;
+
+    const/4 p1, 0x1
+
+    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
 
     return-void
+
+    :pswitch_0
+    check-cast p2, LQ4/l;
+
+    iput-object p2, p0, LQ/V;->g:LQ4/l;
+
+    const/4 p1, 0x1
+
+    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
+
+    return-void
+
+    :pswitch_1
+    check-cast p2, LQ4/l;
+
+    iput-object p2, p0, LQ/V;->g:LQ4/l;
+
+    const/4 p1, 0x1
+
+    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
+
+    return-void
+
+    :pswitch_data_0
+    .packed-switch 0x1
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method
 
 
 # virtual methods
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 7
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 4
 
-    const/4 v0, 0x1
+    iget v0, p0, LQ/V;->c:I
 
-    if-ne p0, p1, :cond_0
+    packed-switch v0, :pswitch_data_0
 
-    return v0
+    check-cast p1, Ljava/lang/Number;
 
-    :cond_0
-    instance-of v1, p1, Lq/v;
+    invoke-virtual {p1}, Ljava/lang/Number;->longValue()J
 
-    const/4 v2, 0x0
+    move-result-wide v0
 
-    if-nez v1, :cond_1
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
-    return v2
+    move-result-object p1
 
-    :cond_1
-    check-cast p1, Lq/v;
+    iget-object p0, p0, LQ/V;->g:LQ4/l;
 
-    iget-wide v3, p0, Lq/v;->a:D
-
-    iget-wide v5, p1, Lq/v;->a:D
-
-    invoke-static {v3, v4, v5, v6}, Ljava/lang/Double;->compare(DD)I
-
-    move-result v1
-
-    if-eqz v1, :cond_2
-
-    return v2
-
-    :cond_2
-    iget-wide v3, p0, Lq/v;->b:D
-
-    iget-wide p0, p1, Lq/v;->b:D
-
-    invoke-static {v3, v4, p0, p1}, Ljava/lang/Double;->compare(DD)I
-
-    move-result p0
-
-    if-eqz p0, :cond_3
-
-    return v2
-
-    :cond_3
-    return v0
-.end method
-
-.method public final hashCode()I
-    .locals 3
-
-    iget-wide v0, p0, Lq/v;->a:D
-
-    invoke-static {v0, v1}, Ljava/lang/Double;->hashCode(D)I
-
-    move-result v0
-
-    mul-int/lit8 v0, v0, 0x1f
-
-    iget-wide v1, p0, Lq/v;->b:D
-
-    invoke-static {v1, v2}, Ljava/lang/Double;->hashCode(D)I
-
-    move-result p0
-
-    add-int/2addr p0, v0
-
-    return p0
-.end method
-
-.method public final toString()Ljava/lang/String;
-    .locals 3
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    const-string v1, "ComplexDouble(_real="
-
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    iget-wide v1, p0, Lq/v;->a:D
-
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
-
-    const-string v1, ", _imaginary="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-wide v1, p0, Lq/v;->b:D
-
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
-
-    const/16 p0, 0x29
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-interface {p0, p1}, LP4/c;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
     return-object p0
+
+    :pswitch_0
+    check-cast p1, La0/m;
+
+    iget-object p0, p0, LQ/V;->g:LQ4/l;
+
+    invoke-interface {p0, p1}, LP4/c;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, La0/h;
+
+    sget-object p1, La0/o;->b:Ljava/lang/Object;
+
+    monitor-enter p1
+
+    :try_start_0
+    sget-object v0, La0/o;->c:La0/m;
+
+    invoke-virtual {p0}, La0/h;->d()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, La0/m;->k(I)La0/m;
+
+    move-result-object v0
+
+    sput-object v0, La0/o;->c:La0/m;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit p1
+
+    return-object p0
+
+    :catchall_0
+    move-exception p0
+
+    monitor-exit p1
+
+    throw p0
+
+    :pswitch_1
+    check-cast p1, Ljava/lang/Number;
+
+    invoke-virtual {p1}, Ljava/lang/Number;->longValue()J
+
+    move-result-wide v0
+
+    const-wide/32 v2, 0xf4240
+
+    div-long/2addr v0, v2
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object p1
+
+    iget-object p0, p0, LQ/V;->g:LQ4/l;
+
+    invoke-interface {p0, p1}, LP4/c;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

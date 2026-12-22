@@ -1,27 +1,38 @@
-.class public final Ls2/c;
+.class public final LS2/c;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-
-# instance fields
-.field public final a:LC1/b;
-
-.field public final b:J
-
-.field public final c:J
+# interfaces
+.implements LS2/e;
 
 
-# direct methods
-.method public constructor <init>(LC1/b;JJ)V
+# virtual methods
+.method public final a(LG2/s;LQ2/j;)LS2/f;
     .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    new-instance p0, LS2/d;
 
-    iput-object p1, p0, Ls2/c;->a:LC1/b;
+    invoke-direct {p0, p1, p2}, LS2/d;-><init>(LG2/s;LQ2/j;)V
 
-    iput-wide p2, p0, Ls2/c;->b:J
+    return-object p0
+.end method
 
-    iput-wide p4, p0, Ls2/c;->c:J
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 0
 
-    return-void
+    instance-of p0, p1, LS2/c;
+
+    return p0
+.end method
+
+.method public final hashCode()I
+    .locals 0
+
+    const-class p0, LS2/c;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
+
+    move-result p0
+
+    return p0
 .end method

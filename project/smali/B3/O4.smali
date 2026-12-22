@@ -1,19 +1,15 @@
-.class public abstract LB3/o4;
+.class public abstract LB3/O4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # direct methods
-.method public static a(J)I
-    .locals 2
+.method public static final a(Ljava/lang/String;)V
+    .locals 1
 
-    const/16 v0, 0x20
+    new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    ushr-long v0, p0, v0
+    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    xor-long/2addr p0, v0
-
-    long-to-int p0, p0
-
-    return p0
+    throw v0
 .end method

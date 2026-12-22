@@ -1,60 +1,40 @@
-.class public final LP0/f;
+.class public final LP0/F;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LP0/i;
+.implements LP0/s;
 
 
-# virtual methods
-.method public final a(LD1/q;)V
+# static fields
+.field public static final a:LM1/e0;
+
+
+# direct methods
+.method static constructor <clinit>()V
     .locals 2
 
-    iget-object p0, p1, LD1/q;->k:Ljava/lang/Object;
+    new-instance v0, LM1/e0;
 
-    check-cast p0, LL0/d;
+    const/4 v1, 0x2
 
-    invoke-virtual {p0}, LL0/d;->c()I
+    invoke-direct {v0, v1}, LM1/e0;-><init>(I)V
 
-    move-result p0
-
-    const-string v0, ""
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p1, v0, v1, p0}, LD1/q;->j(Ljava/lang/String;II)V
+    sput-object v0, LP0/F;->a:LM1/e0;
 
     return-void
 .end method
 
-.method public final equals(Ljava/lang/Object;)Z
+
+# virtual methods
+.method public a(I)I
     .locals 0
 
-    instance-of p0, p1, LP0/f;
-
-    return p0
+    return p1
 .end method
 
-.method public final hashCode()I
+.method public b(I)I
     .locals 0
 
-    const-class p0, LP0/f;
-
-    invoke-static {p0}, LQ4/w;->a(Ljava/lang/Class;)LQ4/e;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, LQ4/e;->hashCode()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final toString()Ljava/lang/String;
-    .locals 0
-
-    const-string p0, "DeleteAllCommand()"
-
-    return-object p0
+    return p1
 .end method

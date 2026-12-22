@@ -1,484 +1,127 @@
-.class public final Lk/p;
-.super Landroid/widget/ImageButton;
+.class public final Lk/P;
+.super Ljava/lang/Object;
 .source "SourceFile"
+
+# interfaces
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field public final c:LE1/s;
+.field public final synthetic c:I
 
-.field public final g:LB3/d5;
-
-.field public h:Z
+.field public final synthetic g:Lj/a;
 
 
 # direct methods
-.method public constructor <init>(Landroid/content/Context;)V
-    .locals 2
+.method public synthetic constructor <init>(Lj/a;I)V
+    .locals 0
 
-    invoke-static {p1}, Lk/A0;->a(Landroid/content/Context;)V
+    iput p2, p0, Lk/P;->c:I
 
-    const/4 v0, 0x0
+    iput-object p1, p0, Lk/P;->g:Lj/a;
 
-    const v1, 0x7f030113
-
-    invoke-direct {p0, p1, v0, v1}, Landroid/widget/ImageButton;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-
-    const/4 p1, 0x0
-
-    iput-boolean p1, p0, Lk/p;->h:Z
-
-    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object p1
-
-    invoke-static {p0, p1}, Lk/z0;->a(Landroid/view/View;Landroid/content/Context;)V
-
-    new-instance p1, LE1/s;
-
-    invoke-direct {p1, p0}, LE1/s;-><init>(Landroid/view/View;)V
-
-    iput-object p1, p0, Lk/p;->c:LE1/s;
-
-    invoke-virtual {p1, v0, v1}, LE1/s;->d(Landroid/util/AttributeSet;I)V
-
-    new-instance p1, LB3/d5;
-
-    invoke-direct {p1, p0}, LB3/d5;-><init>(Landroid/widget/ImageView;)V
-
-    iput-object p1, p0, Lk/p;->g:LB3/d5;
-
-    invoke-virtual {p1, v1}, LB3/d5;->n(I)V
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final drawableStateChanged()V
-    .locals 1
+.method public final run()V
+    .locals 11
 
-    invoke-super {p0}, Landroid/view/View;->drawableStateChanged()V
+    iget v0, p0, Lk/P;->c:I
 
-    iget-object v0, p0, Lk/p;->c:LE1/s;
+    packed-switch v0, :pswitch_data_0
 
-    if-eqz v0, :cond_0
+    iget-object p0, p0, Lk/P;->g:Lj/a;
 
-    invoke-virtual {v0}, LE1/s;->b()V
+    invoke-virtual {p0}, Lj/a;->a()V
 
-    :cond_0
-    iget-object p0, p0, Lk/p;->g:LB3/d5;
+    iget-object v0, p0, Lj/a;->i:Landroid/view/View;
 
-    if-eqz p0, :cond_1
-
-    invoke-virtual {p0}, LB3/d5;->c()V
-
-    :cond_1
-    return-void
-.end method
-
-.method public getSupportBackgroundTintList()Landroid/content/res/ColorStateList;
-    .locals 1
-
-    const/4 v0, 0x0
-
-    iget-object p0, p0, Lk/p;->c:LE1/s;
-
-    if-eqz p0, :cond_0
-
-    iget-object p0, p0, LE1/s;->e:Ljava/lang/Object;
-
-    check-cast p0, Li5/h;
-
-    if-eqz p0, :cond_0
-
-    iget-object p0, p0, Li5/h;->d:Ljava/lang/Object;
-
-    move-object v0, p0
-
-    check-cast v0, Landroid/content/res/ColorStateList;
-
-    :cond_0
-    return-object v0
-.end method
-
-.method public getSupportBackgroundTintMode()Landroid/graphics/PorterDuff$Mode;
-    .locals 1
-
-    const/4 v0, 0x0
-
-    iget-object p0, p0, Lk/p;->c:LE1/s;
-
-    if-eqz p0, :cond_0
-
-    iget-object p0, p0, LE1/s;->e:Ljava/lang/Object;
-
-    check-cast p0, Li5/h;
-
-    if-eqz p0, :cond_0
-
-    iget-object p0, p0, Li5/h;->e:Ljava/io/Serializable;
-
-    move-object v0, p0
-
-    check-cast v0, Landroid/graphics/PorterDuff$Mode;
-
-    :cond_0
-    return-object v0
-.end method
-
-.method public getSupportImageTintList()Landroid/content/res/ColorStateList;
-    .locals 1
-
-    const/4 v0, 0x0
-
-    iget-object p0, p0, Lk/p;->g:LB3/d5;
-
-    if-eqz p0, :cond_0
-
-    iget-object p0, p0, LB3/d5;->i:Ljava/lang/Object;
-
-    check-cast p0, Li5/h;
-
-    if-eqz p0, :cond_0
-
-    iget-object p0, p0, Li5/h;->d:Ljava/lang/Object;
-
-    move-object v0, p0
-
-    check-cast v0, Landroid/content/res/ColorStateList;
-
-    :cond_0
-    return-object v0
-.end method
-
-.method public getSupportImageTintMode()Landroid/graphics/PorterDuff$Mode;
-    .locals 1
-
-    const/4 v0, 0x0
-
-    iget-object p0, p0, Lk/p;->g:LB3/d5;
-
-    if-eqz p0, :cond_0
-
-    iget-object p0, p0, LB3/d5;->i:Ljava/lang/Object;
-
-    check-cast p0, Li5/h;
-
-    if-eqz p0, :cond_0
-
-    iget-object p0, p0, Li5/h;->e:Ljava/io/Serializable;
-
-    move-object v0, p0
-
-    check-cast v0, Landroid/graphics/PorterDuff$Mode;
-
-    :cond_0
-    return-object v0
-.end method
-
-.method public final hasOverlappingRendering()Z
-    .locals 1
-
-    iget-object v0, p0, Lk/p;->g:LB3/d5;
-
-    iget-object v0, v0, LB3/d5;->h:Ljava/lang/Object;
-
-    check-cast v0, Landroid/widget/ImageView;
-
-    invoke-virtual {v0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v0
-
-    instance-of v0, v0, Landroid/graphics/drawable/RippleDrawable;
-
-    if-nez v0, :cond_0
-
-    invoke-super {p0}, Landroid/view/View;->hasOverlappingRendering()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_0
-
-    const/4 p0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    :goto_0
-    return p0
-.end method
-
-.method public setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-    .locals 0
-
-    invoke-super {p0, p1}, Landroid/view/View;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    iget-object p0, p0, Lk/p;->c:LE1/s;
-
-    if-eqz p0, :cond_0
-
-    const/4 p1, -0x1
-
-    iput p1, p0, LE1/s;->a:I
-
-    const/4 p1, 0x0
-
-    invoke-virtual {p0, p1}, LE1/s;->f(Landroid/content/res/ColorStateList;)V
-
-    invoke-virtual {p0}, LE1/s;->b()V
-
-    :cond_0
-    return-void
-.end method
-
-.method public setBackgroundResource(I)V
-    .locals 0
-
-    invoke-super {p0, p1}, Landroid/view/View;->setBackgroundResource(I)V
-
-    iget-object p0, p0, Lk/p;->c:LE1/s;
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0, p1}, LE1/s;->e(I)V
-
-    :cond_0
-    return-void
-.end method
-
-.method public setImageBitmap(Landroid/graphics/Bitmap;)V
-    .locals 0
-
-    invoke-super {p0, p1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-
-    iget-object p0, p0, Lk/p;->g:LB3/d5;
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, LB3/d5;->c()V
-
-    :cond_0
-    return-void
-.end method
-
-.method public setImageDrawable(Landroid/graphics/drawable/Drawable;)V
-    .locals 2
-
-    iget-object v0, p0, Lk/p;->g:LB3/d5;
-
-    if-eqz v0, :cond_0
-
-    if-eqz p1, :cond_0
-
-    iget-boolean v1, p0, Lk/p;->h:Z
-
-    if-nez v1, :cond_0
-
-    invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->getLevel()I
+    invoke-virtual {v0}, Landroid/view/View;->isEnabled()Z
 
     move-result v1
 
-    iput v1, v0, LB3/d5;->g:I
+    if-eqz v1, :cond_2
+
+    invoke-virtual {v0}, Landroid/view/View;->isLongClickable()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    goto :goto_0
 
     :cond_0
-    invoke-super {p0, p1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {p0}, Lj/a;->c()Z
 
-    if-eqz v0, :cond_1
+    move-result v1
 
-    invoke-virtual {v0}, LB3/d5;->c()V
-
-    iget-boolean p0, p0, Lk/p;->h:Z
-
-    if-nez p0, :cond_1
-
-    iget-object p0, v0, LB3/d5;->h:Ljava/lang/Object;
-
-    check-cast p0, Landroid/widget/ImageView;
-
-    invoke-virtual {p0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_1
-
-    invoke-virtual {p0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object p0
-
-    iget p1, v0, LB3/d5;->g:I
-
-    invoke-virtual {p0, p1}, Landroid/graphics/drawable/Drawable;->setLevel(I)Z
-
-    :cond_1
-    return-void
-.end method
-
-.method public setImageLevel(I)V
-    .locals 0
-
-    invoke-super {p0, p1}, Landroid/widget/ImageView;->setImageLevel(I)V
-
-    const/4 p1, 0x1
-
-    iput-boolean p1, p0, Lk/p;->h:Z
-
-    return-void
-.end method
-
-.method public setImageResource(I)V
-    .locals 2
-
-    iget-object p0, p0, Lk/p;->g:LB3/d5;
-
-    iget-object v0, p0, LB3/d5;->h:Ljava/lang/Object;
-
-    check-cast v0, Landroid/widget/ImageView;
-
-    if-eqz p1, :cond_1
-
-    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object v1
-
-    invoke-static {v1, p1}, LC3/k0;->b(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_0
-
-    invoke-static {p1}, Lk/H;->a(Landroid/graphics/drawable/Drawable;)V
-
-    :cond_0
-    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+    if-nez v1, :cond_1
 
     goto :goto_0
 
     :cond_1
-    const/4 p1, 0x0
+    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
-    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+    move-result-object v1
 
+    const/4 v2, 0x1
+
+    invoke-interface {v1, v2}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
+
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v5
+
+    const/4 v7, 0x3
+
+    const/4 v8, 0x0
+
+    const/4 v9, 0x0
+
+    const/4 v10, 0x0
+
+    move-wide v3, v5
+
+    invoke-static/range {v3 .. v10}, Landroid/view/MotionEvent;->obtain(JJIFFI)Landroid/view/MotionEvent;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->onTouchEvent(Landroid/view/MotionEvent;)Z
+
+    invoke-virtual {v1}, Landroid/view/MotionEvent;->recycle()V
+
+    iput-boolean v2, p0, Lj/a;->l:Z
+
+    :cond_2
     :goto_0
-    invoke-virtual {p0}, LB3/d5;->c()V
-
     return-void
-.end method
 
-.method public setImageURI(Landroid/net/Uri;)V
-    .locals 0
+    :pswitch_0
+    iget-object p0, p0, Lk/P;->g:Lj/a;
 
-    invoke-super {p0, p1}, Landroid/widget/ImageView;->setImageURI(Landroid/net/Uri;)V
+    iget-object p0, p0, Lj/a;->i:Landroid/view/View;
 
-    iget-object p0, p0, Lk/p;->g:LB3/d5;
+    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
-    if-eqz p0, :cond_0
+    move-result-object p0
 
-    invoke-virtual {p0}, LB3/d5;->c()V
+    if-eqz p0, :cond_3
 
-    :cond_0
+    const/4 v0, 0x1
+
+    invoke-interface {p0, v0}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
+
+    :cond_3
     return-void
-.end method
 
-.method public setSupportBackgroundTintList(Landroid/content/res/ColorStateList;)V
-    .locals 0
+    nop
 
-    iget-object p0, p0, Lk/p;->c:LE1/s;
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0, p1}, LE1/s;->g(Landroid/content/res/ColorStateList;)V
-
-    :cond_0
-    return-void
-.end method
-
-.method public setSupportBackgroundTintMode(Landroid/graphics/PorterDuff$Mode;)V
-    .locals 0
-
-    iget-object p0, p0, Lk/p;->c:LE1/s;
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0, p1}, LE1/s;->h(Landroid/graphics/PorterDuff$Mode;)V
-
-    :cond_0
-    return-void
-.end method
-
-.method public setSupportImageTintList(Landroid/content/res/ColorStateList;)V
-    .locals 2
-
-    iget-object p0, p0, Lk/p;->g:LB3/d5;
-
-    if-eqz p0, :cond_1
-
-    iget-object v0, p0, LB3/d5;->i:Ljava/lang/Object;
-
-    check-cast v0, Li5/h;
-
-    if-nez v0, :cond_0
-
-    new-instance v0, Li5/h;
-
-    const/4 v1, 0x1
-
-    invoke-direct {v0, v1}, Li5/h;-><init>(I)V
-
-    iput-object v0, p0, LB3/d5;->i:Ljava/lang/Object;
-
-    :cond_0
-    iget-object v0, p0, LB3/d5;->i:Ljava/lang/Object;
-
-    check-cast v0, Li5/h;
-
-    iput-object p1, v0, Li5/h;->d:Ljava/lang/Object;
-
-    const/4 p1, 0x1
-
-    iput-boolean p1, v0, Li5/h;->c:Z
-
-    invoke-virtual {p0}, LB3/d5;->c()V
-
-    :cond_1
-    return-void
-.end method
-
-.method public setSupportImageTintMode(Landroid/graphics/PorterDuff$Mode;)V
-    .locals 2
-
-    iget-object p0, p0, Lk/p;->g:LB3/d5;
-
-    if-eqz p0, :cond_1
-
-    iget-object v0, p0, LB3/d5;->i:Ljava/lang/Object;
-
-    check-cast v0, Li5/h;
-
-    if-nez v0, :cond_0
-
-    new-instance v0, Li5/h;
-
-    const/4 v1, 0x1
-
-    invoke-direct {v0, v1}, Li5/h;-><init>(I)V
-
-    iput-object v0, p0, LB3/d5;->i:Ljava/lang/Object;
-
-    :cond_0
-    iget-object v0, p0, LB3/d5;->i:Ljava/lang/Object;
-
-    check-cast v0, Li5/h;
-
-    iput-object p1, v0, Li5/h;->e:Ljava/io/Serializable;
-
-    const/4 p1, 0x1
-
-    iput-boolean p1, v0, Li5/h;->b:Z
-
-    invoke-virtual {p0}, LB3/d5;->c()V
-
-    :cond_1
-    return-void
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
 .end method

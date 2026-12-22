@@ -1,149 +1,97 @@
-.class public final Lh2/g;
-.super Ljava/lang/Object;
+.class public final enum LH2/g;
+.super Ljava/lang/Enum;
 .source "SourceFile"
 
-# interfaces
-.implements Lh2/f;
 
+# static fields
+.field public static final enum c:LH2/g;
 
-# instance fields
-.field public final a:[J
+.field public static final enum g:LH2/g;
 
-.field public final b:[J
+.field public static final enum h:LH2/g;
 
-.field public final c:J
+.field public static final enum i:LH2/g;
 
-.field public final d:J
-
-.field public final e:I
+.field public static final synthetic j:[LH2/g;
 
 
 # direct methods
-.method public constructor <init>([J[JJJI)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 6
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    new-instance v0, LH2/g;
 
-    iput-object p1, p0, Lh2/g;->a:[J
+    const-string v1, "MEMORY_CACHE"
 
-    iput-object p2, p0, Lh2/g;->b:[J
+    const/4 v2, 0x0
 
-    iput-wide p3, p0, Lh2/g;->c:J
+    invoke-direct {v0, v1, v2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
-    iput-wide p5, p0, Lh2/g;->d:J
+    sput-object v0, LH2/g;->c:LH2/g;
 
-    iput p7, p0, Lh2/g;->e:I
+    new-instance v1, LH2/g;
+
+    const-string v2, "MEMORY"
+
+    const/4 v3, 0x1
+
+    invoke-direct {v1, v2, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+
+    sput-object v1, LH2/g;->g:LH2/g;
+
+    new-instance v2, LH2/g;
+
+    const-string v3, "DISK"
+
+    const/4 v4, 0x2
+
+    invoke-direct {v2, v3, v4}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+
+    sput-object v2, LH2/g;->h:LH2/g;
+
+    new-instance v3, LH2/g;
+
+    const-string v4, "NETWORK"
+
+    const/4 v5, 0x3
+
+    invoke-direct {v3, v4, v5}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+
+    sput-object v3, LH2/g;->i:LH2/g;
+
+    filled-new-array {v0, v1, v2, v3}, [LH2/g;
+
+    move-result-object v0
+
+    sput-object v0, LH2/g;->j:[LH2/g;
 
     return-void
 .end method
 
+.method public static valueOf(Ljava/lang/String;)LH2/g;
+    .locals 1
 
-# virtual methods
-.method public final b()Z
-    .locals 0
+    const-class v0, LH2/g;
 
-    const/4 p0, 0x1
+    invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
 
-    return p0
-.end method
+    move-result-object p0
 
-.method public final c(J)J
-    .locals 2
-
-    iget-object v0, p0, Lh2/g;->b:[J
-
-    const/4 v1, 0x1
-
-    invoke-static {v0, p1, p2, v1}, LD1/E;->d([JJZ)I
-
-    move-result p1
-
-    iget-object p0, p0, Lh2/g;->a:[J
-
-    aget-wide p0, p0, p1
-
-    return-wide p0
-.end method
-
-.method public final e()J
-    .locals 2
-
-    iget-wide v0, p0, Lh2/g;->d:J
-
-    return-wide v0
-.end method
-
-.method public final f(J)LQ1/C;
-    .locals 8
-
-    iget-object v0, p0, Lh2/g;->a:[J
-
-    const/4 v1, 0x1
-
-    invoke-static {v0, p1, p2, v1}, LD1/E;->d([JJZ)I
-
-    move-result v2
-
-    new-instance v3, LQ1/E;
-
-    aget-wide v4, v0, v2
-
-    iget-object p0, p0, Lh2/g;->b:[J
-
-    aget-wide v6, p0, v2
-
-    invoke-direct {v3, v4, v5, v6, v7}, LQ1/E;-><init>(JJ)V
-
-    cmp-long p1, v4, p1
-
-    if-gez p1, :cond_1
-
-    array-length p1, v0
-
-    sub-int/2addr p1, v1
-
-    if-ne v2, p1, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    new-instance p1, LQ1/E;
-
-    add-int/2addr v2, v1
-
-    aget-wide v0, v0, v2
-
-    aget-wide v4, p0, v2
-
-    invoke-direct {p1, v0, v1, v4, v5}, LQ1/E;-><init>(JJ)V
-
-    new-instance p0, LQ1/C;
-
-    invoke-direct {p0, v3, p1}, LQ1/C;-><init>(LQ1/E;LQ1/E;)V
-
-    return-object p0
-
-    :cond_1
-    :goto_0
-    new-instance p0, LQ1/C;
-
-    invoke-direct {p0, v3, v3}, LQ1/C;-><init>(LQ1/E;LQ1/E;)V
+    check-cast p0, LH2/g;
 
     return-object p0
 .end method
 
-.method public final h()I
-    .locals 0
+.method public static values()[LH2/g;
+    .locals 1
 
-    iget p0, p0, Lh2/g;->e:I
+    sget-object v0, LH2/g;->j:[LH2/g;
 
-    return p0
-.end method
+    invoke-virtual {v0}, Ljava/lang/Object;->clone()Ljava/lang/Object;
 
-.method public final i()J
-    .locals 2
+    move-result-object v0
 
-    iget-wide v0, p0, Lh2/g;->c:J
+    check-cast v0, [LH2/g;
 
-    return-wide v0
+    return-object v0
 .end method

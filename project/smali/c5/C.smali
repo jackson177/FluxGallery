@@ -1,47 +1,68 @@
-.class public final Lc5/c;
-.super LI4/c;
+.class public final Lc5/C;
+.super Ld5/d;
 .source "SourceFile"
 
 
 # instance fields
-.field public synthetic c:Ljava/lang/Object;
+.field public a:J
 
-.field public final synthetic g:LN/c0;
-
-.field public h:I
-
-
-# direct methods
-.method public constructor <init>(LN/c0;LG4/d;)V
-    .locals 0
-
-    iput-object p1, p0, Lc5/c;->g:LN/c0;
-
-    invoke-direct {p0, p2}, LI4/c;-><init>(LG4/d;)V
-
-    return-void
-.end method
+.field public b:LZ4/g;
 
 
 # virtual methods
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 1
+.method public final a(Ld5/b;)Z
+    .locals 4
 
-    iput-object p1, p0, Lc5/c;->c:Ljava/lang/Object;
+    check-cast p1, Lc5/A;
 
-    iget p1, p0, Lc5/c;->h:I
+    iget-wide v0, p0, Lc5/C;->a:J
 
-    const/high16 v0, -0x80000000
+    const-wide/16 v2, 0x0
 
-    or-int/2addr p1, v0
+    cmp-long v0, v0, v2
 
-    iput p1, p0, Lc5/c;->h:I
+    if-ltz v0, :cond_0
 
-    iget-object p1, p0, Lc5/c;->g:LN/c0;
+    const/4 p0, 0x0
 
-    const/4 v0, 0x0
+    goto :goto_0
 
-    invoke-virtual {p1, v0, p0}, LN/c0;->emit(Ljava/lang/Object;LG4/d;)Ljava/lang/Object;
+    :cond_0
+    iget-wide v0, p1, Lc5/A;->n:J
+
+    iget-wide v2, p1, Lc5/A;->o:J
+
+    cmp-long v2, v0, v2
+
+    if-gez v2, :cond_1
+
+    iput-wide v0, p1, Lc5/A;->o:J
+
+    :cond_1
+    iput-wide v0, p0, Lc5/C;->a:J
+
+    const/4 p0, 0x1
+
+    :goto_0
+    return p0
+.end method
+
+.method public final b(Ld5/b;)[LG4/d;
+    .locals 4
+
+    check-cast p1, Lc5/A;
+
+    iget-wide v0, p0, Lc5/C;->a:J
+
+    const-wide/16 v2, -0x1
+
+    iput-wide v2, p0, Lc5/C;->a:J
+
+    const/4 v2, 0x0
+
+    iput-object v2, p0, Lc5/C;->b:LZ4/g;
+
+    invoke-virtual {p1, v0, v1}, Lc5/A;->u(J)[LG4/d;
 
     move-result-object p0
 

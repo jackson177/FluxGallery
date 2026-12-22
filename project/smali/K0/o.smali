@@ -1,204 +1,97 @@
-.class public final synthetic Lk0/o;
+.class public final LK0/o;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Lk0/i;
-
-
-# instance fields
-.field public final synthetic c:I
-
-.field public final synthetic g:Lk0/r;
-
-
-# direct methods
-.method public synthetic constructor <init>(Lk0/r;I)V
-    .locals 0
-
-    iput p2, p0, Lk0/o;->c:I
-
-    iput-object p1, p0, Lk0/o;->g:Lk0/r;
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    return-void
-.end method
+.implements LK0/t;
 
 
 # virtual methods
-.method public final c(D)D
-    .locals 6
+.method public a(LK0/u;)Landroid/text/StaticLayout;
+    .locals 4
 
-    iget v0, p0, Lk0/o;->c:I
+    iget-object p0, p1, LK0/u;->a:Ljava/lang/CharSequence;
 
-    packed-switch v0, :pswitch_data_0
+    iget-object v0, p1, LK0/u;->d:Landroid/text/TextPaint;
 
-    iget-object p0, p0, Lk0/o;->g:Lk0/r;
+    iget v1, p1, LK0/u;->e:I
 
-    iget-wide v0, p0, Lk0/r;->b:D
+    iget v2, p1, LK0/u;->b:I
 
-    iget-wide v2, p0, Lk0/r;->e:D
+    iget v3, p1, LK0/u;->c:I
 
-    cmpl-double v2, p1, v2
+    invoke-static {p0, v2, v3, v0, v1}, Landroid/text/StaticLayout$Builder;->obtain(Ljava/lang/CharSequence;IILandroid/text/TextPaint;I)Landroid/text/StaticLayout$Builder;
 
-    if-ltz v2, :cond_0
+    move-result-object p0
 
-    mul-double/2addr v0, p1
+    iget-object v0, p1, LK0/u;->f:Landroid/text/TextDirectionHeuristic;
 
-    iget-wide p1, p0, Lk0/r;->c:D
+    invoke-virtual {p0, v0}, Landroid/text/StaticLayout$Builder;->setTextDirection(Landroid/text/TextDirectionHeuristic;)Landroid/text/StaticLayout$Builder;
 
-    add-double/2addr v0, p1
+    iget-object v0, p1, LK0/u;->g:Landroid/text/Layout$Alignment;
 
-    iget-wide p1, p0, Lk0/r;->a:D
+    invoke-virtual {p0, v0}, Landroid/text/StaticLayout$Builder;->setAlignment(Landroid/text/Layout$Alignment;)Landroid/text/StaticLayout$Builder;
 
-    invoke-static {v0, v1, p1, p2}, Ljava/lang/Math;->pow(DD)D
+    iget v0, p1, LK0/u;->h:I
 
-    move-result-wide p1
+    invoke-virtual {p0, v0}, Landroid/text/StaticLayout$Builder;->setMaxLines(I)Landroid/text/StaticLayout$Builder;
 
-    iget-wide v0, p0, Lk0/r;->f:D
+    iget-object v0, p1, LK0/u;->i:Landroid/text/TextUtils$TruncateAt;
 
-    add-double/2addr p1, v0
+    invoke-virtual {p0, v0}, Landroid/text/StaticLayout$Builder;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)Landroid/text/StaticLayout$Builder;
 
-    goto :goto_0
+    iget v0, p1, LK0/u;->j:I
+
+    invoke-virtual {p0, v0}, Landroid/text/StaticLayout$Builder;->setEllipsizedWidth(I)Landroid/text/StaticLayout$Builder;
+
+    iget v0, p1, LK0/u;->l:F
+
+    iget v1, p1, LK0/u;->k:F
+
+    invoke-virtual {p0, v0, v1}, Landroid/text/StaticLayout$Builder;->setLineSpacing(FF)Landroid/text/StaticLayout$Builder;
+
+    iget-boolean v0, p1, LK0/u;->n:Z
+
+    invoke-virtual {p0, v0}, Landroid/text/StaticLayout$Builder;->setIncludePad(Z)Landroid/text/StaticLayout$Builder;
+
+    iget v0, p1, LK0/u;->p:I
+
+    invoke-virtual {p0, v0}, Landroid/text/StaticLayout$Builder;->setBreakStrategy(I)Landroid/text/StaticLayout$Builder;
+
+    iget v0, p1, LK0/u;->s:I
+
+    invoke-virtual {p0, v0}, Landroid/text/StaticLayout$Builder;->setHyphenationFrequency(I)Landroid/text/StaticLayout$Builder;
+
+    iget-object v0, p1, LK0/u;->t:[I
+
+    iget-object v1, p1, LK0/u;->u:[I
+
+    invoke-virtual {p0, v0, v1}, Landroid/text/StaticLayout$Builder;->setIndents([I[I)Landroid/text/StaticLayout$Builder;
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    iget v1, p1, LK0/u;->m:I
+
+    invoke-static {p0, v1}, LK0/p;->a(Landroid/text/StaticLayout$Builder;I)V
+
+    iget-boolean v1, p1, LK0/u;->o:Z
+
+    invoke-static {p0, v1}, LK0/q;->a(Landroid/text/StaticLayout$Builder;Z)V
+
+    const/16 v1, 0x21
+
+    if-lt v0, v1, :cond_0
+
+    iget v0, p1, LK0/u;->q:I
+
+    iget p1, p1, LK0/u;->r:I
+
+    invoke-static {p0, v0, p1}, LK0/r;->b(Landroid/text/StaticLayout$Builder;II)V
 
     :cond_0
-    iget-wide v0, p0, Lk0/r;->d:D
+    invoke-virtual {p0}, Landroid/text/StaticLayout$Builder;->build()Landroid/text/StaticLayout;
 
-    mul-double/2addr v0, p1
+    move-result-object p0
 
-    iget-wide p0, p0, Lk0/r;->g:D
-
-    add-double p1, v0, p0
-
-    :goto_0
-    return-wide p1
-
-    :pswitch_0
-    iget-object p0, p0, Lk0/o;->g:Lk0/r;
-
-    iget-wide v0, p0, Lk0/r;->e:D
-
-    cmpl-double v0, p1, v0
-
-    if-ltz v0, :cond_1
-
-    iget-wide v0, p0, Lk0/r;->b:D
-
-    mul-double/2addr v0, p1
-
-    iget-wide p1, p0, Lk0/r;->c:D
-
-    add-double/2addr v0, p1
-
-    iget-wide p0, p0, Lk0/r;->a:D
-
-    invoke-static {v0, v1, p0, p1}, Ljava/lang/Math;->pow(DD)D
-
-    move-result-wide p0
-
-    goto :goto_1
-
-    :cond_1
-    iget-wide v0, p0, Lk0/r;->d:D
-
-    mul-double p0, v0, p1
-
-    :goto_1
-    return-wide p0
-
-    :pswitch_1
-    iget-object p0, p0, Lk0/o;->g:Lk0/r;
-
-    iget-wide v0, p0, Lk0/r;->b:D
-
-    iget-wide v2, p0, Lk0/r;->e:D
-
-    iget-wide v4, p0, Lk0/r;->d:D
-
-    mul-double/2addr v2, v4
-
-    cmpl-double v2, p1, v2
-
-    if-ltz v2, :cond_2
-
-    iget-wide v2, p0, Lk0/r;->f:D
-
-    sub-double/2addr p1, v2
-
-    const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
-
-    iget-wide v4, p0, Lk0/r;->a:D
-
-    div-double/2addr v2, v4
-
-    invoke-static {p1, p2, v2, v3}, Ljava/lang/Math;->pow(DD)D
-
-    move-result-wide p1
-
-    iget-wide v2, p0, Lk0/r;->c:D
-
-    sub-double/2addr p1, v2
-
-    div-double/2addr p1, v0
-
-    goto :goto_2
-
-    :cond_2
-    iget-wide v0, p0, Lk0/r;->g:D
-
-    sub-double/2addr p1, v0
-
-    div-double/2addr p1, v4
-
-    :goto_2
-    return-wide p1
-
-    :pswitch_2
-    iget-object p0, p0, Lk0/o;->g:Lk0/r;
-
-    iget-wide v0, p0, Lk0/r;->e:D
-
-    iget-wide v2, p0, Lk0/r;->d:D
-
-    mul-double/2addr v0, v2
-
-    cmpl-double v0, p1, v0
-
-    if-ltz v0, :cond_3
-
-    const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
-
-    iget-wide v2, p0, Lk0/r;->a:D
-
-    div-double/2addr v0, v2
-
-    invoke-static {p1, p2, v0, v1}, Ljava/lang/Math;->pow(DD)D
-
-    move-result-wide p1
-
-    iget-wide v0, p0, Lk0/r;->c:D
-
-    sub-double/2addr p1, v0
-
-    iget-wide v0, p0, Lk0/r;->b:D
-
-    div-double/2addr p1, v0
-
-    goto :goto_3
-
-    :cond_3
-    div-double/2addr p1, v2
-
-    :goto_3
-    return-wide p1
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
+    return-object p0
 .end method

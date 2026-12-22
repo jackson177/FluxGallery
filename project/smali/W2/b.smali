@@ -1,17 +1,27 @@
-.class public interface abstract Lw2/b;
+.class public final LW2/b;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# virtual methods
-.method public abstract c(LE1/k;Ljava/nio/ByteBuffer;Landroid/media/MediaCodec$BufferInfo;)V
-.end method
+# instance fields
+.field public final a:Ljava/net/URL;
 
-.method public abstract close()V
-.end method
+.field public final b:LX2/i;
 
-.method public abstract d(LA1/r;)LE1/k;
-.end method
+.field public final c:Ljava/lang/String;
 
-.method public abstract i(LA1/J;)V
+
+# direct methods
+.method public constructor <init>(Ljava/net/URL;LX2/i;Ljava/lang/String;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LW2/b;->a:Ljava/net/URL;
+
+    iput-object p2, p0, LW2/b;->b:LX2/i;
+
+    iput-object p3, p0, LW2/b;->c:Ljava/lang/String;
+
+    return-void
 .end method

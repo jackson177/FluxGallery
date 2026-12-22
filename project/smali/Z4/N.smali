@@ -1,81 +1,186 @@
-.class public LZ4/n;
-.super Ljava/lang/Object;
+.class public abstract LZ4/N;
+.super LZ4/s;
 .source "SourceFile"
 
 
 # static fields
-.field public static final synthetic b:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
+.field public static final synthetic k:I
 
 
 # instance fields
-.field private volatile synthetic _handled$volatile:I
+.field public h:J
 
-.field public final a:Ljava/lang/Throwable;
+.field public i:Z
 
-
-# direct methods
-.method static constructor <clinit>()V
-    .locals 2
-
-    const-class v0, LZ4/n;
-
-    const-string v1, "_handled$volatile"
-
-    invoke-static {v0, v1}, Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;->newUpdater(Ljava/lang/Class;Ljava/lang/String;)Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
-
-    move-result-object v0
-
-    sput-object v0, LZ4/n;->b:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
-
-    return-void
-.end method
-
-.method public constructor <init>(Ljava/lang/Throwable;Z)V
-    .locals 0
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, LZ4/n;->a:Ljava/lang/Throwable;
-
-    iput p2, p0, LZ4/n;->_handled$volatile:I
-
-    return-void
-.end method
+.field public j:LD4/j;
 
 
 # virtual methods
-.method public final toString()Ljava/lang/String;
+.method public final C(Z)V
+    .locals 4
+
+    iget-wide v0, p0, LZ4/N;->h:J
+
+    if-eqz p1, :cond_0
+
+    const-wide v2, 0x100000000L
+
+    goto :goto_0
+
+    :cond_0
+    const-wide/16 v2, 0x1
+
+    :goto_0
+    sub-long/2addr v0, v2
+
+    iput-wide v0, p0, LZ4/N;->h:J
+
+    const-wide/16 v2, 0x0
+
+    cmp-long p1, v0, v2
+
+    if-lez p1, :cond_1
+
+    return-void
+
+    :cond_1
+    iget-boolean p1, p0, LZ4/N;->i:Z
+
+    if-eqz p1, :cond_2
+
+    invoke-virtual {p0}, LZ4/N;->shutdown()V
+
+    :cond_2
+    return-void
+.end method
+
+.method public final D(LZ4/D;)V
+    .locals 1
+
+    iget-object v0, p0, LZ4/N;->j:LD4/j;
+
+    if-nez v0, :cond_0
+
+    new-instance v0, LD4/j;
+
+    invoke-direct {v0}, LD4/j;-><init>()V
+
+    iput-object v0, p0, LZ4/N;->j:LD4/j;
+
+    :cond_0
+    invoke-virtual {v0, p1}, LD4/j;->addLast(Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public abstract E()Ljava/lang/Thread;
+.end method
+
+.method public final F(Z)V
+    .locals 4
+
+    iget-wide v0, p0, LZ4/N;->h:J
+
+    if-eqz p1, :cond_0
+
+    const-wide v2, 0x100000000L
+
+    goto :goto_0
+
+    :cond_0
+    const-wide/16 v2, 0x1
+
+    :goto_0
+    add-long/2addr v2, v0
+
+    iput-wide v2, p0, LZ4/N;->h:J
+
+    if-nez p1, :cond_1
+
+    const/4 p1, 0x1
+
+    iput-boolean p1, p0, LZ4/N;->i:Z
+
+    :cond_1
+    return-void
+.end method
+
+.method public final G()Z
+    .locals 4
+
+    iget-wide v0, p0, LZ4/N;->h:J
+
+    const-wide v2, 0x100000000L
+
+    cmp-long p0, v0, v2
+
+    if-ltz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    :goto_0
+    return p0
+.end method
+
+.method public abstract H()J
+.end method
+
+.method public final I()Z
     .locals 2
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    iget-object p0, p0, LZ4/N;->j:LD4/j;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    const/4 v0, 0x0
 
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    if-nez p0, :cond_0
 
-    move-result-object v1
+    return v0
 
-    invoke-virtual {v1}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+    :cond_0
+    invoke-virtual {p0}, LD4/j;->isEmpty()Z
 
-    move-result-object v1
+    move-result v1
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    if-eqz v1, :cond_1
 
-    const/16 v1, 0x5b
+    const/4 p0, 0x0
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    goto :goto_0
 
-    iget-object p0, p0, LZ4/n;->a:Ljava/lang/Throwable;
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    const/16 p0, 0x5d
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    :cond_1
+    invoke-virtual {p0}, LD4/j;->removeFirst()Ljava/lang/Object;
 
     move-result-object p0
 
-    return-object p0
+    :goto_0
+    check-cast p0, LZ4/D;
+
+    if-nez p0, :cond_2
+
+    return v0
+
+    :cond_2
+    invoke-virtual {p0}, LZ4/D;->run()V
+
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public J(JLZ4/K;)V
+    .locals 0
+
+    sget-object p0, LZ4/z;->o:LZ4/z;
+
+    invoke-virtual {p0, p1, p2, p3}, LZ4/M;->N(JLZ4/K;)V
+
+    return-void
+.end method
+
+.method public abstract shutdown()V
 .end method

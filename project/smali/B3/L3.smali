@@ -1,198 +1,249 @@
-.class public abstract LB3/l3;
+.class public abstract LB3/L3;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static a:Lo0/f;
-
-
 # direct methods
-.method public static final a()Lo0/f;
-    .locals 12
+.method public static a(Ljava/lang/String;II)Ljava/lang/String;
+    .locals 0
 
-    sget-object v0, LB3/l3;->a:Lo0/f;
+    if-gez p1, :cond_0
 
-    if-eqz v0, :cond_0
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    return-object v0
+    move-result-object p1
+
+    filled-new-array {p0, p1}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    const-string p1, "%s (%s) must not be negative"
+
+    invoke-static {p1, p0}, LB3/M3;->a(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
 
     :cond_0
-    new-instance v0, Lo0/e;
+    if-ltz p2, :cond_1
 
-    const/4 v9, 0x0
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    const/4 v10, 0x0
+    move-result-object p1
 
-    const-string v2, "Rounded.Videocam"
+    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    const/high16 v3, 0x41c00000    # 24.0f
+    move-result-object p2
 
-    const/high16 v4, 0x41c00000    # 24.0f
+    filled-new-array {p0, p1, p2}, [Ljava/lang/Object;
 
-    const/high16 v5, 0x41c00000    # 24.0f
+    move-result-object p0
 
-    const/high16 v6, 0x41c00000    # 24.0f
+    const-string p1, "%s (%s) must not be greater than size (%s)"
 
-    const-wide/16 v7, 0x0
+    invoke-static {p1, p0}, LB3/M3;->a(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    const/16 v11, 0x60
+    move-result-object p0
 
-    move-object v1, v0
+    return-object p0
 
-    invoke-direct/range {v1 .. v11}, Lo0/e;-><init>(Ljava/lang/String;FFFFJIZI)V
+    :cond_1
+    new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    sget v1, Lo0/G;->a:I
+    const-string p1, "negative size: "
 
-    new-instance v1, Lj0/T;
+    invoke-static {p2, p1}, LQ/n;->g(ILjava/lang/String;)Ljava/lang/String;
 
-    sget-wide v2, Lj0/s;->b:J
+    move-result-object p1
 
-    invoke-direct {v1, v2, v3}, Lj0/T;-><init>(J)V
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    new-instance v2, LQ/U0;
+    throw p0
+.end method
 
-    const/4 v3, 0x2
+.method public static b(II)V
+    .locals 2
 
-    invoke-direct {v2, v3}, LQ/U0;-><init>(I)V
+    if-ltz p0, :cond_1
 
-    const/high16 v3, 0x41880000    # 17.0f
+    if-lt p0, p1, :cond_0
 
-    const/high16 v11, 0x41280000    # 10.5f
+    goto :goto_0
 
-    invoke-virtual {v2, v3, v11}, LQ/U0;->l(FF)V
+    :cond_0
+    return-void
 
-    const/high16 v4, 0x40e00000    # 7.0f
+    :cond_1
+    :goto_0
+    new-instance v0, Ljava/lang/IndexOutOfBoundsException;
 
-    invoke-virtual {v2, v4}, LQ/U0;->p(F)V
+    const-string v1, "index"
 
-    const v7, -0x4119999a    # -0.45f
+    if-ltz p0, :cond_3
 
-    const/high16 v8, -0x40800000    # -1.0f
+    if-ltz p1, :cond_2
 
-    const/4 v5, 0x0
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    const v6, -0x40f33333    # -0.55f
+    move-result-object p0
 
-    const/high16 v9, -0x40800000    # -1.0f
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    const/high16 v10, -0x40800000    # -1.0f
+    move-result-object p1
 
-    move-object v4, v2
+    filled-new-array {v1, p0, p1}, [Ljava/lang/Object;
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    move-result-object p0
 
-    const/high16 v4, 0x40800000    # 4.0f
+    const-string p1, "%s (%s) must be less than size (%s)"
 
-    invoke-virtual {v2, v4}, LQ/U0;->h(F)V
+    invoke-static {p1, p0}, LB3/M3;->a(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    const/high16 v7, -0x40800000    # -1.0f
+    move-result-object p0
 
-    const v8, 0x3ee66666    # 0.45f
+    goto :goto_1
 
-    const v5, -0x40f33333    # -0.55f
+    :cond_2
+    new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    const/4 v6, 0x0
+    const-string v0, "negative size: "
 
-    const/high16 v10, 0x3f800000    # 1.0f
+    invoke-static {p1, v0}, LQ/n;->g(ILjava/lang/String;)Ljava/lang/String;
 
-    move-object v4, v2
+    move-result-object p1
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    const/high16 v4, 0x41200000    # 10.0f
+    throw p0
 
-    invoke-virtual {v2, v4}, LQ/U0;->q(F)V
+    :cond_3
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    const v7, 0x3ee66666    # 0.45f
+    move-result-object p0
 
-    const/high16 v8, 0x3f800000    # 1.0f
+    filled-new-array {v1, p0}, [Ljava/lang/Object;
 
-    const/4 v5, 0x0
+    move-result-object p0
 
-    const v6, 0x3f0ccccd    # 0.55f
+    const-string p1, "%s (%s) must not be negative"
 
-    const/high16 v9, 0x3f800000    # 1.0f
+    invoke-static {p1, p0}, LB3/M3;->a(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-object v4, v2
+    move-result-object p0
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    :goto_1
+    invoke-direct {v0, p0}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
 
-    const/high16 v4, 0x41400000    # 12.0f
+    throw v0
+.end method
 
-    invoke-virtual {v2, v4}, LQ/U0;->i(F)V
+.method public static c(Ljava/lang/Object;Ljava/lang/String;)V
+    .locals 0
 
-    const/high16 v7, 0x3f800000    # 1.0f
+    if-eqz p0, :cond_0
 
-    const v8, -0x4119999a    # -0.45f
+    return-void
 
-    const v5, 0x3f0ccccd    # 0.55f
+    :cond_0
+    new-instance p0, Ljava/lang/NullPointerException;
 
-    const/4 v6, 0x0
+    invoke-direct {p0, p1}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
 
-    const/high16 v10, -0x40800000    # -1.0f
+    throw p0
+.end method
 
-    move-object v4, v2
+.method public static d(II)V
+    .locals 2
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    if-ltz p0, :cond_0
 
-    const/high16 v4, -0x3fa00000    # -3.5f
+    if-gt p0, p1, :cond_0
 
-    invoke-virtual {v2, v4}, LQ/U0;->q(F)V
+    return-void
 
-    const v4, 0x40128f5c    # 2.29f
+    :cond_0
+    new-instance v0, Ljava/lang/IndexOutOfBoundsException;
 
-    invoke-virtual {v2, v4, v4}, LQ/U0;->k(FF)V
+    const-string v1, "index"
 
-    const v7, 0x3fdae148    # 1.71f
+    invoke-static {v1, p0, p1}, LB3/L3;->a(Ljava/lang/String;II)Ljava/lang/String;
 
-    const v8, 0x3e3851ec    # 0.18f
+    move-result-object p0
 
-    const v5, 0x3f2147ae    # 0.63f
+    invoke-direct {v0, p0}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
 
-    const v6, 0x3f2147ae    # 0.63f
+    throw v0
+.end method
 
-    const v9, 0x3fdae148    # 1.71f
+.method public static e(III)V
+    .locals 1
 
-    const v10, -0x40ca3d71    # -0.71f
+    if-ltz p0, :cond_1
 
-    move-object v4, v2
+    if-lt p1, p0, :cond_1
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    if-le p1, p2, :cond_0
 
-    const v4, 0x410e8f5c    # 8.91f
+    goto :goto_0
 
-    invoke-virtual {v2, v4}, LQ/U0;->p(F)V
+    :cond_0
+    return-void
 
-    const v7, -0x4075c28f    # -1.08f
+    :cond_1
+    :goto_0
+    new-instance v0, Ljava/lang/IndexOutOfBoundsException;
 
-    const v8, -0x40547ae1    # -1.34f
+    if-ltz p0, :cond_4
 
-    const/4 v5, 0x0
+    if-gt p0, p2, :cond_4
 
-    const v6, -0x409c28f6    # -0.89f
+    if-ltz p1, :cond_3
 
-    const v9, -0x40251eb8    # -1.71f
+    if-le p1, p2, :cond_2
 
-    move-object v4, v2
+    goto :goto_1
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    :cond_2
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    invoke-virtual {v2, v3, v11}, LQ/U0;->j(FF)V
+    move-result-object p1
 
-    invoke-virtual {v2}, LQ/U0;->e()V
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    iget-object v2, v2, LQ/U0;->c:Ljava/util/ArrayList;
+    move-result-object p0
 
-    const/4 v3, 0x0
+    filled-new-array {p1, p0}, [Ljava/lang/Object;
 
-    invoke-static {v0, v2, v3, v1}, Lo0/e;->a(Lo0/e;Ljava/util/ArrayList;ILj0/T;)V
+    move-result-object p0
 
-    invoke-virtual {v0}, Lo0/e;->b()Lo0/f;
+    const-string p1, "end index (%s) must not be less than start index (%s)"
 
-    move-result-object v0
+    invoke-static {p1, p0}, LB3/M3;->a(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    sput-object v0, LB3/l3;->a:Lo0/f;
+    move-result-object p0
 
-    return-object v0
+    goto :goto_2
+
+    :cond_3
+    :goto_1
+    const-string p0, "end index"
+
+    invoke-static {p0, p1, p2}, LB3/L3;->a(Ljava/lang/String;II)Ljava/lang/String;
+
+    move-result-object p0
+
+    goto :goto_2
+
+    :cond_4
+    const-string p1, "start index"
+
+    invoke-static {p1, p0, p2}, LB3/L3;->a(Ljava/lang/String;II)Ljava/lang/String;
+
+    move-result-object p0
+
+    :goto_2
+    invoke-direct {v0, p0}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
+
+    throw v0
 .end method

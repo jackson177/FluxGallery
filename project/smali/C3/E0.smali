@@ -1,70 +1,79 @@
-.class public abstract LC3/e0;
+.class public final LC3/E0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LW3/d;
+
+
+# static fields
+.field public static final a:LC3/E0;
+
 
 # direct methods
-.method public static final a(Le5/q;Le5/q;LP4/e;)Ljava/lang/Object;
-    .locals 1
+.method static constructor <clinit>()V
+    .locals 3
 
-    const/4 v0, 0x2
+    new-instance v0, LC3/E0;
 
-    :try_start_0
-    invoke-static {v0, p2}, LQ4/y;->d(ILjava/lang/Object;)V
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    invoke-interface {p2, p1, p0}, LP4/e;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    sput-object v0, LC3/E0;->a:LC3/E0;
 
-    move-result-object p1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    new-instance v0, LC3/q;
 
-    goto :goto_0
+    const/4 v1, 0x1
 
-    :catchall_0
-    move-exception p1
+    invoke-direct {v0, v1}, LC3/q;-><init>(I)V
 
-    new-instance p2, LZ4/n;
+    const-class v1, LC3/t;
 
-    const/4 v0, 0x0
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
 
-    invoke-direct {p2, p1, v0}, LZ4/n;-><init>(Ljava/lang/Throwable;Z)V
+    move-result-object v0
 
-    move-object p1, p2
+    const/4 v2, 0x2
 
-    :goto_0
-    sget-object p2, LH4/a;->c:LH4/a;
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
 
-    if-ne p1, p2, :cond_0
+    move-result-object v0
 
-    goto :goto_1
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x3
+
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+    .locals 0
+
+    if-nez p1, :cond_0
+
+    check-cast p2, LW3/e;
+
+    const/4 p0, 0x0
+
+    throw p0
 
     :cond_0
-    invoke-virtual {p0, p1}, LZ4/h0;->S(Ljava/lang/Object;)Ljava/lang/Object;
+    new-instance p0, Ljava/lang/ClassCastException;
 
-    move-result-object p0
-
-    sget-object p1, LZ4/y;->e:LN3/e;
-
-    if-ne p0, p1, :cond_1
-
-    goto :goto_1
-
-    :cond_1
-    instance-of p1, p0, LZ4/n;
-
-    if-nez p1, :cond_2
-
-    invoke-static {p0}, LZ4/y;->z(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p2
-
-    :goto_1
-    return-object p2
-
-    :cond_2
-    check-cast p0, LZ4/n;
-
-    iget-object p0, p0, LZ4/n;->a:Ljava/lang/Throwable;
+    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
 
     throw p0
 .end method

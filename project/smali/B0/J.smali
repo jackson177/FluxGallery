@@ -1,34 +1,248 @@
-.class public final synthetic LB0/j;
+.class public final LB0/J;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;
+.implements Ljava/util/Comparator;
+
+
+# static fields
+.field public static final g:LB0/J;
+
+.field public static final h:LB0/J;
+
+.field public static final i:LB0/J;
 
 
 # instance fields
-.field public final synthetic c:LB0/C;
+.field public final synthetic c:I
 
 
 # direct methods
-.method public synthetic constructor <init>(LB0/C;)V
+.method static synthetic constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, LB0/J;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, LB0/J;-><init>(I)V
+
+    sput-object v0, LB0/J;->g:LB0/J;
+
+    new-instance v0, LB0/J;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1}, LB0/J;-><init>(I)V
+
+    sput-object v0, LB0/J;->h:LB0/J;
+
+    new-instance v0, LB0/J;
+
+    const/4 v1, 0x2
+
+    invoke-direct {v0, v1}, LB0/J;-><init>(I)V
+
+    sput-object v0, LB0/J;->i:LB0/J;
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(I)V
     .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iput p1, p0, LB0/J;->c:I
 
-    iput-object p1, p0, LB0/j;->c:LB0/C;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onGlobalLayout()V
-    .locals 0
+.method public final compare(Ljava/lang/Object;Ljava/lang/Object;)I
+    .locals 1
 
-    iget-object p0, p0, LB0/j;->c:LB0/C;
+    iget p0, p0, LB0/J;->c:I
 
-    invoke-virtual {p0}, LB0/C;->I()V
+    packed-switch p0, :pswitch_data_0
 
-    return-void
+    check-cast p1, LC4/g;
+
+    check-cast p2, LC4/g;
+
+    iget-object p0, p1, LC4/g;->c:Ljava/lang/Object;
+
+    check-cast p0, Li0/d;
+
+    iget p0, p0, Li0/d;->b:F
+
+    iget-object v0, p2, LC4/g;->c:Ljava/lang/Object;
+
+    check-cast v0, Li0/d;
+
+    iget v0, v0, Li0/d;->b:F
+
+    invoke-static {p0, v0}, Ljava/lang/Float;->compare(FF)I
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    iget-object p0, p1, LC4/g;->c:Ljava/lang/Object;
+
+    check-cast p0, Li0/d;
+
+    iget p0, p0, Li0/d;->d:F
+
+    iget-object p1, p2, LC4/g;->c:Ljava/lang/Object;
+
+    check-cast p1, Li0/d;
+
+    iget p1, p1, Li0/d;->d:F
+
+    invoke-static {p0, p1}, Ljava/lang/Float;->compare(FF)I
+
+    move-result p0
+
+    :goto_0
+    return p0
+
+    :pswitch_0
+    check-cast p1, LH0/n;
+
+    check-cast p2, LH0/n;
+
+    invoke-virtual {p1}, LH0/n;->f()Li0/d;
+
+    move-result-object p0
+
+    invoke-virtual {p2}, LH0/n;->f()Li0/d;
+
+    move-result-object p1
+
+    iget p2, p1, Li0/d;->c:F
+
+    iget v0, p0, Li0/d;->c:F
+
+    invoke-static {p2, v0}, Ljava/lang/Float;->compare(FF)I
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    iget p2, p0, Li0/d;->b:F
+
+    iget v0, p1, Li0/d;->b:F
+
+    invoke-static {p2, v0}, Ljava/lang/Float;->compare(FF)I
+
+    move-result p2
+
+    if-eqz p2, :cond_2
+
+    goto :goto_1
+
+    :cond_2
+    iget p2, p0, Li0/d;->d:F
+
+    iget v0, p1, Li0/d;->d:F
+
+    invoke-static {p2, v0}, Ljava/lang/Float;->compare(FF)I
+
+    move-result p2
+
+    if-eqz p2, :cond_3
+
+    goto :goto_1
+
+    :cond_3
+    iget p1, p1, Li0/d;->a:F
+
+    iget p0, p0, Li0/d;->a:F
+
+    invoke-static {p1, p0}, Ljava/lang/Float;->compare(FF)I
+
+    move-result p2
+
+    :goto_1
+    return p2
+
+    :pswitch_1
+    check-cast p1, LH0/n;
+
+    check-cast p2, LH0/n;
+
+    invoke-virtual {p1}, LH0/n;->f()Li0/d;
+
+    move-result-object p0
+
+    invoke-virtual {p2}, LH0/n;->f()Li0/d;
+
+    move-result-object p1
+
+    iget p2, p0, Li0/d;->a:F
+
+    iget v0, p1, Li0/d;->a:F
+
+    invoke-static {p2, v0}, Ljava/lang/Float;->compare(FF)I
+
+    move-result p2
+
+    if-eqz p2, :cond_4
+
+    goto :goto_2
+
+    :cond_4
+    iget p2, p0, Li0/d;->b:F
+
+    iget v0, p1, Li0/d;->b:F
+
+    invoke-static {p2, v0}, Ljava/lang/Float;->compare(FF)I
+
+    move-result p2
+
+    if-eqz p2, :cond_5
+
+    goto :goto_2
+
+    :cond_5
+    iget p2, p0, Li0/d;->d:F
+
+    iget v0, p1, Li0/d;->d:F
+
+    invoke-static {p2, v0}, Ljava/lang/Float;->compare(FF)I
+
+    move-result p2
+
+    if-eqz p2, :cond_6
+
+    goto :goto_2
+
+    :cond_6
+    iget p0, p0, Li0/d;->c:F
+
+    iget p1, p1, Li0/d;->c:F
+
+    invoke-static {p0, p1}, Ljava/lang/Float;->compare(FF)I
+
+    move-result p2
+
+    :goto_2
+    return p2
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

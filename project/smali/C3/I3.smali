@@ -1,4 +1,4 @@
-.class public final LC3/i3;
+.class public final LC3/I3;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -7,18 +7,18 @@
 
 
 # static fields
-.field public static final a:LC3/i3;
+.field public static final a:LC3/I3;
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 3
 
-    new-instance v0, LC3/i3;
+    new-instance v0, LC3/I3;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sput-object v0, LC3/i3;->a:LC3/i3;
+    sput-object v0, LC3/I3;->a:LC3/I3;
 
     new-instance v0, LC3/q;
 

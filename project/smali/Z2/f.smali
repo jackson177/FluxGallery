@@ -1,86 +1,125 @@
-.class public final synthetic Lz2/f;
+.class public final LZ2/f;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Ljava/lang/Runnable;
-
 
 # instance fields
-.field public final synthetic c:I
+.field public final a:LQ1/u;
 
-.field public final synthetic g:Landroid/content/Context;
+.field public final b:LZ2/d;
+
+.field public final c:Ljava/util/HashMap;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/content/Context;I)V
-    .locals 0
+.method public constructor <init>(Landroid/content/Context;LZ2/d;)V
+    .locals 1
 
-    iput p2, p0, Lz2/f;->c:I
+    new-instance v0, LQ1/u;
 
-    iput-object p1, p0, Lz2/f;->g:Landroid/content/Context;
+    invoke-direct {v0, p1}, LQ1/u;-><init>(Landroid/content/Context;)V
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance p1, Ljava/util/HashMap;
+
+    invoke-direct {p1}, Ljava/util/HashMap;-><init>()V
+
+    iput-object p1, p0, LZ2/f;->c:Ljava/util/HashMap;
+
+    iput-object v0, p0, LZ2/f;->a:LQ1/u;
+
+    iput-object p2, p0, LZ2/f;->b:LZ2/d;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 10
+.method public final declared-synchronized a(Ljava/lang/String;)LZ2/g;
+    .locals 5
 
-    iget v0, p0, Lz2/f;->c:I
+    monitor-enter p0
 
-    packed-switch v0, :pswitch_data_0
+    :try_start_0
+    iget-object v0, p0, LZ2/f;->c:Ljava/util/HashMap;
 
-    new-instance v0, Lz2/c;
+    invoke-virtual {v0, p1}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    move-result v0
 
-    sget-object v1, Lz2/e;->a:Lg4/a;
+    if-eqz v0, :cond_0
 
-    const/4 v2, 0x0
+    iget-object v0, p0, LZ2/f;->c:Ljava/util/HashMap;
 
-    iget-object p0, p0, Lz2/f;->g:Landroid/content/Context;
+    invoke-virtual {v0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-static {p0, v0, v1, v2}, Lz2/e;->s(Landroid/content/Context;Ljava/util/concurrent/Executor;Lz2/d;Z)V
+    move-result-object p1
 
-    return-void
+    check-cast p1, LZ2/g;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    :pswitch_0
-    new-instance v0, Ljava/util/concurrent/ThreadPoolExecutor;
+    monitor-exit p0
 
-    sget-object v8, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+    return-object p1
 
-    new-instance v9, Ljava/util/concurrent/LinkedBlockingQueue;
+    :catchall_0
+    move-exception p1
 
-    invoke-direct {v9}, Ljava/util/concurrent/LinkedBlockingQueue;-><init>()V
+    goto :goto_0
 
-    const/4 v5, 0x1
+    :cond_0
+    :try_start_1
+    iget-object v0, p0, LZ2/f;->a:LQ1/u;
 
-    const-wide/16 v6, 0x0
+    invoke-virtual {v0, p1}, LQ1/u;->p(Ljava/lang/String;)Lcom/google/android/datatransport/cct/CctBackendFactory;
 
-    const/4 v4, 0x0
+    move-result-object v0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    move-object v3, v0
+    if-nez v0, :cond_1
 
-    invoke-direct/range {v3 .. v9}, Ljava/util/concurrent/ThreadPoolExecutor;-><init>(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;)V
+    monitor-exit p0
 
-    new-instance v1, Lz2/f;
+    const/4 p0, 0x0
 
-    iget-object p0, p0, Lz2/f;->g:Landroid/content/Context;
+    return-object p0
 
-    const/4 v2, 0x1
+    :cond_1
+    :try_start_2
+    iget-object v1, p0, LZ2/f;->b:LZ2/d;
 
-    invoke-direct {v1, p0, v2}, Lz2/f;-><init>(Landroid/content/Context;I)V
+    new-instance v2, LZ2/b;
 
-    invoke-virtual {v0, v1}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
+    iget-object v3, v1, LZ2/d;->a:Landroid/content/Context;
 
-    return-void
+    iget-object v4, v1, LZ2/d;->b:Lg3/a;
 
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
+    iget-object v1, v1, LZ2/d;->c:Lg3/a;
+
+    invoke-direct {v2, v3, v4, v1, p1}, LZ2/b;-><init>(Landroid/content/Context;Lg3/a;Lg3/a;Ljava/lang/String;)V
+
+    invoke-virtual {v0, v2}, Lcom/google/android/datatransport/cct/CctBackendFactory;->create(LZ2/c;)LZ2/g;
+
+    move-result-object v0
+
+    iget-object v1, p0, LZ2/f;->c:Ljava/util/HashMap;
+
+    invoke-virtual {v1, p1, v0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    monitor-exit p0
+
+    return-object v0
+
+    :goto_0
+    :try_start_3
+    monitor-exit p0
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    throw p1
 .end method

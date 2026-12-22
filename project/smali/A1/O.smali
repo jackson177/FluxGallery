@@ -1,415 +1,204 @@
-.class public final LA1/o;
+.class public final LA1/O;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LH1/I;
-.implements LH1/H;
-.implements LB3/Y4;
-.implements LF3/Q7;
+
+# static fields
+.field public static final d:LA1/O;
 
 
 # instance fields
-.field public c:Z
+.field public final a:F
 
-.field public final g:Ljava/lang/Object;
+.field public final b:F
+
+.field public final c:I
 
 
 # direct methods
-.method public constructor <init>()V
-    .locals 1
-
-    .line 17
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 18
-    new-instance v0, Landroid/util/SparseBooleanArray;
-
-    invoke-direct {v0}, Landroid/util/SparseBooleanArray;-><init>()V
-
-    iput-object v0, p0, LA1/o;->g:Ljava/lang/Object;
-
-    return-void
-.end method
-
-.method public constructor <init>(LG/v;LH1/x;LH1/J;LH1/s0;)V
-    .locals 1
-
-    .line 19
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 20
-    new-instance v0, LA0/B0;
-
-    invoke-direct {v0, p1, p2, p3, p4}, LA0/B0;-><init>(LG/v;LH1/J;LH1/J;LH1/s0;)V
-
-    iput-object v0, p0, LA1/o;->g:Ljava/lang/Object;
-
-    return-void
-.end method
-
-.method public constructor <init>(Ljava/lang/String;Z)V
-    .locals 0
-
-    .line 1
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, LA1/o;->g:Ljava/lang/Object;
-
-    iput-boolean p2, p0, LA1/o;->c:Z
-
-    return-void
-.end method
-
-.method public constructor <init>(Ljava/util/ArrayList;)V
+.method static constructor <clinit>()V
     .locals 2
 
-    .line 12
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    new-instance v0, LA1/O;
 
-    .line 13
-    new-instance v0, LO3/F;
+    const/high16 v1, 0x3f800000    # 1.0f
 
-    const/4 v1, 0x4
+    invoke-direct {v0, v1, v1}, LA1/O;-><init>(FF)V
 
-    .line 14
-    invoke-direct {v0, v1}, LO3/C;-><init>(I)V
+    sput-object v0, LA1/O;->d:LA1/O;
 
-    .line 15
-    invoke-virtual {v0, p1}, LO3/C;->d(Ljava/lang/Iterable;)V
+    const/4 v0, 0x0
 
-    .line 16
-    iput-object v0, p0, LA1/o;->g:Ljava/lang/Object;
+    invoke-static {v0}, LD1/E;->t(I)V
 
-    return-void
-.end method
+    const/4 v0, 0x1
 
-.method public synthetic constructor <init>(ZLjava/lang/Enum;)V
-    .locals 0
-
-    .line 2
-    iput-boolean p1, p0, LA1/o;->c:Z
-
-    iput-object p2, p0, LA1/o;->g:Ljava/lang/Object;
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-static {v0}, LD1/E;->t(I)V
 
     return-void
 .end method
 
-.method public varargs constructor <init>([Lx2/x;)V
-    .locals 5
+.method public constructor <init>(FF)V
+    .locals 4
 
-    .line 3
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 4
-    new-instance v0, LO3/F;
+    const/4 v0, 0x0
 
-    const/4 v1, 0x4
+    cmpl-float v1, p1, v0
 
-    .line 5
-    invoke-direct {v0, v1}, LO3/C;-><init>(I)V
+    const/4 v2, 0x0
 
-    .line 6
-    array-length v1, p1
+    const/4 v3, 0x1
 
-    .line 7
-    invoke-static {v1, p1}, LO3/o;->c(I[Ljava/lang/Object;)V
+    if-lez v1, :cond_0
 
-    .line 8
-    invoke-virtual {v0, v1}, LO3/C;->f(I)V
+    move v1, v3
 
-    .line 9
-    iget-object v2, v0, LO3/C;->a:[Ljava/lang/Object;
+    goto :goto_0
 
-    iget v3, v0, LO3/C;->b:I
+    :cond_0
+    move v1, v2
 
-    const/4 v4, 0x0
+    :goto_0
+    invoke-static {v1}, LD1/i;->e(Z)V
 
-    invoke-static {p1, v4, v2, v3, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+    cmpl-float v0, p2, v0
 
-    .line 10
-    iget p1, v0, LO3/C;->b:I
+    if-lez v0, :cond_1
 
-    add-int/2addr p1, v1
+    move v2, v3
 
-    iput p1, v0, LO3/C;->b:I
+    :cond_1
+    invoke-static {v2}, LD1/i;->e(Z)V
 
-    .line 11
-    iput-object v0, p0, LA1/o;->g:Ljava/lang/Object;
+    iput p1, p0, LA1/O;->a:F
+
+    iput p2, p0, LA1/O;->b:F
+
+    const/high16 p2, 0x447a0000    # 1000.0f
+
+    mul-float/2addr p1, p2
+
+    invoke-static {p1}, Ljava/lang/Math;->round(F)I
+
+    move-result p1
+
+    iput p1, p0, LA1/O;->c:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public a()LB3/d5;
+.method public final equals(Ljava/lang/Object;)Z
     .locals 4
 
-    new-instance v0, LB3/m3;
+    const/4 v0, 0x1
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    if-ne p0, p1, :cond_0
 
-    iget-boolean v1, p0, LA1/o;->c:Z
-
-    if-eqz v1, :cond_0
-
-    sget-object v1, LB3/C3;->h:LB3/C3;
-
-    goto :goto_0
+    return v0
 
     :cond_0
-    sget-object v1, LB3/C3;->g:LB3/C3;
-
-    :goto_0
-    iput-object v1, v0, LB3/m3;->h:Ljava/lang/Object;
-
-    new-instance v1, LA/z;
-
-    const/4 v2, 0x4
-
-    const/4 v3, 0x0
-
-    invoke-direct {v1, v2, v3}, LA/z;-><init>(IZ)V
-
-    iget-object p0, p0, LA1/o;->g:Ljava/lang/Object;
-
-    check-cast p0, LB3/D3;
-
-    iput-object p0, v1, LA/z;->g:Ljava/lang/Object;
-
-    new-instance p0, LB3/U3;
-
-    invoke-direct {p0, v1}, LB3/U3;-><init>(LA/z;)V
-
-    iput-object p0, v0, LB3/m3;->j:Ljava/lang/Object;
-
-    new-instance p0, LB3/d5;
-
     const/4 v1, 0x0
 
-    invoke-direct {p0, v0, v1}, LB3/d5;-><init>(LB3/m3;I)V
+    if-eqz p1, :cond_3
 
-    return-object p0
-.end method
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-.method public declared-synchronized b(LA1/t;J)V
-    .locals 1
+    move-result-object v2
 
-    monitor-enter p0
+    const-class v3, LA1/O;
 
-    :try_start_0
-    iget-boolean v0, p0, LA1/o;->c:Z
-
-    if-eqz v0, :cond_0
-
-    iget-object v0, p0, LA1/o;->g:Ljava/lang/Object;
-
-    check-cast v0, LA0/B0;
-
-    invoke-virtual {v0, p1, p2, p3}, LA0/B0;->b(LA1/t;J)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception p1
+    if-eq v3, v2, :cond_1
 
     goto :goto_1
 
-    :cond_0
-    :goto_0
-    monitor-exit p0
+    :cond_1
+    check-cast p1, LA1/O;
 
-    return-void
+    iget v2, p0, LA1/O;->a:F
 
-    :goto_1
-    :try_start_1
-    monitor-exit p0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    iget v3, p1, LA1/O;->a:F
 
-    throw p1
-.end method
+    cmpl-float v2, v2, v3
 
-.method public c()LB3/d5;
-    .locals 4
+    if-nez v2, :cond_2
 
-    new-instance v0, LB3/m3;
+    iget p0, p0, LA1/O;->b:F
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    iget p1, p1, LA1/O;->b:F
 
-    iget-boolean v1, p0, LA1/o;->c:Z
+    cmpl-float p0, p0, p1
 
-    if-eqz v1, :cond_0
-
-    sget-object v1, LF3/z5;->h:LF3/z5;
+    if-nez p0, :cond_2
 
     goto :goto_0
 
-    :cond_0
-    sget-object v1, LF3/z5;->g:LF3/z5;
+    :cond_2
+    move v0, v1
 
     :goto_0
-    iput-object v1, v0, LB3/m3;->h:Ljava/lang/Object;
+    return v0
 
-    new-instance v1, LA/z;
+    :cond_3
+    :goto_1
+    return v1
+.end method
 
-    const/4 v2, 0x7
+.method public final hashCode()I
+    .locals 1
 
-    const/4 v3, 0x0
+    iget v0, p0, LA1/O;->a:F
 
-    invoke-direct {v1, v2, v3}, LA/z;-><init>(IZ)V
+    invoke-static {v0}, Ljava/lang/Float;->floatToRawIntBits(F)I
 
-    iget-object p0, p0, LA1/o;->g:Ljava/lang/Object;
+    move-result v0
 
-    check-cast p0, LF3/A5;
+    add-int/lit16 v0, v0, 0x20f
 
-    iput-object p0, v1, LA/z;->g:Ljava/lang/Object;
+    mul-int/lit8 v0, v0, 0x1f
 
-    new-instance p0, LF3/a7;
+    iget p0, p0, LA1/O;->b:F
 
-    invoke-direct {p0, v1}, LF3/a7;-><init>(LA/z;)V
+    invoke-static {p0}, Ljava/lang/Float;->floatToRawIntBits(F)I
 
-    iput-object p0, v0, LB3/m3;->j:Ljava/lang/Object;
+    move-result p0
 
-    new-instance p0, LB3/d5;
+    add-int/2addr p0, v0
 
-    const/4 v1, 0x0
+    return p0
+.end method
 
-    const/4 v2, 0x0
+.method public final toString()Ljava/lang/String;
+    .locals 2
 
-    invoke-direct {p0, v0, v1, v2}, LB3/d5;-><init>(LB3/m3;IC)V
+    iget v0, p0, LA1/O;->a:F
+
+    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v0
+
+    iget p0, p0, LA1/O;->b:F
+
+    invoke-static {p0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object p0
+
+    filled-new-array {v0, p0}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    sget v0, LD1/E;->a:I
+
+    sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    const-string v1, "PlaybackParameters(speed=%.2f, pitch=%.2f)"
+
+    invoke-static {v0, v1, p0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
-.end method
-
-.method public declared-synchronized d()V
-    .locals 1
-
-    monitor-enter p0
-
-    :try_start_0
-    iget-boolean v0, p0, LA1/o;->c:Z
-
-    if-eqz v0, :cond_0
-
-    iget-object v0, p0, LA1/o;->g:Ljava/lang/Object;
-
-    check-cast v0, LA0/B0;
-
-    invoke-virtual {v0}, LA0/B0;->d()V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_0
-
-    :catchall_0
-    move-exception v0
-
-    goto :goto_1
-
-    :cond_0
-    :goto_0
-    monitor-exit p0
-
-    return-void
-
-    :goto_1
-    :try_start_1
-    monitor-exit p0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    throw v0
-.end method
-
-.method public e(LA1/t;)V
-    .locals 1
-
-    iget-boolean v0, p0, LA1/o;->c:Z
-
-    if-eqz v0, :cond_0
-
-    iget-object p0, p0, LA1/o;->g:Ljava/lang/Object;
-
-    check-cast p0, LA0/B0;
-
-    invoke-virtual {p0, p1}, LA0/B0;->e(LA1/t;)V
-
-    :cond_0
-    return-void
-.end method
-
-.method public f()V
-    .locals 1
-
-    iget-boolean v0, p0, LA1/o;->c:Z
-
-    if-eqz v0, :cond_0
-
-    iget-object p0, p0, LA1/o;->g:Ljava/lang/Object;
-
-    check-cast p0, LA0/B0;
-
-    invoke-virtual {p0}, LA0/B0;->f()V
-
-    :cond_0
-    return-void
-.end method
-
-.method public g(I)V
-    .locals 2
-
-    iget-boolean v0, p0, LA1/o;->c:Z
-
-    const/4 v1, 0x1
-
-    xor-int/2addr v0, v1
-
-    invoke-static {v0}, LD1/i;->l(Z)V
-
-    iget-object p0, p0, LA1/o;->g:Ljava/lang/Object;
-
-    check-cast p0, Landroid/util/SparseBooleanArray;
-
-    invoke-virtual {p0, p1, v1}, Landroid/util/SparseBooleanArray;->append(IZ)V
-
-    return-void
-.end method
-
-.method public h()LA1/p;
-    .locals 2
-
-    iget-boolean v0, p0, LA1/o;->c:Z
-
-    const/4 v1, 0x1
-
-    xor-int/2addr v0, v1
-
-    invoke-static {v0}, LD1/i;->l(Z)V
-
-    iput-boolean v1, p0, LA1/o;->c:Z
-
-    new-instance v0, LA1/p;
-
-    iget-object p0, p0, LA1/o;->g:Ljava/lang/Object;
-
-    check-cast p0, Landroid/util/SparseBooleanArray;
-
-    invoke-direct {v0, p0}, LA1/p;-><init>(Landroid/util/SparseBooleanArray;)V
-
-    return-object v0
-.end method
-
-.method public i()Lx2/y;
-    .locals 1
-
-    new-instance v0, Lx2/y;
-
-    invoke-direct {v0, p0}, Lx2/y;-><init>(LA1/o;)V
-
-    return-object v0
 .end method

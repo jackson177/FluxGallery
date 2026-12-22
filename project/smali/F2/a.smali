@@ -1,31 +1,23 @@
-.class public final Lf2/a;
-.super Lb2/b;
+.class public final LF2/a;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # static fields
-.field public static final CREATOR:Landroid/os/Parcelable$Creator;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Landroid/os/Parcelable$Creator<",
-            "Lf2/a;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field public static final a:LF2/a;
+
+.field public static b:LF2/f;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .locals 1
 
-    new-instance v0, Le2/b;
+    new-instance v0, LF2/a;
 
-    const/4 v1, 0x2
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    invoke-direct {v0, v1}, Le2/b;-><init>(I)V
-
-    sput-object v0, Lf2/a;->CREATOR:Landroid/os/Parcelable$Creator;
+    sput-object v0, LF2/a;->a:LF2/a;
 
     return-void
 .end method

@@ -1,61 +1,182 @@
-.class public final LC3/p;
-.super LC3/h;
+.class public abstract LC3/P;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# instance fields
-.field public final transient h:[Ljava/lang/Object;
-
-.field public final transient i:I
-
-.field public final transient j:I
-
-
 # direct methods
-.method public constructor <init>(I[Ljava/lang/Object;)V
-    .locals 0
+.method public static a(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/M1;)Ljava/lang/String;
+    .locals 5
 
-    invoke-direct {p0}, Ljava/util/AbstractCollection;-><init>()V
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    iput-object p2, p0, LC3/p;->h:[Ljava/lang/Object;
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/M1;->j()I
 
-    iput p1, p0, LC3/p;->i:I
+    move-result v1
 
-    const/4 p1, 0x1
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    iput p1, p0, LC3/p;->j:I
+    const/4 v1, 0x0
 
-    return-void
-.end method
+    :goto_0
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/M1;->j()I
 
+    move-result v2
 
-# virtual methods
-.method public final get(I)Ljava/lang/Object;
-    .locals 1
+    if-ge v1, v2, :cond_4
 
-    iget v0, p0, LC3/p;->j:I
+    invoke-virtual {p0, v1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/M1;->d(I)B
 
-    invoke-static {p1, v0}, LA3/I;->a(II)V
+    move-result v2
 
-    add-int/2addr p1, p1
+    const/16 v3, 0x22
 
-    iget v0, p0, LC3/p;->i:I
+    if-eq v2, v3, :cond_3
 
-    add-int/2addr p1, v0
+    const/16 v3, 0x27
 
-    iget-object p0, p0, LC3/p;->h:[Ljava/lang/Object;
+    if-eq v2, v3, :cond_2
 
-    aget-object p0, p0, p1
+    const/16 v3, 0x5c
 
-    invoke-static {p0}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+    if-eq v2, v3, :cond_1
+
+    packed-switch v2, :pswitch_data_0
+
+    const/16 v4, 0x20
+
+    if-lt v2, v4, :cond_0
+
+    const/16 v4, 0x7e
+
+    if-gt v2, v4, :cond_0
+
+    int-to-char v2, v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :cond_0
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    ushr-int/lit8 v3, v2, 0x6
+
+    and-int/lit8 v3, v3, 0x3
+
+    add-int/lit8 v3, v3, 0x30
+
+    int-to-char v3, v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    ushr-int/lit8 v3, v2, 0x3
+
+    and-int/lit8 v3, v3, 0x7
+
+    add-int/lit8 v3, v3, 0x30
+
+    int-to-char v3, v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    and-int/lit8 v2, v2, 0x7
+
+    add-int/lit8 v2, v2, 0x30
+
+    int-to-char v2, v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_0
+    const-string v2, "\\r"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_1
+    const-string v2, "\\f"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_2
+    const-string v2, "\\v"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_3
+    const-string v2, "\\n"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_4
+    const-string v2, "\\t"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_5
+    const-string v2, "\\b"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :pswitch_6
+    const-string v2, "\\a"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :cond_1
+    const-string v2, "\\\\"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :cond_2
+    const-string v2, "\\\'"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_1
+
+    :cond_3
+    const-string v2, "\\\""
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :goto_1
+    add-int/lit8 v1, v1, 0x1
+
+    goto/16 :goto_0
+
+    :cond_4
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
-.end method
 
-.method public final size()I
-    .locals 0
-
-    iget p0, p0, LC3/p;->j:I
-
-    return p0
+    :pswitch_data_0
+    .packed-switch 0x7
+        :pswitch_6
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

@@ -1,61 +1,51 @@
-.class public final La1/a;
+.class public final LA1/A;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final b:La1/a;
-
-.field public static final c:La1/a;
-
-
 # instance fields
-.field public final a:Ljava/util/concurrent/CancellationException;
+.field public a:J
+
+.field public b:J
+
+.field public c:J
+
+.field public d:F
+
+.field public e:F
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 3
-
-    sget-boolean v0, La1/g;->i:Z
-
-    const/4 v1, 0x0
-
-    if-eqz v0, :cond_0
-
-    sput-object v1, La1/a;->c:La1/a;
-
-    sput-object v1, La1/a;->b:La1/a;
-
-    goto :goto_0
-
-    :cond_0
-    new-instance v0, La1/a;
-
-    const/4 v2, 0x0
-
-    invoke-direct {v0, v2, v1}, La1/a;-><init>(ZLjava/util/concurrent/CancellationException;)V
-
-    sput-object v0, La1/a;->c:La1/a;
-
-    new-instance v0, La1/a;
-
-    const/4 v2, 0x1
-
-    invoke-direct {v0, v2, v1}, La1/a;-><init>(ZLjava/util/concurrent/CancellationException;)V
-
-    sput-object v0, La1/a;->b:La1/a;
-
-    :goto_0
-    return-void
-.end method
-
-.method public constructor <init>(ZLjava/util/concurrent/CancellationException;)V
-    .locals 0
+.method public constructor <init>()V
+    .locals 2
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p2, p0, La1/a;->a:Ljava/util/concurrent/CancellationException;
+    const-wide v0, -0x7fffffffffffffffL    # -4.9E-324
+
+    iput-wide v0, p0, LA1/A;->a:J
+
+    iput-wide v0, p0, LA1/A;->b:J
+
+    iput-wide v0, p0, LA1/A;->c:J
+
+    const v0, -0x800001
+
+    iput v0, p0, LA1/A;->d:F
+
+    iput v0, p0, LA1/A;->e:F
 
     return-void
+.end method
+
+
+# virtual methods
+.method public final a()LA1/B;
+    .locals 1
+
+    new-instance v0, LA1/B;
+
+    invoke-direct {v0, p0}, LA1/B;-><init>(LA1/A;)V
+
+    return-object v0
 .end method

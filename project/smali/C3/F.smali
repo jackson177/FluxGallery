@@ -1,199 +1,49 @@
-.class public final LC3/f;
-.super LA3/a;
+.class public abstract LC3/F;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements Ljava/util/ListIterator;
-
-
-# instance fields
-.field public final g:I
-
-.field public h:I
-
-.field public final i:LC3/h;
 
 
 # direct methods
-.method public constructor <init>(LC3/h;I)V
-    .locals 2
+.method public static final a(LQ/m;)LZ/h;
+    .locals 7
 
-    invoke-virtual {p1}, Ljava/util/AbstractCollection;->size()I
+    check-cast p0, LQ/r;
 
-    move-result v0
+    const v0, -0x2f7337b1
 
-    const/4 v1, 0x2
+    invoke-virtual {p0, v0}, LQ/r;->W(I)V
 
-    invoke-direct {p0, v1}, LA3/a;-><init>(I)V
+    const/4 v6, 0x0
 
-    if-ltz p2, :cond_0
+    new-array v0, v6, [Ljava/lang/Object;
 
-    if-gt p2, v0, :cond_0
+    sget-object v1, LZ/h;->d:LQ1/u;
 
-    iput v0, p0, LC3/f;->g:I
+    sget-object v2, LZ/i;->g:LZ/i;
 
-    iput p2, p0, LC3/f;->h:I
+    const/16 v4, 0xc00
 
-    iput-object p1, p0, LC3/f;->i:LC3/h;
+    const/4 v5, 0x4
 
-    return-void
+    move-object v3, p0
 
-    :cond_0
-    new-instance p0, Ljava/lang/IndexOutOfBoundsException;
+    invoke-static/range {v0 .. v5}, LC3/E;->b([Ljava/lang/Object;LQ1/u;LP4/a;LQ/m;II)Ljava/lang/Object;
 
-    const-string p1, "index"
+    move-result-object v0
 
-    invoke-static {p1, p2, v0}, LA3/I;->c(Ljava/lang/String;II)Ljava/lang/String;
+    check-cast v0, LZ/h;
 
-    move-result-object p1
+    sget-object v1, LZ/m;->a:LQ/W0;
 
-    invoke-direct {p0, p1}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
+    invoke-virtual {p0, v1}, LQ/r;->k(LQ/p0;)Ljava/lang/Object;
 
-    throw p0
-.end method
+    move-result-object v1
 
+    check-cast v1, LZ/k;
 
-# virtual methods
-.method public final add(Ljava/lang/Object;)V
-    .locals 0
+    iput-object v1, v0, LZ/h;->c:LZ/k;
 
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
+    invoke-virtual {p0, v6}, LQ/r;->p(Z)V
 
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final b(I)Ljava/lang/Object;
-    .locals 0
-
-    iget-object p0, p0, LC3/f;->i:LC3/h;
-
-    invoke-interface {p0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final hasNext()Z
-    .locals 1
-
-    iget v0, p0, LC3/f;->h:I
-
-    iget p0, p0, LC3/f;->g:I
-
-    if-ge v0, p0, :cond_0
-
-    const/4 p0, 0x1
-
-    return p0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    return p0
-.end method
-
-.method public final hasPrevious()Z
-    .locals 0
-
-    iget p0, p0, LC3/f;->h:I
-
-    if-lez p0, :cond_0
-
-    const/4 p0, 0x1
-
-    return p0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    return p0
-.end method
-
-.method public final next()Ljava/lang/Object;
-    .locals 2
-
-    invoke-virtual {p0}, LC3/f;->hasNext()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    iget v0, p0, LC3/f;->h:I
-
-    add-int/lit8 v1, v0, 0x1
-
-    iput v1, p0, LC3/f;->h:I
-
-    invoke-virtual {p0, v0}, LC3/f;->b(I)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_0
-    new-instance p0, Ljava/util/NoSuchElementException;
-
-    invoke-direct {p0}, Ljava/util/NoSuchElementException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final nextIndex()I
-    .locals 0
-
-    iget p0, p0, LC3/f;->h:I
-
-    return p0
-.end method
-
-.method public final previous()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, LC3/f;->hasPrevious()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    iget v0, p0, LC3/f;->h:I
-
-    add-int/lit8 v0, v0, -0x1
-
-    iput v0, p0, LC3/f;->h:I
-
-    invoke-virtual {p0, v0}, LC3/f;->b(I)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_0
-    new-instance p0, Ljava/util/NoSuchElementException;
-
-    invoke-direct {p0}, Ljava/util/NoSuchElementException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final previousIndex()I
-    .locals 0
-
-    iget p0, p0, LC3/f;->h:I
-
-    add-int/lit8 p0, p0, -0x1
-
-    return p0
-.end method
-
-.method public final set(Ljava/lang/Object;)V
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
+    return-object v0
 .end method

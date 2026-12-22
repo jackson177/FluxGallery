@@ -1,27 +1,90 @@
-.class public abstract LN/q0;
-.super Ljava/lang/Object;
+.class public final LN/Q0;
+.super LQ4/l;
 .source "SourceFile"
 
+# interfaces
+.implements LP4/a;
 
-# static fields
-.field public static final a:LQ/W0;
+
+# instance fields
+.field public final synthetic c:I
+
+.field public final synthetic g:LP4/a;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public synthetic constructor <init>(LP4/a;I)V
+    .locals 0
 
-    sget-object v0, LN/N;->j:LN/N;
+    iput p2, p0, LN/Q0;->c:I
 
-    invoke-static {v0}, LA3/L;->b(LP4/a;)LC4/k;
+    iput-object p1, p0, LN/Q0;->g:LP4/a;
 
-    sget-object v0, LN/N;->k:LN/N;
+    const/4 p1, 0x0
 
-    new-instance v1, LQ/W0;
-
-    invoke-direct {v1, v0}, LQ/p0;-><init>(LP4/a;)V
-
-    sput-object v1, LN/q0;->a:LQ/W0;
+    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
 
     return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 2
+
+    iget v0, p0, LN/Q0;->c:I
+
+    packed-switch v0, :pswitch_data_0
+
+    iget-object p0, p0, LN/Q0;->g:LP4/a;
+
+    invoke-interface {p0}, LP4/a;->invoke()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/Number;
+
+    invoke-virtual {p0}, Ljava/lang/Number;->floatValue()F
+
+    move-result p0
+
+    const/4 v0, 0x0
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-static {p0, v0, v1}, LB3/T4;->e(FFF)F
+
+    move-result p0
+
+    invoke-static {p0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_0
+    iget-object p0, p0, LN/Q0;->g:LP4/a;
+
+    invoke-interface {p0}, LP4/a;->invoke()Ljava/lang/Object;
+
+    sget-object p0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    return-object p0
+
+    :pswitch_1
+    iget-object p0, p0, LN/Q0;->g:LP4/a;
+
+    invoke-interface {p0}, LP4/a;->invoke()Ljava/lang/Object;
+
+    sget-object p0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    return-object p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

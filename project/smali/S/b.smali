@@ -1,226 +1,644 @@
-.class public final Ls/b;
+.class public final LS/b;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements Ljava/util/List;
+.implements LR4/c;
+
 
 # instance fields
-.field public final a:J
+.field public final c:Ljava/lang/Object;
 
-.field public final b:J
+.field public final g:I
 
-.field public final c:J
-
-.field public final d:J
-
-.field public final e:J
+.field public h:I
 
 
 # direct methods
-.method public constructor <init>(JJJJJ)V
+.method public constructor <init>(IILjava/util/List;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-wide p1, p0, Ls/b;->a:J
+    iput-object p3, p0, LS/b;->c:Ljava/lang/Object;
 
-    iput-wide p3, p0, Ls/b;->b:J
+    iput p1, p0, LS/b;->g:I
 
-    iput-wide p5, p0, Ls/b;->c:J
-
-    iput-wide p7, p0, Ls/b;->d:J
-
-    iput-wide p9, p0, Ls/b;->e:J
+    iput p2, p0, LS/b;->h:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 6
+.method public final add(ILjava/lang/Object;)V
+    .locals 1
 
-    const/4 v0, 0x1
+    .line 2
+    iget v0, p0, LS/b;->g:I
 
-    if-ne p0, p1, :cond_0
+    add-int/2addr p1, v0
 
-    return v0
+    iget-object v0, p0, LS/b;->c:Ljava/lang/Object;
 
-    :cond_0
-    const/4 v1, 0x0
+    invoke-interface {v0, p1, p2}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    if-eqz p1, :cond_7
+    .line 3
+    iget p1, p0, LS/b;->h:I
 
-    instance-of v2, p1, Ls/b;
+    add-int/lit8 p1, p1, 0x1
 
-    if-nez v2, :cond_1
+    iput p1, p0, LS/b;->h:I
 
-    goto :goto_0
-
-    :cond_1
-    check-cast p1, Ls/b;
-
-    iget-wide v2, p1, Ls/b;->a:J
-
-    iget-wide v4, p0, Ls/b;->a:J
-
-    invoke-static {v4, v5, v2, v3}, Lj0/s;->d(JJ)Z
-
-    move-result v2
-
-    if-nez v2, :cond_2
-
-    return v1
-
-    :cond_2
-    iget-wide v2, p0, Ls/b;->b:J
-
-    iget-wide v4, p1, Ls/b;->b:J
-
-    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
-
-    move-result v2
-
-    if-nez v2, :cond_3
-
-    return v1
-
-    :cond_3
-    iget-wide v2, p0, Ls/b;->c:J
-
-    iget-wide v4, p1, Ls/b;->c:J
-
-    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
-
-    move-result v2
-
-    if-nez v2, :cond_4
-
-    return v1
-
-    :cond_4
-    iget-wide v2, p0, Ls/b;->d:J
-
-    iget-wide v4, p1, Ls/b;->d:J
-
-    invoke-static {v2, v3, v4, v5}, Lj0/s;->d(JJ)Z
-
-    move-result v2
-
-    if-nez v2, :cond_5
-
-    return v1
-
-    :cond_5
-    iget-wide v2, p0, Ls/b;->e:J
-
-    iget-wide p0, p1, Ls/b;->e:J
-
-    invoke-static {v2, v3, p0, p1}, Lj0/s;->d(JJ)Z
-
-    move-result p0
-
-    if-nez p0, :cond_6
-
-    return v1
-
-    :cond_6
-    return v0
-
-    :cond_7
-    :goto_0
-    return v1
+    return-void
 .end method
 
-.method public final hashCode()I
-    .locals 4
+.method public final add(Ljava/lang/Object;)Z
+    .locals 2
 
-    sget v0, Lj0/s;->h:I
+    .line 1
+    iget v0, p0, LS/b;->h:I
 
-    iget-wide v0, p0, Ls/b;->a:J
+    add-int/lit8 v1, v0, 0x1
 
-    invoke-static {v0, v1}, Ljava/lang/Long;->hashCode(J)I
+    iput v1, p0, LS/b;->h:I
 
-    move-result v0
+    iget-object p0, p0, LS/b;->c:Ljava/lang/Object;
 
-    const/16 v1, 0x1f
+    invoke-interface {p0, v0, p1}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    mul-int/2addr v0, v1
-
-    iget-wide v2, p0, Ls/b;->b:J
-
-    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
-
-    move-result v0
-
-    iget-wide v2, p0, Ls/b;->c:J
-
-    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
-
-    move-result v0
-
-    iget-wide v2, p0, Ls/b;->d:J
-
-    invoke-static {v2, v3, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->e(JII)I
-
-    move-result v0
-
-    iget-wide v1, p0, Ls/b;->e:J
-
-    invoke-static {v1, v2}, Ljava/lang/Long;->hashCode(J)I
-
-    move-result p0
-
-    add-int/2addr p0, v0
+    const/4 p0, 0x1
 
     return p0
 .end method
 
-.method public final toString()Ljava/lang/String;
-    .locals 4
+.method public final addAll(ILjava/util/Collection;)Z
+    .locals 1
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    .line 1
+    iget v0, p0, LS/b;->g:I
 
-    const-string v1, "ContextMenuColors(backgroundColor="
+    add-int/2addr p1, v0
 
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    iget-object v0, p0, LS/b;->c:Ljava/lang/Object;
 
-    iget-wide v1, p0, Ls/b;->a:J
+    invoke-interface {v0, p1, p2}, Ljava/util/List;->addAll(ILjava/util/Collection;)Z
 
-    const-string v3, ", textColor="
+    .line 2
+    iget p1, p0, LS/b;->h:I
 
-    invoke-static {v1, v2, v0, v3}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->k(JLjava/lang/StringBuilder;Ljava/lang/String;)V
+    invoke-interface {p2}, Ljava/util/Collection;->size()I
 
-    iget-wide v1, p0, Ls/b;->b:J
+    move-result v0
 
-    const-string v3, ", iconColor="
+    add-int/2addr v0, p1
 
-    invoke-static {v1, v2, v0, v3}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->k(JLjava/lang/StringBuilder;Ljava/lang/String;)V
+    iput v0, p0, LS/b;->h:I
 
-    iget-wide v1, p0, Ls/b;->c:J
+    .line 3
+    invoke-interface {p2}, Ljava/util/Collection;->size()I
 
-    const-string v3, ", disabledTextColor="
+    move-result p0
 
-    invoke-static {v1, v2, v0, v3}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->k(JLjava/lang/StringBuilder;Ljava/lang/String;)V
+    if-lez p0, :cond_0
 
-    iget-wide v1, p0, Ls/b;->d:J
+    const/4 p0, 0x1
 
-    const-string v3, ", disabledIconColor="
+    goto :goto_0
 
-    invoke-static {v1, v2, v0, v3}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->k(JLjava/lang/StringBuilder;Ljava/lang/String;)V
+    :cond_0
+    const/4 p0, 0x0
 
-    iget-wide v1, p0, Ls/b;->e:J
+    :goto_0
+    return p0
+.end method
 
-    invoke-static {v1, v2}, Lj0/s;->j(J)Ljava/lang/String;
+.method public final addAll(Ljava/util/Collection;)Z
+    .locals 2
+
+    .line 4
+    iget-object v0, p0, LS/b;->c:Ljava/lang/Object;
+
+    iget v1, p0, LS/b;->h:I
+
+    invoke-interface {v0, v1, p1}, Ljava/util/List;->addAll(ILjava/util/Collection;)Z
+
+    .line 5
+    iget v0, p0, LS/b;->h:I
+
+    invoke-interface {p1}, Ljava/util/Collection;->size()I
+
+    move-result v1
+
+    add-int/2addr v1, v0
+
+    iput v1, p0, LS/b;->h:I
+
+    .line 6
+    invoke-interface {p1}, Ljava/util/Collection;->size()I
+
+    move-result p0
+
+    if-lez p0, :cond_0
+
+    const/4 p0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    :goto_0
+    return p0
+.end method
+
+.method public final clear()V
+    .locals 3
+
+    iget v0, p0, LS/b;->h:I
+
+    add-int/lit8 v0, v0, -0x1
+
+    iget v1, p0, LS/b;->g:I
+
+    if-gt v1, v0, :cond_0
+
+    :goto_0
+    iget-object v2, p0, LS/b;->c:Ljava/lang/Object;
+
+    invoke-interface {v2, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    if-eq v0, v1, :cond_0
+
+    add-int/lit8 v0, v0, -0x1
+
+    goto :goto_0
+
+    :cond_0
+    iput v1, p0, LS/b;->h:I
+
+    return-void
+.end method
+
+.method public final contains(Ljava/lang/Object;)Z
+    .locals 3
+
+    iget v0, p0, LS/b;->h:I
+
+    iget v1, p0, LS/b;->g:I
+
+    :goto_0
+    if-ge v1, v0, :cond_1
+
+    iget-object v2, p0, LS/b;->c:Ljava/lang/Object;
+
+    invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-static {v2, p1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public final containsAll(Ljava/util/Collection;)Z
+    .locals 1
+
+    check-cast p1, Ljava/lang/Iterable;
+
+    invoke-interface {p1}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :cond_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, LS/b;->contains(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_1
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public final get(I)Ljava/lang/Object;
+    .locals 1
+
+    invoke-static {p1, p0}, LB3/p4;->a(ILjava/util/List;)V
+
+    iget v0, p0, LS/b;->g:I
+
+    add-int/2addr p1, v0
+
+    iget-object p0, p0, LS/b;->c:Ljava/lang/Object;
+
+    invoke-interface {p0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
 
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    return-object p0
+.end method
 
-    const/16 p0, 0x29
+.method public final indexOf(Ljava/lang/Object;)I
+    .locals 4
 
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    iget v0, p0, LS/b;->h:I
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    iget v1, p0, LS/b;->g:I
+
+    move v2, v1
+
+    :goto_0
+    if-ge v2, v0, :cond_1
+
+    iget-object v3, p0, LS/b;->c:Ljava/lang/Object;
+
+    invoke-interface {v3, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    invoke-static {v3, p1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_0
+
+    sub-int/2addr v2, v1
+
+    return v2
+
+    :cond_0
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p0, -0x1
+
+    return p0
+.end method
+
+.method public final isEmpty()Z
+    .locals 1
+
+    iget v0, p0, LS/b;->h:I
+
+    iget p0, p0, LS/b;->g:I
+
+    if-ne v0, p0, :cond_0
+
+    const/4 p0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    :goto_0
+    return p0
+.end method
+
+.method public final iterator()Ljava/util/Iterator;
+    .locals 2
+
+    new-instance v0, LS/c;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1, p0}, LS/c;-><init>(ILjava/util/List;)V
+
+    return-object v0
+.end method
+
+.method public final lastIndexOf(Ljava/lang/Object;)I
+    .locals 3
+
+    iget v0, p0, LS/b;->h:I
+
+    add-int/lit8 v0, v0, -0x1
+
+    iget v1, p0, LS/b;->g:I
+
+    if-gt v1, v0, :cond_1
+
+    :goto_0
+    iget-object v2, p0, LS/b;->c:Ljava/lang/Object;
+
+    invoke-interface {v2, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-static {v2, p1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    sub-int/2addr v0, v1
+
+    return v0
+
+    :cond_0
+    if-eq v0, v1, :cond_1
+
+    add-int/lit8 v0, v0, -0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p0, -0x1
+
+    return p0
+.end method
+
+.method public final listIterator()Ljava/util/ListIterator;
+    .locals 2
+
+    .line 1
+    new-instance v0, LS/c;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1, p0}, LS/c;-><init>(ILjava/util/List;)V
+
+    return-object v0
+.end method
+
+.method public final listIterator(I)Ljava/util/ListIterator;
+    .locals 1
+
+    .line 2
+    new-instance v0, LS/c;
+
+    invoke-direct {v0, p1, p0}, LS/c;-><init>(ILjava/util/List;)V
+
+    return-object v0
+.end method
+
+.method public final remove(I)Ljava/lang/Object;
+    .locals 1
+
+    .line 5
+    invoke-static {p1, p0}, LB3/p4;->a(ILjava/util/List;)V
+
+    .line 6
+    iget v0, p0, LS/b;->g:I
+
+    add-int/2addr p1, v0
+
+    iget-object v0, p0, LS/b;->c:Ljava/lang/Object;
+
+    invoke-interface {v0, p1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    .line 7
+    iget v0, p0, LS/b;->h:I
+
+    add-int/lit8 v0, v0, -0x1
+
+    iput v0, p0, LS/b;->h:I
+
+    return-object p1
+.end method
+
+.method public final remove(Ljava/lang/Object;)Z
+    .locals 4
+
+    .line 1
+    iget v0, p0, LS/b;->h:I
+
+    iget v1, p0, LS/b;->g:I
+
+    :goto_0
+    if-ge v1, v0, :cond_1
+
+    .line 2
+    iget-object v2, p0, LS/b;->c:Ljava/lang/Object;
+
+    invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    invoke-static {v3, p1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_0
+
+    .line 3
+    invoke-interface {v2, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    .line 4
+    iget p1, p0, LS/b;->h:I
+
+    add-int/lit8 p1, p1, -0x1
+
+    iput p1, p0, LS/b;->h:I
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public final removeAll(Ljava/util/Collection;)Z
+    .locals 2
+
+    iget v0, p0, LS/b;->h:I
+
+    check-cast p1, Ljava/lang/Iterable;
+
+    invoke-interface {p1}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :goto_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, LS/b;->remove(Ljava/lang/Object;)Z
+
+    goto :goto_0
+
+    :cond_0
+    iget p0, p0, LS/b;->h:I
+
+    if-eq v0, p0, :cond_1
+
+    const/4 p0, 0x1
+
+    goto :goto_1
+
+    :cond_1
+    const/4 p0, 0x0
+
+    :goto_1
+    return p0
+.end method
+
+.method public final retainAll(Ljava/util/Collection;)Z
+    .locals 5
+
+    iget v0, p0, LS/b;->h:I
+
+    add-int/lit8 v1, v0, -0x1
+
+    iget v2, p0, LS/b;->g:I
+
+    if-gt v2, v1, :cond_1
+
+    :goto_0
+    iget-object v3, p0, LS/b;->c:Ljava/lang/Object;
+
+    invoke-interface {v3, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    invoke-interface {p1, v4}, Ljava/util/Collection;->contains(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_0
+
+    invoke-interface {v3, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    iget v3, p0, LS/b;->h:I
+
+    add-int/lit8 v3, v3, -0x1
+
+    iput v3, p0, LS/b;->h:I
+
+    :cond_0
+    if-eq v1, v2, :cond_1
+
+    add-int/lit8 v1, v1, -0x1
+
+    goto :goto_0
+
+    :cond_1
+    iget p0, p0, LS/b;->h:I
+
+    if-eq v0, p0, :cond_2
+
+    const/4 p0, 0x1
+
+    goto :goto_1
+
+    :cond_2
+    const/4 p0, 0x0
+
+    :goto_1
+    return p0
+.end method
+
+.method public final set(ILjava/lang/Object;)Ljava/lang/Object;
+    .locals 1
+
+    invoke-static {p1, p0}, LB3/p4;->a(ILjava/util/List;)V
+
+    iget v0, p0, LS/b;->g:I
+
+    add-int/2addr p1, v0
+
+    iget-object p0, p0, LS/b;->c:Ljava/lang/Object;
+
+    invoke-interface {p0, p1, p2}, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final size()I
+    .locals 1
+
+    iget v0, p0, LS/b;->h:I
+
+    iget p0, p0, LS/b;->g:I
+
+    sub-int/2addr v0, p0
+
+    return v0
+.end method
+
+.method public final subList(II)Ljava/util/List;
+    .locals 1
+
+    invoke-static {p1, p2, p0}, LB3/p4;->b(IILjava/util/List;)V
+
+    new-instance v0, LS/b;
+
+    invoke-direct {v0, p1, p2, p0}, LS/b;-><init>(IILjava/util/List;)V
+
+    return-object v0
+.end method
+
+.method public final toArray()[Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    invoke-static {p0}, LQ4/j;->a(Ljava/util/Collection;)[Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+    .locals 0
+
+    .line 2
+    invoke-static {p0, p1}, LQ4/j;->b(Ljava/util/Collection;[Ljava/lang/Object;)[Ljava/lang/Object;
 
     move-result-object p0
 

@@ -1,154 +1,250 @@
-.class public final LC3/l5;
-.super LC3/S1;
+.class public abstract LC3/L5;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements Ljava/util/ListIterator;
-
-
-# instance fields
-.field public final synthetic j:LB3/i;
 
 
 # direct methods
-.method public constructor <init>(LB3/i;)V
-    .locals 0
+.method public static final a(III[B[B)Z
+    .locals 4
 
-    .line 1
-    iput-object p1, p0, LC3/l5;->j:LB3/i;
+    const-string v0, "a"
 
-    invoke-direct {p0, p1}, LC3/S1;-><init>(LB3/i;)V
+    invoke-static {p3, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    return-void
-.end method
+    const-string v0, "b"
 
-.method public constructor <init>(LB3/i;I)V
-    .locals 1
+    invoke-static {p4, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 2
-    iput-object p1, p0, LC3/l5;->j:LB3/i;
+    const/4 v0, 0x0
 
-    iget-object v0, p1, LB3/i;->h:Ljava/util/Collection;
+    move v1, v0
 
-    check-cast v0, Ljava/util/List;
+    :goto_0
+    if-ge v1, p2, :cond_1
 
-    .line 3
-    invoke-interface {v0, p2}, Ljava/util/List;->listIterator(I)Ljava/util/ListIterator;
+    add-int v2, v1, p0
 
-    move-result-object p2
+    aget-byte v2, p3, v2
 
-    invoke-direct {p0, p1, p2}, LC3/S1;-><init>(LB3/i;Ljava/util/ListIterator;)V
+    add-int v3, v1, p1
 
-    return-void
-.end method
+    aget-byte v3, p4, v3
 
+    if-eq v2, v3, :cond_0
 
-# virtual methods
-.method public final add(Ljava/lang/Object;)V
-    .locals 2
-
-    iget-object v0, p0, LC3/l5;->j:LB3/i;
-
-    invoke-virtual {v0}, Ljava/util/AbstractCollection;->isEmpty()Z
-
-    move-result v1
-
-    invoke-virtual {p0}, LC3/S1;->a()V
-
-    iget-object p0, p0, LC3/S1;->g:Ljava/util/Iterator;
-
-    check-cast p0, Ljava/util/ListIterator;
-
-    invoke-interface {p0, p1}, Ljava/util/ListIterator;->add(Ljava/lang/Object;)V
-
-    iget-object p0, v0, LB3/i;->l:Ljava/io/Serializable;
-
-    check-cast p0, LC3/y7;
-
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    if-eqz v1, :cond_0
-
-    invoke-virtual {v0}, LB3/i;->j()V
+    return v0
 
     :cond_0
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public static final b(JJJ)V
+    .locals 4
+
+    or-long v0, p2, p4
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v0, v0, v2
+
+    if-ltz v0, :cond_0
+
+    cmp-long v0, p2, p0
+
+    if-gtz v0, :cond_0
+
+    sub-long v0, p0, p2
+
+    cmp-long v0, v0, p4
+
+    if-ltz v0, :cond_0
+
     return-void
-.end method
 
-.method public final hasPrevious()Z
-    .locals 0
+    :cond_0
+    new-instance v0, Ljava/lang/ArrayIndexOutOfBoundsException;
 
-    invoke-virtual {p0}, LC3/S1;->a()V
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    iget-object p0, p0, LC3/S1;->g:Ljava/util/Iterator;
+    const-string v2, "size="
 
-    check-cast p0, Ljava/util/ListIterator;
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-interface {p0}, Ljava/util/ListIterator;->hasPrevious()Z
+    invoke-virtual {v1, p0, p1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result p0
+    const-string p0, " offset="
 
-    return p0
-.end method
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-.method public final nextIndex()I
-    .locals 0
+    invoke-virtual {v1, p2, p3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    invoke-virtual {p0}, LC3/S1;->a()V
+    const-string p0, " byteCount="
 
-    iget-object p0, p0, LC3/S1;->g:Ljava/util/Iterator;
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    check-cast p0, Ljava/util/ListIterator;
+    invoke-virtual {v1, p4, p5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    invoke-interface {p0}, Ljava/util/ListIterator;->nextIndex()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final previous()Ljava/lang/Object;
-    .locals 0
-
-    invoke-virtual {p0}, LC3/S1;->a()V
-
-    iget-object p0, p0, LC3/S1;->g:Ljava/util/Iterator;
-
-    check-cast p0, Ljava/util/ListIterator;
-
-    invoke-interface {p0}, Ljava/util/ListIterator;->previous()Ljava/lang/Object;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
+    invoke-direct {v0, p0}, Ljava/lang/ArrayIndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method public static final c(I)Ljava/lang/String;
+    .locals 12
+
+    const/4 v0, 0x1
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x4
+
+    const/16 v3, 0x8
+
+    if-nez p0, :cond_0
+
+    const-string p0, "0"
+
     return-object p0
-.end method
 
-.method public final previousIndex()I
-    .locals 0
+    :cond_0
+    sget-object v4, Lw5/b;->a:[C
 
-    invoke-virtual {p0}, LC3/S1;->a()V
+    shr-int/lit8 v5, p0, 0x1c
 
-    iget-object p0, p0, LC3/S1;->g:Ljava/util/Iterator;
+    and-int/lit8 v5, v5, 0xf
 
-    check-cast p0, Ljava/util/ListIterator;
+    aget-char v5, v4, v5
 
-    invoke-interface {p0}, Ljava/util/ListIterator;->previousIndex()I
+    shr-int/lit8 v6, p0, 0x18
 
-    move-result p0
+    and-int/lit8 v6, v6, 0xf
 
-    return p0
-.end method
+    aget-char v6, v4, v6
 
-.method public final set(Ljava/lang/Object;)V
-    .locals 0
+    shr-int/lit8 v7, p0, 0x14
 
-    invoke-virtual {p0}, LC3/S1;->a()V
+    and-int/lit8 v7, v7, 0xf
 
-    iget-object p0, p0, LC3/S1;->g:Ljava/util/Iterator;
+    aget-char v7, v4, v7
 
-    check-cast p0, Ljava/util/ListIterator;
+    shr-int/lit8 v8, p0, 0x10
 
-    invoke-interface {p0, p1}, Ljava/util/ListIterator;->set(Ljava/lang/Object;)V
+    and-int/lit8 v8, v8, 0xf
 
-    return-void
+    aget-char v8, v4, v8
+
+    shr-int/lit8 v9, p0, 0xc
+
+    and-int/lit8 v9, v9, 0xf
+
+    aget-char v9, v4, v9
+
+    shr-int/lit8 v10, p0, 0x8
+
+    and-int/lit8 v10, v10, 0xf
+
+    aget-char v10, v4, v10
+
+    shr-int/lit8 v11, p0, 0x4
+
+    and-int/lit8 v11, v11, 0xf
+
+    aget-char v11, v4, v11
+
+    and-int/lit8 p0, p0, 0xf
+
+    aget-char p0, v4, p0
+
+    new-array v4, v3, [C
+
+    aput-char v5, v4, v1
+
+    aput-char v6, v4, v0
+
+    const/4 v5, 0x2
+
+    aput-char v7, v4, v5
+
+    const/4 v5, 0x3
+
+    aput-char v8, v4, v5
+
+    aput-char v9, v4, v2
+
+    const/4 v2, 0x5
+
+    aput-char v10, v4, v2
+
+    const/4 v2, 0x6
+
+    aput-char v11, v4, v2
+
+    const/4 v2, 0x7
+
+    aput-char p0, v4, v2
+
+    :goto_0
+    if-ge v1, v3, :cond_1
+
+    aget-char p0, v4, v1
+
+    const/16 v2, 0x30
+
+    if-ne p0, v2, :cond_1
+
+    add-int/2addr v1, v0
+
+    goto :goto_0
+
+    :cond_1
+    const-string p0, "startIndex: "
+
+    if-ltz v1, :cond_3
+
+    if-gt v1, v3, :cond_2
+
+    new-instance p0, Ljava/lang/String;
+
+    sub-int/2addr v3, v1
+
+    invoke-direct {p0, v4, v1, v3}, Ljava/lang/String;-><init>([CII)V
+
+    return-object p0
+
+    :cond_2
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v2, " > endIndex: 8"
+
+    invoke-static {p0, v1, v2}, LQ/n;->h(Ljava/lang/String;ILjava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_3
+    new-instance v0, Ljava/lang/IndexOutOfBoundsException;
+
+    const-string v2, ", endIndex: 8, size: 8"
+
+    invoke-static {p0, v1, v2}, LQ/n;->h(Ljava/lang/String;ILjava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
+
+    throw v0
 .end method

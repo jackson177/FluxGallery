@@ -1,124 +1,79 @@
-.class public abstract LC3/c0;
+.class public final LC3/C0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LW3/d;
+
+
+# static fields
+.field public static final a:LC3/C0;
+
 
 # direct methods
-.method public static a(Landroid/content/Context;Landroid/net/Uri;)Ljava/nio/MappedByteBuffer;
-    .locals 8
+.method static constructor <clinit>()V
+    .locals 3
 
-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+    new-instance v0, LC3/C0;
 
-    move-result-object p0
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    const/4 v0, 0x0
+    sput-object v0, LC3/C0;->a:LC3/C0;
 
-    :try_start_0
-    const-string v1, "r"
+    new-instance v0, LC3/q;
 
-    invoke-virtual {p0, p1, v1, v0}, Landroid/content/ContentResolver;->openFileDescriptor(Landroid/net/Uri;Ljava/lang/String;Landroid/os/CancellationSignal;)Landroid/os/ParcelFileDescriptor;
+    const/4 v1, 0x1
 
-    move-result-object p0
+    invoke-direct {v0, v1}, LC3/q;-><init>(I)V
 
-    if-nez p0, :cond_1
+    const-class v1, LC3/t;
 
-    if-eqz p0, :cond_0
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
 
-    invoke-virtual {p0}, Landroid/os/ParcelFileDescriptor;->close()V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    move-result-object v0
+
+    const/4 v2, 0x2
+
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x3
+
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+    .locals 0
+
+    if-nez p1, :cond_0
+
+    check-cast p2, LW3/e;
+
+    const/4 p0, 0x0
+
+    throw p0
 
     :cond_0
-    return-object v0
+    new-instance p0, Ljava/lang/ClassCastException;
 
-    :cond_1
-    :try_start_1
-    new-instance p1, Ljava/io/FileInputStream;
+    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
 
-    invoke-virtual {p0}, Landroid/os/ParcelFileDescriptor;->getFileDescriptor()Ljava/io/FileDescriptor;
-
-    move-result-object v1
-
-    invoke-direct {p1, v1}, Ljava/io/FileInputStream;-><init>(Ljava/io/FileDescriptor;)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    :try_start_2
-    invoke-virtual {p1}, Ljava/io/FileInputStream;->getChannel()Ljava/nio/channels/FileChannel;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/nio/channels/FileChannel;->size()J
-
-    move-result-wide v6
-
-    sget-object v3, Ljava/nio/channels/FileChannel$MapMode;->READ_ONLY:Ljava/nio/channels/FileChannel$MapMode;
-
-    const-wide/16 v4, 0x0
-
-    invoke-virtual/range {v2 .. v7}, Ljava/nio/channels/FileChannel;->map(Ljava/nio/channels/FileChannel$MapMode;JJ)Ljava/nio/MappedByteBuffer;
-
-    move-result-object v1
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
-
-    :try_start_3
-    invoke-virtual {p1}, Ljava/io/FileInputStream;->close()V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
-
-    :try_start_4
-    invoke-virtual {p0}, Landroid/os/ParcelFileDescriptor;->close()V
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
-
-    return-object v1
-
-    :catchall_0
-    move-exception p1
-
-    goto :goto_1
-
-    :catchall_1
-    move-exception v1
-
-    :try_start_5
-    invoke-virtual {p1}, Ljava/io/FileInputStream;->close()V
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_2
-
-    goto :goto_0
-
-    :catchall_2
-    move-exception p1
-
-    :try_start_6
-    invoke-virtual {v1, p1}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
-
-    :goto_0
-    throw v1
-    :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_0
-
-    :goto_1
-    :try_start_7
-    invoke-virtual {p0}, Landroid/os/ParcelFileDescriptor;->close()V
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_3
-
-    goto :goto_2
-
-    :catchall_3
-    move-exception p0
-
-    :try_start_8
-    invoke-virtual {p1, p0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
-
-    :goto_2
-    throw p1
-    :try_end_8
-    .catch Ljava/io/IOException; {:try_start_8 .. :try_end_8} :catch_0
-
-    :catch_0
-    return-object v0
+    throw p0
 .end method

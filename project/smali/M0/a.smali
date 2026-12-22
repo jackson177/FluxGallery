@@ -1,38 +1,129 @@
-.class public final Lm0/a;
-.super LQ4/l;
+.class public final LM0/a;
+.super Landroid/text/style/MetricAffectingSpan;
 .source "SourceFile"
 
-# interfaces
-.implements LP4/c;
 
+# instance fields
+.field public final synthetic a:I
 
-# static fields
-.field public static final c:Lm0/a;
+.field public final b:F
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public synthetic constructor <init>(IF)V
+    .locals 0
 
-    new-instance v0, Lm0/a;
+    iput p1, p0, LM0/a;->a:I
 
-    const/4 v1, 0x1
+    invoke-direct {p0}, Landroid/text/style/MetricAffectingSpan;-><init>()V
 
-    invoke-direct {v0, v1}, LQ4/l;-><init>(I)V
-
-    sput-object v0, Lm0/a;->c:Lm0/a;
+    iput p2, p0, LM0/a;->b:F
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final bridge synthetic invoke(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+.method public final updateDrawState(Landroid/text/TextPaint;)V
+    .locals 3
 
-    check-cast p1, Ll0/f;
+    iget v0, p0, LM0/a;->a:I
 
-    sget-object p0, LC4/n;->a:LC4/n;
+    packed-switch v0, :pswitch_data_0
 
-    return-object p0
+    invoke-virtual {p1}, Landroid/graphics/Paint;->getTextSkewX()F
+
+    move-result v0
+
+    iget p0, p0, LM0/a;->b:F
+
+    add-float/2addr v0, p0
+
+    invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setTextSkewX(F)V
+
+    return-void
+
+    :pswitch_0
+    iget v0, p1, Landroid/text/TextPaint;->baselineShift:I
+
+    invoke-virtual {p1}, Landroid/graphics/Paint;->ascent()F
+
+    move-result v1
+
+    iget p0, p0, LM0/a;->b:F
+
+    mul-float/2addr v1, p0
+
+    float-to-double v1, v1
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->ceil(D)D
+
+    move-result-wide v1
+
+    double-to-float p0, v1
+
+    float-to-int p0, p0
+
+    add-int/2addr v0, p0
+
+    iput v0, p1, Landroid/text/TextPaint;->baselineShift:I
+
+    return-void
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method
+
+.method public final updateMeasureState(Landroid/text/TextPaint;)V
+    .locals 3
+
+    iget v0, p0, LM0/a;->a:I
+
+    packed-switch v0, :pswitch_data_0
+
+    invoke-virtual {p1}, Landroid/graphics/Paint;->getTextSkewX()F
+
+    move-result v0
+
+    iget p0, p0, LM0/a;->b:F
+
+    add-float/2addr v0, p0
+
+    invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setTextSkewX(F)V
+
+    return-void
+
+    :pswitch_0
+    iget v0, p1, Landroid/text/TextPaint;->baselineShift:I
+
+    invoke-virtual {p1}, Landroid/graphics/Paint;->ascent()F
+
+    move-result v1
+
+    iget p0, p0, LM0/a;->b:F
+
+    mul-float/2addr v1, p0
+
+    float-to-double v1, v1
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->ceil(D)D
+
+    move-result-wide v1
+
+    double-to-float p0, v1
+
+    float-to-int p0, p0
+
+    add-int/2addr v0, p0
+
+    iput v0, p1, Landroid/text/TextPaint;->baselineShift:I
+
+    return-void
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
 .end method

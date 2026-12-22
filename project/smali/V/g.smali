@@ -1,142 +1,178 @@
-.class public final Lv/g;
+.class public final LV/g;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Lc5/f;
+.implements Ljava/util/Iterator;
+.implements LR4/a;
 
 
 # instance fields
 .field public final synthetic c:I
 
-.field public final synthetic g:Ljava/util/ArrayList;
-
-.field public final synthetic h:LQ/c0;
+.field public final g:Ljava/util/Iterator;
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/util/ArrayList;LQ/c0;I)V
-    .locals 0
+.method public constructor <init>(LY/c;)V
+    .locals 4
 
-    iput p3, p0, Lv/g;->c:I
+    const/4 v0, 0x0
 
-    iput-object p1, p0, Lv/g;->g:Ljava/util/ArrayList;
+    iput v0, p0, LV/g;->c:I
 
-    iput-object p2, p0, Lv/g;->h:LQ/c0;
-
+    .line 1
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/16 v0, 0x8
+
+    .line 2
+    new-array v1, v0, [LV/n;
+
+    const/4 v2, 0x0
+
+    :goto_0
+    if-ge v2, v0, :cond_0
+
+    new-instance v3, LV/p;
+
+    invoke-direct {v3, p0}, LV/p;-><init>(LV/g;)V
+
+    aput-object v3, v1, v2
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    .line 3
+    :cond_0
+    new-instance v0, LV/e;
+
+    invoke-direct {v0, p1, v1}, LV/e;-><init>(LY/c;[LV/n;)V
+
+    iput-object v0, p0, LV/g;->g:Ljava/util/Iterator;
+
+    return-void
+.end method
+
+.method public constructor <init>(Lo0/F;)V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    iput v0, p0, LV/g;->c:I
+
+    .line 4
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 5
+    iget-object p1, p1, Lo0/F;->o:Ljava/util/List;
+
+    .line 6
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    iput-object p1, p0, LV/g;->g:Ljava/util/Iterator;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final emit(Ljava/lang/Object;LG4/d;)Ljava/lang/Object;
+.method public final hasNext()Z
     .locals 1
 
-    iget p2, p0, Lv/g;->c:I
+    iget v0, p0, LV/g;->c:I
 
-    packed-switch p2, :pswitch_data_0
+    packed-switch v0, :pswitch_data_0
 
-    check-cast p1, Lv/k;
+    iget-object p0, p0, LV/g;->g:Ljava/util/Iterator;
 
-    instance-of p2, p1, Lv/n;
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
-    iget-object v0, p0, Lv/g;->g:Ljava/util/ArrayList;
+    move-result p0
 
-    if-eqz p2, :cond_0
+    return p0
 
-    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    :pswitch_0
+    iget-object p0, p0, LV/g;->g:Ljava/util/Iterator;
 
-    goto :goto_0
+    check-cast p0, LV/e;
 
-    :cond_0
-    instance-of p2, p1, Lv/o;
+    iget-boolean p0, p0, LV/d;->h:Z
 
-    if-eqz p2, :cond_1
+    return p0
 
-    check-cast p1, Lv/o;
+    nop
 
-    iget-object p1, p1, Lv/o;->a:Lv/n;
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method
 
-    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+.method public final next()Ljava/lang/Object;
+    .locals 1
 
-    goto :goto_0
+    iget v0, p0, LV/g;->c:I
 
-    :cond_1
-    instance-of p2, p1, Lv/m;
+    packed-switch v0, :pswitch_data_0
 
-    if-eqz p2, :cond_2
+    iget-object p0, p0, LV/g;->g:Ljava/util/Iterator;
 
-    check-cast p1, Lv/m;
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    iget-object p1, p1, Lv/m;->a:Lv/n;
+    move-result-object p0
 
-    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
-
-    :cond_2
-    :goto_0
-    invoke-interface {v0}, Ljava/util/Collection;->isEmpty()Z
-
-    move-result p1
-
-    xor-int/lit8 p1, p1, 0x1
-
-    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object p1
-
-    iget-object p0, p0, Lv/g;->h:LQ/c0;
-
-    invoke-interface {p0, p1}, LQ/c0;->setValue(Ljava/lang/Object;)V
-
-    sget-object p0, LC4/n;->a:LC4/n;
+    check-cast p0, Lo0/H;
 
     return-object p0
 
     :pswitch_0
-    check-cast p1, Lv/k;
+    iget-object p0, p0, LV/g;->g:Ljava/util/Iterator;
 
-    instance-of p2, p1, Lv/e;
+    check-cast p0, LV/e;
 
-    iget-object v0, p0, Lv/g;->g:Ljava/util/ArrayList;
+    invoke-virtual {p0}, LV/e;->next()Ljava/lang/Object;
 
-    if-eqz p2, :cond_3
+    move-result-object p0
 
-    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    goto :goto_1
-
-    :cond_3
-    instance-of p2, p1, Lv/f;
-
-    if-eqz p2, :cond_4
-
-    check-cast p1, Lv/f;
-
-    iget-object p1, p1, Lv/f;->a:Lv/e;
-
-    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
-
-    :cond_4
-    :goto_1
-    invoke-interface {v0}, Ljava/util/Collection;->isEmpty()Z
-
-    move-result p1
-
-    xor-int/lit8 p1, p1, 0x1
-
-    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object p1
-
-    iget-object p0, p0, Lv/g;->h:LQ/c0;
-
-    invoke-interface {p0, p1}, LQ/c0;->setValue(Ljava/lang/Object;)V
-
-    sget-object p0, LC4/n;->a:LC4/n;
+    check-cast p0, Ljava/util/Map$Entry;
 
     return-object p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method
+
+.method public final remove()V
+    .locals 1
+
+    iget v0, p0, LV/g;->c:I
+
+    packed-switch v0, :pswitch_data_0
+
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    const-string v0, "Operation is not supported for read-only collection"
+
+    invoke-direct {p0, v0}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :pswitch_0
+    iget-object p0, p0, LV/g;->g:Ljava/util/Iterator;
+
+    check-cast p0, LV/e;
+
+    invoke-virtual {p0}, LV/e;->remove()V
+
+    return-void
 
     nop
 

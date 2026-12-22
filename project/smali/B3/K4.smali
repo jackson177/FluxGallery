@@ -1,131 +1,46 @@
-.class public abstract LB3/k4;
+.class public abstract LB3/K4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # direct methods
-.method public static final a(LR/D;II)V
+.method public static final a(Landroid/content/Context;)LV0/d;
     .locals 3
 
-    const/4 v0, 0x1
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    shl-int/2addr v0, p1
+    move-result-object v0
 
-    iget v1, p0, LR/D;->g:I
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
 
-    and-int v2, v1, v0
+    move-result-object v0
+
+    iget v0, v0, Landroid/content/res/Configuration;->fontScale:F
+
+    new-instance v1, LV0/d;
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object p0
+
+    iget p0, p0, Landroid/util/DisplayMetrics;->density:F
+
+    invoke-static {v0}, LW0/b;->a(F)LW0/a;
+
+    move-result-object v2
 
     if-nez v2, :cond_0
 
-    or-int/2addr v0, v1
+    new-instance v2, LV0/l;
 
-    iput v0, p0, LR/D;->g:I
-
-    iget-object v0, p0, LR/D;->c:[I
-
-    iget v1, p0, LR/D;->d:I
-
-    invoke-virtual {p0}, LR/D;->f()LR/C;
-
-    move-result-object p0
-
-    iget p0, p0, LR/C;->a:I
-
-    sub-int/2addr v1, p0
-
-    add-int/2addr v1, p1
-
-    aput p2, v0, v1
-
-    return-void
+    invoke-direct {v2, v0}, LV0/l;-><init>(F)V
 
     :cond_0
-    new-instance p2, Ljava/lang/StringBuilder;
+    invoke-direct {v1, p0, v0, v2}, LV0/d;-><init>(FFLW0/a;)V
 
-    const-string v0, "Already pushed argument "
-
-    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {p0}, LR/D;->f()LR/C;
-
-    move-result-object p0
-
-    invoke-virtual {p0, p1}, LR/C;->b(I)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-static {p0}, LQ/d;->a0(Ljava/lang/String;)V
-
-    const/4 p0, 0x0
-
-    throw p0
-.end method
-
-.method public static final b(LR/D;ILjava/lang/Object;)V
-    .locals 3
-
-    const/4 v0, 0x1
-
-    shl-int/2addr v0, p1
-
-    iget v1, p0, LR/D;->h:I
-
-    and-int v2, v1, v0
-
-    if-nez v2, :cond_0
-
-    or-int/2addr v0, v1
-
-    iput v0, p0, LR/D;->h:I
-
-    iget-object v0, p0, LR/D;->e:[Ljava/lang/Object;
-
-    iget v1, p0, LR/D;->f:I
-
-    invoke-virtual {p0}, LR/D;->f()LR/C;
-
-    move-result-object p0
-
-    iget p0, p0, LR/C;->b:I
-
-    sub-int/2addr v1, p0
-
-    add-int/2addr v1, p1
-
-    aput-object p2, v0, v1
-
-    return-void
-
-    :cond_0
-    new-instance p2, Ljava/lang/StringBuilder;
-
-    const-string v0, "Already pushed argument "
-
-    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {p0}, LR/D;->f()LR/C;
-
-    move-result-object p0
-
-    invoke-virtual {p0, p1}, LR/C;->c(I)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-static {p0}, LQ/d;->a0(Ljava/lang/String;)V
-
-    const/4 p0, 0x0
-
-    throw p0
+    return-object v1
 .end method

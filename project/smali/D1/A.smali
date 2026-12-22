@@ -1,81 +1,154 @@
-.class public abstract Ld1/a;
+.class public final LD1/A;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # static fields
-.field public static final a:Ljava/lang/Object;
+.field public static final b:Ljava/util/ArrayList;
+
+
+# instance fields
+.field public final a:Landroid/os/Handler;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 0
+    .locals 2
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    const/16 v1, 0x32
+
+    invoke-direct {v0, v1}, Ljava/util/ArrayList;-><init>(I)V
+
+    sput-object v0, LD1/A;->b:Ljava/util/ArrayList;
 
     return-void
 .end method
 
-.method public static a(Landroid/content/Context;Ljava/lang/String;)I
+.method public constructor <init>(Landroid/os/Handler;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LD1/A;->a:Landroid/os/Handler;
+
+    return-void
+.end method
+
+.method public static b()LD1/z;
     .locals 2
 
-    if-eqz p1, :cond_2
+    sget-object v0, LD1/A;->b:Ljava/util/ArrayList;
 
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    monitor-enter v0
 
-    const/16 v1, 0x21
+    :try_start_0
+    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
-    if-ge v0, v1, :cond_1
+    move-result v1
 
-    const-string v0, "android.permission.POST_NOTIFICATIONS"
+    if-eqz v1, :cond_0
 
-    invoke-static {v0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    new-instance v1, LD1/z;
 
-    move-result v0
+    invoke-direct {v1}, Ljava/lang/Object;-><init>()V
 
-    if-eqz v0, :cond_1
+    goto :goto_0
 
-    new-instance p1, Lc1/f;
+    :catchall_0
+    move-exception v1
 
-    invoke-direct {p1, p0}, Lc1/f;-><init>(Landroid/content/Context;)V
+    goto :goto_1
 
-    iget-object p0, p1, Lc1/f;->a:Landroid/app/NotificationManager;
+    :cond_0
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
-    invoke-virtual {p0}, Landroid/app/NotificationManager;->areNotificationsEnabled()Z
+    move-result v1
+
+    add-int/lit8 v1, v1, -0x1
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, LD1/z;
+
+    :goto_0
+    monitor-exit v0
+
+    return-object v1
+
+    :goto_1
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v1
+.end method
+
+
+# virtual methods
+.method public final a(ILjava/lang/Object;)LD1/z;
+    .locals 1
+
+    invoke-static {}, LD1/A;->b()LD1/z;
+
+    move-result-object v0
+
+    iget-object p0, p0, LD1/A;->a:Landroid/os/Handler;
+
+    invoke-virtual {p0, p1, p2}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
+
+    move-result-object p0
+
+    iput-object p0, v0, LD1/z;->a:Landroid/os/Message;
+
+    return-object v0
+.end method
+
+.method public final c(Ljava/lang/Runnable;)Z
+    .locals 0
+
+    iget-object p0, p0, LD1/A;->a:Landroid/os/Handler;
+
+    invoke-virtual {p0, p1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_0
+    return p0
+.end method
 
-    const/4 p0, 0x0
+.method public final d(I)V
+    .locals 1
+
+    if-eqz p1, :cond_0
+
+    const/4 v0, 0x1
 
     goto :goto_0
 
     :cond_0
-    const/4 p0, -0x1
+    const/4 v0, 0x0
 
     :goto_0
-    return p0
+    invoke-static {v0}, LD1/i;->e(Z)V
 
-    :cond_1
-    invoke-static {}, Landroid/os/Process;->myPid()I
+    iget-object p0, p0, LD1/A;->a:Landroid/os/Handler;
 
-    move-result v0
+    invoke-virtual {p0, p1}, Landroid/os/Handler;->removeMessages(I)V
 
-    invoke-static {}, Landroid/os/Process;->myUid()I
+    return-void
+.end method
 
-    move-result v1
+.method public final e(I)Z
+    .locals 0
 
-    invoke-virtual {p0, p1, v0, v1}, Landroid/content/Context;->checkPermission(Ljava/lang/String;II)I
+    iget-object p0, p0, LD1/A;->a:Landroid/os/Handler;
+
+    invoke-virtual {p0, p1}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
     move-result p0
 
     return p0
-
-    :cond_2
-    new-instance p0, Ljava/lang/NullPointerException;
-
-    const-string p1, "permission must be non-null"
-
-    invoke-direct {p0, p1}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
-
-    throw p0
 .end method

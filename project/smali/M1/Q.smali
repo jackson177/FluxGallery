@@ -1,21 +1,29 @@
-.class public final LM1/q;
-.super Ljava/lang/Object;
+.class public final LM1/Q;
+.super LM1/o;
 .source "SourceFile"
 
 
-# static fields
-.field public static final a:Ljava/util/concurrent/atomic/AtomicLong;
+# virtual methods
+.method public final f(ILA1/V;Z)LA1/V;
+    .locals 0
 
+    invoke-super {p0, p1, p2, p3}, LM1/o;->f(ILA1/V;Z)LA1/V;
 
-# direct methods
-.method static constructor <clinit>()V
-    .locals 1
+    const/4 p0, 0x1
 
-    new-instance v0, Ljava/util/concurrent/atomic/AtomicLong;
+    iput-boolean p0, p2, LA1/V;->f:Z
 
-    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicLong;-><init>()V
+    return-object p2
+.end method
 
-    sput-object v0, LM1/q;->a:Ljava/util/concurrent/atomic/AtomicLong;
+.method public final m(ILA1/W;J)LA1/W;
+    .locals 0
 
-    return-void
+    invoke-super {p0, p1, p2, p3, p4}, LM1/o;->m(ILA1/W;J)LA1/W;
+
+    const/4 p0, 0x1
+
+    iput-boolean p0, p2, LA1/W;->j:Z
+
+    return-object p2
 .end method

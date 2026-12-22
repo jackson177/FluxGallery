@@ -1,49 +1,35 @@
-.class public abstract LO/c;
+.class public final LO/C;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final a:F
+# instance fields
+.field public final a:Ljava/util/concurrent/atomic/AtomicReference;
 
-.field public static final b:Lc0/o;
+.field public final b:Lh5/d;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 4
+.method public constructor <init>()V
+    .locals 2
 
-    const/16 v0, 0xa
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    int-to-float v0, v0
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicReference;
 
-    sput v0, LO/c;->a:F
+    const/4 v1, 0x0
 
-    sget-object v1, Lc0/l;->a:Lc0/l;
+    invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicReference;-><init>(Ljava/lang/Object;)V
 
-    sget-object v2, LO/a;->g:LO/a;
+    iput-object v0, p0, LO/C;->a:Ljava/util/concurrent/atomic/AtomicReference;
 
-    invoke-static {v1, v2}, Landroidx/compose/ui/layout/a;->b(Lc0/o;LP4/f;)Lc0/o;
+    new-instance v0, Lh5/d;
 
-    move-result-object v1
+    const/4 v1, 0x0
 
-    sget-object v2, LO/b;->c:LO/b;
+    invoke-direct {v0, v1}, Lh5/d;-><init>(Z)V
 
-    const/4 v3, 0x1
-
-    invoke-static {v1, v3, v2}, LH0/j;->a(Lc0/o;ZLP4/c;)Lc0/o;
-
-    move-result-object v1
-
-    const/4 v2, 0x2
-
-    const/4 v3, 0x0
-
-    invoke-static {v1, v0, v3, v2}, Landroidx/compose/foundation/layout/a;->k(Lc0/o;FFI)Lc0/o;
-
-    move-result-object v0
-
-    sput-object v0, LO/c;->b:Lc0/o;
+    iput-object v0, p0, LO/C;->b:Lh5/d;
 
     return-void
 .end method

@@ -1,51 +1,33 @@
-.class public final LB3/k3;
+.class public abstract LB3/K3;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# instance fields
-.field public final a:Ljava/lang/Long;
-
-.field public final b:Ljava/lang/Long;
-
-.field public final c:Ljava/lang/Long;
-
-.field public final d:Ljava/lang/Long;
-
-.field public final e:Ljava/lang/Long;
-
-.field public final f:Ljava/lang/Long;
-
-
 # direct methods
-.method public synthetic constructor <init>(LB3/j3;)V
-    .locals 1
+.method public static a(Ljava/lang/Object;Ljava/lang/Object;)Z
+    .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    if-eq p0, p1, :cond_1
 
-    iget-object v0, p1, LB3/j3;->a:Ljava/lang/Long;
+    if-eqz p0, :cond_0
 
-    iput-object v0, p0, LB3/k3;->a:Ljava/lang/Long;
+    invoke-virtual {p0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
-    iget-object v0, p1, LB3/j3;->b:Ljava/lang/Long;
+    move-result p0
 
-    iput-object v0, p0, LB3/k3;->b:Ljava/lang/Long;
+    if-eqz p0, :cond_0
 
-    iget-object v0, p1, LB3/j3;->c:Ljava/lang/Long;
+    goto :goto_0
 
-    iput-object v0, p0, LB3/k3;->c:Ljava/lang/Long;
+    :cond_0
+    const/4 p0, 0x0
 
-    iget-object v0, p1, LB3/j3;->d:Ljava/lang/Long;
+    goto :goto_1
 
-    iput-object v0, p0, LB3/k3;->d:Ljava/lang/Long;
+    :cond_1
+    :goto_0
+    const/4 p0, 0x1
 
-    iget-object v0, p1, LB3/j3;->e:Ljava/lang/Long;
-
-    iput-object v0, p0, LB3/k3;->e:Ljava/lang/Long;
-
-    iget-object p1, p1, LB3/j3;->f:Ljava/lang/Long;
-
-    iput-object p1, p0, LB3/k3;->f:Ljava/lang/Long;
-
-    return-void
+    :goto_1
+    return p0
 .end method

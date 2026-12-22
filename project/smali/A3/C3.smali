@@ -1,174 +1,204 @@
-.class public final enum LA3/c3;
-.super Ljava/lang/Enum;
+.class public abstract LA3/C3;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements LA3/d;
 
 
 # static fields
-.field public static final enum g:LA3/c3;
-
-.field public static final enum h:LA3/c3;
-
-.field public static final enum i:LA3/c3;
-
-.field public static final enum j:LA3/c3;
-
-.field public static final enum k:LA3/c3;
-
-.field public static final enum l:LA3/c3;
-
-.field public static final synthetic m:[LA3/c3;
-
-
-# instance fields
-.field public final c:I
+.field public static a:Lo0/f;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 13
+.method public static final a()Lo0/f;
+    .locals 12
 
-    new-instance v0, LA3/c3;
+    sget-object v0, LA3/C3;->a:Lo0/f;
 
-    const-string v1, "UNKNOWN_FORMAT"
-
-    const/4 v2, 0x0
-
-    invoke-direct {v0, v1, v2, v2}, LA3/c3;-><init>(Ljava/lang/String;II)V
-
-    sput-object v0, LA3/c3;->g:LA3/c3;
-
-    new-instance v1, LA3/c3;
-
-    const-string v2, "NV16"
-
-    const/4 v3, 0x1
-
-    invoke-direct {v1, v2, v3, v3}, LA3/c3;-><init>(Ljava/lang/String;II)V
-
-    sput-object v1, LA3/c3;->h:LA3/c3;
-
-    new-instance v2, LA3/c3;
-
-    const-string v3, "NV21"
-
-    const/4 v4, 0x2
-
-    invoke-direct {v2, v3, v4, v4}, LA3/c3;-><init>(Ljava/lang/String;II)V
-
-    sput-object v2, LA3/c3;->i:LA3/c3;
-
-    new-instance v3, LA3/c3;
-
-    const-string v4, "YV12"
-
-    const/4 v5, 0x3
-
-    invoke-direct {v3, v4, v5, v5}, LA3/c3;-><init>(Ljava/lang/String;II)V
-
-    sput-object v3, LA3/c3;->j:LA3/c3;
-
-    new-instance v4, LA3/c3;
-
-    const-string v5, "YUV_420_888"
-
-    const/4 v6, 0x4
-
-    const/4 v7, 0x7
-
-    invoke-direct {v4, v5, v6, v7}, LA3/c3;-><init>(Ljava/lang/String;II)V
-
-    sput-object v4, LA3/c3;->k:LA3/c3;
-
-    new-instance v5, LA3/c3;
-
-    const-string v8, "JPEG"
-
-    const/4 v9, 0x5
-
-    const/16 v10, 0x8
-
-    invoke-direct {v5, v8, v9, v10}, LA3/c3;-><init>(Ljava/lang/String;II)V
-
-    new-instance v8, LA3/c3;
-
-    const-string v11, "BITMAP"
-
-    const/4 v12, 0x6
-
-    invoke-direct {v8, v11, v12, v6}, LA3/c3;-><init>(Ljava/lang/String;II)V
-
-    sput-object v8, LA3/c3;->l:LA3/c3;
-
-    new-instance v11, LA3/c3;
-
-    const-string v6, "CM_SAMPLE_BUFFER_REF"
-
-    invoke-direct {v11, v6, v7, v9}, LA3/c3;-><init>(Ljava/lang/String;II)V
-
-    new-instance v9, LA3/c3;
-
-    const-string v6, "UI_IMAGE"
-
-    invoke-direct {v9, v6, v10, v12}, LA3/c3;-><init>(Ljava/lang/String;II)V
-
-    new-instance v10, LA3/c3;
-
-    const-string v6, "CV_PIXEL_BUFFER_REF"
-
-    const/16 v7, 0x9
-
-    invoke-direct {v10, v6, v7, v7}, LA3/c3;-><init>(Ljava/lang/String;II)V
-
-    move-object v6, v8
-
-    move-object v7, v11
-
-    move-object v8, v9
-
-    move-object v9, v10
-
-    filled-new-array/range {v0 .. v9}, [LA3/c3;
-
-    move-result-object v0
-
-    sput-object v0, LA3/c3;->m:[LA3/c3;
-
-    return-void
-.end method
-
-.method public constructor <init>(Ljava/lang/String;II)V
-    .locals 0
-
-    invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    iput p3, p0, LA3/c3;->c:I
-
-    return-void
-.end method
-
-.method public static values()[LA3/c3;
-    .locals 1
-
-    sget-object v0, LA3/c3;->m:[LA3/c3;
-
-    invoke-virtual {v0}, [LA3/c3;->clone()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, [LA3/c3;
+    if-eqz v0, :cond_0
 
     return-object v0
-.end method
 
+    :cond_0
+    new-instance v0, Lo0/e;
 
-# virtual methods
-.method public final a()I
-    .locals 0
+    const/4 v9, 0x0
 
-    iget p0, p0, LA3/c3;->c:I
+    const/4 v10, 0x0
 
-    return p0
+    const-string v2, "Rounded.AccountCircle"
+
+    const/high16 v3, 0x41c00000    # 24.0f
+
+    const/high16 v4, 0x41c00000    # 24.0f
+
+    const/high16 v5, 0x41c00000    # 24.0f
+
+    const/high16 v6, 0x41c00000    # 24.0f
+
+    const-wide/16 v7, 0x0
+
+    const/16 v11, 0x60
+
+    move-object v1, v0
+
+    invoke-direct/range {v1 .. v11}, Lo0/e;-><init>(Ljava/lang/String;FFFFJIZI)V
+
+    sget v1, Lo0/G;->a:I
+
+    new-instance v1, Lj0/T;
+
+    sget-wide v2, Lj0/s;->b:J
+
+    invoke-direct {v1, v2, v3}, Lj0/T;-><init>(J)V
+
+    const/high16 v2, 0x41400000    # 12.0f
+
+    const/high16 v3, 0x40000000    # 2.0f
+
+    invoke-static {v2, v3}, LA0/E;->g(FF)LQ/U0;
+
+    move-result-object v11
+
+    const/high16 v7, 0x40000000    # 2.0f
+
+    const v8, 0x40cf5c29    # 6.48f
+
+    const v5, 0x40cf5c29    # 6.48f
+
+    const/high16 v6, 0x40000000    # 2.0f
+
+    const/high16 v9, 0x40000000    # 2.0f
+
+    const/high16 v10, 0x41400000    # 12.0f
+
+    move-object v4, v11
+
+    invoke-virtual/range {v4 .. v10}, LQ/U0;->f(FFFFFF)V
+
+    const v4, 0x408f5c29    # 4.48f
+
+    const/high16 v5, 0x41200000    # 10.0f
+
+    invoke-virtual {v11, v4, v5, v5, v5}, LQ/U0;->n(FFFF)V
+
+    const v4, -0x3f70a3d7    # -4.48f
+
+    const/high16 v6, -0x3ee00000    # -10.0f
+
+    invoke-virtual {v11, v5, v4, v5, v6}, LQ/U0;->n(FFFF)V
+
+    const v4, 0x418c28f6    # 17.52f
+
+    invoke-virtual {v11, v4, v3, v2, v3}, LQ/U0;->m(FFFF)V
+
+    invoke-virtual {v11}, LQ/U0;->e()V
+
+    const/high16 v3, 0x40c00000    # 6.0f
+
+    invoke-virtual {v11, v2, v3}, LQ/U0;->l(FF)V
+
+    const/high16 v7, 0x40600000    # 3.5f
+
+    const v8, 0x3fc8f5c3    # 1.57f
+
+    const v5, 0x3ff70a3d    # 1.93f
+
+    const/4 v6, 0x0
+
+    const/high16 v9, 0x40600000    # 3.5f
+
+    const/high16 v10, 0x40600000    # 3.5f
+
+    move-object v4, v11
+
+    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+
+    const v4, 0x415ee148    # 13.93f
+
+    const/high16 v5, 0x41500000    # 13.0f
+
+    invoke-virtual {v11, v4, v5, v2, v5}, LQ/U0;->m(FFFF)V
+
+    const v4, -0x40370a3d    # -1.57f
+
+    const/high16 v5, -0x3fa00000    # -3.5f
+
+    invoke-virtual {v11, v5, v4, v5, v5}, LQ/U0;->n(FFFF)V
+
+    const v4, 0x41211eb8    # 10.07f
+
+    invoke-virtual {v11, v4, v3, v2, v3}, LQ/U0;->m(FFFF)V
+
+    invoke-virtual {v11}, LQ/U0;->e()V
+
+    const/high16 v3, 0x41a00000    # 20.0f
+
+    invoke-virtual {v11, v2, v3}, LQ/U0;->l(FF)V
+
+    const v7, -0x3f723d71    # -4.43f
+
+    const v8, -0x40ae147b    # -0.82f
+
+    const v5, -0x3ffe147b    # -2.03f
+
+    const v9, -0x3f3b851f    # -6.14f
+
+    const v10, -0x3fc7ae14    # -2.88f
+
+    move-object v4, v11
+
+    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+
+    const v7, 0x411ae148    # 9.68f
+
+    const/high16 v8, 0x41700000    # 15.0f
+
+    const v5, 0x40f1999a    # 7.55f
+
+    const v6, 0x417ccccd    # 15.8f
+
+    const/high16 v9, 0x41400000    # 12.0f
+
+    const/high16 v10, 0x41700000    # 15.0f
+
+    invoke-virtual/range {v4 .. v10}, LQ/U0;->f(FFFFFF)V
+
+    const v2, 0x408e6666    # 4.45f
+
+    const v3, 0x3f4ccccd    # 0.8f
+
+    const v4, 0x40c47ae1    # 6.14f
+
+    const v5, 0x4007ae14    # 2.12f
+
+    invoke-virtual {v11, v2, v3, v4, v5}, LQ/U0;->n(FFFF)V
+
+    const v7, 0x41607ae1    # 14.03f
+
+    const/high16 v8, 0x41a00000    # 20.0f
+
+    const v5, 0x418370a4    # 16.43f
+
+    const v6, 0x419970a4    # 19.18f
+
+    const/high16 v10, 0x41a00000    # 20.0f
+
+    move-object v4, v11
+
+    invoke-virtual/range {v4 .. v10}, LQ/U0;->f(FFFFFF)V
+
+    invoke-virtual {v11}, LQ/U0;->e()V
+
+    iget-object v2, v11, LQ/U0;->c:Ljava/util/ArrayList;
+
+    const/4 v3, 0x0
+
+    invoke-static {v0, v2, v3, v1}, Lo0/e;->a(Lo0/e;Ljava/util/ArrayList;ILj0/T;)V
+
+    invoke-virtual {v0}, Lo0/e;->b()Lo0/f;
+
+    move-result-object v0
+
+    sput-object v0, LA3/C3;->a:Lo0/f;
+
+    return-object v0
 .end method

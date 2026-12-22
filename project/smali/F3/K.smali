@@ -1,190 +1,151 @@
-.class public final LF3/k;
-.super LF3/f;
+.class public final LF3/K;
+.super Ljava/lang/Object;
 .source "SourceFile"
+
+# interfaces
+.implements LX3/a;
+
+
+# static fields
+.field public static final d:LF3/I;
 
 
 # instance fields
-.field public final c:Ljava/lang/Object;
+.field public final a:Ljava/util/HashMap;
 
-.field public g:I
+.field public final b:Ljava/util/HashMap;
 
-.field public final synthetic h:LF3/l;
+.field public final c:LF3/I;
 
 
 # direct methods
-.method public constructor <init>(LF3/l;I)V
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, LF3/I;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1}, LF3/I;-><init>(I)V
+
+    sput-object v0, LF3/K;->d:LF3/I;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
     .locals 1
 
-    iput-object p1, p0, LF3/k;->h:LF3/l;
+    .line 2
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-direct {p0}, LF3/f;-><init>()V
+    new-instance v0, Ljava/util/HashMap;
 
-    sget-object v0, LF3/l;->o:Ljava/lang/Object;
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    invoke-virtual {p1}, LF3/l;->b()[Ljava/lang/Object;
+    iput-object v0, p0, LF3/K;->a:Ljava/util/HashMap;
 
-    move-result-object p1
+    new-instance v0, Ljava/util/HashMap;
 
-    aget-object p1, p1, p2
+    .line 3
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    iput-object p1, p0, LF3/k;->c:Ljava/lang/Object;
+    iput-object v0, p0, LF3/K;->b:Ljava/util/HashMap;
 
-    iput p2, p0, LF3/k;->g:I
+    sget-object v0, LF3/K;->d:LF3/I;
+
+    iput-object v0, p0, LF3/K;->c:LF3/I;
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/util/HashMap;Ljava/util/HashMap;LF3/I;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LF3/K;->a:Ljava/util/HashMap;
+
+    iput-object p2, p0, LF3/K;->b:Ljava/util/HashMap;
+
+    iput-object p3, p0, LF3/K;->c:LF3/I;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a()V
-    .locals 4
+.method public bridge synthetic a(Ljava/lang/Class;LW3/d;)LX3/a;
+    .locals 1
 
-    iget v0, p0, LF3/k;->g:I
+    iget-object v0, p0, LF3/K;->a:Ljava/util/HashMap;
 
-    const/4 v1, -0x1
+    invoke-virtual {v0, p1, p2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    iget-object v2, p0, LF3/k;->c:Ljava/lang/Object;
+    iget-object p2, p0, LF3/K;->b:Ljava/util/HashMap;
 
-    iget-object v3, p0, LF3/k;->h:LF3/l;
+    invoke-virtual {p2, p1}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    if-eq v0, v1, :cond_1
+    return-object p0
+.end method
 
-    invoke-virtual {v3}, LF3/l;->size()I
+.method public b(LF3/C5;)[B
+    .locals 5
 
-    move-result v1
+    const-class v0, LF3/C5;
 
-    if-ge v0, v1, :cond_1
+    new-instance v1, Ljava/io/ByteArrayOutputStream;
 
-    iget v0, p0, LF3/k;->g:I
+    invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    invoke-virtual {v3}, LF3/l;->b()[Ljava/lang/Object;
+    :try_start_0
+    new-instance v2, LF3/J;
 
-    move-result-object v1
+    iget-object v3, p0, LF3/K;->a:Ljava/util/HashMap;
 
-    aget-object v0, v1, v0
+    iget-object v4, p0, LF3/K;->b:Ljava/util/HashMap;
 
-    invoke-static {v2, v0}, LA3/U2;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+    iget-object p0, p0, LF3/K;->c:LF3/I;
 
-    move-result v0
+    invoke-direct {v2, v1, v3, v4, p0}, LF3/J;-><init>(Ljava/io/ByteArrayOutputStream;Ljava/util/HashMap;Ljava/util/HashMap;LF3/I;)V
 
-    if-nez v0, :cond_0
+    invoke-virtual {v3, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, LW3/d;
+
+    if-eqz p0, :cond_0
+
+    invoke-interface {p0, p1, v2}, LW3/a;->a(Ljava/lang/Object;Ljava/lang/Object;)V
 
     goto :goto_0
 
     :cond_0
-    return-void
+    new-instance p0, LW3/b;
 
-    :cond_1
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string v0, "No encoder for "
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+    :try_end_0
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
     :goto_0
-    sget-object v0, LF3/l;->o:Ljava/lang/Object;
-
-    invoke-virtual {v3, v2}, LF3/l;->h(Ljava/lang/Object;)I
-
-    move-result v0
-
-    iput v0, p0, LF3/k;->g:I
-
-    return-void
-.end method
-
-.method public final getKey()Ljava/lang/Object;
-    .locals 0
-
-    iget-object p0, p0, LF3/k;->c:Ljava/lang/Object;
-
-    return-object p0
-.end method
-
-.method public final getValue()Ljava/lang/Object;
-    .locals 2
-
-    iget-object v0, p0, LF3/k;->h:LF3/l;
-
-    invoke-virtual {v0}, LF3/l;->d()Ljava/util/Map;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_0
-
-    iget-object p0, p0, LF3/k;->c:Ljava/lang/Object;
-
-    invoke-interface {v1, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object p0
 
     return-object p0
-
-    :cond_0
-    invoke-virtual {p0}, LF3/k;->a()V
-
-    iget p0, p0, LF3/k;->g:I
-
-    const/4 v1, -0x1
-
-    if-ne p0, v1, :cond_1
-
-    const/4 p0, 0x0
-
-    return-object p0
-
-    :cond_1
-    invoke-virtual {v0}, LF3/l;->c()[Ljava/lang/Object;
-
-    move-result-object v0
-
-    aget-object p0, v0, p0
-
-    return-object p0
-.end method
-
-.method public final setValue(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 4
-
-    iget-object v0, p0, LF3/k;->h:LF3/l;
-
-    invoke-virtual {v0}, LF3/l;->d()Ljava/util/Map;
-
-    move-result-object v1
-
-    iget-object v2, p0, LF3/k;->c:Ljava/lang/Object;
-
-    if-eqz v1, :cond_0
-
-    invoke-interface {v1, v2, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_0
-    invoke-virtual {p0}, LF3/k;->a()V
-
-    iget v1, p0, LF3/k;->g:I
-
-    const/4 v3, -0x1
-
-    if-ne v1, v3, :cond_1
-
-    invoke-virtual {v0, v2, p1}, LF3/l;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const/4 p0, 0x0
-
-    return-object p0
-
-    :cond_1
-    invoke-virtual {v0}, LF3/l;->c()[Ljava/lang/Object;
-
-    move-result-object v2
-
-    aget-object v1, v2, v1
-
-    iget p0, p0, LF3/k;->g:I
-
-    invoke-virtual {v0}, LF3/l;->c()[Ljava/lang/Object;
-
-    move-result-object v0
-
-    aput-object p1, v0, p0
-
-    return-object v1
 .end method

@@ -1,61 +1,56 @@
-.class public abstract LP0/c;
+.class public final synthetic LP0/C;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements Landroid/view/Choreographer$FrameCallback;
+
+
+# instance fields
+.field public final synthetic c:I
+
+.field public final synthetic g:Ljava/lang/Runnable;
+
 
 # direct methods
-.method public static final a(Landroid/view/inputmethod/CursorAnchorInfo$Builder;LJ0/G;Li0/d;)Landroid/view/inputmethod/CursorAnchorInfo$Builder;
-    .locals 6
+.method public synthetic constructor <init>(Ljava/lang/Runnable;I)V
+    .locals 0
 
-    invoke-virtual {p2}, Li0/d;->f()Z
+    iput p2, p0, LP0/C;->c:I
 
-    move-result v0
+    iput-object p1, p0, LP0/C;->g:Ljava/lang/Runnable;
 
-    if-nez v0, :cond_0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iget-object v0, p1, LJ0/G;->b:LJ0/n;
+    return-void
+.end method
 
-    iget v1, p2, Li0/d;->b:F
 
-    invoke-virtual {v0, v1}, LJ0/n;->c(F)I
+# virtual methods
+.method public final doFrame(J)V
+    .locals 0
 
-    move-result v0
+    iget p1, p0, LP0/C;->c:I
 
-    iget-object v1, p1, LJ0/G;->b:LJ0/n;
+    packed-switch p1, :pswitch_data_0
 
-    iget p2, p2, Li0/d;->d:F
+    iget-object p0, p0, LP0/C;->g:Ljava/lang/Runnable;
 
-    invoke-virtual {v1, p2}, LJ0/n;->c(F)I
+    invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 
-    move-result p2
+    return-void
 
-    if-gt v0, p2, :cond_0
+    :pswitch_0
+    iget-object p0, p0, LP0/C;->g:Ljava/lang/Runnable;
 
-    :goto_0
-    invoke-virtual {p1, v0}, LJ0/G;->g(I)F
+    invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 
-    move-result v2
+    return-void
 
-    invoke-virtual {v1, v0}, LJ0/n;->d(I)F
+    nop
 
-    move-result v3
-
-    invoke-virtual {p1, v0}, LJ0/G;->h(I)F
-
-    move-result v4
-
-    invoke-virtual {v1, v0}, LJ0/n;->b(I)F
-
-    move-result v5
-
-    invoke-static {p0, v2, v3, v4, v5}, LB0/s0;->n(Landroid/view/inputmethod/CursorAnchorInfo$Builder;FFFF)V
-
-    if-eq v0, p2, :cond_0
-
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    return-object p0
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
 .end method

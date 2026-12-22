@@ -1,15 +1,8 @@
-.class public abstract LB3/z4;
+.class public interface abstract LB3/Z4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# direct methods
-.method public static final a(II)I
-    .locals 0
-
-    shr-int/2addr p0, p1
-
-    and-int/lit8 p0, p0, 0x1f
-
-    return p0
+# virtual methods
+.method public abstract a(LB3/d5;)V
 .end method

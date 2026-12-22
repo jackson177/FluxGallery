@@ -1,36 +1,95 @@
-.class public interface abstract annotation Lcom/google/android/gms/internal/mlkit_vision_mediapipe/o;
-.super Ljava/lang/Object;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O;
+.super Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T;
 .source "SourceFile"
-
-# interfaces
-.implements Ljava/lang/annotation/Annotation;
-
-
-# annotations
-.annotation runtime Ljava/lang/annotation/Retention;
-    value = .enum Ljava/lang/annotation/RetentionPolicy;->SOURCE:Ljava/lang/annotation/RetentionPolicy;
-.end annotation
 
 
 # static fields
-.field public static final a:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/f;
+.field public static final b:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O;
+
+
+# instance fields
+.field public final a:Ljava/util/concurrent/atomic/AtomicReference;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 4
+    .locals 2
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/f;
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O;
 
-    const/4 v1, 0x0
+    sget-object v1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U;->a:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U;
 
-    const-string v2, "android_log_tag"
+    invoke-direct {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O;-><init>(Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U;)V
 
-    const-class v3, Ljava/lang/String;
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O;->b:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O;
 
-    invoke-direct {v0, v2, v3, v1, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/f;-><init>(Ljava/lang/String;Ljava/lang/Class;ZZ)V
+    return-void
+.end method
 
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/o;->a:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/f;
+.method public constructor <init>(Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U;)V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-direct {v0, p1}, Ljava/util/concurrent/atomic/AtomicReference;-><init>(Ljava/lang/Object;)V
+
+    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O;->a:Ljava/util/concurrent/atomic/AtomicReference;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a()Lcom/google/android/gms/internal/mlkit_vision_mediapipe/D0;
+    .locals 0
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O;->a:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T;
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T;->a()Lcom/google/android/gms/internal/mlkit_vision_mediapipe/D0;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final b()Lcom/google/android/gms/internal/mlkit_vision_mediapipe/Y;
+    .locals 0
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O;->a:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T;
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T;->b()Lcom/google/android/gms/internal/mlkit_vision_mediapipe/Y;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final c(Ljava/lang/String;Ljava/util/logging/Level;Z)V
+    .locals 0
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O;->a:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T;
+
+    invoke-virtual {p0, p1, p2, p3}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T;->c(Ljava/lang/String;Ljava/util/logging/Level;Z)V
 
     return-void
 .end method

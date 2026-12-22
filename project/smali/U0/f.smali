@@ -1,41 +1,78 @@
-.class public final Lu0/f;
+.class public abstract LU0/f;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # static fields
-.field public static final a:Lu0/f;
+.field public static final a:F
+
+.field public static final b:F
+
+.field public static final c:F
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 1
 
-    new-instance v0, Lu0/f;
+    const/4 v0, 0x0
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    invoke-static {v0}, LU0/f;->a(F)V
 
-    sput-object v0, Lu0/f;->a:Lu0/f;
+    const/high16 v0, 0x3f000000    # 0.5f
+
+    invoke-static {v0}, LU0/f;->a(F)V
+
+    sput v0, LU0/f;->a:F
+
+    const/high16 v0, -0x40800000    # -1.0f
+
+    invoke-static {v0}, LU0/f;->a(F)V
+
+    sput v0, LU0/f;->b:F
+
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    invoke-static {v0}, LU0/f;->a(F)V
+
+    sput v0, LU0/f;->c:F
 
     return-void
 .end method
 
+.method public static a(F)V
+    .locals 1
 
-# virtual methods
-.method public final a(Landroid/view/MotionEvent;I)J
-    .locals 0
+    const/4 v0, 0x0
 
-    invoke-virtual {p1, p2}, Landroid/view/MotionEvent;->getRawX(I)F
+    cmpg-float v0, v0, p0
 
-    move-result p0
+    if-gtz v0, :cond_0
 
-    invoke-virtual {p1, p2}, Landroid/view/MotionEvent;->getRawY(I)F
+    const/high16 v0, 0x3f800000    # 1.0f
 
-    move-result p1
+    cmpg-float v0, p0, v0
 
-    invoke-static {p0, p1}, LC3/m4;->a(FF)J
+    if-gtz v0, :cond_0
 
-    move-result-wide p0
+    goto :goto_0
 
-    return-wide p0
+    :cond_0
+    const/high16 v0, -0x40800000    # -1.0f
+
+    cmpg-float p0, p0, v0
+
+    if-nez p0, :cond_1
+
+    :goto_0
+    return-void
+
+    :cond_1
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    const-string v0, "topRatio should be in [0..1] range or -1"
+
+    invoke-direct {p0, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
 .end method

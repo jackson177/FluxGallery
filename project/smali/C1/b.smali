@@ -1,333 +1,661 @@
-.class public abstract Lc1/b;
-.super Landroid/app/Activity;
+.class public final LC1/b;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Landroidx/lifecycle/u;
-.implements Ll1/e;
+
+# static fields
+.field public static final A:Ljava/lang/String;
+
+.field public static final B:Ljava/lang/String;
+
+.field public static final C:Ljava/lang/String;
+
+.field public static final D:Ljava/lang/String;
+
+.field public static final E:Ljava/lang/String;
+
+.field public static final F:Ljava/lang/String;
+
+.field public static final G:Ljava/lang/String;
+
+.field public static final H:Ljava/lang/String;
+
+.field public static final q:Ljava/lang/String;
+
+.field public static final r:Ljava/lang/String;
+
+.field public static final s:Ljava/lang/String;
+
+.field public static final t:Ljava/lang/String;
+
+.field public static final u:Ljava/lang/String;
+
+.field public static final v:Ljava/lang/String;
+
+.field public static final w:Ljava/lang/String;
+
+.field public static final x:Ljava/lang/String;
+
+.field public static final y:Ljava/lang/String;
+
+.field public static final z:Ljava/lang/String;
 
 
 # instance fields
-.field private final extraDataMap:Ln/K;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ln/K;"
-        }
-    .end annotation
-.end field
+.field public final a:Ljava/lang/CharSequence;
 
-.field private final lifecycleRegistry:Landroidx/lifecycle/w;
+.field public final b:Landroid/text/Layout$Alignment;
+
+.field public final c:Landroid/text/Layout$Alignment;
+
+.field public final d:Landroid/graphics/Bitmap;
+
+.field public final e:F
+
+.field public final f:I
+
+.field public final g:I
+
+.field public final h:F
+
+.field public final i:I
+
+.field public final j:F
+
+.field public final k:F
+
+.field public final l:I
+
+.field public final m:I
+
+.field public final n:F
+
+.field public final o:I
+
+.field public final p:F
 
 
 # direct methods
-.method public constructor <init>()V
-    .locals 2
+.method static constructor <clinit>()V
+    .locals 17
 
-    invoke-direct {p0}, Landroid/app/Activity;-><init>()V
+    new-instance v0, LC1/b;
 
-    new-instance v0, Ln/K;
+    const/high16 v14, -0x1000000
 
+    const/16 v16, 0x0
+
+    const-string v1, ""
+
+    const/4 v2, 0x0
+
+    move-object v3, v2
+
+    move-object v4, v2
+
+    const v13, -0x800001
+
+    move v12, v13
+
+    move v8, v13
+
+    move v11, v13
+
+    move v5, v13
+
+    const/high16 v9, -0x80000000
+
+    move v7, v9
+
+    move v6, v9
+
+    move v10, v9
+
+    move v15, v9
+
+    invoke-direct/range {v0 .. v16}, LC1/b;-><init>(Ljava/lang/CharSequence;Landroid/text/Layout$Alignment;Landroid/text/Layout$Alignment;Landroid/graphics/Bitmap;FIIFIIFFFIIF)V
+
+    sget v0, LD1/E;->a:I
+
+    const/4 v0, 0x0
+
+    const/16 v1, 0x24
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->q:Ljava/lang/String;
+
+    const/16 v0, 0x11
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->r:Ljava/lang/String;
+
+    const/4 v0, 0x1
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->s:Ljava/lang/String;
+
+    const/4 v0, 0x2
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->t:Ljava/lang/String;
+
+    const/4 v0, 0x3
+
+    invoke-static {v0}, LD1/E;->t(I)V
+
+    const/16 v0, 0x12
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->u:Ljava/lang/String;
+
+    const/4 v0, 0x4
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->v:Ljava/lang/String;
+
+    const/4 v0, 0x5
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->w:Ljava/lang/String;
+
+    const/4 v0, 0x6
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->x:Ljava/lang/String;
+
+    const/4 v0, 0x7
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->y:Ljava/lang/String;
+
+    const/16 v0, 0x8
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->z:Ljava/lang/String;
+
+    const/16 v0, 0x9
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->A:Ljava/lang/String;
+
+    const/16 v0, 0xa
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->B:Ljava/lang/String;
+
+    const/16 v0, 0xb
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->C:Ljava/lang/String;
+
+    const/16 v0, 0xc
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->D:Ljava/lang/String;
+
+    const/16 v0, 0xd
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->E:Ljava/lang/String;
+
+    const/16 v0, 0xe
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->F:Ljava/lang/String;
+
+    const/16 v0, 0xf
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->G:Ljava/lang/String;
+
+    const/16 v0, 0x10
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->toString(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, LC1/b;->H:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/CharSequence;Landroid/text/Layout$Alignment;Landroid/text/Layout$Alignment;Landroid/graphics/Bitmap;FIIFIIFFFIIF)V
+    .locals 4
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-object v2, p4
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    if-nez v1, :cond_0
+
+    invoke-virtual {p4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    goto :goto_1
+
+    :cond_0
+    if-nez v2, :cond_1
+
+    const/4 v3, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v3, 0x0
+
+    :goto_0
+    invoke-static {v3}, LD1/i;->e(Z)V
+
+    :goto_1
+    instance-of v3, v1, Landroid/text/Spanned;
+
+    if-eqz v3, :cond_2
+
+    invoke-static {p1}, Landroid/text/SpannedString;->valueOf(Ljava/lang/CharSequence;)Landroid/text/SpannedString;
+
+    move-result-object v1
+
+    iput-object v1, v0, LC1/b;->a:Ljava/lang/CharSequence;
+
+    :goto_2
+    move-object v1, p2
+
+    goto :goto_3
+
+    :cond_2
+    if-eqz v1, :cond_3
+
+    invoke-interface {p1}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    iput-object v1, v0, LC1/b;->a:Ljava/lang/CharSequence;
+
+    goto :goto_2
+
+    :cond_3
     const/4 v1, 0x0
 
-    invoke-direct {v0, v1}, Ln/K;-><init>(I)V
+    iput-object v1, v0, LC1/b;->a:Ljava/lang/CharSequence;
 
-    iput-object v0, p0, Lc1/b;->extraDataMap:Ln/K;
+    goto :goto_2
 
-    new-instance v0, Landroidx/lifecycle/w;
+    :goto_3
+    iput-object v1, v0, LC1/b;->b:Landroid/text/Layout$Alignment;
 
-    invoke-direct {v0, p0}, Landroidx/lifecycle/w;-><init>(Landroidx/lifecycle/u;)V
+    move-object v1, p3
 
-    iput-object v0, p0, Lc1/b;->lifecycleRegistry:Landroidx/lifecycle/w;
+    iput-object v1, v0, LC1/b;->c:Landroid/text/Layout$Alignment;
+
+    iput-object v2, v0, LC1/b;->d:Landroid/graphics/Bitmap;
+
+    move v1, p5
+
+    iput v1, v0, LC1/b;->e:F
+
+    move v1, p6
+
+    iput v1, v0, LC1/b;->f:I
+
+    move v1, p7
+
+    iput v1, v0, LC1/b;->g:I
+
+    move v1, p8
+
+    iput v1, v0, LC1/b;->h:F
+
+    move v1, p9
+
+    iput v1, v0, LC1/b;->i:I
+
+    move/from16 v1, p12
+
+    iput v1, v0, LC1/b;->j:F
+
+    move/from16 v1, p13
+
+    iput v1, v0, LC1/b;->k:F
+
+    move/from16 v1, p14
+
+    iput v1, v0, LC1/b;->l:I
+
+    move v1, p10
+
+    iput v1, v0, LC1/b;->m:I
+
+    move v1, p11
+
+    iput v1, v0, LC1/b;->n:F
+
+    move/from16 v1, p15
+
+    iput v1, v0, LC1/b;->o:I
+
+    move/from16 v1, p16
+
+    iput v1, v0, LC1/b;->p:F
 
     return-void
 .end method
 
 
 # virtual methods
-.method public dispatchKeyEvent(Landroid/view/KeyEvent;)Z
-    .locals 2
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 4
 
-    const-string v0, "event"
+    const/4 v0, 0x1
 
-    invoke-static {p1, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+    if-ne p0, p1, :cond_0
 
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    move-result-object v0
-
-    const-string v1, "window.decorView"
-
-    invoke-static {v0, v1}, LQ4/k;->d(Ljava/lang/Object;Ljava/lang/String;)V
-
-    sget-object v0, Ll1/y;->a:Ll1/q;
-
-    invoke-interface {p0, p1}, Ll1/e;->superDispatchKeyEvent(Landroid/view/KeyEvent;)Z
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public dispatchKeyShortcutEvent(Landroid/view/KeyEvent;)Z
-    .locals 2
-
-    const-string v0, "event"
-
-    invoke-static {p1, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    move-result-object v0
-
-    const-string v1, "window.decorView"
-
-    invoke-static {v0, v1}, LQ4/k;->d(Ljava/lang/Object;Ljava/lang/String;)V
-
-    sget-object v0, Ll1/y;->a:Ll1/q;
-
-    invoke-super {p0, p1}, Landroid/app/Activity;->dispatchKeyShortcutEvent(Landroid/view/KeyEvent;)Z
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public getExtraData(Ljava/lang/Class;)Lc1/a;
-    .locals 1
-    .annotation runtime LC4/a;
-    .end annotation
-
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "<T:",
-            "Lc1/a;",
-            ">(",
-            "Ljava/lang/Class<",
-            "TT;>;)TT;"
-        }
-    .end annotation
-
-    const-string v0, "extraDataClass"
-
-    invoke-static {p1, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    iget-object p0, p0, Lc1/b;->extraDataMap:Ln/K;
-
-    invoke-virtual {p0, p1}, Ln/K;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    if-nez p0, :cond_0
-
-    const/4 p0, 0x0
-
-    return-object p0
+    return v0
 
     :cond_0
-    new-instance p0, Ljava/lang/ClassCastException;
-
-    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
-
-    throw p0
-.end method
-
-.method public getLifecycle()Landroidx/lifecycle/p;
-    .locals 0
-
-    iget-object p0, p0, Lc1/b;->lifecycleRegistry:Landroidx/lifecycle/w;
-
-    return-object p0
-.end method
-
-.method public onCreate(Landroid/os/Bundle;)V
-    .locals 0
-
-    invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
-
-    sget p1, Landroidx/lifecycle/G;->c:I
-
-    invoke-static {p0}, Landroidx/lifecycle/E;->b(Landroid/app/Activity;)V
-
-    return-void
-.end method
-
-.method public onSaveInstanceState(Landroid/os/Bundle;)V
-    .locals 3
-
-    const-string v0, "outState"
-
-    invoke-static {p1, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    iget-object v0, p0, Lc1/b;->lifecycleRegistry:Landroidx/lifecycle/w;
-
-    sget-object v1, Landroidx/lifecycle/o;->h:Landroidx/lifecycle/o;
-
-    const-string v2, "setCurrentState"
-
-    invoke-virtual {v0, v2}, Landroidx/lifecycle/w;->e(Ljava/lang/String;)V
-
-    invoke-virtual {v0, v1}, Landroidx/lifecycle/w;->g(Landroidx/lifecycle/o;)V
-
-    invoke-super {p0, p1}, Landroid/app/Activity;->onSaveInstanceState(Landroid/os/Bundle;)V
-
-    return-void
-.end method
-
-.method public putExtraData(Lc1/a;)V
-    .locals 0
-    .annotation runtime LC4/a;
-    .end annotation
-
-    const-string p0, "extraData"
-
-    invoke-static {p1, p0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    const/4 p0, 0x0
-
-    throw p0
-.end method
-
-.method public final shouldDumpInternalState([Ljava/lang/String;)Z
-    .locals 2
-
-    const/4 p0, 0x1
-
-    const/4 v0, 0x0
+    const/4 v1, 0x0
 
     if-eqz p1, :cond_4
 
-    array-length v1, p1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    if-nez v1, :cond_0
+    move-result-object v2
 
-    goto :goto_1
+    const-class v3, LC1/b;
 
-    :cond_0
-    aget-object p1, p1, v0
+    if-eq v3, v2, :cond_1
 
-    invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
-
-    move-result v1
-
-    sparse-switch v1, :sswitch_data_0
-
-    goto :goto_1
-
-    :sswitch_0
-    const-string v1, "--autofill"
-
-    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_1
-
-    goto :goto_1
+    goto/16 :goto_2
 
     :cond_1
-    :goto_0
-    move v0, p0
+    check-cast p1, LC1/b;
 
-    goto :goto_1
+    iget-object v2, p0, LC1/b;->a:Ljava/lang/CharSequence;
 
-    :sswitch_1
-    const-string v1, "--contentcapture"
+    iget-object v3, p1, LC1/b;->a:Ljava/lang/CharSequence;
 
-    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-static {v2, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
-    move-result p1
+    move-result v2
 
-    if-nez p1, :cond_1
+    if-eqz v2, :cond_3
 
-    goto :goto_1
+    iget-object v2, p0, LC1/b;->b:Landroid/text/Layout$Alignment;
 
-    :sswitch_2
-    const-string v1, "--list-dumpables"
+    iget-object v3, p1, LC1/b;->b:Landroid/text/Layout$Alignment;
 
-    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    if-ne v2, v3, :cond_3
 
-    move-result p1
+    iget-object v2, p0, LC1/b;->c:Landroid/text/Layout$Alignment;
 
-    if-nez p1, :cond_2
+    iget-object v3, p1, LC1/b;->c:Landroid/text/Layout$Alignment;
 
-    goto :goto_1
+    if-ne v2, v3, :cond_3
 
-    :sswitch_3
-    const-string v1, "--dump-dumpable"
+    iget-object v2, p1, LC1/b;->d:Landroid/graphics/Bitmap;
 
-    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    iget-object v3, p0, LC1/b;->d:Landroid/graphics/Bitmap;
 
-    move-result p1
+    if-nez v3, :cond_2
 
-    if-nez p1, :cond_2
-
-    goto :goto_1
-
-    :cond_2
-    sget p1, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x21
-
-    if-lt p1, v1, :cond_4
+    if-nez v2, :cond_3
 
     goto :goto_0
 
-    :sswitch_4
-    const-string v1, "--translation"
+    :cond_2
+    if-eqz v2, :cond_3
 
-    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v3, v2}, Landroid/graphics/Bitmap;->sameAs(Landroid/graphics/Bitmap;)Z
 
-    move-result p1
+    move-result v2
 
-    if-nez p1, :cond_3
+    if-eqz v2, :cond_3
+
+    :goto_0
+    iget v2, p0, LC1/b;->e:F
+
+    iget v3, p1, LC1/b;->e:F
+
+    cmpl-float v2, v2, v3
+
+    if-nez v2, :cond_3
+
+    iget v2, p0, LC1/b;->f:I
+
+    iget v3, p1, LC1/b;->f:I
+
+    if-ne v2, v3, :cond_3
+
+    iget v2, p0, LC1/b;->g:I
+
+    iget v3, p1, LC1/b;->g:I
+
+    if-ne v2, v3, :cond_3
+
+    iget v2, p0, LC1/b;->h:F
+
+    iget v3, p1, LC1/b;->h:F
+
+    cmpl-float v2, v2, v3
+
+    if-nez v2, :cond_3
+
+    iget v2, p0, LC1/b;->i:I
+
+    iget v3, p1, LC1/b;->i:I
+
+    if-ne v2, v3, :cond_3
+
+    iget v2, p0, LC1/b;->j:F
+
+    iget v3, p1, LC1/b;->j:F
+
+    cmpl-float v2, v2, v3
+
+    if-nez v2, :cond_3
+
+    iget v2, p0, LC1/b;->k:F
+
+    iget v3, p1, LC1/b;->k:F
+
+    cmpl-float v2, v2, v3
+
+    if-nez v2, :cond_3
+
+    iget v2, p0, LC1/b;->l:I
+
+    iget v3, p1, LC1/b;->l:I
+
+    if-ne v2, v3, :cond_3
+
+    iget v2, p0, LC1/b;->m:I
+
+    iget v3, p1, LC1/b;->m:I
+
+    if-ne v2, v3, :cond_3
+
+    iget v2, p0, LC1/b;->n:F
+
+    iget v3, p1, LC1/b;->n:F
+
+    cmpl-float v2, v2, v3
+
+    if-nez v2, :cond_3
+
+    iget v2, p0, LC1/b;->o:I
+
+    iget v3, p1, LC1/b;->o:I
+
+    if-ne v2, v3, :cond_3
+
+    iget p0, p0, LC1/b;->p:F
+
+    iget p1, p1, LC1/b;->p:F
+
+    cmpl-float p0, p0, p1
+
+    if-nez p0, :cond_3
 
     goto :goto_1
 
     :cond_3
-    sget p1, Landroid/os/Build$VERSION;->SDK_INT:I
+    move v0, v1
 
-    const/16 v1, 0x1f
-
-    if-lt p1, v1, :cond_4
-
-    goto :goto_0
+    :goto_1
+    return v0
 
     :cond_4
-    :goto_1
-    xor-int/2addr p0, v0
-
-    return p0
-
-    nop
-
-    :sswitch_data_0
-    .sparse-switch
-        -0x2673d6ef -> :sswitch_4
-        0x5fd0f67 -> :sswitch_3
-        0x1c2b8816 -> :sswitch_2
-        0x4519f64d -> :sswitch_1
-        0x56b9c952 -> :sswitch_0
-    .end sparse-switch
+    :goto_2
+    return v1
 .end method
 
-.method public superDispatchKeyEvent(Landroid/view/KeyEvent;)Z
-    .locals 1
+.method public final hashCode()I
+    .locals 19
 
-    const-string v0, "event"
+    move-object/from16 v0, p0
 
-    invoke-static {p1, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+    iget v1, v0, LC1/b;->e:F
 
-    invoke-super {p0, p1}, Landroid/app/Activity;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
+    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
-    move-result p0
+    move-result-object v6
 
-    return p0
+    iget v1, v0, LC1/b;->f:I
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v7
+
+    iget v1, v0, LC1/b;->g:I
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v8
+
+    iget v1, v0, LC1/b;->h:F
+
+    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v9
+
+    iget v1, v0, LC1/b;->i:I
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v10
+
+    iget v1, v0, LC1/b;->j:F
+
+    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v11
+
+    iget v1, v0, LC1/b;->k:F
+
+    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v12
+
+    sget-object v13, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    iget v1, v0, LC1/b;->l:I
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v14
+
+    iget v1, v0, LC1/b;->m:I
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v15
+
+    iget v1, v0, LC1/b;->n:F
+
+    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v16
+
+    iget v1, v0, LC1/b;->o:I
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v17
+
+    iget v1, v0, LC1/b;->p:F
+
+    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v18
+
+    iget-object v4, v0, LC1/b;->c:Landroid/text/Layout$Alignment;
+
+    iget-object v5, v0, LC1/b;->d:Landroid/graphics/Bitmap;
+
+    iget-object v2, v0, LC1/b;->a:Ljava/lang/CharSequence;
+
+    iget-object v3, v0, LC1/b;->b:Landroid/text/Layout$Alignment;
+
+    filled-new-array/range {v2 .. v18}, [Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljava/util/Arrays;->hashCode([Ljava/lang/Object;)I
+
+    move-result v0
+
+    return v0
 .end method

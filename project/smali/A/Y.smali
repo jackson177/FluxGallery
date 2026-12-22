@@ -1,43 +1,50 @@
-.class public final LA/y;
-.super Lz/E;
+.class public final LA/Y;
+.super LQ4/l;
 .source "SourceFile"
+
+# interfaces
+.implements LP4/a;
 
 
 # instance fields
-.field public final b:LB3/d5;
+.field public final synthetic c:I
+
+.field public final synthetic g:F
+
+.field public final synthetic h:LP4/a;
 
 
 # direct methods
-.method public constructor <init>(LP4/g;LP4/c;I)V
-    .locals 3
+.method public constructor <init>(IFLP4/a;)V
+    .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iput p1, p0, LA/Y;->c:I
 
-    new-instance v0, LB3/d5;
+    iput p2, p0, LA/Y;->g:F
 
-    const/16 v1, 0x11
+    iput-object p3, p0, LA/Y;->h:LP4/a;
 
-    const/4 v2, 0x0
+    const/4 p1, 0x0
 
-    invoke-direct {v0, v1, v2}, LB3/d5;-><init>(IB)V
-
-    new-instance v1, LA/t;
-
-    invoke-direct {v1, p2, p1}, LA/t;-><init>(LP4/c;LP4/g;)V
-
-    invoke-virtual {v0, p3, v1}, LB3/d5;->a(ILz/o;)V
-
-    iput-object v0, p0, LA/y;->b:LB3/d5;
+    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final l()LB3/d5;
-    .locals 0
+.method public final invoke()Ljava/lang/Object;
+    .locals 3
 
-    iget-object p0, p0, LA/y;->b:LB3/d5;
+    new-instance v0, LA/e;
 
-    return-object p0
+    iget-object v1, p0, LA/Y;->h:LP4/a;
+
+    iget v2, p0, LA/Y;->c:I
+
+    iget p0, p0, LA/Y;->g:F
+
+    invoke-direct {v0, v2, p0, v1}, LA/e;-><init>(IFLP4/a;)V
+
+    return-object v0
 .end method

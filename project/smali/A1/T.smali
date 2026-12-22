@@ -1,14 +1,10 @@
-.class public final LA1/t;
+.class public final LA1/T;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final e:LA1/t;
-
-
 # instance fields
-.field public final a:I
+.field public final a:Landroid/view/Surface;
 
 .field public final b:I
 
@@ -16,68 +12,158 @@
 
 .field public final d:I
 
+.field public final e:Z
+
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
-
-    new-instance v0, LA1/t;
-
-    const/4 v1, -0x1
-
-    invoke-direct {v0, v1, v1, v1, v1}, LA1/t;-><init>(IIII)V
-
-    sput-object v0, LA1/t;->e:LA1/t;
-
-    return-void
-.end method
-
-.method public constructor <init>(IIII)V
-    .locals 0
+.method public constructor <init>(Landroid/view/Surface;III)V
+    .locals 3
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput p1, p0, LA1/t;->a:I
+    const/4 v0, 0x1
 
-    iput p2, p0, LA1/t;->b:I
+    if-eqz p4, :cond_1
 
-    iput p3, p0, LA1/t;->c:I
+    const/16 v1, 0x5a
 
-    iput p4, p0, LA1/t;->d:I
+    if-eq p4, v1, :cond_1
+
+    const/16 v1, 0xb4
+
+    if-eq p4, v1, :cond_1
+
+    const/16 v1, 0x10e
+
+    if-ne p4, v1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    move v1, v0
+
+    :goto_1
+    const-string v2, "orientationDegrees must be 0, 90, 180, or 270"
+
+    invoke-static {v2, v1}, LD1/i;->d(Ljava/lang/Object;Z)V
+
+    iput-object p1, p0, LA1/T;->a:Landroid/view/Surface;
+
+    iput p2, p0, LA1/T;->b:I
+
+    iput p3, p0, LA1/T;->c:I
+
+    iput p4, p0, LA1/T;->d:I
+
+    iput-boolean v0, p0, LA1/T;->e:Z
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a()V
-    .locals 2
-
-    iget v0, p0, LA1/t;->a:I
-
-    const/4 v1, -0x1
-
-    if-eq v0, v1, :cond_0
-
-    invoke-static {v0}, LD1/i;->y(I)V
-
-    :cond_0
-    iget p0, p0, LA1/t;->b:I
-
-    if-eq p0, v1, :cond_1
-
-    filled-new-array {p0}, [I
-
-    move-result-object p0
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 4
 
     const/4 v0, 0x1
 
-    const/4 v1, 0x0
+    if-ne p0, p1, :cond_0
 
-    invoke-static {v0, p0, v1}, Landroid/opengl/GLES20;->glDeleteFramebuffers(I[II)V
+    return v0
 
-    invoke-static {}, LD1/i;->g()V
+    :cond_0
+    instance-of v1, p1, LA1/T;
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_1
+
+    return v2
 
     :cond_1
-    return-void
+    check-cast p1, LA1/T;
+
+    iget v1, p1, LA1/T;->b:I
+
+    iget v3, p0, LA1/T;->b:I
+
+    if-ne v3, v1, :cond_2
+
+    iget v1, p0, LA1/T;->c:I
+
+    iget v3, p1, LA1/T;->c:I
+
+    if-ne v1, v3, :cond_2
+
+    iget v1, p0, LA1/T;->d:I
+
+    iget v3, p1, LA1/T;->d:I
+
+    if-ne v1, v3, :cond_2
+
+    iget-boolean v1, p0, LA1/T;->e:Z
+
+    iget-boolean v3, p1, LA1/T;->e:Z
+
+    if-ne v1, v3, :cond_2
+
+    iget-object p0, p0, LA1/T;->a:Landroid/view/Surface;
+
+    iget-object p1, p1, LA1/T;->a:Landroid/view/Surface;
+
+    invoke-virtual {p0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_2
+
+    goto :goto_0
+
+    :cond_2
+    move v0, v2
+
+    :goto_0
+    return v0
+.end method
+
+.method public final hashCode()I
+    .locals 2
+
+    iget-object v0, p0, LA1/T;->a:Landroid/view/Surface;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->hashCode()I
+
+    move-result v0
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget v1, p0, LA1/T;->b:I
+
+    add-int/2addr v0, v1
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget v1, p0, LA1/T;->c:I
+
+    add-int/2addr v0, v1
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget v1, p0, LA1/T;->d:I
+
+    add-int/2addr v0, v1
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget-boolean p0, p0, LA1/T;->e:Z
+
+    add-int/2addr v0, p0
+
+    return v0
 .end method

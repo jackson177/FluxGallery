@@ -1,51 +1,92 @@
-.class public abstract Lr/z;
-.super Ljava/lang/Object;
+.class public final LR/z;
+.super LR/C;
 .source "SourceFile"
 
 
 # static fields
-.field public static final a:F
-
-.field public static final b:Lc0/o;
-
-.field public static final c:Lc0/o;
+.field public static final c:LR/z;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
+    .locals 4
 
-    const/16 v0, 0x1e
+    new-instance v0, LR/z;
 
-    int-to-float v0, v0
+    const/4 v1, 0x2
 
-    sput v0, Lr/z;->a:F
+    const/4 v2, 0x1
 
-    sget-object v0, Lc0/l;->a:Lc0/l;
+    const/4 v3, 0x0
 
-    new-instance v1, Lr/m0;
+    invoke-direct {v0, v3, v1, v2}, LR/C;-><init>(III)V
 
-    const/4 v2, 0x4
-
-    invoke-direct {v1, v2}, Lr/m0;-><init>(I)V
-
-    invoke-static {v0, v1}, LC3/h0;->a(Lc0/o;Lj0/P;)Lc0/o;
-
-    move-result-object v1
-
-    sput-object v1, Lr/z;->b:Lc0/o;
-
-    new-instance v1, Lr/m0;
-
-    const/4 v2, 0x5
-
-    invoke-direct {v1, v2}, Lr/m0;-><init>(I)V
-
-    invoke-static {v0, v1}, LC3/h0;->a(Lc0/o;Lj0/P;)Lc0/o;
-
-    move-result-object v0
-
-    sput-object v0, Lr/z;->c:Lc0/o;
+    sput-object v0, LR/z;->c:LR/z;
 
     return-void
+.end method
+
+
+# virtual methods
+.method public final a(LP0/k;LA0/B0;LQ/G0;LA0/b0;)V
+    .locals 0
+
+    const/4 p0, 0x0
+
+    invoke-virtual {p1, p0}, LP0/k;->c(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    const/4 p3, 0x1
+
+    invoke-virtual {p1, p3}, LP0/k;->c(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, LP4/e;
+
+    invoke-virtual {p2}, LA0/B0;->j()Ljava/lang/Object;
+
+    move-result-object p2
+
+    invoke-interface {p1, p2, p0}, LP4/e;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public final c(I)Ljava/lang/String;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-static {p1, v0}, LB3/i4;->a(II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const-string p0, "value"
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x1
+
+    invoke-static {p1, v0}, LB3/i4;->a(II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    const-string p0, "block"
+
+    goto :goto_0
+
+    :cond_1
+    invoke-super {p0, p1}, LR/C;->c(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    :goto_0
+    return-object p0
 .end method

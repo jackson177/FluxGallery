@@ -1,166 +1,149 @@
-.class public final Lk/h;
-.super Lk/q;
+.class public abstract Lk/H;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Lk/j;
 
+# static fields
+.field public static final a:[I
 
-# instance fields
-.field public final synthetic i:Lk/i;
+.field public static final b:[I
 
 
 # direct methods
-.method public constructor <init>(Lk/i;Landroid/content/Context;)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 1
 
-    iput-object p1, p0, Lk/h;->i:Lk/i;
+    const v0, 0x10100a0
 
-    const p1, 0x7f03001f
+    filled-new-array {v0}, [I
 
-    invoke-direct {p0, p2, p1}, Lk/q;-><init>(Landroid/content/Context;I)V
+    move-result-object v0
 
-    const/4 p1, 0x1
+    sput-object v0, Lk/H;->a:[I
 
-    invoke-virtual {p0, p1}, Landroid/view/View;->setClickable(Z)V
+    const/4 v0, 0x0
 
-    invoke-virtual {p0, p1}, Landroid/view/View;->setFocusable(Z)V
+    new-array v0, v0, [I
 
-    const/4 p2, 0x0
+    sput-object v0, Lk/H;->b:[I
 
-    invoke-virtual {p0, p2}, Landroid/view/View;->setVisibility(I)V
+    new-instance v0, Landroid/graphics/Rect;
 
-    invoke-virtual {p0, p1}, Landroid/view/View;->setEnabled(Z)V
-
-    invoke-virtual {p0}, Landroid/view/View;->getContentDescription()Ljava/lang/CharSequence;
-
-    move-result-object p1
-
-    invoke-static {p0, p1}, Lk/L0;->a(Landroid/view/View;Ljava/lang/CharSequence;)V
-
-    new-instance p1, Lj/a;
-
-    invoke-direct {p1, p0, p0}, Lj/a;-><init>(Lk/h;Lk/h;)V
-
-    invoke-virtual {p0, p1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+    invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
 
     return-void
 .end method
 
-
-# virtual methods
-.method public final a()Z
-    .locals 0
-
-    const/4 p0, 0x0
-
-    return p0
-.end method
-
-.method public final b()Z
-    .locals 0
-
-    const/4 p0, 0x0
-
-    return p0
-.end method
-
-.method public final performClick()Z
-    .locals 2
-
-    invoke-super {p0}, Landroid/view/View;->performClick()Z
-
-    move-result v0
-
-    const/4 v1, 0x1
-
-    if-eqz v0, :cond_0
-
-    return v1
-
-    :cond_0
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, v0}, Landroid/view/View;->playSoundEffect(I)V
-
-    iget-object p0, p0, Lk/h;->i:Lk/i;
-
-    invoke-virtual {p0}, Lk/i;->h()Z
-
-    return v1
-.end method
-
-.method public final setFrame(IIII)Z
+.method public static a(Landroid/graphics/drawable/Drawable;)V
     .locals 3
 
-    invoke-super {p0, p1, p2, p3, p4}, Landroid/widget/ImageView;->setFrame(IIII)Z
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result p1
+    move-result-object v0
 
-    invoke-virtual {p0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
 
-    move-result-object p2
+    move-result-object v0
 
-    invoke-virtual {p0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
 
-    move-result-object p3
+    const/16 v2, 0x1f
 
-    if-eqz p2, :cond_0
+    if-ge v1, v2, :cond_2
 
-    if-eqz p3, :cond_0
+    const-string v1, "android.graphics.drawable.ColorStateListDrawable"
 
-    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
-
-    move-result p2
-
-    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
-
-    move-result p4
-
-    invoke-static {p2, p4}, Ljava/lang/Math;->max(II)I
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    div-int/lit8 v0, v0, 0x2
+    if-eqz v0, :cond_2
 
-    invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
+    invoke-virtual {p0}, Landroid/graphics/drawable/Drawable;->getState()[I
 
-    move-result v1
+    move-result-object v0
 
-    invoke-virtual {p0}, Landroid/view/View;->getPaddingRight()I
+    if-eqz v0, :cond_1
 
-    move-result v2
+    array-length v1, v0
 
-    sub-int/2addr v1, v2
+    if-nez v1, :cond_0
 
-    invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
-
-    move-result v2
-
-    invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
-
-    move-result p0
-
-    sub-int/2addr v2, p0
-
-    add-int/2addr p2, v1
-
-    div-int/lit8 p2, p2, 0x2
-
-    add-int/2addr p4, v2
-
-    div-int/lit8 p4, p4, 0x2
-
-    sub-int p0, p2, v0
-
-    sub-int v1, p4, v0
-
-    add-int/2addr p2, v0
-
-    add-int/2addr p4, v0
-
-    invoke-virtual {p3, p0, v1, p2, p4}, Landroid/graphics/drawable/Drawable;->setHotspotBounds(IIII)V
+    goto :goto_0
 
     :cond_0
-    return p1
+    sget-object v1, Lk/H;->b:[I
+
+    invoke-virtual {p0, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    sget-object v1, Lk/H;->a:[I
+
+    invoke-virtual {p0, v1}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    :goto_1
+    invoke-virtual {p0, v0}, Landroid/graphics/drawable/Drawable;->setState([I)Z
+
+    :cond_2
+    return-void
+.end method
+
+.method public static b(ILandroid/graphics/PorterDuff$Mode;)Landroid/graphics/PorterDuff$Mode;
+    .locals 1
+
+    const/4 v0, 0x3
+
+    if-eq p0, v0, :cond_2
+
+    const/4 v0, 0x5
+
+    if-eq p0, v0, :cond_1
+
+    const/16 v0, 0x9
+
+    if-eq p0, v0, :cond_0
+
+    packed-switch p0, :pswitch_data_0
+
+    return-object p1
+
+    :pswitch_0
+    sget-object p0, Landroid/graphics/PorterDuff$Mode;->ADD:Landroid/graphics/PorterDuff$Mode;
+
+    return-object p0
+
+    :pswitch_1
+    sget-object p0, Landroid/graphics/PorterDuff$Mode;->SCREEN:Landroid/graphics/PorterDuff$Mode;
+
+    return-object p0
+
+    :pswitch_2
+    sget-object p0, Landroid/graphics/PorterDuff$Mode;->MULTIPLY:Landroid/graphics/PorterDuff$Mode;
+
+    return-object p0
+
+    :cond_0
+    sget-object p0, Landroid/graphics/PorterDuff$Mode;->SRC_ATOP:Landroid/graphics/PorterDuff$Mode;
+
+    return-object p0
+
+    :cond_1
+    sget-object p0, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
+
+    return-object p0
+
+    :cond_2
+    sget-object p0, Landroid/graphics/PorterDuff$Mode;->SRC_OVER:Landroid/graphics/PorterDuff$Mode;
+
+    return-object p0
+
+    :pswitch_data_0
+    .packed-switch 0xe
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

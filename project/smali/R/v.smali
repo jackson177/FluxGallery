@@ -1,130 +1,71 @@
-.class public final Lr/v;
-.super LQ4/l;
+.class public final LR/v;
+.super LR/C;
 .source "SourceFile"
 
-# interfaces
-.implements LP4/f;
 
-
-# instance fields
-.field public final synthetic c:Z
-
-.field public final synthetic g:Ljava/lang/String;
-
-.field public final synthetic h:LH0/f;
-
-.field public final synthetic i:LP4/a;
+# static fields
+.field public static final c:LR/v;
 
 
 # direct methods
-.method public constructor <init>(ZLjava/lang/String;LH0/f;LP4/a;)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 3
 
-    iput-boolean p1, p0, Lr/v;->c:Z
+    new-instance v0, LR/v;
 
-    iput-object p2, p0, Lr/v;->g:Ljava/lang/String;
+    const/4 v1, 0x0
 
-    iput-object p3, p0, Lr/v;->h:LH0/f;
+    const/4 v2, 0x1
 
-    iput-object p4, p0, Lr/v;->i:LP4/a;
+    invoke-direct {v0, v1, v2, v2}, LR/C;-><init>(III)V
 
-    const/4 p1, 0x3
-
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
+    sput-object v0, LR/v;->c:LR/v;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 7
+.method public final a(LP0/k;LA0/B0;LQ/G0;LA0/b0;)V
+    .locals 0
 
-    check-cast p1, Lc0/o;
+    const/4 p0, 0x0
 
-    check-cast p2, LQ/m;
-
-    check-cast p3, Ljava/lang/Number;
-
-    invoke-virtual {p3}, Ljava/lang/Number;->intValue()I
-
-    check-cast p2, LQ/r;
-
-    const p1, -0x2d10e1f7
-
-    invoke-virtual {p2, p1}, LQ/r;->W(I)V
-
-    sget-object p1, Landroidx/compose/foundation/f;->a:LQ/W0;
-
-    invoke-virtual {p2, p1}, LQ/r;->k(LQ/p0;)Ljava/lang/Object;
-
-    move-result-object p1
-
-    move-object v2, p1
-
-    check-cast v2, Lr/Y;
-
-    instance-of p1, v2, Lr/d0;
-
-    const/4 p3, 0x0
-
-    if-eqz p1, :cond_0
-
-    const p1, 0x24c8cff8
-
-    invoke-virtual {p2, p1}, LQ/r;->W(I)V
-
-    invoke-virtual {p2, p3}, LQ/r;->p(Z)V
-
-    const/4 p1, 0x0
-
-    :goto_0
-    move-object v1, p1
-
-    goto :goto_1
-
-    :cond_0
-    const p1, 0x24ca75bd
-
-    invoke-virtual {p2, p1}, LQ/r;->W(I)V
-
-    invoke-virtual {p2}, LQ/r;->L()Ljava/lang/Object;
-
-    move-result-object p1
-
-    sget-object v0, LQ/l;->a:LQ/T;
-
-    if-ne p1, v0, :cond_1
-
-    new-instance p1, Lv/l;
-
-    invoke-direct {p1}, Lv/l;-><init>()V
-
-    invoke-virtual {p2, p1}, LQ/r;->g0(Ljava/lang/Object;)V
-
-    :cond_1
-    check-cast p1, Lv/l;
-
-    invoke-virtual {p2, p3}, LQ/r;->p(Z)V
-
-    goto :goto_0
-
-    :goto_1
-    sget-object v0, Lc0/l;->a:Lc0/l;
-
-    iget-object v5, p0, Lr/v;->h:LH0/f;
-
-    iget-object v6, p0, Lr/v;->i:LP4/a;
-
-    iget-boolean v3, p0, Lr/v;->c:Z
-
-    iget-object v4, p0, Lr/v;->g:Ljava/lang/String;
-
-    invoke-static/range {v0 .. v6}, Landroidx/compose/foundation/a;->d(Lc0/o;Lv/l;Lr/Y;ZLjava/lang/String;LH0/f;LP4/a;)Lc0/o;
+    invoke-virtual {p1, p0}, LP0/k;->c(I)Ljava/lang/Object;
 
     move-result-object p0
 
-    invoke-virtual {p2, p3}, LQ/r;->p(Z)V
+    check-cast p0, LP4/a;
 
+    iget-object p1, p4, LA0/b0;->e:Ljava/lang/Object;
+
+    check-cast p1, Ljava/util/ArrayList;
+
+    invoke-virtual {p1, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    return-void
+.end method
+
+.method public final c(I)Ljava/lang/String;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-static {p1, v0}, LB3/i4;->a(II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const-string p0, "effect"
+
+    goto :goto_0
+
+    :cond_0
+    invoke-super {p0, p1}, LR/C;->c(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    :goto_0
     return-object p0
 .end method

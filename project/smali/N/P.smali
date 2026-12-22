@@ -1,170 +1,66 @@
-.class public abstract Ln/p;
+.class public final LN/P;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LM/x;
+
 
 # static fields
-.field public static final a:Ljava/lang/Object;
-
-.field public static final b:[Ljava/lang/Object;
-
-.field public static final c:Ljava/lang/Object;
+.field public static final a:LN/P;
 
 
 # direct methods
-.method static synthetic constructor <clinit>()V
+.method static constructor <clinit>()V
     .locals 1
 
-    new-instance v0, Ljava/lang/Object;
+    new-instance v0, LN/P;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sput-object v0, Ln/p;->a:Ljava/lang/Object;
+    sput-object v0, LN/P;->a:LN/P;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(LQ/r;)J
+    .locals 2
+
+    const p0, -0x6df157d1
+
+    invoke-virtual {p1, p0}, LQ/r;->W(I)V
+
+    sget-object p0, LN/U;->a:LQ/z;
+
+    invoke-virtual {p1, p0}, LQ/r;->k(LQ/p0;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lj0/s;
+
+    iget-wide v0, p0, Lj0/s;->a:J
+
+    const/4 p0, 0x0
+
+    invoke-virtual {p1, p0}, LQ/r;->p(Z)V
+
+    return-wide v0
+.end method
+
+.method public final b(LQ/r;)LM/h;
+    .locals 1
+
+    const p0, -0x1157ee36
+
+    invoke-virtual {p1, p0}, LQ/r;->W(I)V
+
+    sget-object p0, LN/u0;->b:LM/h;
 
     const/4 v0, 0x0
 
-    new-array v0, v0, [Ljava/lang/Object;
+    invoke-virtual {p1, v0}, LQ/r;->p(Z)V
 
-    sput-object v0, Ln/p;->b:[Ljava/lang/Object;
-
-    new-instance v0, Ljava/lang/Object;
-
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    sput-object v0, Ln/p;->c:Ljava/lang/Object;
-
-    return-void
-.end method
-
-.method public static final a(Ln/f;I)V
-    .locals 1
-
-    const-string v0, "<this>"
-
-    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    new-array v0, p1, [I
-
-    iput-object v0, p0, Ln/f;->c:[I
-
-    new-array p1, p1, [Ljava/lang/Object;
-
-    iput-object p1, p0, Ln/f;->g:[Ljava/lang/Object;
-
-    return-void
-.end method
-
-.method public static final b(Ln/f;Ljava/lang/Object;I)I
-    .locals 4
-
-    const-string v0, "<this>"
-
-    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    iget v0, p0, Ln/f;->h:I
-
-    if-nez v0, :cond_0
-
-    const/4 p0, -0x1
-
-    return p0
-
-    :cond_0
-    :try_start_0
-    iget-object v1, p0, Ln/f;->c:[I
-
-    iget v2, p0, Ln/f;->h:I
-
-    invoke-static {v2, p2, v1}, Lo/a;->a(II[I)I
-
-    move-result v1
-    :try_end_0
-    .catch Ljava/lang/IndexOutOfBoundsException; {:try_start_0 .. :try_end_0} :catch_0
-
-    if-gez v1, :cond_1
-
-    return v1
-
-    :cond_1
-    iget-object v2, p0, Ln/f;->g:[Ljava/lang/Object;
-
-    aget-object v2, v2, v1
-
-    invoke-static {p1, v2}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2
-
-    return v1
-
-    :cond_2
-    add-int/lit8 v2, v1, 0x1
-
-    :goto_0
-    if-ge v2, v0, :cond_4
-
-    iget-object v3, p0, Ln/f;->c:[I
-
-    aget v3, v3, v2
-
-    if-ne v3, p2, :cond_4
-
-    iget-object v3, p0, Ln/f;->g:[Ljava/lang/Object;
-
-    aget-object v3, v3, v2
-
-    invoke-static {p1, v3}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_3
-
-    return v2
-
-    :cond_3
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_0
-
-    :cond_4
-    add-int/lit8 v1, v1, -0x1
-
-    :goto_1
-    if-ltz v1, :cond_6
-
-    iget-object v0, p0, Ln/f;->c:[I
-
-    aget v0, v0, v1
-
-    if-ne v0, p2, :cond_6
-
-    iget-object v0, p0, Ln/f;->g:[Ljava/lang/Object;
-
-    aget-object v0, v0, v1
-
-    invoke-static {p1, v0}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_5
-
-    return v1
-
-    :cond_5
-    add-int/lit8 v1, v1, -0x1
-
-    goto :goto_1
-
-    :cond_6
-    not-int p0, v2
-
-    return p0
-
-    :catch_0
-    new-instance p0, Ljava/util/ConcurrentModificationException;
-
-    invoke-direct {p0}, Ljava/util/ConcurrentModificationException;-><init>()V
-
-    throw p0
+    return-object p0
 .end method

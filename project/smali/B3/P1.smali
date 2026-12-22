@@ -1,79 +1,129 @@
-.class public final LB3/p1;
-.super Ljava/lang/Object;
+.class public final LB3/P1;
+.super Lo3/a;
 .source "SourceFile"
-
-# interfaces
-.implements LW3/d;
 
 
 # static fields
-.field public static final a:LB3/p1;
+.field public static final CREATOR:Landroid/os/Parcelable$Creator;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroid/os/Parcelable$Creator<",
+            "LB3/P1;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# instance fields
+.field public final c:I
+
+.field public final g:I
+
+.field public final h:I
+
+.field public final i:Z
+
+.field public final j:Z
+
+.field public final k:F
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
+    .locals 2
 
-    new-instance v0, LB3/p1;
+    new-instance v0, LB3/n0;
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    const/4 v1, 0x2
 
-    sput-object v0, LB3/p1;->a:LB3/p1;
+    invoke-direct {v0, v1}, LB3/n0;-><init>(I)V
 
-    new-instance v0, LB3/I;
+    sput-object v0, LB3/P1;->CREATOR:Landroid/os/Parcelable$Creator;
 
-    const/4 v1, 0x1
+    return-void
+.end method
 
-    invoke-direct {v0, v1}, LB3/I;-><init>(I)V
+.method public constructor <init>(IIIZZF)V
+    .locals 0
 
-    const-class v1, LB3/L;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-static {v1, v0}, LA0/E;->k(Ljava/lang/Class;LB3/I;)Ljava/util/HashMap;
+    iput p1, p0, LB3/P1;->c:I
 
-    move-result-object v0
+    iput p2, p0, LB3/P1;->g:I
 
-    const/4 v2, 0x2
+    iput p3, p0, LB3/P1;->h:I
 
-    invoke-static {v0, v2}, LA0/E;->c(Ljava/util/HashMap;I)LB3/I;
+    iput-boolean p4, p0, LB3/P1;->i:Z
 
-    move-result-object v0
+    iput-boolean p5, p0, LB3/P1;->j:Z
 
-    invoke-static {v1, v0}, LA0/E;->k(Ljava/lang/Class;LB3/I;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    const/4 v2, 0x3
-
-    invoke-static {v0, v2}, LA0/E;->c(Ljava/util/HashMap;I)LB3/I;
-
-    move-result-object v0
-
-    invoke-static {v1, v0}, LA0/E;->k(Ljava/lang/Class;LB3/I;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
+    iput p6, p0, LB3/P1;->k:F
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 0
+.method public final writeToParcel(Landroid/os/Parcel;I)V
+    .locals 2
 
-    if-nez p1, :cond_0
+    const/16 p2, 0x4f45
 
-    check-cast p2, LW3/e;
+    invoke-static {p1, p2}, LC3/U4;->e(Landroid/os/Parcel;I)I
 
-    const/4 p0, 0x0
+    move-result p2
 
-    throw p0
+    const/4 v0, 0x2
 
-    :cond_0
-    new-instance p0, Ljava/lang/ClassCastException;
+    const/4 v1, 0x4
 
-    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
+    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    throw p0
+    iget v0, p0, LB3/P1;->c:I
+
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+
+    const/4 v0, 0x3
+
+    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+
+    iget v0, p0, LB3/P1;->g:I
+
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+
+    invoke-static {p1, v1, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+
+    iget v0, p0, LB3/P1;->h:I
+
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+
+    const/4 v0, 0x5
+
+    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+
+    iget-boolean v0, p0, LB3/P1;->i:Z
+
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+
+    const/4 v0, 0x6
+
+    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+
+    iget-boolean v0, p0, LB3/P1;->j:Z
+
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+
+    const/4 v0, 0x7
+
+    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+
+    iget p0, p0, LB3/P1;->k:F
+
+    invoke-virtual {p1, p0}, Landroid/os/Parcel;->writeFloat(F)V
+
+    invoke-static {p1, p2}, LC3/U4;->f(Landroid/os/Parcel;I)V
+
+    return-void
 .end method

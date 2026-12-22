@@ -1,142 +1,102 @@
-.class public final LN/a0;
-.super LI4/i;
+.class public final LN/A0;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/e;
+.implements Landroid/window/OnBackAnimationCallback;
 
 
 # instance fields
-.field public c:I
+.field public final synthetic a:LZ4/w;
 
-.field public final synthetic g:LN/h0;
+.field public final synthetic b:Lq/d;
 
-.field public final synthetic h:LN/e0;
+.field public final synthetic c:LP4/a;
 
 
 # direct methods
-.method public constructor <init>(LN/h0;LN/e0;LG4/d;)V
+.method public constructor <init>(LP4/a;Lq/d;LZ4/w;)V
     .locals 0
 
-    iput-object p1, p0, LN/a0;->g:LN/h0;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p2, p0, LN/a0;->h:LN/e0;
+    iput-object p3, p0, LN/A0;->a:LZ4/w;
 
-    const/4 p1, 0x2
+    iput-object p2, p0, LN/A0;->b:Lq/d;
 
-    invoke-direct {p0, p1, p3}, LI4/i;-><init>(ILG4/d;)V
+    iput-object p1, p0, LN/A0;->c:LP4/a;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final create(Ljava/lang/Object;LG4/d;)LG4/d;
-    .locals 1
+.method public final onBackCancelled()V
+    .locals 3
 
-    new-instance p1, LN/a0;
+    iget-object v0, p0, LN/A0;->a:LZ4/w;
 
-    iget-object v0, p0, LN/a0;->g:LN/h0;
+    new-instance v1, LN/x0;
 
-    iget-object p0, p0, LN/a0;->h:LN/e0;
+    iget-object p0, p0, LN/A0;->b:Lq/d;
 
-    invoke-direct {p1, v0, p0, p2}, LN/a0;-><init>(LN/h0;LN/e0;LG4/d;)V
+    const/4 v2, 0x0
 
-    return-object p1
+    invoke-direct {v1, p0, v2}, LN/x0;-><init>(Lq/d;LG4/d;)V
+
+    const/4 p0, 0x3
+
+    invoke-static {v0, v2, v2, v1, p0}, LZ4/y;->s(LZ4/w;LG4/a;LZ4/x;LP4/e;I)LZ4/o0;
+
+    return-void
 .end method
 
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+.method public final onBackInvoked()V
     .locals 0
 
-    check-cast p1, LZ4/w;
+    iget-object p0, p0, LN/A0;->c:LP4/a;
 
-    check-cast p2, LG4/d;
+    invoke-interface {p0}, LP4/a;->invoke()Ljava/lang/Object;
 
-    invoke-virtual {p0, p1, p2}, LN/a0;->create(Ljava/lang/Object;LG4/d;)LG4/d;
-
-    move-result-object p0
-
-    check-cast p0, LN/a0;
-
-    sget-object p1, LC4/n;->a:LC4/n;
-
-    invoke-virtual {p0, p1}, LN/a0;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
+    return-void
 .end method
 
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 4
+.method public final onBackProgressed(Landroid/window/BackEvent;)V
+    .locals 3
 
-    sget-object v0, LH4/a;->c:LH4/a;
+    iget-object v0, p0, LN/A0;->a:LZ4/w;
 
-    iget v1, p0, LN/a0;->c:I
+    new-instance v1, LN/y0;
 
-    sget-object v2, LC4/n;->a:LC4/n;
+    iget-object p0, p0, LN/A0;->b:Lq/d;
 
-    const/4 v3, 0x1
+    const/4 v2, 0x0
 
-    if-eqz v1, :cond_1
+    invoke-direct {v1, p0, p1, v2}, LN/y0;-><init>(Lq/d;Landroid/window/BackEvent;LG4/d;)V
 
-    if-ne v1, v3, :cond_0
+    const/4 p0, 0x3
 
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+    invoke-static {v0, v2, v2, v1, p0}, LZ4/y;->s(LZ4/w;LG4/a;LZ4/x;LP4/e;I)LZ4/o0;
 
-    goto :goto_1
+    return-void
+.end method
 
-    :cond_0
-    new-instance p0, Ljava/lang/IllegalStateException;
+.method public final onBackStarted(Landroid/window/BackEvent;)V
+    .locals 3
 
-    const-string p1, "call to \'resume\' before \'invoke\' with coroutine"
+    iget-object v0, p0, LN/A0;->a:LZ4/w;
 
-    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    new-instance v1, LN/z0;
 
-    throw p0
+    iget-object p0, p0, LN/A0;->b:Lq/d;
 
-    :cond_1
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+    const/4 v2, 0x0
 
-    iget-object p1, p0, LN/a0;->h:LN/e0;
+    invoke-direct {v1, p0, p1, v2}, LN/z0;-><init>(Lq/d;Landroid/window/BackEvent;LG4/d;)V
 
-    iput v3, p0, LN/a0;->c:I
+    const/4 p0, 0x3
 
-    iget-object v1, p0, LN/a0;->g:LN/h0;
+    invoke-static {v0, v2, v2, v1, p0}, LZ4/y;->s(LZ4/w;LG4/a;LZ4/x;LP4/e;I)LZ4/o0;
 
-    iget v3, p1, LN/e0;->a:F
-
-    iput v3, v1, LN/h0;->a:F
-
-    iget v3, p1, LN/e0;->b:F
-
-    iput v3, v1, LN/h0;->b:F
-
-    iget v3, p1, LN/e0;->d:F
-
-    iput v3, v1, LN/h0;->c:F
-
-    iget p1, p1, LN/e0;->c:F
-
-    iput p1, v1, LN/h0;->d:F
-
-    invoke-virtual {v1, p0}, LN/h0;->b(LI4/c;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    if-ne p0, v0, :cond_2
-
-    goto :goto_0
-
-    :cond_2
-    move-object p0, v2
-
-    :goto_0
-    if-ne p0, v0, :cond_3
-
-    return-object v0
-
-    :cond_3
-    :goto_1
-    return-object v2
+    return-void
 .end method

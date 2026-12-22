@@ -1,85 +1,29 @@
-.class public final Lc1/c;
+.class public abstract LC1/c;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# instance fields
-.field public final a:Landroid/os/Bundle;
-
-.field public b:Landroidx/core/graphics/drawable/IconCompat;
-
-.field public final c:Z
-
-.field public final d:Z
-
-.field public final e:I
-
-.field public final f:Ljava/lang/CharSequence;
-
-.field public final g:Landroid/app/PendingIntent;
+# static fields
+.field public static final synthetic a:I
 
 
 # direct methods
-.method public constructor <init>(Ljava/lang/String;Landroid/app/PendingIntent;)V
-    .locals 5
+.method static constructor <clinit>()V
+    .locals 1
 
-    const v0, 0x7f070057
+    sget-object v0, LO3/H;->g:LO3/x;
 
-    invoke-static {v0}, Landroidx/core/graphics/drawable/IconCompat;->a(I)Landroidx/core/graphics/drawable/IconCompat;
+    sget-object v0, LO3/d0;->j:LO3/d0;
 
-    move-result-object v0
+    invoke-static {v0}, LO3/H;->q(Ljava/util/Collection;)LO3/H;
 
-    new-instance v1, Landroid/os/Bundle;
+    const/4 v0, 0x0
 
-    invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
+    invoke-static {v0}, LD1/E;->t(I)V
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    const/4 v0, 0x1
 
-    const/4 v2, 0x1
-
-    iput-boolean v2, p0, Lc1/c;->d:Z
-
-    iput-object v0, p0, Lc1/c;->b:Landroidx/core/graphics/drawable/IconCompat;
-
-    iget v3, v0, Landroidx/core/graphics/drawable/IconCompat;->a:I
-
-    const/4 v4, -0x1
-
-    if-ne v3, v4, :cond_0
-
-    iget-object v3, v0, Landroidx/core/graphics/drawable/IconCompat;->b:Ljava/lang/Object;
-
-    check-cast v3, Landroid/graphics/drawable/Icon;
-
-    invoke-virtual {v3}, Landroid/graphics/drawable/Icon;->getType()I
-
-    move-result v3
-
-    :cond_0
-    const/4 v4, 0x2
-
-    if-ne v3, v4, :cond_1
-
-    invoke-virtual {v0}, Landroidx/core/graphics/drawable/IconCompat;->b()I
-
-    move-result v0
-
-    iput v0, p0, Lc1/c;->e:I
-
-    :cond_1
-    invoke-static {p1}, Lc1/d;->a(Ljava/lang/String;)Ljava/lang/CharSequence;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lc1/c;->f:Ljava/lang/CharSequence;
-
-    iput-object p2, p0, Lc1/c;->g:Landroid/app/PendingIntent;
-
-    iput-object v1, p0, Lc1/c;->a:Landroid/os/Bundle;
-
-    iput-boolean v2, p0, Lc1/c;->c:Z
-
-    iput-boolean v2, p0, Lc1/c;->d:Z
+    invoke-static {v0}, LD1/E;->t(I)V
 
     return-void
 .end method

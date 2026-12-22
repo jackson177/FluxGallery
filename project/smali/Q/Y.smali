@@ -1,19 +1,41 @@
-.class public final Lq/y;
+.class public interface abstract LQ/Y;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LQ/c0;
+.implements LQ/V0;
 
-# instance fields
-.field public final a:Lm3/j;
 
-
-# direct methods
-.method public constructor <init>(Lm3/j;)V
+# virtual methods
+.method public getValue()Ljava/lang/Object;
     .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    check-cast p0, LQ/f0;
 
-    iput-object p1, p0, Lq/y;->a:Lm3/j;
+    invoke-virtual {p0}, LQ/f0;->i()F
+
+    move-result p0
+
+    invoke-static {p0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public setValue(Ljava/lang/Object;)V
+    .locals 0
+
+    check-cast p1, Ljava/lang/Number;
+
+    invoke-virtual {p1}, Ljava/lang/Number;->floatValue()F
+
+    move-result p1
+
+    check-cast p0, LQ/f0;
+
+    invoke-virtual {p0, p1}, LQ/f0;->j(F)V
 
     return-void
 .end method

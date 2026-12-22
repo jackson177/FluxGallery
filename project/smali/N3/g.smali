@@ -1,161 +1,160 @@
-.class public final Ln3/g;
-.super Lo3/a;
+.class public final LN3/g;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-
-# static fields
-.field public static final CREATOR:Landroid/os/Parcelable$Creator;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Landroid/os/Parcelable$Creator<",
-            "Ln3/g;",
-            ">;"
-        }
-    .end annotation
-.end field
+# interfaces
+.implements LN3/f;
+.implements Ljava/io/Serializable;
 
 
 # instance fields
-.field public final c:I
-
-.field public final g:I
-
-.field public final h:I
-
-.field public final i:J
-
-.field public final j:J
-
-.field public final k:Ljava/lang/String;
-
-.field public final l:Ljava/lang/String;
-
-.field public final m:I
-
-.field public final n:I
+.field public final c:Ljava/util/List;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
-
-    new-instance v0, Le2/b;
-
-    const/16 v1, 0x9
-
-    invoke-direct {v0, v1}, Le2/b;-><init>(I)V
-
-    sput-object v0, Ln3/g;->CREATOR:Landroid/os/Parcelable$Creator;
-
-    return-void
-.end method
-
-.method public constructor <init>(IIIJJLjava/lang/String;Ljava/lang/String;II)V
+.method public constructor <init>(Ljava/util/List;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput p1, p0, Ln3/g;->c:I
-
-    iput p2, p0, Ln3/g;->g:I
-
-    iput p3, p0, Ln3/g;->h:I
-
-    iput-wide p4, p0, Ln3/g;->i:J
-
-    iput-wide p6, p0, Ln3/g;->j:J
-
-    iput-object p8, p0, Ln3/g;->k:Ljava/lang/String;
-
-    iput-object p9, p0, Ln3/g;->l:Ljava/lang/String;
-
-    iput p10, p0, Ln3/g;->m:I
-
-    iput p11, p0, Ln3/g;->n:I
+    iput-object p1, p0, LN3/g;->c:Ljava/util/List;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final writeToParcel(Landroid/os/Parcel;I)V
+.method public final apply(Ljava/lang/Object;)Z
     .locals 4
 
-    const/16 p2, 0x4f45
+    const/4 v0, 0x0
 
-    invoke-static {p1, p2}, LC3/U4;->e(Landroid/os/Parcel;I)I
+    move v1, v0
 
-    move-result p2
+    :goto_0
+    iget-object v2, p0, LN3/g;->c:Ljava/util/List;
 
-    const/4 v0, 0x1
+    invoke-interface {v2}, Ljava/util/List;->size()I
 
-    const/4 v1, 0x4
+    move-result v3
 
-    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+    if-ge v1, v3, :cond_1
 
-    iget v0, p0, Ln3/g;->c:I
+    invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+    move-result-object v2
 
-    const/4 v0, 0x2
+    check-cast v2, LN3/f;
 
-    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+    invoke-interface {v2, p1}, LN3/f;->apply(Ljava/lang/Object;)Z
 
-    iget v0, p0, Ln3/g;->g:I
+    move-result v2
 
-    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+    if-nez v2, :cond_0
 
-    const/4 v0, 0x3
+    return v0
 
-    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+    :cond_0
+    add-int/lit8 v1, v1, 0x1
 
-    iget v0, p0, Ln3/g;->h:I
+    goto :goto_0
 
-    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+    :cond_1
+    const/4 p0, 0x1
 
-    const/16 v0, 0x8
+    return p0
+.end method
 
-    invoke-static {p1, v1, v0}, LC3/U4;->g(Landroid/os/Parcel;II)V
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 1
 
-    iget-wide v2, p0, Ln3/g;->i:J
+    instance-of v0, p1, LN3/g;
 
-    invoke-virtual {p1, v2, v3}, Landroid/os/Parcel;->writeLong(J)V
+    if-eqz v0, :cond_0
 
-    const/4 v2, 0x5
+    check-cast p1, LN3/g;
 
-    invoke-static {p1, v2, v0}, LC3/U4;->g(Landroid/os/Parcel;II)V
+    iget-object p0, p0, LN3/g;->c:Ljava/util/List;
 
-    iget-wide v2, p0, Ln3/g;->j:J
+    iget-object p1, p1, LN3/g;->c:Ljava/util/List;
 
-    invoke-virtual {p1, v2, v3}, Landroid/os/Parcel;->writeLong(J)V
+    invoke-interface {p0, p1}, Ljava/util/List;->equals(Ljava/lang/Object;)Z
 
-    const/4 v2, 0x6
+    move-result p0
 
-    iget-object v3, p0, Ln3/g;->k:Ljava/lang/String;
+    return p0
 
-    invoke-static {p1, v2, v3}, LC3/U4;->b(Landroid/os/Parcel;ILjava/lang/String;)V
+    :cond_0
+    const/4 p0, 0x0
 
-    const/4 v2, 0x7
+    return p0
+.end method
 
-    iget-object v3, p0, Ln3/g;->l:Ljava/lang/String;
+.method public final hashCode()I
+    .locals 1
 
-    invoke-static {p1, v2, v3}, LC3/U4;->b(Landroid/os/Parcel;ILjava/lang/String;)V
+    iget-object p0, p0, LN3/g;->c:Ljava/util/List;
 
-    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+    invoke-interface {p0}, Ljava/util/List;->hashCode()I
 
-    iget v0, p0, Ln3/g;->m:I
+    move-result p0
 
-    invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
+    const v0, 0x12472c2c
 
-    const/16 v0, 0x9
+    add-int/2addr p0, v0
 
-    invoke-static {p1, v0, v1}, LC3/U4;->g(Landroid/os/Parcel;II)V
+    return p0
+.end method
 
-    iget p0, p0, Ln3/g;->n:I
+.method public final toString()Ljava/lang/String;
+    .locals 3
 
-    invoke-virtual {p1, p0}, Landroid/os/Parcel;->writeInt(I)V
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-static {p1, p2}, LC3/U4;->f(Landroid/os/Parcel;I)V
+    const-string v1, "Predicates.and("
 
-    return-void
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object p0, p0, LN3/g;->c:Ljava/util/List;
+
+    invoke-interface {p0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    const/4 v1, 0x1
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    if-nez v1, :cond_0
+
+    const/16 v1, 0x2c
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    :cond_0
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const/4 v1, 0x0
+
+    goto :goto_0
+
+    :cond_1
+    const/16 p0, 0x29
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
 .end method

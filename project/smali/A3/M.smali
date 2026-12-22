@@ -1,47 +1,36 @@
-.class public abstract LA3/m;
+.class public abstract LA3/M;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # direct methods
-.method public static final a(Lz/L;IJLA/C;JLt/c0;Lc0/e;Lc0/f;LV0/k;ZI)LA/o;
-    .locals 13
+.method public static final a(Ljava/lang/Throwable;)LC4/i;
+    .locals 1
 
-    move v1, p1
+    const-string v0, "exception"
 
-    move-object/from16 v0, p4
+    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v0, p1}, LA/C;->c(I)Ljava/lang/Object;
+    new-instance v0, LC4/i;
 
-    move-result-object v6
+    invoke-direct {v0, p0}, LC4/i;-><init>(Ljava/lang/Throwable;)V
 
-    move-object v0, p0
+    return-object v0
+.end method
 
-    move-wide v2, p2
+.method public static final b(Ljava/lang/Object;)V
+    .locals 1
 
-    invoke-virtual {p0, v2, v3, p1}, Lz/L;->b(JI)Ljava/util/List;
+    instance-of v0, p0, LC4/i;
 
-    move-result-object v3
+    if-nez v0, :cond_0
 
-    new-instance v12, LA/o;
+    return-void
 
-    move-object v0, v12
+    :cond_0
+    check-cast p0, LC4/i;
 
-    move/from16 v2, p12
+    iget-object p0, p0, LC4/i;->c:Ljava/lang/Throwable;
 
-    move-wide/from16 v4, p5
-
-    move-object/from16 v7, p7
-
-    move-object/from16 v8, p8
-
-    move-object/from16 v9, p9
-
-    move-object/from16 v10, p10
-
-    move/from16 v11, p11
-
-    invoke-direct/range {v0 .. v11}, LA/o;-><init>(IILjava/util/List;JLjava/lang/Object;Lt/c0;Lc0/e;Lc0/f;LV0/k;Z)V
-
-    return-object v12
+    throw p0
 .end method

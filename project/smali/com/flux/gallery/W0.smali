@@ -1,56 +1,40 @@
-.class public final synthetic Lcom/flux/gallery/w0;
+.class public final synthetic Lcom/flux/gallery/W0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/e;
+.implements Landroid/media/MediaPlayer$OnPreparedListener;
 
 
 # instance fields
-.field public final synthetic c:Lcom/flux/gallery/Gallery;
+.field public final synthetic a:Landroid/widget/VideoView;
 
-.field public final synthetic g:I
-
-.field public final synthetic h:I
+.field public final synthetic b:LQ/a0;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/flux/gallery/Gallery;II)V
+.method public synthetic constructor <init>(Landroid/widget/VideoView;LQ/a0;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/flux/gallery/w0;->c:Lcom/flux/gallery/Gallery;
+    iput-object p1, p0, Lcom/flux/gallery/W0;->a:Landroid/widget/VideoView;
 
-    iput p2, p0, Lcom/flux/gallery/w0;->g:I
-
-    iput p3, p0, Lcom/flux/gallery/w0;->h:I
+    iput-object p2, p0, Lcom/flux/gallery/W0;->b:LQ/a0;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 2
+.method public final onPrepared(Landroid/media/MediaPlayer;)V
+    .locals 1
 
-    check-cast p1, LQ/m;
+    iget-object v0, p0, Lcom/flux/gallery/W0;->a:Landroid/widget/VideoView;
 
-    check-cast p2, Ljava/lang/Integer;
+    iget-object p0, p0, Lcom/flux/gallery/W0;->b:LQ/a0;
 
-    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
+    invoke-static {v0, p0, p1}, Lcom/flux/gallery/VideoKt$Project$4;->o(Landroid/widget/VideoView;LQ/a0;Landroid/media/MediaPlayer;)V
 
-    move-result p2
-
-    iget v0, p0, Lcom/flux/gallery/w0;->g:I
-
-    iget v1, p0, Lcom/flux/gallery/w0;->h:I
-
-    iget-object p0, p0, Lcom/flux/gallery/w0;->c:Lcom/flux/gallery/Gallery;
-
-    invoke-static {p0, v0, v1, p1, p2}, Lcom/flux/gallery/MainKt;->k(Lcom/flux/gallery/Gallery;IILQ/m;I)LC4/n;
-
-    move-result-object p0
-
-    return-object p0
+    return-void
 .end method

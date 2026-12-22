@@ -1,183 +1,73 @@
-.class public LO3/i;
-.super LC3/t2;
+.class public final LO3/I;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements Ljava/util/SortedMap;
 
 
 # instance fields
-.field public k:Ljava/util/SortedSet;
+.field public final a:Ljava/lang/Object;
 
-.field public final synthetic l:LO3/Y;
+.field public final b:Ljava/lang/Object;
+
+.field public final c:Ljava/lang/Object;
 
 
 # direct methods
-.method public constructor <init>(LO3/Y;Ljava/util/SortedMap;)V
-    .locals 1
+.method public constructor <init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+    .locals 0
 
-    iput-object p1, p0, LO3/i;->l:LO3/Y;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const/4 v0, 0x3
+    iput-object p1, p0, LO3/I;->a:Ljava/lang/Object;
 
-    invoke-direct {p0, p1, p2, v0}, LC3/t2;-><init>(Ljava/io/Serializable;Ljava/util/Map;I)V
+    iput-object p2, p0, LO3/I;->b:Ljava/lang/Object;
+
+    iput-object p3, p0, LO3/I;->c:Ljava/lang/Object;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public b()Ljava/util/SortedSet;
-    .locals 2
+.method public final a()Ljava/lang/IllegalArgumentException;
+    .locals 5
 
-    new-instance v0, LO3/j;
+    new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    iget-object v1, p0, LO3/i;->l:LO3/Y;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-virtual {p0}, LO3/i;->d()Ljava/util/SortedMap;
+    const-string v2, "Multiple entries with same key: "
 
-    move-result-object p0
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-direct {v0, v1, p0}, LO3/j;-><init>(LO3/Y;Ljava/util/SortedMap;)V
+    iget-object v2, p0, LO3/I;->a:Ljava/lang/Object;
 
-    return-object v0
-.end method
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-.method public c()Ljava/util/SortedSet;
-    .locals 1
+    const-string v3, "="
 
-    iget-object v0, p0, LO3/i;->k:Ljava/util/SortedSet;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    if-nez v0, :cond_0
+    iget-object v4, p0, LO3/I;->b:Ljava/lang/Object;
 
-    invoke-virtual {p0}, LO3/i;->b()Ljava/util/SortedSet;
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    move-result-object v0
+    const-string v4, " and "
 
-    iput-object v0, p0, LO3/i;->k:Ljava/util/SortedSet;
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    :cond_0
-    return-object v0
-.end method
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-.method public final comparator()Ljava/util/Comparator;
-    .locals 0
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {p0}, LO3/i;->d()Ljava/util/SortedMap;
+    iget-object p0, p0, LO3/I;->c:Ljava/lang/Object;
 
-    move-result-object p0
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    invoke-interface {p0}, Ljava/util/SortedMap;->comparator()Ljava/util/Comparator;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
-    return-object p0
-.end method
-
-.method public d()Ljava/util/SortedMap;
-    .locals 0
-
-    iget-object p0, p0, LC3/t2;->i:Ljava/util/Map;
-
-    check-cast p0, Ljava/util/SortedMap;
-
-    return-object p0
-.end method
-
-.method public final firstKey()Ljava/lang/Object;
-    .locals 0
-
-    invoke-virtual {p0}, LO3/i;->d()Ljava/util/SortedMap;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Ljava/util/SortedMap;->firstKey()Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public headMap(Ljava/lang/Object;)Ljava/util/SortedMap;
-    .locals 2
-
-    new-instance v0, LO3/i;
-
-    invoke-virtual {p0}, LO3/i;->d()Ljava/util/SortedMap;
-
-    move-result-object v1
-
-    invoke-interface {v1, p1}, Ljava/util/SortedMap;->headMap(Ljava/lang/Object;)Ljava/util/SortedMap;
-
-    move-result-object p1
-
-    iget-object p0, p0, LO3/i;->l:LO3/Y;
-
-    invoke-direct {v0, p0, p1}, LO3/i;-><init>(LO3/Y;Ljava/util/SortedMap;)V
-
-    return-object v0
-.end method
-
-.method public bridge synthetic keySet()Ljava/util/Set;
-    .locals 0
-
-    invoke-virtual {p0}, LO3/i;->c()Ljava/util/SortedSet;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final lastKey()Ljava/lang/Object;
-    .locals 0
-
-    invoke-virtual {p0}, LO3/i;->d()Ljava/util/SortedMap;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Ljava/util/SortedMap;->lastKey()Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public subMap(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/SortedMap;
-    .locals 2
-
-    new-instance v0, LO3/i;
-
-    invoke-virtual {p0}, LO3/i;->d()Ljava/util/SortedMap;
-
-    move-result-object v1
-
-    invoke-interface {v1, p1, p2}, Ljava/util/SortedMap;->subMap(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/SortedMap;
-
-    move-result-object p1
-
-    iget-object p0, p0, LO3/i;->l:LO3/Y;
-
-    invoke-direct {v0, p0, p1}, LO3/i;-><init>(LO3/Y;Ljava/util/SortedMap;)V
-
-    return-object v0
-.end method
-
-.method public tailMap(Ljava/lang/Object;)Ljava/util/SortedMap;
-    .locals 2
-
-    new-instance v0, LO3/i;
-
-    invoke-virtual {p0}, LO3/i;->d()Ljava/util/SortedMap;
-
-    move-result-object v1
-
-    invoke-interface {v1, p1}, Ljava/util/SortedMap;->tailMap(Ljava/lang/Object;)Ljava/util/SortedMap;
-
-    move-result-object p1
-
-    iget-object p0, p0, LO3/i;->l:LO3/Y;
-
-    invoke-direct {v0, p0, p1}, LO3/i;-><init>(LO3/Y;Ljava/util/SortedMap;)V
+    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     return-object v0
 .end method

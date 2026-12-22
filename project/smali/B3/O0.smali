@@ -1,274 +1,233 @@
-.class public abstract LB3/o0;
-.super Ljava/lang/Object;
+.class public final LB3/O0;
+.super Lo3/a;
 .source "SourceFile"
 
 
 # static fields
-.field public static a:Lo0/f;
+.field public static final CREATOR:Landroid/os/Parcelable$Creator;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroid/os/Parcelable$Creator<",
+            "LB3/O0;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# instance fields
+.field public final c:I
+
+.field public final g:I
+
+.field public final h:F
+
+.field public final i:F
+
+.field public final j:F
+
+.field public final k:F
+
+.field public final l:F
+
+.field public final m:F
+
+.field public final n:F
+
+.field public final o:[LB3/F4;
+
+.field public final p:F
+
+.field public final q:F
+
+.field public final r:F
+
+.field public final s:[LB3/P;
+
+.field public final t:F
 
 
 # direct methods
-.method public static final a()Lo0/f;
-    .locals 12
+.method static constructor <clinit>()V
+    .locals 2
 
-    sget-object v0, LB3/o0;->a:Lo0/f;
+    new-instance v0, LB3/n0;
 
-    if-eqz v0, :cond_0
+    const/4 v1, 0x1
 
-    return-object v0
+    invoke-direct {v0, v1}, LB3/n0;-><init>(I)V
 
-    :cond_0
-    new-instance v0, Lo0/e;
+    sput-object v0, LB3/O0;->CREATOR:Landroid/os/Parcelable$Creator;
 
-    const/4 v9, 0x0
+    return-void
+.end method
 
-    const/4 v10, 0x0
+.method public constructor <init>(IIFFFFFFF[LB3/F4;FFF[LB3/P;F)V
+    .locals 0
 
-    const-string v2, "Rounded.PushPin"
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const/high16 v3, 0x41c00000    # 24.0f
+    iput p1, p0, LB3/O0;->c:I
 
-    const/high16 v4, 0x41c00000    # 24.0f
+    iput p2, p0, LB3/O0;->g:I
 
-    const/high16 v5, 0x41c00000    # 24.0f
+    iput p3, p0, LB3/O0;->h:F
 
-    const/high16 v6, 0x41c00000    # 24.0f
+    iput p4, p0, LB3/O0;->i:F
 
-    const-wide/16 v7, 0x0
+    iput p5, p0, LB3/O0;->j:F
 
-    const/16 v11, 0x60
+    iput p6, p0, LB3/O0;->k:F
 
-    move-object v1, v0
+    iput p7, p0, LB3/O0;->l:F
 
-    invoke-direct/range {v1 .. v11}, Lo0/e;-><init>(Ljava/lang/String;FFFFJIZI)V
+    iput p8, p0, LB3/O0;->m:F
 
-    new-instance v1, Lj0/T;
+    iput p9, p0, LB3/O0;->n:F
 
-    sget-wide v2, Lj0/s;->b:J
+    iput-object p10, p0, LB3/O0;->o:[LB3/F4;
 
-    invoke-direct {v1, v2, v3}, Lj0/T;-><init>(J)V
+    iput p11, p0, LB3/O0;->p:F
 
-    const/high16 v2, 0x41980000    # 19.0f
+    iput p12, p0, LB3/O0;->q:F
 
-    const v3, 0x414deb85    # 12.87f
+    iput p13, p0, LB3/O0;->r:F
 
-    invoke-static {v2, v3}, LA0/E;->g(FF)LQ/U0;
+    iput-object p14, p0, LB3/O0;->s:[LB3/P;
 
-    move-result-object v2
+    iput p15, p0, LB3/O0;->t:F
 
-    const v7, -0x4151eb85    # -0.34f
+    return-void
+.end method
 
-    const v8, -0x40a66666    # -0.85f
 
-    const v9, -0x40b33333    # -0.8f
+# virtual methods
+.method public final writeToParcel(Landroid/os/Parcel;I)V
+    .locals 4
 
-    const v10, -0x40851eb8    # -0.98f
+    const/16 v0, 0x4f45
 
-    const/4 v5, 0x0
+    invoke-static {p1, v0}, LC3/U4;->e(Landroid/os/Parcel;I)I
 
-    const v6, -0x410f5c29    # -0.47f
+    move-result v0
 
-    move-object v4, v2
+    const/4 v1, 0x1
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    const/4 v2, 0x4
 
-    const/high16 v7, 0x41800000    # 16.0f
+    invoke-static {p1, v1, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const v8, 0x4126147b    # 10.38f
+    iget v1, p0, LB3/O0;->c:I
 
-    const/high16 v9, 0x41800000    # 16.0f
+    invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeInt(I)V
 
-    const/high16 v10, 0x41100000    # 9.0f
+    const/4 v1, 0x2
 
-    const v5, 0x418770a4    # 16.93f
+    invoke-static {p1, v1, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const v6, 0x4138a3d7    # 11.54f
+    iget v1, p0, LB3/O0;->g:I
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->f(FFFFFF)V
+    invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeInt(I)V
 
-    const/high16 v3, 0x40800000    # 4.0f
+    const/4 v1, 0x3
 
-    invoke-virtual {v2, v3}, LQ/U0;->p(F)V
+    invoke-static {p1, v1, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const/high16 v3, 0x3f800000    # 1.0f
+    iget v1, p0, LB3/O0;->h:F
 
-    const/4 v4, 0x0
+    invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeFloat(F)V
 
-    invoke-virtual {v2, v3, v4}, LQ/U0;->k(FF)V
+    invoke-static {p1, v2, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const/high16 v7, 0x3f800000    # 1.0f
+    iget v1, p0, LB3/O0;->i:F
 
-    const v8, -0x4119999a    # -0.45f
+    invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeFloat(F)V
 
-    const/high16 v9, 0x3f800000    # 1.0f
+    const/4 v1, 0x5
 
-    const/high16 v10, -0x40800000    # -1.0f
+    invoke-static {p1, v1, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const v5, 0x3f0ccccd    # 0.55f
+    iget v1, p0, LB3/O0;->j:F
 
-    const/4 v6, 0x0
+    invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeFloat(F)V
 
-    move-object v4, v2
+    const/4 v1, 0x6
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    invoke-static {p1, v1, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const v7, -0x4119999a    # -0.45f
+    iget v1, p0, LB3/O0;->k:F
 
-    const/high16 v8, -0x40800000    # -1.0f
+    invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeFloat(F)V
 
-    const/high16 v9, -0x40800000    # -1.0f
+    const/4 v1, 0x7
 
-    const/4 v5, 0x0
+    invoke-static {p1, v1, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const v6, -0x40f33333    # -0.55f
+    iget v1, p0, LB3/O0;->l:F
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeFloat(F)V
 
-    const/high16 v3, 0x40e00000    # 7.0f
+    const/16 v1, 0x8
 
-    invoke-virtual {v2, v3}, LQ/U0;->h(F)V
+    invoke-static {p1, v1, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const/high16 v7, 0x40c00000    # 6.0f
+    iget v1, p0, LB3/O0;->m:F
 
-    const v8, 0x401ccccd    # 2.45f
+    invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeFloat(F)V
 
-    const/high16 v9, 0x40c00000    # 6.0f
+    const/16 v1, 0x9
 
-    const/high16 v10, 0x40400000    # 3.0f
+    iget-object v3, p0, LB3/O0;->o:[LB3/F4;
 
-    const v5, 0x40ce6666    # 6.45f
+    invoke-static {p1, v1, v3, p2}, LC3/U4;->c(Landroid/os/Parcel;I[Landroid/os/Parcelable;I)V
 
-    const/high16 v6, 0x40000000    # 2.0f
+    const/16 v1, 0xa
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->f(FFFFFF)V
+    invoke-static {p1, v1, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const v7, 0x3ee66666    # 0.45f
+    iget v1, p0, LB3/O0;->p:F
 
-    const/high16 v8, 0x3f800000    # 1.0f
+    invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeFloat(F)V
 
-    const/high16 v9, 0x3f800000    # 1.0f
+    const/16 v1, 0xb
 
-    const/high16 v10, 0x3f800000    # 1.0f
+    invoke-static {p1, v1, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const/4 v5, 0x0
+    iget v1, p0, LB3/O0;->q:F
 
-    const v6, 0x3f0ccccd    # 0.55f
+    invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeFloat(F)V
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    const/16 v1, 0xc
 
-    const/high16 v3, 0x3f800000    # 1.0f
+    invoke-static {p1, v1, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const/4 v4, 0x0
+    iget v1, p0, LB3/O0;->r:F
 
-    invoke-virtual {v2, v3, v4}, LQ/U0;->k(FF)V
+    invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeFloat(F)V
 
-    const/high16 v3, 0x40a00000    # 5.0f
+    const/16 v1, 0xd
 
-    invoke-virtual {v2, v3}, LQ/U0;->q(F)V
+    iget-object v3, p0, LB3/O0;->s:[LB3/P;
 
-    const v7, -0x4091eb85    # -0.93f
+    invoke-static {p1, v1, v3, p2}, LC3/U4;->c(Landroid/os/Parcel;I[Landroid/os/Parcelable;I)V
 
-    const v8, 0x40228f5c    # 2.54f
+    const/16 p2, 0xe
 
-    const v9, -0x3ff33333    # -2.2f
+    invoke-static {p1, p2, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const v10, 0x4038f5c3    # 2.89f
+    iget p2, p0, LB3/O0;->n:F
 
-    const v6, 0x3fb0a3d7    # 1.38f
+    invoke-virtual {p1, p2}, Landroid/os/Parcel;->writeFloat(F)V
 
-    move-object v4, v2
+    const/16 p2, 0xf
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    invoke-static {p1, p2, v2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    const/high16 v7, 0x40a00000    # 5.0f
+    iget p0, p0, LB3/O0;->t:F
 
-    const v8, 0x41466666    # 12.4f
+    invoke-virtual {p1, p0}, Landroid/os/Parcel;->writeFloat(F)V
 
-    const/high16 v9, 0x40a00000    # 5.0f
+    invoke-static {p1, v0}, LC3/U4;->f(Landroid/os/Parcel;I)V
 
-    const v10, 0x414deb85    # 12.87f
-
-    const v5, 0x40aae148    # 5.34f
-
-    const v6, 0x414051ec    # 12.02f
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->f(FFFFFF)V
-
-    const/high16 v3, 0x41500000    # 13.0f
-
-    invoke-virtual {v2, v3}, LQ/U0;->p(F)V
-
-    const v7, 0x3ee66666    # 0.45f
-
-    const/high16 v8, 0x3f800000    # 1.0f
-
-    const/high16 v9, 0x3f800000    # 1.0f
-
-    const/high16 v10, 0x3f800000    # 1.0f
-
-    const/4 v5, 0x0
-
-    const v6, 0x3f0ccccd    # 0.55f
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
-
-    const v3, 0x409f5c29    # 4.98f
-
-    invoke-virtual {v2, v3}, LQ/U0;->i(F)V
-
-    const/high16 v3, 0x41300000    # 11.0f
-
-    const/high16 v4, 0x41a80000    # 21.0f
-
-    invoke-virtual {v2, v3, v4}, LQ/U0;->j(FF)V
-
-    move-object v4, v2
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
-
-    const/high16 v7, 0x3f800000    # 1.0f
-
-    const v8, -0x4119999a    # -0.45f
-
-    const/high16 v10, -0x40800000    # -1.0f
-
-    const v5, 0x3f0ccccd    # 0.55f
-
-    const/4 v6, 0x0
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
-
-    const v3, -0x435c28f6    # -0.02f
-
-    const/high16 v4, -0x3f200000    # -7.0f
-
-    invoke-virtual {v2, v3, v4}, LQ/U0;->k(FF)V
-
-    const/high16 v3, 0x41900000    # 18.0f
-
-    invoke-virtual {v2, v3}, LQ/U0;->h(F)V
-
-    move-object v4, v2
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
-
-    const v3, 0x414deb85    # 12.87f
-
-    invoke-virtual {v2, v3}, LQ/U0;->p(F)V
-
-    invoke-virtual {v2}, LQ/U0;->e()V
-
-    iget-object v2, v2, LQ/U0;->c:Ljava/util/ArrayList;
-
-    const/4 v3, 0x1
-
-    invoke-static {v0, v2, v3, v1}, Lo0/e;->a(Lo0/e;Ljava/util/ArrayList;ILj0/T;)V
-
-    invoke-virtual {v0}, Lo0/e;->b()Lo0/f;
-
-    move-result-object v0
-
-    sput-object v0, LB3/o0;->a:Lo0/f;
-
-    return-object v0
+    return-void
 .end method

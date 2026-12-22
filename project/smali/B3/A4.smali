@@ -1,95 +1,83 @@
-.class public abstract LB3/a4;
+.class public final LB3/A4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
+# instance fields
+.field public final a:Ljava/lang/String;
+
+.field public final b:Ljava/lang/String;
+
+.field public final c:Ljava/lang/String;
+
+.field public final d:Ljava/lang/String;
+
+.field public final e:LB3/C;
+
+.field public final f:Ljava/lang/String;
+
+.field public final g:Ljava/lang/Boolean;
+
+.field public final h:Ljava/lang/Boolean;
+
+.field public final i:Ljava/lang/Boolean;
+
+.field public final j:Ljava/lang/Integer;
+
+.field public final k:Ljava/lang/Integer;
+
+
 # direct methods
-.method public static final a(LP0/y;)LJ0/f;
-    .locals 3
+.method public synthetic constructor <init>(LA3/p4;)V
+    .locals 1
 
-    iget-object v0, p0, LP0/y;->a:LJ0/f;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iget-object v0, p1, LA3/p4;->a:Ljava/lang/String;
 
-    iget-wide v1, p0, LP0/y;->b:J
+    iput-object v0, p0, LB3/A4;->a:Ljava/lang/String;
 
-    invoke-static {v1, v2}, LJ0/I;->e(J)I
+    iget-object v0, p1, LA3/p4;->b:Ljava/lang/String;
 
-    move-result p0
+    iput-object v0, p0, LB3/A4;->b:Ljava/lang/String;
 
-    invoke-static {v1, v2}, LJ0/I;->d(J)I
+    iget-object v0, p1, LA3/p4;->c:Ljava/lang/String;
 
-    move-result v1
+    iput-object v0, p0, LB3/A4;->c:Ljava/lang/String;
 
-    invoke-virtual {v0, p0, v1}, LJ0/f;->b(II)LJ0/f;
+    iget-object v0, p1, LA3/p4;->d:Ljava/lang/String;
 
-    move-result-object p0
+    iput-object v0, p0, LB3/A4;->d:Ljava/lang/String;
 
-    return-object p0
-.end method
+    iget-object v0, p1, LA3/p4;->k:Ljava/util/AbstractCollection;
 
-.method public static final b(LP0/y;I)LJ0/f;
-    .locals 4
+    check-cast v0, LB3/C;
 
-    iget-object v0, p0, LP0/y;->a:LJ0/f;
+    iput-object v0, p0, LB3/A4;->e:LB3/C;
 
-    iget-wide v1, p0, LP0/y;->b:J
+    iget-object v0, p1, LA3/p4;->e:Ljava/lang/String;
 
-    invoke-static {v1, v2}, LJ0/I;->d(J)I
+    iput-object v0, p0, LB3/A4;->f:Ljava/lang/String;
 
-    move-result v3
+    iget-object v0, p1, LA3/p4;->f:Ljava/lang/Boolean;
 
-    invoke-static {v1, v2}, LJ0/I;->d(J)I
+    iput-object v0, p0, LB3/A4;->g:Ljava/lang/Boolean;
 
-    move-result v1
+    iget-object v0, p1, LA3/p4;->g:Ljava/lang/Boolean;
 
-    add-int/2addr v1, p1
+    iput-object v0, p0, LB3/A4;->h:Ljava/lang/Boolean;
 
-    iget-object p0, p0, LP0/y;->a:LJ0/f;
+    iget-object v0, p1, LA3/p4;->h:Ljava/lang/Boolean;
 
-    iget-object p0, p0, LJ0/f;->c:Ljava/lang/String;
+    iput-object v0, p0, LB3/A4;->i:Ljava/lang/Boolean;
 
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
+    iget-object v0, p1, LA3/p4;->i:Ljava/lang/Integer;
 
-    move-result p0
+    iput-object v0, p0, LB3/A4;->j:Ljava/lang/Integer;
 
-    invoke-static {v1, p0}, Ljava/lang/Math;->min(II)I
+    iget-object p1, p1, LA3/p4;->j:Ljava/lang/Integer;
 
-    move-result p0
+    iput-object p1, p0, LB3/A4;->k:Ljava/lang/Integer;
 
-    invoke-virtual {v0, v3, p0}, LJ0/f;->b(II)LJ0/f;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public static final c(LP0/y;I)LJ0/f;
-    .locals 3
-
-    iget-object v0, p0, LP0/y;->a:LJ0/f;
-
-    iget-wide v1, p0, LP0/y;->b:J
-
-    invoke-static {v1, v2}, LJ0/I;->e(J)I
-
-    move-result p0
-
-    sub-int/2addr p0, p1
-
-    const/4 p1, 0x0
-
-    invoke-static {p1, p0}, Ljava/lang/Math;->max(II)I
-
-    move-result p0
-
-    invoke-static {v1, v2}, LJ0/I;->e(J)I
-
-    move-result p1
-
-    invoke-virtual {v0, p0, p1}, LJ0/f;->b(II)LJ0/f;
-
-    move-result-object p0
-
-    return-object p0
+    return-void
 .end method

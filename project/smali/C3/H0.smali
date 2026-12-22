@@ -1,61 +1,89 @@
-.class public abstract LC3/h0;
+.class public final LC3/H0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LW3/d;
+
+
+# static fields
+.field public static final a:LC3/H0;
+
 
 # direct methods
-.method public static final a(Lc0/o;Lj0/P;)Lc0/o;
-    .locals 9
+.method static constructor <clinit>()V
+    .locals 3
 
-    const/4 v5, 0x0
+    new-instance v0, LC3/H0;
 
-    const/4 v7, 0x1
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    const/4 v1, 0x0
+    sput-object v0, LC3/H0;->a:LC3/H0;
 
-    const/4 v2, 0x0
+    new-instance v0, LC3/q;
 
-    const/4 v3, 0x0
+    const/4 v1, 0x1
 
-    const/4 v4, 0x0
+    invoke-direct {v0, v1}, LC3/q;-><init>(I)V
 
-    const v8, 0x1e7ff
+    const-class v1, LC3/t;
 
-    move-object v0, p0
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
 
-    move-object v6, p1
+    move-result-object v0
 
-    invoke-static/range {v0 .. v8}, Landroidx/compose/ui/graphics/a;->b(Lc0/o;FFFFFLj0/P;ZI)Lc0/o;
+    const/4 v2, 0x2
 
-    move-result-object p0
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
 
-    return-object p0
+    move-result-object v0
+
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x3
+
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x4
+
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
+
+    return-void
 .end method
 
-.method public static final b(Lc0/o;)Lc0/o;
-    .locals 9
 
-    const/4 v6, 0x0
+# virtual methods
+.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+    .locals 0
 
-    const/4 v7, 0x1
+    if-nez p1, :cond_0
 
-    const/4 v1, 0x0
+    check-cast p2, LW3/e;
 
-    const/4 v2, 0x0
+    const/4 p0, 0x0
 
-    const/4 v3, 0x0
+    throw p0
 
-    const/4 v4, 0x0
+    :cond_0
+    new-instance p0, Ljava/lang/ClassCastException;
 
-    const/4 v5, 0x0
+    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
 
-    const v8, 0x1efff
-
-    move-object v0, p0
-
-    invoke-static/range {v0 .. v8}, Landroidx/compose/ui/graphics/a;->b(Lc0/o;FFFFFLj0/P;ZI)Lc0/o;
-
-    move-result-object p0
-
-    return-object p0
+    throw p0
 .end method

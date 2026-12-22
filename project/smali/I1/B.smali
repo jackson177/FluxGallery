@@ -1,19 +1,41 @@
-.class public final Li1/b;
+.class public final LI1/B;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # instance fields
-.field public a:Ljava/lang/String;
+.field public final a:J
 
-.field public b:Ljava/lang/String;
+.field public final b:F
 
-.field public c:Ljava/util/List;
+.field public final c:J
+
+
+# direct methods
+.method public constructor <init>(LI1/A;)V
+    .locals 2
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iget-wide v0, p1, LI1/A;->a:J
+
+    iput-wide v0, p0, LI1/B;->a:J
+
+    iget v0, p1, LI1/A;->b:F
+
+    iput v0, p0, LI1/B;->b:F
+
+    iget-wide v0, p1, LI1/A;->c:J
+
+    iput-wide v0, p0, LI1/B;->c:J
+
+    return-void
+.end method
 
 
 # virtual methods
 .method public final equals(Ljava/lang/Object;)Z
-    .locals 4
+    .locals 7
 
     const/4 v0, 0x1
 
@@ -22,7 +44,7 @@
     return v0
 
     :cond_0
-    instance-of v1, p1, Li1/b;
+    instance-of v1, p1, LI1/B;
 
     const/4 v2, 0x0
 
@@ -31,37 +53,31 @@
     return v2
 
     :cond_1
-    check-cast p1, Li1/b;
+    check-cast p1, LI1/B;
 
-    iget-object v1, p1, Li1/b;->a:Ljava/lang/String;
+    iget-wide v3, p1, LI1/B;->a:J
 
-    iget-object v3, p0, Li1/b;->a:Ljava/lang/String;
+    iget-wide v5, p0, LI1/B;->a:J
 
-    invoke-static {v3, v1}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+    cmp-long v1, v5, v3
 
-    move-result v1
+    if-nez v1, :cond_2
 
-    if-eqz v1, :cond_2
+    iget v1, p0, LI1/B;->b:F
 
-    iget-object v1, p0, Li1/b;->b:Ljava/lang/String;
+    iget v3, p1, LI1/B;->b:F
 
-    iget-object v3, p1, Li1/b;->b:Ljava/lang/String;
+    cmpl-float v1, v1, v3
 
-    invoke-static {v1, v3}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+    if-nez v1, :cond_2
 
-    move-result v1
+    iget-wide v3, p0, LI1/B;->c:J
 
-    if-eqz v1, :cond_2
+    iget-wide p0, p1, LI1/B;->c:J
 
-    iget-object p0, p0, Li1/b;->c:Ljava/util/List;
+    cmp-long p0, v3, p0
 
-    iget-object p1, p1, Li1/b;->c:Ljava/util/List;
-
-    invoke-static {p0, p1}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_2
+    if-nez p0, :cond_2
 
     goto :goto_0
 
@@ -73,19 +89,31 @@
 .end method
 
 .method public final hashCode()I
-    .locals 2
+    .locals 4
 
-    iget-object v0, p0, Li1/b;->b:Ljava/lang/String;
+    iget-wide v0, p0, LI1/B;->a:J
 
-    iget-object v1, p0, Li1/b;->c:Ljava/util/List;
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
-    iget-object p0, p0, Li1/b;->a:Ljava/lang/String;
+    move-result-object v0
 
-    filled-new-array {p0, v0, v1}, [Ljava/lang/Object;
+    iget v1, p0, LI1/B;->b:F
+
+    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v1
+
+    iget-wide v2, p0, LI1/B;->c:J
+
+    invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object p0
 
-    invoke-static {p0}, Ljava/util/Objects;->hash([Ljava/lang/Object;)I
+    filled-new-array {v0, v1, p0}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    invoke-static {p0}, Ljava/util/Arrays;->hashCode([Ljava/lang/Object;)I
 
     move-result p0
 

@@ -1,80 +1,66 @@
-.class public abstract LB3/v4;
+.class public final LB3/V4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LB3/Z4;
+
+
+# instance fields
+.field public final a:Ljava/util/ArrayList;
+
 
 # direct methods
-.method public static final a(Lv5/m;Lv5/x;)V
-    .locals 3
+.method public constructor <init>(Landroid/content/Context;LB3/U4;)V
+    .locals 1
 
-    :try_start_0
-    invoke-virtual {p0, p1}, Lv5/m;->d(Lv5/x;)Ljava/util/List;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    move-result-object p1
-    :try_end_0
-    .catch Ljava/io/FileNotFoundException; {:try_start_0 .. :try_end_0} :catch_1
+    new-instance v0, Ljava/util/ArrayList;
 
-    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    move-result-object p1
+    iput-object v0, p0, LB3/V4;->a:Ljava/util/ArrayList;
 
-    const/4 v0, 0x0
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    :cond_0
-    :goto_0
-    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+    new-instance p0, LB3/e5;
 
-    move-result v1
+    invoke-direct {p0, p1, p2}, LB3/e5;-><init>(Landroid/content/Context;LB3/U4;)V
 
-    if-eqz v1, :cond_2
-
-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Lv5/x;
-
-    :try_start_1
-    invoke-virtual {p0, v1}, Lv5/m;->e(Lv5/x;)Lv5/l;
-
-    move-result-object v2
-
-    iget-boolean v2, v2, Lv5/l;->b:Z
-
-    if-eqz v2, :cond_1
-
-    invoke-static {p0, v1}, LB3/v4;->a(Lv5/m;Lv5/x;)V
-
-    goto :goto_1
-
-    :catch_0
-    move-exception v1
-
-    goto :goto_2
-
-    :cond_1
-    :goto_1
-    invoke-virtual {p0, v1}, Lv5/m;->a(Lv5/x;)V
-    :try_end_1
-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
-
-    goto :goto_0
-
-    :goto_2
-    if-nez v0, :cond_0
-
-    move-object v0, v1
-
-    goto :goto_0
-
-    :cond_2
-    if-nez v0, :cond_3
+    invoke-virtual {v0, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     return-void
+.end method
 
-    :cond_3
-    throw v0
 
-    :catch_1
+# virtual methods
+.method public final a(LB3/d5;)V
+    .locals 1
+
+    iget-object p0, p0, LB3/V4;->a:Ljava/util/ArrayList;
+
+    invoke-virtual {p0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, LB3/Z4;
+
+    invoke-interface {v0, p1}, LB3/Z4;->a(LB3/d5;)V
+
+    goto :goto_0
+
+    :cond_0
     return-void
 .end method

@@ -1,120 +1,66 @@
-.class public final synthetic Lcom/flux/gallery/q;
+.class public final synthetic Lcom/flux/gallery/Q;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/e;
+.implements LP4/a;
 
 
 # instance fields
-.field public final synthetic c:I
+.field public final synthetic c:Lcom/flux/gallery/Gallery;
 
-.field public final synthetic g:Ljava/lang/Object;
+.field public final synthetic g:Lcom/flux/gallery/Shot;
 
-.field public final synthetic h:I
+.field public final synthetic h:Lq0/a;
+
+.field public final synthetic i:Z
+
+.field public final synthetic j:LZ4/w;
+
+.field public final synthetic k:Lq/d;
 
 
 # direct methods
-.method public synthetic constructor <init>(IILjava/lang/Object;)V
+.method public synthetic constructor <init>(Lcom/flux/gallery/Gallery;Lcom/flux/gallery/Shot;Lq0/a;ZLZ4/w;Lq/d;)V
     .locals 0
 
-    iput p2, p0, Lcom/flux/gallery/q;->c:I
-
-    iput-object p3, p0, Lcom/flux/gallery/q;->g:Ljava/lang/Object;
-
-    iput p1, p0, Lcom/flux/gallery/q;->h:I
-
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/flux/gallery/Q;->c:Lcom/flux/gallery/Gallery;
+
+    iput-object p2, p0, Lcom/flux/gallery/Q;->g:Lcom/flux/gallery/Shot;
+
+    iput-object p3, p0, Lcom/flux/gallery/Q;->h:Lq0/a;
+
+    iput-boolean p4, p0, Lcom/flux/gallery/Q;->i:Z
+
+    iput-object p5, p0, Lcom/flux/gallery/Q;->j:LZ4/w;
+
+    iput-object p6, p0, Lcom/flux/gallery/Q;->k:Lq/d;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 1
+.method public final invoke()Ljava/lang/Object;
+    .locals 6
 
-    iget v0, p0, Lcom/flux/gallery/q;->c:I
+    iget-object v2, p0, Lcom/flux/gallery/Q;->h:Lq0/a;
 
-    check-cast p1, LQ/m;
+    iget-boolean v3, p0, Lcom/flux/gallery/Q;->i:Z
 
-    check-cast p2, Ljava/lang/Integer;
+    iget-object v0, p0, Lcom/flux/gallery/Q;->c:Lcom/flux/gallery/Gallery;
 
-    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
+    iget-object v1, p0, Lcom/flux/gallery/Q;->g:Lcom/flux/gallery/Shot;
 
-    move-result p2
+    iget-object v4, p0, Lcom/flux/gallery/Q;->j:LZ4/w;
 
-    packed-switch v0, :pswitch_data_0
+    iget-object v5, p0, Lcom/flux/gallery/Q;->k:Lq/d;
 
-    iget-object v0, p0, Lcom/flux/gallery/q;->g:Ljava/lang/Object;
-
-    check-cast v0, Ljava/lang/String;
-
-    iget p0, p0, Lcom/flux/gallery/q;->h:I
-
-    invoke-static {v0, p0, p1, p2}, Lcom/flux/gallery/MainKt;->o(Ljava/lang/String;ILQ/m;I)LC4/n;
+    invoke-static/range {v0 .. v5}, Lcom/flux/gallery/DetailKt$Viewer$12$2;->f(Lcom/flux/gallery/Gallery;Lcom/flux/gallery/Shot;Lq0/a;ZLZ4/w;Lq/d;)LC4/n;
 
     move-result-object p0
 
     return-object p0
-
-    :pswitch_0
-    iget-object v0, p0, Lcom/flux/gallery/q;->g:Ljava/lang/Object;
-
-    check-cast v0, Lcom/flux/gallery/Gallery;
-
-    iget p0, p0, Lcom/flux/gallery/q;->h:I
-
-    invoke-static {v0, p0, p1, p2}, Lcom/flux/gallery/VaultKt;->b(Lcom/flux/gallery/Gallery;ILQ/m;I)LC4/n;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_1
-    iget-object v0, p0, Lcom/flux/gallery/q;->g:Ljava/lang/Object;
-
-    check-cast v0, Lcom/flux/gallery/Gallery;
-
-    iget p0, p0, Lcom/flux/gallery/q;->h:I
-
-    invoke-static {v0, p0, p1, p2}, Lcom/flux/gallery/ExpressiveKt;->k(Lcom/flux/gallery/Gallery;ILQ/m;I)LC4/n;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_2
-    iget-object v0, p0, Lcom/flux/gallery/q;->g:Ljava/lang/Object;
-
-    check-cast v0, Lcom/flux/gallery/Gallery;
-
-    iget p0, p0, Lcom/flux/gallery/q;->h:I
-
-    invoke-static {v0, p0, p1, p2}, Lcom/flux/gallery/DetailKt;->j(Lcom/flux/gallery/Gallery;ILQ/m;I)LC4/n;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_3
-    iget-object v0, p0, Lcom/flux/gallery/q;->g:Ljava/lang/Object;
-
-    check-cast v0, Lcom/flux/gallery/Gallery;
-
-    iget p0, p0, Lcom/flux/gallery/q;->h:I
-
-    invoke-static {v0, p0, p1, p2}, Lcom/flux/gallery/DetailKt;->a(Lcom/flux/gallery/Gallery;ILQ/m;I)LC4/n;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
 .end method

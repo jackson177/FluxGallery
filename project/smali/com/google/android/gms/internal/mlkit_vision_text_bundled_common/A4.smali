@@ -1,109 +1,118 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;
-.super Lo3/a;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;
+.super Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
 .source "SourceFile"
 
 
 # static fields
-.field public static final CREATOR:Landroid/os/Parcelable$Creator;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Landroid/os/Parcelable$Creator<",
-            "Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private static final zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;
 
 
 # instance fields
-.field public final c:Ljava/lang/String;
+.field private zbd:I
 
-.field public final g:Landroid/graphics/Rect;
+.field private zbe:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/z4;
 
-.field public final h:Ljava/util/List;
+.field private zbf:D
 
-.field public final i:Ljava/lang/String;
-
-.field public final j:Ljava/util/AbstractCollection;
+.field private zbg:Z
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 2
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/V3;
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;
 
-    const/4 v1, 0x1
+    invoke-direct {v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;-><init>()V
 
-    invoke-direct {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/V3;-><init>(I)V
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;->zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;
 
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;->CREATOR:Landroid/os/Parcelable$Creator;
+    const-class v1, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;
 
-    return-void
-.end method
-
-.method public constructor <init>(Ljava/lang/String;Landroid/graphics/Rect;Ljava/util/List;Ljava/lang/String;Ljava/util/List;)V
-    .locals 0
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;->c:Ljava/lang/String;
-
-    iput-object p2, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;->g:Landroid/graphics/Rect;
-
-    iput-object p3, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;->h:Ljava/util/List;
-
-    iput-object p4, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;->i:Ljava/lang/String;
-
-    check-cast p5, Ljava/util/AbstractCollection;
-
-    iput-object p5, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;->j:Ljava/util/AbstractCollection;
+    invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;->d(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final writeToParcel(Landroid/os/Parcel;I)V
-    .locals 3
+.method public final i(ILcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)Ljava/lang/Object;
+    .locals 1
 
-    const/16 v0, 0x4f45
+    add-int/lit8 p1, p1, -0x1
 
-    invoke-static {p1, v0}, LC3/U4;->e(Landroid/os/Parcel;I)I
+    if-eqz p1, :cond_4
 
-    move-result v0
+    const/4 p0, 0x2
 
-    const/4 v1, 0x1
+    if-eq p1, p0, :cond_3
 
-    iget-object v2, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;->c:Ljava/lang/String;
+    const/4 p0, 0x3
 
-    invoke-static {p1, v1, v2}, LC3/U4;->b(Landroid/os/Parcel;ILjava/lang/String;)V
+    if-eq p1, p0, :cond_2
 
-    const/4 v1, 0x2
+    const/4 p0, 0x4
 
-    iget-object v2, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;->g:Landroid/graphics/Rect;
+    if-eq p1, p0, :cond_1
 
-    invoke-static {p1, v1, v2, p2}, LC3/U4;->a(Landroid/os/Parcel;ILandroid/os/Parcelable;I)V
+    const/4 p0, 0x5
 
-    const/4 p2, 0x3
+    if-eq p1, p0, :cond_0
 
-    iget-object v1, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;->h:Ljava/util/List;
+    const/4 p0, 0x0
 
-    invoke-static {p1, p2, v1}, LC3/U4;->d(Landroid/os/Parcel;ILjava/util/List;)V
+    return-object p0
 
-    const/4 p2, 0x4
+    :cond_0
+    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;->zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;
 
-    iget-object v1, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;->i:Ljava/lang/String;
+    return-object p0
 
-    invoke-static {p1, p2, v1}, LC3/U4;->b(Landroid/os/Parcel;ILjava/lang/String;)V
+    :cond_1
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/i4;
 
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a4;->j:Ljava/util/AbstractCollection;
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;->zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;
 
-    const/4 p2, 0x5
+    invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;-><init>(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)V
 
-    invoke-static {p1, p2, p0}, LC3/U4;->d(Landroid/os/Parcel;ILjava/util/List;)V
+    return-object p0
 
-    invoke-static {p1, v0}, LC3/U4;->f(Landroid/os/Parcel;I)V
+    :cond_2
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;
 
-    return-void
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;-><init>()V
+
+    return-object p0
+
+    :cond_3
+    const-string p0, "zbd"
+
+    const-string p1, "zbe"
+
+    const-string p2, "zbf"
+
+    const-string v0, "zbg"
+
+    filled-new-array {p0, p1, p2, v0}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;->zbb:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/A4;
+
+    new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/X5;
+
+    const-string v0, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001\u1009\u0000\u0002\u1000\u0001\u0003\u1007\u0002"
+
+    invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/X5;-><init>(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a5;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-object p2
+
+    :cond_4
+    const/4 p0, 0x1
+
+    invoke-static {p0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+
+    move-result-object p0
+
+    return-object p0
 .end method

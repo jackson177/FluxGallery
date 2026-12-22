@@ -1,47 +1,55 @@
-.class public final Lj1/a;
+.class public final LJ1/a;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # instance fields
-.field public final a:Landroid/text/TextPaint;
+.field public final a:J
 
-.field public final b:Landroid/text/TextDirectionHeuristic;
+.field public final b:LA1/X;
 
 .field public final c:I
 
-.field public final d:I
+.field public final d:LM1/z;
+
+.field public final e:J
+
+.field public final f:LA1/X;
+
+.field public final g:I
+
+.field public final h:LM1/z;
+
+.field public final i:J
+
+.field public final j:J
 
 
 # direct methods
-.method public constructor <init>(Landroid/text/PrecomputedText$Params;)V
-    .locals 1
+.method public constructor <init>(JLA1/X;ILM1/z;JLA1/X;ILM1/z;JJ)V
+    .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-virtual {p1}, Landroid/text/PrecomputedText$Params;->getTextPaint()Landroid/text/TextPaint;
+    iput-wide p1, p0, LJ1/a;->a:J
 
-    move-result-object v0
+    iput-object p3, p0, LJ1/a;->b:LA1/X;
 
-    iput-object v0, p0, Lj1/a;->a:Landroid/text/TextPaint;
+    iput p4, p0, LJ1/a;->c:I
 
-    invoke-virtual {p1}, Landroid/text/PrecomputedText$Params;->getTextDirection()Landroid/text/TextDirectionHeuristic;
+    iput-object p5, p0, LJ1/a;->d:LM1/z;
 
-    move-result-object v0
+    iput-wide p6, p0, LJ1/a;->e:J
 
-    iput-object v0, p0, Lj1/a;->b:Landroid/text/TextDirectionHeuristic;
+    iput-object p8, p0, LJ1/a;->f:LA1/X;
 
-    invoke-virtual {p1}, Landroid/text/PrecomputedText$Params;->getBreakStrategy()I
+    iput p9, p0, LJ1/a;->g:I
 
-    move-result v0
+    iput-object p10, p0, LJ1/a;->h:LM1/z;
 
-    iput v0, p0, Lj1/a;->c:I
+    iput-wide p11, p0, LJ1/a;->i:J
 
-    invoke-virtual {p1}, Landroid/text/PrecomputedText$Params;->getHyphenationFrequency()I
-
-    move-result p1
-
-    iput p1, p0, Lj1/a;->d:I
+    iput-wide p13, p0, LJ1/a;->j:J
 
     return-void
 .end method
@@ -53,495 +61,179 @@
 
     const/4 v0, 0x1
 
-    if-ne p1, p0, :cond_0
+    if-ne p0, p1, :cond_0
 
     return v0
 
     :cond_0
-    instance-of v1, p1, Lj1/a;
+    const/4 v1, 0x0
 
-    const/4 v2, 0x0
+    if-eqz p1, :cond_3
 
-    if-nez v1, :cond_1
-
-    return v2
-
-    :cond_1
-    check-cast p1, Lj1/a;
-
-    iget v1, p1, Lj1/a;->c:I
-
-    iget v3, p0, Lj1/a;->c:I
-
-    if-eq v3, v1, :cond_2
-
-    goto/16 :goto_0
-
-    :cond_2
-    iget v1, p0, Lj1/a;->d:I
-
-    iget v3, p1, Lj1/a;->d:I
-
-    if-eq v1, v3, :cond_3
-
-    goto/16 :goto_0
-
-    :cond_3
-    iget-object v1, p0, Lj1/a;->a:Landroid/text/TextPaint;
-
-    invoke-virtual {v1}, Landroid/graphics/Paint;->getTextSize()F
-
-    move-result v3
-
-    iget-object v4, p1, Lj1/a;->a:Landroid/text/TextPaint;
-
-    invoke-virtual {v4}, Landroid/graphics/Paint;->getTextSize()F
-
-    move-result v5
-
-    cmpl-float v3, v3, v5
-
-    if-eqz v3, :cond_4
-
-    goto/16 :goto_0
-
-    :cond_4
-    invoke-virtual {v1}, Landroid/graphics/Paint;->getTextScaleX()F
-
-    move-result v3
-
-    invoke-virtual {v4}, Landroid/graphics/Paint;->getTextScaleX()F
-
-    move-result v5
-
-    cmpl-float v3, v3, v5
-
-    if-eqz v3, :cond_5
-
-    goto :goto_0
-
-    :cond_5
-    invoke-virtual {v1}, Landroid/graphics/Paint;->getTextSkewX()F
-
-    move-result v3
-
-    invoke-virtual {v4}, Landroid/graphics/Paint;->getTextSkewX()F
-
-    move-result v5
-
-    cmpl-float v3, v3, v5
-
-    if-eqz v3, :cond_6
-
-    goto :goto_0
-
-    :cond_6
-    invoke-virtual {v1}, Landroid/graphics/Paint;->getLetterSpacing()F
-
-    move-result v3
-
-    invoke-virtual {v4}, Landroid/graphics/Paint;->getLetterSpacing()F
-
-    move-result v5
-
-    cmpl-float v3, v3, v5
-
-    if-eqz v3, :cond_7
-
-    goto :goto_0
-
-    :cond_7
-    invoke-virtual {v1}, Landroid/graphics/Paint;->getFontFeatureSettings()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v4}, Landroid/graphics/Paint;->getFontFeatureSettings()Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-static {v3, v5}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result v3
-
-    if-nez v3, :cond_8
-
-    goto :goto_0
-
-    :cond_8
-    invoke-virtual {v1}, Landroid/graphics/Paint;->getFlags()I
-
-    move-result v3
-
-    invoke-virtual {v4}, Landroid/graphics/Paint;->getFlags()I
-
-    move-result v5
-
-    if-eq v3, v5, :cond_9
-
-    goto :goto_0
-
-    :cond_9
-    invoke-virtual {v1}, Landroid/graphics/Paint;->getTextLocales()Landroid/os/LocaleList;
-
-    move-result-object v3
-
-    invoke-virtual {v4}, Landroid/graphics/Paint;->getTextLocales()Landroid/os/LocaleList;
-
-    move-result-object v5
-
-    invoke-virtual {v3, v5}, Landroid/os/LocaleList;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-nez v3, :cond_a
-
-    goto :goto_0
-
-    :cond_a
-    invoke-virtual {v1}, Landroid/graphics/Paint;->getTypeface()Landroid/graphics/Typeface;
-
-    move-result-object v3
-
-    if-nez v3, :cond_b
-
-    invoke-virtual {v4}, Landroid/graphics/Paint;->getTypeface()Landroid/graphics/Typeface;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_c
-
-    goto :goto_0
-
-    :cond_b
-    invoke-virtual {v1}, Landroid/graphics/Paint;->getTypeface()Landroid/graphics/Typeface;
-
-    move-result-object v1
-
-    invoke-virtual {v4}, Landroid/graphics/Paint;->getTypeface()Landroid/graphics/Typeface;
-
-    move-result-object v3
-
-    invoke-virtual {v1, v3}, Landroid/graphics/Typeface;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_c
-
-    :goto_0
-    return v2
-
-    :cond_c
-    iget-object p0, p0, Lj1/a;->b:Landroid/text/TextDirectionHeuristic;
-
-    iget-object p1, p1, Lj1/a;->b:Landroid/text/TextDirectionHeuristic;
-
-    if-ne p0, p1, :cond_d
-
-    goto :goto_1
-
-    :cond_d
-    move v0, v2
-
-    :goto_1
-    return v0
-.end method
-
-.method public final hashCode()I
-    .locals 13
-
-    iget-object v0, p0, Lj1/a;->a:Landroid/text/TextPaint;
-
-    invoke-virtual {v0}, Landroid/graphics/Paint;->getTextSize()F
-
-    move-result v1
-
-    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
 
-    invoke-virtual {v0}, Landroid/graphics/Paint;->getTextScaleX()F
+    const-class v3, LJ1/a;
 
-    move-result v1
+    if-eq v3, v2, :cond_1
 
-    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    goto :goto_1
 
-    move-result-object v3
+    :cond_1
+    check-cast p1, LJ1/a;
 
-    invoke-virtual {v0}, Landroid/graphics/Paint;->getTextSkewX()F
+    iget-wide v2, p0, LJ1/a;->a:J
 
-    move-result v1
+    iget-wide v4, p1, LJ1/a;->a:J
 
-    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    cmp-long v2, v2, v4
+
+    if-nez v2, :cond_2
+
+    iget v2, p0, LJ1/a;->c:I
+
+    iget v3, p1, LJ1/a;->c:I
+
+    if-ne v2, v3, :cond_2
+
+    iget-wide v2, p0, LJ1/a;->e:J
+
+    iget-wide v4, p1, LJ1/a;->e:J
+
+    cmp-long v2, v2, v4
+
+    if-nez v2, :cond_2
+
+    iget v2, p0, LJ1/a;->g:I
+
+    iget v3, p1, LJ1/a;->g:I
+
+    if-ne v2, v3, :cond_2
+
+    iget-wide v2, p0, LJ1/a;->i:J
+
+    iget-wide v4, p1, LJ1/a;->i:J
+
+    cmp-long v2, v2, v4
+
+    if-nez v2, :cond_2
+
+    iget-wide v2, p0, LJ1/a;->j:J
+
+    iget-wide v4, p1, LJ1/a;->j:J
+
+    cmp-long v2, v2, v4
+
+    if-nez v2, :cond_2
+
+    iget-object v2, p0, LJ1/a;->b:LA1/X;
+
+    iget-object v3, p1, LJ1/a;->b:LA1/X;
+
+    invoke-static {v2, v3}, LB3/K3;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    iget-object v2, p0, LJ1/a;->d:LM1/z;
+
+    iget-object v3, p1, LJ1/a;->d:LM1/z;
+
+    invoke-static {v2, v3}, LB3/K3;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    iget-object v2, p0, LJ1/a;->f:LA1/X;
+
+    iget-object v3, p1, LJ1/a;->f:LA1/X;
+
+    invoke-static {v2, v3}, LB3/K3;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    iget-object p0, p0, LJ1/a;->h:LM1/z;
+
+    iget-object p1, p1, LJ1/a;->h:LM1/z;
+
+    invoke-static {p0, p1}, LB3/K3;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_2
+
+    goto :goto_0
+
+    :cond_2
+    move v0, v1
+
+    :goto_0
+    return v0
+
+    :cond_3
+    :goto_1
+    return v1
+.end method
+
+.method public final hashCode()I
+    .locals 12
+
+    iget-wide v0, p0, LJ1/a;->a:J
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v2
+
+    iget v0, p0, LJ1/a;->c:I
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v4
 
-    invoke-virtual {v0}, Landroid/graphics/Paint;->getLetterSpacing()F
+    iget-wide v0, p0, LJ1/a;->e:J
 
-    move-result v1
-
-    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
-
-    move-result-object v5
-
-    invoke-virtual {v0}, Landroid/graphics/Paint;->getFlags()I
-
-    move-result v1
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v6
 
-    invoke-virtual {v0}, Landroid/graphics/Paint;->getTextLocales()Landroid/os/LocaleList;
+    iget v0, p0, LJ1/a;->g:I
 
-    move-result-object v7
-
-    invoke-virtual {v0}, Landroid/graphics/Paint;->getTypeface()Landroid/graphics/Typeface;
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v8
 
-    invoke-virtual {v0}, Landroid/graphics/Paint;->isElegantTextHeight()Z
+    iget-wide v0, p0, LJ1/a;->i:J
 
-    move-result v0
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    move-result-object v10
 
-    move-result-object v9
+    iget-wide v0, p0, LJ1/a;->j:J
 
-    iget v0, p0, Lj1/a;->c:I
-
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v11
 
-    iget v0, p0, Lj1/a;->d:I
+    iget-object v3, p0, LJ1/a;->b:LA1/X;
 
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    iget-object v5, p0, LJ1/a;->d:LM1/z;
 
-    move-result-object v12
+    iget-object v7, p0, LJ1/a;->f:LA1/X;
 
-    iget-object v10, p0, Lj1/a;->b:Landroid/text/TextDirectionHeuristic;
+    iget-object v9, p0, LJ1/a;->h:LM1/z;
 
-    filled-new-array/range {v2 .. v12}, [Ljava/lang/Object;
+    filled-new-array/range {v2 .. v11}, [Ljava/lang/Object;
 
     move-result-object p0
 
-    invoke-static {p0}, Ljava/util/Objects;->hash([Ljava/lang/Object;)I
+    invoke-static {p0}, Ljava/util/Arrays;->hashCode([Ljava/lang/Object;)I
 
     move-result p0
 
     return p0
-.end method
-
-.method public final toString()Ljava/lang/String;
-    .locals 4
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    const-string v1, "{"
-
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v2, "textSize="
-
-    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    iget-object v2, p0, Lj1/a;->a:Landroid/text/TextPaint;
-
-    invoke-virtual {v2}, Landroid/graphics/Paint;->getTextSize()F
-
-    move-result v3
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v3, ", textScaleX="
-
-    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v2}, Landroid/graphics/Paint;->getTextScaleX()F
-
-    move-result v3
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v3, ", textSkewX="
-
-    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v2}, Landroid/graphics/Paint;->getTextSkewX()F
-
-    move-result v3
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v3, ", letterSpacing="
-
-    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v2}, Landroid/graphics/Paint;->getLetterSpacing()F
-
-    move-result v3
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v3, ", elegantTextHeight="
-
-    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v2}, Landroid/graphics/Paint;->isElegantTextHeight()Z
-
-    move-result v3
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v3, ", textLocale="
-
-    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v2}, Landroid/graphics/Paint;->getTextLocales()Landroid/os/LocaleList;
-
-    move-result-object v3
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v3, ", typeface="
-
-    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v2}, Landroid/graphics/Paint;->getTypeface()Landroid/graphics/Typeface;
-
-    move-result-object v3
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v3, ", variationSettings="
-
-    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v2}, Landroid/graphics/Paint;->getFontVariationSettings()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v2, ", textDir="
-
-    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    iget-object v2, p0, Lj1/a;->b:Landroid/text/TextDirectionHeuristic;
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v2, ", breakStrategy="
-
-    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    iget v2, p0, Lj1/a;->c:I
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v2, ", hyphenationFrequency="
-
-    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    iget p0, p0, Lj1/a;->d:I
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string p0, "}"
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
 .end method

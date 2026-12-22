@@ -1,64 +1,74 @@
-.class public final LZ4/h;
-.super LZ4/n;
+.class public final LZ4/H;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-
-# static fields
-.field public static final synthetic c:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
+# interfaces
+.implements LZ4/S;
 
 
 # instance fields
-.field private volatile synthetic _resumed$volatile:I
+.field public final c:Z
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public constructor <init>(Z)V
+    .locals 0
 
-    const-class v0, LZ4/h;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const-string v1, "_resumed$volatile"
-
-    invoke-static {v0, v1}, Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;->newUpdater(Ljava/lang/Class;Ljava/lang/String;)Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
-
-    move-result-object v0
-
-    sput-object v0, LZ4/h;->c:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
+    iput-boolean p1, p0, LZ4/H;->c:Z
 
     return-void
 .end method
 
-.method public constructor <init>(LZ4/g;Ljava/lang/Throwable;Z)V
+
+# virtual methods
+.method public final a()Z
+    .locals 0
+
+    iget-boolean p0, p0, LZ4/H;->c:Z
+
+    return p0
+.end method
+
+.method public final d()LZ4/j0;
+    .locals 0
+
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public final toString()Ljava/lang/String;
     .locals 2
-
-    if-nez p2, :cond_0
-
-    new-instance p2, Ljava/util/concurrent/CancellationException;
 
     new-instance v0, Ljava/lang/StringBuilder;
 
-    const-string v1, "Continuation "
+    const-string v1, "Empty{"
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    iget-boolean p0, p0, LZ4/H;->c:Z
 
-    const-string p1, " was cancelled normally"
+    if-eqz p0, :cond_0
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string p0, "Active"
+
+    goto :goto_0
+
+    :cond_0
+    const-string p0, "New"
+
+    :goto_0
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const/16 p0, 0x7d
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object p0
 
-    invoke-direct {p2, p1}, Ljava/util/concurrent/CancellationException;-><init>(Ljava/lang/String;)V
-
-    :cond_0
-    invoke-direct {p0, p2, p3}, LZ4/n;-><init>(Ljava/lang/Throwable;Z)V
-
-    const/4 p1, 0x0
-
-    iput p1, p0, LZ4/h;->_resumed$volatile:I
-
-    return-void
+    return-object p0
 .end method

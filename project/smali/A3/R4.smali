@@ -1,83 +1,138 @@
-.class public final LA3/r4;
+.class public final synthetic LA3/R4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements Ljava/util/concurrent/Callable;
+
 
 # instance fields
-.field public final a:Ljava/lang/String;
+.field public final synthetic a:I
 
-.field public final b:Ljava/lang/String;
-
-.field public final c:Ljava/lang/String;
-
-.field public final d:Ljava/lang/String;
-
-.field public final e:LA3/f5;
-
-.field public final f:Ljava/lang/String;
-
-.field public final g:Ljava/lang/Boolean;
-
-.field public final h:Ljava/lang/Boolean;
-
-.field public final i:Ljava/lang/Boolean;
-
-.field public final j:Ljava/lang/Integer;
-
-.field public final k:Ljava/lang/Integer;
+.field public final synthetic b:Ljava/lang/Object;
 
 
 # direct methods
-.method public synthetic constructor <init>(LA3/p4;)V
-    .locals 1
+.method public synthetic constructor <init>(ILjava/lang/Object;)V
+    .locals 0
+
+    iput p1, p0, LA3/R4;->a:I
+
+    iput-object p2, p0, LA3/R4;->b:Ljava/lang/Object;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iget-object v0, p1, LA3/p4;->a:Ljava/lang/String;
-
-    iput-object v0, p0, LA3/r4;->a:Ljava/lang/String;
-
-    iget-object v0, p1, LA3/p4;->b:Ljava/lang/String;
-
-    iput-object v0, p0, LA3/r4;->b:Ljava/lang/String;
-
-    iget-object v0, p1, LA3/p4;->c:Ljava/lang/String;
-
-    iput-object v0, p0, LA3/r4;->c:Ljava/lang/String;
-
-    iget-object v0, p1, LA3/p4;->d:Ljava/lang/String;
-
-    iput-object v0, p0, LA3/r4;->d:Ljava/lang/String;
-
-    iget-object v0, p1, LA3/p4;->k:Ljava/util/AbstractCollection;
-
-    check-cast v0, LA3/f5;
-
-    iput-object v0, p0, LA3/r4;->e:LA3/f5;
-
-    iget-object v0, p1, LA3/p4;->e:Ljava/lang/String;
-
-    iput-object v0, p0, LA3/r4;->f:Ljava/lang/String;
-
-    iget-object v0, p1, LA3/p4;->f:Ljava/lang/Boolean;
-
-    iput-object v0, p0, LA3/r4;->g:Ljava/lang/Boolean;
-
-    iget-object v0, p1, LA3/p4;->g:Ljava/lang/Boolean;
-
-    iput-object v0, p0, LA3/r4;->h:Ljava/lang/Boolean;
-
-    iget-object v0, p1, LA3/p4;->h:Ljava/lang/Boolean;
-
-    iput-object v0, p0, LA3/r4;->i:Ljava/lang/Boolean;
-
-    iget-object v0, p1, LA3/p4;->i:Ljava/lang/Integer;
-
-    iput-object v0, p0, LA3/r4;->j:Ljava/lang/Integer;
-
-    iget-object p1, p1, LA3/p4;->j:Ljava/lang/Integer;
-
-    iput-object p1, p0, LA3/r4;->k:Ljava/lang/Integer;
-
     return-void
+.end method
+
+
+# virtual methods
+.method public final call()Ljava/lang/Object;
+    .locals 1
+
+    iget v0, p0, LA3/R4;->a:I
+
+    iget-object p0, p0, LA3/R4;->b:Ljava/lang/Object;
+
+    packed-switch v0, :pswitch_data_0
+
+    check-cast p0, Lz3/p;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v0, Ln3/f;->c:Ln3/f;
+
+    iget-object p0, p0, Lz3/p;->a:Ljava/lang/String;
+
+    invoke-virtual {v0, p0}, Ln3/f;->a(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_0
+    check-cast p0, LF3/R7;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v0, Ln3/f;->c:Ln3/f;
+
+    iget-object p0, p0, LF3/R7;->g:Ljava/lang/String;
+
+    invoke-virtual {v0, p0}, Ln3/f;->a(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_1
+    check-cast p0, LE3/x7;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v0, Ln3/f;->c:Ln3/f;
+
+    iget-object p0, p0, LE3/x7;->g:Ljava/lang/String;
+
+    invoke-virtual {v0, p0}, Ln3/f;->a(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_2
+    check-cast p0, LC3/z7;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v0, Ln3/f;->c:Ln3/f;
+
+    iget-object p0, p0, LC3/z7;->g:Ljava/lang/String;
+
+    invoke-virtual {v0, p0}, Ln3/f;->a(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_3
+    check-cast p0, LB3/a5;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v0, Ln3/f;->c:Ln3/f;
+
+    iget-object p0, p0, LB3/a5;->g:Ljava/lang/String;
+
+    invoke-virtual {v0, p0}, Ln3/f;->a(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :pswitch_4
+    check-cast p0, LA3/U4;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v0, Ln3/f;->c:Ln3/f;
+
+    iget-object p0, p0, LA3/U4;->g:Ljava/lang/String;
+
+    invoke-virtual {v0, p0}, Ln3/f;->a(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

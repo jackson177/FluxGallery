@@ -1,4 +1,4 @@
-.class public final synthetic Lcom/flux/gallery/e;
+.class public final synthetic Lcom/flux/gallery/E;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -7,56 +7,44 @@
 
 
 # instance fields
-.field public final synthetic c:Z
+.field public final synthetic c:I
 
-.field public final synthetic g:Ljava/util/List;
+.field public final synthetic g:LQ/Y;
 
-.field public final synthetic h:Ljava/util/Map;
-
-.field public final synthetic i:LP4/e;
-
-.field public final synthetic j:Lcom/flux/gallery/Gallery;
-
-.field public final synthetic k:Z
-
-.field public final synthetic l:Z
-
-.field public final synthetic m:LQ/Z;
-
-.field public final synthetic n:I
-
-.field public final synthetic o:I
-
-.field public final synthetic p:Ljava/util/Map;
+.field public final synthetic h:LQ/c0;
 
 
 # direct methods
-.method public synthetic constructor <init>(ZLjava/util/List;Ljava/util/Map;LP4/e;Lcom/flux/gallery/Gallery;ZZLQ/Z;IILjava/util/Map;)V
-    .locals 0
+.method public synthetic constructor <init>(LQ/Y;LQ/c0;)V
+    .locals 1
+
+    .line 1
+    const/4 v0, 0x1
+
+    iput v0, p0, Lcom/flux/gallery/E;->c:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-boolean p1, p0, Lcom/flux/gallery/e;->c:Z
+    iput-object p1, p0, Lcom/flux/gallery/E;->g:LQ/Y;
 
-    iput-object p2, p0, Lcom/flux/gallery/e;->g:Ljava/util/List;
+    iput-object p2, p0, Lcom/flux/gallery/E;->h:LQ/c0;
 
-    iput-object p3, p0, Lcom/flux/gallery/e;->h:Ljava/util/Map;
+    return-void
+.end method
 
-    iput-object p4, p0, Lcom/flux/gallery/e;->i:LP4/e;
+.method public synthetic constructor <init>(LQ/c0;LQ/Y;)V
+    .locals 1
 
-    iput-object p5, p0, Lcom/flux/gallery/e;->j:Lcom/flux/gallery/Gallery;
+    .line 2
+    const/4 v0, 0x0
 
-    iput-boolean p6, p0, Lcom/flux/gallery/e;->k:Z
+    iput v0, p0, Lcom/flux/gallery/E;->c:I
 
-    iput-boolean p7, p0, Lcom/flux/gallery/e;->l:Z
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p8, p0, Lcom/flux/gallery/e;->m:LQ/Z;
+    iput-object p1, p0, Lcom/flux/gallery/E;->h:LQ/c0;
 
-    iput p9, p0, Lcom/flux/gallery/e;->n:I
-
-    iput p10, p0, Lcom/flux/gallery/e;->o:I
-
-    iput-object p11, p0, Lcom/flux/gallery/e;->p:Ljava/util/Map;
+    iput-object p2, p0, Lcom/flux/gallery/E;->g:LQ/Y;
 
     return-void
 .end method
@@ -64,37 +52,45 @@
 
 # virtual methods
 .method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 12
+    .locals 1
 
-    move-object v11, p1
+    iget v0, p0, Lcom/flux/gallery/E;->c:I
 
-    check-cast v11, Ly/t;
+    packed-switch v0, :pswitch_data_0
 
-    iget v8, p0, Lcom/flux/gallery/e;->n:I
+    check-cast p1, Lj0/z;
 
-    iget v9, p0, Lcom/flux/gallery/e;->o:I
+    iget-object v0, p0, Lcom/flux/gallery/E;->g:LQ/Y;
 
-    iget-boolean v0, p0, Lcom/flux/gallery/e;->c:Z
+    iget-object p0, p0, Lcom/flux/gallery/E;->h:LQ/c0;
 
-    iget-object v1, p0, Lcom/flux/gallery/e;->g:Ljava/util/List;
-
-    iget-object v2, p0, Lcom/flux/gallery/e;->h:Ljava/util/Map;
-
-    iget-object v3, p0, Lcom/flux/gallery/e;->i:LP4/e;
-
-    iget-object v4, p0, Lcom/flux/gallery/e;->j:Lcom/flux/gallery/Gallery;
-
-    iget-boolean v5, p0, Lcom/flux/gallery/e;->k:Z
-
-    iget-boolean v6, p0, Lcom/flux/gallery/e;->l:Z
-
-    iget-object v7, p0, Lcom/flux/gallery/e;->m:LQ/Z;
-
-    iget-object v10, p0, Lcom/flux/gallery/e;->p:Ljava/util/Map;
-
-    invoke-static/range {v0 .. v11}, Lcom/flux/gallery/BrowseKt;->j(ZLjava/util/List;Ljava/util/Map;LP4/e;Lcom/flux/gallery/Gallery;ZZLQ/Z;IILjava/util/Map;Ly/t;)LC4/n;
+    invoke-static {v0, p0, p1}, Lcom/flux/gallery/ExpressiveKt$Compare$1;->c(LQ/Y;LQ/c0;Lj0/z;)LC4/n;
 
     move-result-object p0
 
     return-object p0
+
+    :pswitch_0
+    check-cast p1, Ljava/lang/Float;
+
+    invoke-virtual {p1}, Ljava/lang/Float;->floatValue()F
+
+    move-result p1
+
+    iget-object v0, p0, Lcom/flux/gallery/E;->h:LQ/c0;
+
+    iget-object p0, p0, Lcom/flux/gallery/E;->g:LQ/Y;
+
+    invoke-static {v0, p0, p1}, Lcom/flux/gallery/DetailKt$Player$1$5;->d(LQ/c0;LQ/Y;F)LC4/n;
+
+    move-result-object p0
+
+    return-object p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
 .end method

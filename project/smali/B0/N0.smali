@@ -1,292 +1,164 @@
-.class public final LB0/n0;
-.super LZ4/s;
+.class public final LB0/N0;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final r:LC4/k;
-
-.field public static final s:LB0/l0;
-
-
 # instance fields
-.field public final h:Landroid/view/Choreographer;
+.field public final a:LQ4/l;
 
-.field public final i:Landroid/os/Handler;
+.field public b:Landroid/graphics/Matrix;
 
-.field public final j:Ljava/lang/Object;
+.field public c:Landroid/graphics/Matrix;
 
-.field public final k:LD4/j;
+.field public d:[F
 
-.field public l:Ljava/util/ArrayList;
+.field public e:[F
 
-.field public m:Ljava/util/ArrayList;
+.field public f:Z
 
-.field public n:Z
+.field public g:Z
 
-.field public o:Z
-
-.field public final p:LB0/m0;
-
-.field public final q:LB0/p0;
+.field public h:Z
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
-
-    sget-object v0, LB0/X;->m:LB0/X;
-
-    invoke-static {v0}, LA3/L;->b(LP4/a;)LC4/k;
-
-    move-result-object v0
-
-    sput-object v0, LB0/n0;->r:LC4/k;
-
-    new-instance v0, LB0/l0;
-
-    const/4 v1, 0x0
-
-    invoke-direct {v0, v1}, LB0/l0;-><init>(I)V
-
-    sput-object v0, LB0/n0;->s:LB0/l0;
-
-    return-void
-.end method
-
-.method public constructor <init>(Landroid/view/Choreographer;Landroid/os/Handler;)V
+.method public constructor <init>(LP4/e;)V
     .locals 0
 
-    invoke-direct {p0}, LZ4/s;-><init>()V
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LB0/n0;->h:Landroid/view/Choreographer;
+    check-cast p1, LQ4/l;
 
-    iput-object p2, p0, LB0/n0;->i:Landroid/os/Handler;
+    iput-object p1, p0, LB0/N0;->a:LQ4/l;
 
-    new-instance p2, Ljava/lang/Object;
+    const/4 p1, 0x1
 
-    invoke-direct {p2}, Ljava/lang/Object;-><init>()V
+    iput-boolean p1, p0, LB0/N0;->f:Z
 
-    iput-object p2, p0, LB0/n0;->j:Ljava/lang/Object;
+    iput-boolean p1, p0, LB0/N0;->g:Z
 
-    new-instance p2, LD4/j;
-
-    invoke-direct {p2}, LD4/j;-><init>()V
-
-    iput-object p2, p0, LB0/n0;->k:LD4/j;
-
-    new-instance p2, Ljava/util/ArrayList;
-
-    invoke-direct {p2}, Ljava/util/ArrayList;-><init>()V
-
-    iput-object p2, p0, LB0/n0;->l:Ljava/util/ArrayList;
-
-    new-instance p2, Ljava/util/ArrayList;
-
-    invoke-direct {p2}, Ljava/util/ArrayList;-><init>()V
-
-    iput-object p2, p0, LB0/n0;->m:Ljava/util/ArrayList;
-
-    new-instance p2, LB0/m0;
-
-    invoke-direct {p2, p0}, LB0/m0;-><init>(LB0/n0;)V
-
-    iput-object p2, p0, LB0/n0;->p:LB0/m0;
-
-    new-instance p2, LB0/p0;
-
-    invoke-direct {p2, p1, p0}, LB0/p0;-><init>(Landroid/view/Choreographer;LB0/n0;)V
-
-    iput-object p2, p0, LB0/n0;->q:LB0/p0;
+    iput-boolean p1, p0, LB0/N0;->h:Z
 
     return-void
-.end method
-
-.method public static final C(LB0/n0;)V
-    .locals 4
-
-    :cond_0
-    iget-object v0, p0, LB0/n0;->j:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    :try_start_0
-    iget-object v1, p0, LB0/n0;->k:LD4/j;
-
-    invoke-virtual {v1}, LD4/j;->isEmpty()Z
-
-    move-result v2
-
-    const/4 v3, 0x0
-
-    if-eqz v2, :cond_1
-
-    move-object v1, v3
-
-    goto :goto_0
-
-    :cond_1
-    invoke-virtual {v1}, LD4/j;->removeFirst()Ljava/lang/Object;
-
-    move-result-object v1
-
-    :goto_0
-    check-cast v1, Ljava/lang/Runnable;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_2
-
-    monitor-exit v0
-
-    :goto_1
-    if-eqz v1, :cond_3
-
-    invoke-interface {v1}, Ljava/lang/Runnable;->run()V
-
-    iget-object v0, p0, LB0/n0;->j:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    :try_start_1
-    iget-object v1, p0, LB0/n0;->k:LD4/j;
-
-    invoke-virtual {v1}, LD4/j;->isEmpty()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2
-
-    move-object v1, v3
-
-    goto :goto_2
-
-    :cond_2
-    invoke-virtual {v1}, LD4/j;->removeFirst()Ljava/lang/Object;
-
-    move-result-object v1
-
-    :goto_2
-    check-cast v1, Ljava/lang/Runnable;
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    monitor-exit v0
-
-    goto :goto_1
-
-    :catchall_0
-    move-exception p0
-
-    monitor-exit v0
-
-    throw p0
-
-    :cond_3
-    iget-object v0, p0, LB0/n0;->j:Ljava/lang/Object;
-
-    monitor-enter v0
-
-    :try_start_2
-    iget-object v1, p0, LB0/n0;->k:LD4/j;
-
-    invoke-virtual {v1}, LD4/j;->isEmpty()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_4
-
-    const/4 v1, 0x0
-
-    iput-boolean v1, p0, LB0/n0;->n:Z
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
-
-    goto :goto_3
-
-    :catchall_1
-    move-exception p0
-
-    goto :goto_4
-
-    :cond_4
-    const/4 v1, 0x1
-
-    :goto_3
-    monitor-exit v0
-
-    if-nez v1, :cond_0
-
-    return-void
-
-    :goto_4
-    monitor-exit v0
-
-    throw p0
-
-    :catchall_2
-    move-exception p0
-
-    monitor-exit v0
-
-    throw p0
 .end method
 
 
 # virtual methods
-.method public final y(LG4/i;Ljava/lang/Runnable;)V
+.method public final a(Ljava/lang/Object;)[F
     .locals 2
 
-    iget-object p1, p0, LB0/n0;->j:Ljava/lang/Object;
-
-    monitor-enter p1
-
-    :try_start_0
-    iget-object v0, p0, LB0/n0;->k:LD4/j;
-
-    invoke-virtual {v0, p2}, LD4/j;->addLast(Ljava/lang/Object;)V
-
-    iget-boolean p2, p0, LB0/n0;->n:Z
-
-    if-nez p2, :cond_0
-
-    const/4 p2, 0x1
-
-    iput-boolean p2, p0, LB0/n0;->n:Z
-
-    iget-object v0, p0, LB0/n0;->i:Landroid/os/Handler;
-
-    iget-object v1, p0, LB0/n0;->p:LB0/m0;
-
-    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-
-    iget-boolean v0, p0, LB0/n0;->o:Z
+    iget-object v0, p0, LB0/N0;->e:[F
 
     if-nez v0, :cond_0
 
-    iput-boolean p2, p0, LB0/n0;->o:Z
+    invoke-static {}, Lj0/D;->a()[F
 
-    iget-object p2, p0, LB0/n0;->h:Landroid/view/Choreographer;
+    move-result-object v0
 
-    iget-object p0, p0, LB0/n0;->p:LB0/m0;
+    iput-object v0, p0, LB0/N0;->e:[F
 
-    invoke-virtual {p2, p0}, Landroid/view/Choreographer;->postFrameCallback(Landroid/view/Choreographer$FrameCallback;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :cond_0
+    iget-boolean v1, p0, LB0/N0;->g:Z
+
+    if-eqz v1, :cond_1
+
+    invoke-virtual {p0, p1}, LB0/N0;->b(Ljava/lang/Object;)[F
+
+    move-result-object p1
+
+    invoke-static {p1, v0}, LB0/W;->r([F[F)Z
+
+    move-result p1
+
+    iput-boolean p1, p0, LB0/N0;->h:Z
+
+    const/4 p1, 0x0
+
+    iput-boolean p1, p0, LB0/N0;->g:Z
+
+    :cond_1
+    iget-boolean p0, p0, LB0/N0;->h:Z
+
+    if-eqz p0, :cond_2
 
     goto :goto_0
 
-    :catchall_0
-    move-exception p0
+    :cond_2
+    const/4 v0, 0x0
 
-    goto :goto_1
+    :goto_0
+    return-object v0
+.end method
+
+.method public final b(Ljava/lang/Object;)[F
+    .locals 3
+
+    iget-object v0, p0, LB0/N0;->d:[F
+
+    if-nez v0, :cond_0
+
+    invoke-static {}, Lj0/D;->a()[F
+
+    move-result-object v0
+
+    iput-object v0, p0, LB0/N0;->d:[F
 
     :cond_0
-    :goto_0
-    monitor-exit p1
+    iget-boolean v1, p0, LB0/N0;->f:Z
+
+    if-nez v1, :cond_1
+
+    return-object v0
+
+    :cond_1
+    iget-object v1, p0, LB0/N0;->b:Landroid/graphics/Matrix;
+
+    if-nez v1, :cond_2
+
+    new-instance v1, Landroid/graphics/Matrix;
+
+    invoke-direct {v1}, Landroid/graphics/Matrix;-><init>()V
+
+    iput-object v1, p0, LB0/N0;->b:Landroid/graphics/Matrix;
+
+    :cond_2
+    iget-object v2, p0, LB0/N0;->a:LQ4/l;
+
+    invoke-interface {v2, p1, v1}, LP4/e;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    iget-object p1, p0, LB0/N0;->c:Landroid/graphics/Matrix;
+
+    if-eqz p1, :cond_3
+
+    invoke-virtual {v1, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_4
+
+    :cond_3
+    invoke-static {v1, v0}, Lj0/J;->y(Landroid/graphics/Matrix;[F)V
+
+    iput-object p1, p0, LB0/N0;->b:Landroid/graphics/Matrix;
+
+    iput-object v1, p0, LB0/N0;->c:Landroid/graphics/Matrix;
+
+    :cond_4
+    const/4 p1, 0x0
+
+    iput-boolean p1, p0, LB0/N0;->f:Z
+
+    return-object v0
+.end method
+
+.method public final c()V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, LB0/N0;->f:Z
+
+    iput-boolean v0, p0, LB0/N0;->g:Z
 
     return-void
-
-    :goto_1
-    monitor-exit p1
-
-    throw p0
 .end method

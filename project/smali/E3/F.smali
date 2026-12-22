@@ -1,8 +1,3 @@
-.class public interface abstract Le3/f;
+.class public abstract LE3/F;
 .super Ljava/lang/Object;
 .source "SourceFile"
-
-
-# virtual methods
-.method public abstract apply(Ljava/lang/Object;)Ljava/lang/Object;
-.end method

@@ -1,114 +1,74 @@
-.class public final synthetic Lq4/c;
+.class public abstract LQ4/c;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Ljava/util/Comparator;
+.implements LW4/a;
+.implements Ljava/io/Serializable;
 
 
 # instance fields
-.field public final synthetic c:I
+.field public transient c:LW4/a;
+
+.field public final g:Ljava/lang/Object;
+
+.field public final h:Ljava/lang/Class;
+
+.field public final i:Ljava/lang/String;
+
+.field public final j:Ljava/lang/String;
+
+.field public final k:Z
 
 
 # direct methods
-.method public synthetic constructor <init>(I)V
+.method public constructor <init>(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Z)V
     .locals 0
 
-    iput p1, p0, Lq4/c;->c:I
-
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LQ4/c;->g:Ljava/lang/Object;
+
+    iput-object p2, p0, LQ4/c;->h:Ljava/lang/Class;
+
+    iput-object p3, p0, LQ4/c;->i:Ljava/lang/String;
+
+    iput-object p4, p0, LQ4/c;->j:Ljava/lang/String;
+
+    iput-boolean p5, p0, LQ4/c;->k:Z
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final compare(Ljava/lang/Object;Ljava/lang/Object;)I
-    .locals 0
+.method public abstract a()LW4/a;
+.end method
 
-    iget p0, p0, Lq4/c;->c:I
+.method public final b()LQ4/d;
+    .locals 1
 
-    packed-switch p0, :pswitch_data_0
+    iget-object v0, p0, LQ4/c;->h:Ljava/lang/Class;
 
-    check-cast p1, Ly2/a;
+    iget-boolean p0, p0, LQ4/c;->k:Z
 
-    check-cast p2, Ly2/a;
+    if-eqz p0, :cond_0
 
-    invoke-virtual {p2}, Ly2/a;->b()I
+    sget-object p0, LQ4/w;->a:LQ4/x;
 
-    move-result p0
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-virtual {p1}, Ly2/a;->b()I
+    new-instance p0, LQ4/o;
 
-    move-result p1
+    invoke-direct {p0, v0}, LQ4/o;-><init>(Ljava/lang/Class;)V
 
-    sub-int/2addr p0, p1
+    goto :goto_0
 
-    return p0
-
-    :pswitch_0
-    check-cast p1, Ljava/util/Map$Entry;
-
-    check-cast p2, Ljava/util/Map$Entry;
-
-    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    :cond_0
+    invoke-static {v0}, LQ4/w;->a(Ljava/lang/Class;)LQ4/e;
 
     move-result-object p0
 
-    check-cast p0, Ljava/lang/Integer;
-
-    invoke-interface {p2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Ljava/lang/Integer;
-
-    invoke-virtual {p0, p1}, Ljava/lang/Integer;->compareTo(Ljava/lang/Integer;)I
-
-    move-result p0
-
-    return p0
-
-    :pswitch_1
-    check-cast p1, Lw5/g;
-
-    iget-object p0, p1, Lw5/g;->a:Lv5/x;
-
-    check-cast p2, Lw5/g;
-
-    iget-object p1, p2, Lw5/g;->a:Lv5/x;
-
-    invoke-static {p0, p1}, LA3/X2;->a(Ljava/lang/Comparable;Ljava/lang/Comparable;)I
-
-    move-result p0
-
-    return p0
-
-    :pswitch_2
-    check-cast p1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/o0;
-
-    check-cast p2, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/o0;
-
-    sget p0, Lq4/e;->g:I
-
-    invoke-virtual {p1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/o0;->p()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {p2}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/o0;->p()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {p0, p1}, Ljava/lang/String;->compareTo(Ljava/lang/String;)I
-
-    move-result p0
-
-    return p0
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
+    :goto_0
+    return-object p0
 .end method

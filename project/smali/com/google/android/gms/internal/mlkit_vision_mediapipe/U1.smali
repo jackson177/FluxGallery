@@ -1,308 +1,830 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;
-.super Lcom/google/android/gms/internal/mlkit_vision_mediapipe/Q0;
+.class public abstract Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements Ljava/util/RandomAccess;
-.implements Lcom/google/android/gms/internal/mlkit_vision_mediapipe/l1;
 
 
 # static fields
-.field public static final i:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;
+.field public static final a:Lsun/misc/Unsafe;
 
+.field public static final b:Ljava/lang/Class;
 
-# instance fields
-.field public g:[J
+.field public static final c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
 
-.field public h:I
+.field public static final d:Z
+
+.field public static final e:Z
+
+.field public static final f:J
+
+.field public static final g:Z
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
+    .locals 17
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;
+    const-class v1, Ljava/lang/Class;
 
-    const/4 v1, 0x0
-
-    new-array v2, v1, [J
-
-    invoke-direct {v0, v2, v1, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;-><init>([JIZ)V
-
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->i:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;
-
-    return-void
-.end method
-
-.method public constructor <init>([JIZ)V
-    .locals 0
-
-    invoke-direct {p0, p3}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/Q0;-><init>(Z)V
-
-    iput-object p1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    iput p2, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final add(ILjava/lang/Object;)V
-    .locals 7
-
-    .line 1
-    check-cast p2, Ljava/lang/Long;
-
-    .line 2
-    invoke-virtual {p2}, Ljava/lang/Long;->longValue()J
-
-    move-result-wide v0
-
-    .line 3
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/Q0;->d()V
-
-    if-ltz p1, :cond_1
-
-    iget p2, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    if-gt p1, p2, :cond_1
-
-    add-int/lit8 v2, p1, 0x1
-
-    .line 4
-    iget-object v3, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    .line 5
-    array-length v4, v3
-
-    const/4 v5, 0x1
-
-    if-ge p2, v4, :cond_0
-
-    sub-int/2addr p2, p1
-
-    .line 6
-    invoke-static {v3, p1, v3, v2, p2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v4, 0x3
-
-    const/4 v6, 0x2
-
-    .line 7
-    invoke-static {p2, v4, v6, v5}, LQ/n;->c(IIII)I
-
-    move-result p2
-
-    .line 8
-    new-array p2, p2, [J
-
-    const/4 v4, 0x0
-
-    .line 9
-    invoke-static {v3, v4, p2, v4, p1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    iget-object v3, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    iget v4, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    sub-int/2addr v4, p1
-
-    .line 10
-    invoke-static {v3, p1, p2, v2, v4}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    iput-object p2, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    .line 11
-    :goto_0
-    iget-object p2, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    .line 12
-    aput-wide v0, p2, p1
-
-    iget p1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    add-int/2addr p1, v5
-
-    iput p1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    .line 13
-    iget p1, p0, Ljava/util/AbstractList;->modCount:I
-
-    add-int/2addr p1, v5
-
-    iput p1, p0, Ljava/util/AbstractList;->modCount:I
-
-    return-void
-
-    .line 14
-    :cond_1
-    new-instance p2, Ljava/lang/IndexOutOfBoundsException;
-
-    .line 15
-    iget p0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    const-string v0, "Index:"
-
-    const-string v1, ", Size:"
-
-    .line 16
-    invoke-static {p1, p0, v0, v1}, LQ/n;->f(IILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 17
-    invoke-direct {p2, p0}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
-
-    throw p2
-.end method
-
-.method public final bridge synthetic add(Ljava/lang/Object;)Z
-    .locals 2
-
-    .line 24
-    check-cast p1, Ljava/lang/Long;
-
-    .line 25
-    invoke-virtual {p1}, Ljava/lang/Long;->longValue()J
-
-    move-result-wide v0
-
-    invoke-virtual {p0, v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->k(J)V
-
-    const/4 p0, 0x1
-
-    return p0
-.end method
-
-.method public final addAll(Ljava/util/Collection;)Z
-    .locals 5
-
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/Q0;->d()V
-
-    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/n1;->a:Ljava/nio/charset/Charset;
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    instance-of v0, p1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;
-
-    if-nez v0, :cond_0
-
-    invoke-super {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/Q0;->addAll(Ljava/util/Collection;)Z
-
-    move-result p0
-
-    return p0
-
-    :cond_0
-    check-cast p1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;
-
-    iget v0, p1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    const/4 v1, 0x0
-
-    if-nez v0, :cond_1
-
-    return v1
-
-    :cond_1
-    iget v2, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    const v3, 0x7fffffff
-
-    sub-int/2addr v3, v2
-
-    if-lt v3, v0, :cond_3
-
-    add-int/2addr v2, v0
-
-    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    array-length v3, v0
-
-    if-le v2, v3, :cond_2
-
-    invoke-static {v0, v2}, Ljava/util/Arrays;->copyOf([JI)[J
+    invoke-static {}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->j()Lsun/misc/Unsafe;
 
     move-result-object v0
 
-    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->a:Lsun/misc/Unsafe;
 
-    :cond_2
-    iget-object v0, p1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
+    sget v2, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/R0;->a:I
 
-    iget-object v3, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
+    const-class v2, Llibcore/io/Memory;
 
-    iget v4, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
+    sput-object v2, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->b:Ljava/lang/Class;
 
-    iget p1, p1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
+    sget-object v2, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
 
-    invoke-static {v0, v1, v3, v4, p1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+    invoke-static {v2}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->s(Ljava/lang/Class;)Z
 
-    iput v2, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
+    move-result v3
 
-    iget p1, p0, Ljava/util/AbstractList;->modCount:I
+    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    const/4 v0, 0x1
+    invoke-static {v4}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->s(Ljava/lang/Class;)Z
 
-    add-int/2addr p1, v0
+    move-result v4
 
-    iput p1, p0, Ljava/util/AbstractList;->modCount:I
-
-    return v0
-
-    :cond_3
-    new-instance p0, Ljava/lang/OutOfMemoryError;
-
-    invoke-direct {p0}, Ljava/lang/OutOfMemoryError;-><init>()V
-
-    throw p0
-.end method
-
-.method public final bridge synthetic c(I)Lcom/google/android/gms/internal/mlkit_vision_mediapipe/m1;
-    .locals 2
-
-    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    if-lt p1, v0, :cond_0
-
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;
-
-    iget-object v1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    invoke-static {v1, p1}, Ljava/util/Arrays;->copyOf([JI)[J
-
-    move-result-object p1
-
-    iget p0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    const/4 v1, 0x1
-
-    invoke-direct {v0, p1, p0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;-><init>([JIZ)V
-
-    return-object v0
+    if-nez v0, :cond_1
 
     :cond_0
-    new-instance p0, Ljava/lang/IllegalArgumentException;
+    const/4 v3, 0x0
 
-    invoke-direct {p0}, Ljava/lang/IllegalArgumentException;-><init>()V
+    goto :goto_0
 
-    throw p0
+    :cond_1
+    if-eqz v3, :cond_2
+
+    new-instance v3, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/S1;
+
+    invoke-direct {v3, v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/S1;-><init>(Lsun/misc/Unsafe;)V
+
+    goto :goto_0
+
+    :cond_2
+    if-eqz v4, :cond_0
+
+    new-instance v3, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/R1;
+
+    invoke-direct {v3, v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/R1;-><init>(Lsun/misc/Unsafe;)V
+
+    :goto_0
+    sput-object v3, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    const-string v4, "logMissingMethod"
+
+    const-string v6, "com.google.protobuf.UnsafeUtil"
+
+    const-string v7, "platform method missing - proto runtime falling back to safer methods: "
+
+    const-class v8, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;
+
+    const-string v9, "address"
+
+    const-string v10, "effectiveDirectAddress"
+
+    const-class v11, Ljava/nio/Buffer;
+
+    const-string v12, "getLong"
+
+    const-class v13, Ljava/lang/reflect/Field;
+
+    const-string v14, "objectFieldOffset"
+
+    const/4 v15, 0x1
+
+    const/16 v16, 0x0
+
+    const-class v5, Ljava/lang/Object;
+
+    if-nez v3, :cond_3
+
+    :goto_1
+    move/from16 v0, v16
+
+    goto :goto_5
+
+    :cond_3
+    iget-object v0, v3, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    :try_start_0
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    filled-new-array {v13}, [Ljava/lang/Class;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v14, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    filled-new-array {v5, v2}, [Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v12, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_2
+
+    :try_start_1
+    invoke-virtual {v11, v10}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_2
+
+    :catchall_0
+    const/4 v0, 0x0
+
+    :goto_2
+    if-nez v0, :cond_5
+
+    :try_start_2
+    invoke-virtual {v11, v9}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    goto :goto_3
+
+    :catchall_1
+    const/4 v0, 0x0
+
+    :goto_3
+    if-eqz v0, :cond_4
+
+    :try_start_3
+    invoke-virtual {v0}, Ljava/lang/reflect/Field;->getType()Ljava/lang/Class;
+
+    move-result-object v2
+
+    sget-object v3, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_2
+
+    if-ne v2, v3, :cond_4
+
+    goto :goto_4
+
+    :cond_4
+    const/4 v0, 0x0
+
+    :cond_5
+    :goto_4
+    if-nez v0, :cond_6
+
+    goto :goto_1
+
+    :cond_6
+    move v0, v15
+
+    goto :goto_5
+
+    :catchall_2
+    move-exception v0
+
+    invoke-virtual {v8}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Ljava/util/logging/Logger;->getLogger(Ljava/lang/String;)Ljava/util/logging/Logger;
+
+    move-result-object v2
+
+    sget-object v3, Ljava/util/logging/Level;->WARNING:Ljava/util/logging/Level;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v7, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v3, v6, v4, v0}, Ljava/util/logging/Logger;->logp(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_1
+
+    :goto_5
+    sput-boolean v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->d:Z
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    if-nez v0, :cond_7
+
+    :goto_6
+    move/from16 v0, v16
+
+    goto :goto_7
+
+    :cond_7
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    :try_start_4
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    filled-new-array {v13}, [Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v14, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v2, "arrayBaseOffset"
+
+    filled-new-array {v1}, [Ljava/lang/Class;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v2, "arrayIndexScale"
+
+    filled-new-array {v1}, [Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v2, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v1, "getInt"
+
+    sget-object v2, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
+
+    filled-new-array {v5, v2}, [Ljava/lang/Class;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v1, "putInt"
+
+    sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    filled-new-array {v5, v2, v3}, [Ljava/lang/Class;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    filled-new-array {v5, v2}, [Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v12, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v1, "putLong"
+
+    filled-new-array {v5, v2, v2}, [Ljava/lang/Class;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v1, "getObject"
+
+    filled-new-array {v5, v2}, [Ljava/lang/Class;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v1, "putObject"
+
+    filled-new-array {v5, v2, v5}, [Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_3
+
+    move v0, v15
+
+    goto :goto_7
+
+    :catchall_3
+    move-exception v0
+
+    invoke-virtual {v8}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Ljava/util/logging/Logger;->getLogger(Ljava/lang/String;)Ljava/util/logging/Logger;
+
+    move-result-object v1
+
+    sget-object v2, Ljava/util/logging/Level;->WARNING:Ljava/util/logging/Level;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v7, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v2, v6, v4, v0}, Ljava/util/logging/Logger;->logp(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_6
+
+    :goto_7
+    sput-boolean v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->e:Z
+
+    const-class v0, [B
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->u(Ljava/lang/Class;)I
+
+    move-result v0
+
+    int-to-long v0, v0
+
+    sput-wide v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->f:J
+
+    const-class v0, [Z
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->u(Ljava/lang/Class;)I
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->a(Ljava/lang/Class;)V
+
+    const-class v0, [I
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->u(Ljava/lang/Class;)I
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->a(Ljava/lang/Class;)V
+
+    const-class v0, [J
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->u(Ljava/lang/Class;)I
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->a(Ljava/lang/Class;)V
+
+    const-class v0, [F
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->u(Ljava/lang/Class;)I
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->a(Ljava/lang/Class;)V
+
+    const-class v0, [D
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->u(Ljava/lang/Class;)I
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->a(Ljava/lang/Class;)V
+
+    const-class v0, [Ljava/lang/Object;
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->u(Ljava/lang/Class;)I
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->a(Ljava/lang/Class;)V
+
+    sget v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/R0;->a:I
+
+    :try_start_5
+    invoke-virtual {v11, v10}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v0
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_4
+
+    goto :goto_8
+
+    :catchall_4
+    const/4 v0, 0x0
+
+    :goto_8
+    if-nez v0, :cond_8
+
+    :try_start_6
+    invoke-virtual {v11, v9}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v0
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_5
+
+    goto :goto_9
+
+    :catchall_5
+    const/4 v0, 0x0
+
+    :goto_9
+    if-eqz v0, :cond_9
+
+    invoke-virtual {v0}, Ljava/lang/reflect/Field;->getType()Ljava/lang/Class;
+
+    move-result-object v1
+
+    sget-object v2, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
+
+    if-ne v1, v2, :cond_9
+
+    :cond_8
+    move-object v5, v0
+
+    goto :goto_a
+
+    :cond_9
+    const/4 v5, 0x0
+
+    :goto_a
+    if-eqz v5, :cond_a
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    if-eqz v0, :cond_a
+
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    invoke-virtual {v0, v5}, Lsun/misc/Unsafe;->objectFieldOffset(Ljava/lang/reflect/Field;)J
+
+    :cond_a
+    invoke-static {}, Ljava/nio/ByteOrder;->nativeOrder()Ljava/nio/ByteOrder;
+
+    move-result-object v0
+
+    sget-object v1, Ljava/nio/ByteOrder;->BIG_ENDIAN:Ljava/nio/ByteOrder;
+
+    if-ne v0, v1, :cond_b
+
+    goto :goto_b
+
+    :cond_b
+    move/from16 v15, v16
+
+    :goto_b
+    sput-boolean v15, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->g:Z
+
+    return-void
 .end method
 
-.method public final contains(Ljava/lang/Object;)Z
-    .locals 0
+.method public static a(Ljava/lang/Class;)V
+    .locals 1
 
-    invoke-virtual {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->indexOf(Ljava/lang/Object;)I
+    sget-boolean v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->e:Z
+
+    if-eqz v0, :cond_0
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    invoke-virtual {v0, p0}, Lsun/misc/Unsafe;->arrayIndexScale(Ljava/lang/Class;)I
+
+    :cond_0
+    return-void
+.end method
+
+.method public static b(Ljava/lang/Object;JB)V
+    .locals 5
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    iget-object v1, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v1, Lsun/misc/Unsafe;
+
+    const-wide/16 v2, -0x4
+
+    and-long/2addr v2, p1
+
+    invoke-virtual {v1, p0, v2, v3}, Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I
+
+    move-result v1
+
+    long-to-int p1, p1
+
+    not-int p1, p1
+
+    and-int/lit8 p1, p1, 0x3
+
+    shl-int/lit8 p1, p1, 0x3
+
+    const/16 p2, 0xff
+
+    shl-int v4, p2, p1
+
+    not-int v4, v4
+
+    and-int/2addr v1, v4
+
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    and-int/2addr p2, p3
+
+    shl-int p1, p2, p1
+
+    or-int/2addr p1, v1
+
+    invoke-virtual {v0, p0, v2, v3, p1}, Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V
+
+    return-void
+.end method
+
+.method public static c(Ljava/lang/Object;JB)V
+    .locals 5
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    iget-object v1, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v1, Lsun/misc/Unsafe;
+
+    const-wide/16 v2, -0x4
+
+    and-long/2addr v2, p1
+
+    invoke-virtual {v1, p0, v2, v3}, Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I
+
+    move-result v1
+
+    long-to-int p1, p1
+
+    and-int/lit8 p1, p1, 0x3
+
+    shl-int/lit8 p1, p1, 0x3
+
+    const/16 p2, 0xff
+
+    shl-int v4, p2, p1
+
+    not-int v4, v4
+
+    and-int/2addr v1, v4
+
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    and-int/2addr p2, p3
+
+    shl-int p1, p2, p1
+
+    or-int/2addr p1, v1
+
+    invoke-virtual {v0, p0, v2, v3, p1}, Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V
+
+    return-void
+.end method
+
+.method public static d(JLjava/lang/Object;)D
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    invoke-virtual {v0, p0, p1, p2}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a(JLjava/lang/Object;)D
+
+    move-result-wide p0
+
+    return-wide p0
+.end method
+
+.method public static e(JLjava/lang/Object;)F
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    invoke-virtual {v0, p0, p1, p2}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->c(JLjava/lang/Object;)F
 
     move-result p0
 
-    const/4 p1, -0x1
+    return p0
+.end method
 
-    if-eq p0, p1, :cond_0
+.method public static f(JLjava/lang/Object;)I
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    invoke-virtual {v0, p2, p0, p1}, Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static g(JLjava/lang/Object;)J
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    invoke-virtual {v0, p2, p0, p1}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
+
+    move-result-wide p0
+
+    return-wide p0
+.end method
+
+.method public static h(Ljava/lang/Class;)Ljava/lang/Object;
+    .locals 1
+
+    :try_start_0
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->a:Lsun/misc/Unsafe;
+
+    invoke-virtual {v0, p0}, Lsun/misc/Unsafe;->allocateInstance(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object p0
+    :try_end_0
+    .catch Ljava/lang/InstantiationException; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object p0
+
+    :catch_0
+    move-exception p0
+
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    invoke-direct {v0, p0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/Throwable;)V
+
+    throw v0
+.end method
+
+.method public static i(JLjava/lang/Object;)Ljava/lang/Object;
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    invoke-virtual {v0, p2, p0, p1}, Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static j()Lsun/misc/Unsafe;
+    .locals 1
+
+    :try_start_0
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/P1;
+
+    invoke-direct {v0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/P1;-><init>()V
+
+    invoke-static {v0}, Ljava/security/AccessController;->doPrivileged(Ljava/security/PrivilegedExceptionAction;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lsun/misc/Unsafe;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    const/4 v0, 0x0
+
+    :goto_0
+    return-object v0
+.end method
+
+.method public static k(Ljava/lang/Object;JZ)V
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    invoke-virtual {v0, p0, p1, p2, p3}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->g(Ljava/lang/Object;JZ)V
+
+    return-void
+.end method
+
+.method public static l(Ljava/lang/Object;JD)V
+    .locals 6
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    move-object v1, p0
+
+    move-wide v2, p1
+
+    move-wide v4, p3
+
+    invoke-virtual/range {v0 .. v5}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->j(Ljava/lang/Object;JD)V
+
+    return-void
+.end method
+
+.method public static m(Ljava/lang/Object;JF)V
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    invoke-virtual {v0, p0, p1, p2, p3}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->k(Ljava/lang/Object;JF)V
+
+    return-void
+.end method
+
+.method public static n(JLjava/lang/Object;I)V
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    invoke-virtual {v0, p2, p0, p1, p3}, Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V
+
+    return-void
+.end method
+
+.method public static o(Ljava/lang/Object;JJ)V
+    .locals 7
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    move-object v1, v0
+
+    check-cast v1, Lsun/misc/Unsafe;
+
+    move-object v2, p0
+
+    move-wide v3, p1
+
+    move-wide v5, p3
+
+    invoke-virtual/range {v1 .. v6}, Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V
+
+    return-void
+.end method
+
+.method public static p(Ljava/lang/Object;JLjava/lang/Object;)V
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    invoke-virtual {v0, p0, p1, p2, p3}, Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public static bridge synthetic q(JLjava/lang/Object;)Z
+    .locals 3
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    const-wide/16 v1, -0x4
+
+    and-long/2addr v1, p0
+
+    invoke-virtual {v0, p2, v1, v2}, Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I
+
+    move-result p2
+
+    not-long p0, p0
+
+    const-wide/16 v0, 0x3
+
+    and-long/2addr p0, v0
+
+    const/4 v0, 0x3
+
+    shl-long/2addr p0, v0
+
+    long-to-int p0, p0
+
+    ushr-int p0, p2, p0
+
+    and-int/lit16 p0, p0, 0xff
+
+    int-to-byte p0, p0
+
+    if-eqz p0, :cond_0
 
     const/4 p0, 0x1
 
@@ -314,372 +836,178 @@
     return p0
 .end method
 
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 8
+.method public static bridge synthetic r(JLjava/lang/Object;)Z
+    .locals 3
 
-    const/4 v0, 0x1
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
 
-    if-ne p0, p1, :cond_0
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
 
-    return v0
+    check-cast v0, Lsun/misc/Unsafe;
+
+    const-wide/16 v1, -0x4
+
+    and-long/2addr v1, p0
+
+    invoke-virtual {v0, p2, v1, v2}, Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I
+
+    move-result p2
+
+    const-wide/16 v0, 0x3
+
+    and-long/2addr p0, v0
+
+    const/4 v0, 0x3
+
+    shl-long/2addr p0, v0
+
+    long-to-int p0, p0
+
+    ushr-int p0, p2, p0
+
+    and-int/lit16 p0, p0, 0xff
+
+    int-to-byte p0, p0
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
 
     :cond_0
-    instance-of v1, p1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;
+    const/4 p0, 0x0
 
-    if-nez v1, :cond_1
+    return p0
+.end method
 
-    invoke-super {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/Q0;->equals(Ljava/lang/Object;)Z
+.method public static s(Ljava/lang/Class;)Z
+    .locals 6
+
+    const-class v0, [B
+
+    sget v1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/R0;->a:I
+
+    :try_start_0
+    sget-object v1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->b:Ljava/lang/Class;
+
+    const-string v2, "peekLong"
+
+    sget-object v3, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+
+    filled-new-array {p0, v3}, [Ljava/lang/Class;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v2, "pokeLong"
+
+    sget-object v4, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
+
+    filled-new-array {p0, v4, v3}, [Ljava/lang/Class;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v2, "pokeInt"
+
+    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    filled-new-array {p0, v4, v3}, [Ljava/lang/Class;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v2, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v2, "peekInt"
+
+    filled-new-array {p0, v3}, [Ljava/lang/Class;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v2, "pokeByte"
+
+    sget-object v3, Ljava/lang/Byte;->TYPE:Ljava/lang/Class;
+
+    filled-new-array {p0, v3}, [Ljava/lang/Class;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v2, "peekByte"
+
+    filled-new-array {p0}, [Ljava/lang/Class;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v2, "pokeByteArray"
+
+    filled-new-array {p0, v0, v4, v4}, [Ljava/lang/Class;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    const-string v2, "peekByteArray"
+
+    filled-new-array {p0, v0, v4, v4}, [Ljava/lang/Class;
+
+    move-result-object p0
+
+    invoke-virtual {v1, v2, p0}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :catchall_0
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public static t(JLjava/lang/Object;)Z
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    invoke-virtual {v0, p0, p1, p2}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->l(JLjava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static u(Ljava/lang/Class;)I
+    .locals 1
+
+    sget-boolean v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->e:Z
+
+    if-eqz v0, :cond_0
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U1;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;
+
+    iget-object v0, v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T1;->a:Ljava/lang/Object;
+
+    check-cast v0, Lsun/misc/Unsafe;
+
+    invoke-virtual {v0, p0}, Lsun/misc/Unsafe;->arrayBaseOffset(Ljava/lang/Class;)I
 
     move-result p0
 
     return p0
 
-    :cond_1
-    check-cast p1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;
-
-    iget v1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    iget v2, p1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    const/4 v3, 0x0
-
-    if-eq v1, v2, :cond_2
-
-    return v3
-
-    :cond_2
-    iget-object p1, p1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    move v1, v3
-
-    :goto_0
-    iget v2, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    if-ge v1, v2, :cond_4
-
-    iget-object v2, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    aget-wide v4, v2, v1
-
-    aget-wide v6, p1, v1
-
-    cmp-long v2, v4, v6
-
-    if-eqz v2, :cond_3
-
-    return v3
-
-    :cond_3
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_0
-
-    :cond_4
-    return v0
-.end method
-
-.method public final synthetic get(I)Ljava/lang/Object;
-    .locals 0
-
-    invoke-virtual {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->l(I)V
-
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    aget-wide p0, p0, p1
-
-    invoke-static {p0, p1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final hashCode()I
-    .locals 7
-
-    const/4 v0, 0x0
-
-    const/4 v1, 0x1
-
-    move v2, v1
-
-    :goto_0
-    iget v3, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    if-ge v0, v3, :cond_0
-
-    mul-int/lit8 v2, v2, 0x1f
-
-    iget-object v3, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    aget-wide v3, v3, v0
-
-    sget-object v5, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/n1;->a:Ljava/nio/charset/Charset;
-
-    const/16 v5, 0x20
-
-    ushr-long v5, v3, v5
-
-    xor-long/2addr v3, v5
-
-    long-to-int v3, v3
-
-    add-int/2addr v2, v3
-
-    add-int/2addr v0, v1
-
-    goto :goto_0
-
     :cond_0
-    return v2
-.end method
-
-.method public final indexOf(Ljava/lang/Object;)I
-    .locals 6
-
-    instance-of v0, p1, Ljava/lang/Long;
-
-    const/4 v1, -0x1
-
-    if-nez v0, :cond_0
-
-    return v1
-
-    :cond_0
-    check-cast p1, Ljava/lang/Long;
-
-    invoke-virtual {p1}, Ljava/lang/Long;->longValue()J
-
-    move-result-wide v2
-
-    iget p1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    const/4 v0, 0x0
-
-    :goto_0
-    if-ge v0, p1, :cond_2
-
-    iget-object v4, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    aget-wide v4, v4, v0
-
-    cmp-long v4, v4, v2
-
-    if-nez v4, :cond_1
-
-    return v0
-
-    :cond_1
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_0
-
-    :cond_2
-    return v1
-.end method
-
-.method public final j(I)J
-    .locals 0
-
-    invoke-virtual {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->l(I)V
-
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    aget-wide p0, p0, p1
-
-    return-wide p0
-.end method
-
-.method public final k(J)V
-    .locals 5
-
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/Q0;->d()V
-
-    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    iget-object v1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    array-length v2, v1
-
-    if-ne v0, v2, :cond_0
-
-    const/4 v2, 0x3
-
-    const/4 v3, 0x2
-
-    const/4 v4, 0x1
-
-    invoke-static {v0, v2, v3, v4}, LQ/n;->c(IIII)I
-
-    move-result v2
-
-    new-array v2, v2, [J
-
-    const/4 v3, 0x0
-
-    invoke-static {v1, v3, v2, v3, v0}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    iput-object v2, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    :cond_0
-    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    iget v1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    add-int/lit8 v2, v1, 0x1
-
-    iput v2, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    aput-wide p1, v0, v1
-
-    return-void
-.end method
-
-.method public final l(I)V
-    .locals 3
-
-    if-ltz p1, :cond_0
-
-    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    if-ge p1, v0, :cond_0
-
-    return-void
-
-    :cond_0
-    new-instance v0, Ljava/lang/IndexOutOfBoundsException;
-
-    iget p0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    const-string v1, "Index:"
-
-    const-string v2, ", Size:"
-
-    invoke-static {p1, p0, v1, v2}, LQ/n;->f(IILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-direct {v0, p0}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-.end method
-
-.method public final bridge synthetic remove(I)Ljava/lang/Object;
-    .locals 5
-
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/Q0;->d()V
-
-    invoke-virtual {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->l(I)V
-
-    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    aget-wide v1, v0, p1
-
-    iget v3, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    add-int/lit8 v4, v3, -0x1
-
-    if-ge p1, v4, :cond_0
-
-    add-int/lit8 v4, p1, 0x1
-
-    sub-int/2addr v3, p1
-
-    add-int/lit8 v3, v3, -0x1
-
-    invoke-static {v0, v4, v0, p1, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    :cond_0
-    iget p1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    add-int/lit8 p1, p1, -0x1
-
-    iput p1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    iget p1, p0, Ljava/util/AbstractList;->modCount:I
-
-    add-int/lit8 p1, p1, 0x1
-
-    iput p1, p0, Ljava/util/AbstractList;->modCount:I
-
-    invoke-static {v1, v2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final removeRange(II)V
-    .locals 2
-
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/Q0;->d()V
-
-    if-lt p2, p1, :cond_0
-
-    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    iget v1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    sub-int/2addr v1, p2
-
-    invoke-static {v0, p2, v0, p1, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    sub-int/2addr p2, p1
-
-    sub-int/2addr v0, p2
-
-    iput v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
-
-    iget p1, p0, Ljava/util/AbstractList;->modCount:I
-
-    add-int/lit8 p1, p1, 0x1
-
-    iput p1, p0, Ljava/util/AbstractList;->modCount:I
-
-    return-void
-
-    :cond_0
-    new-instance p0, Ljava/lang/IndexOutOfBoundsException;
-
-    const-string p1, "toIndex < fromIndex"
-
-    invoke-direct {p0, p1}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-.end method
-
-.method public final bridge synthetic set(ILjava/lang/Object;)Ljava/lang/Object;
-    .locals 4
-
-    check-cast p2, Ljava/lang/Long;
-
-    invoke-virtual {p2}, Ljava/lang/Long;->longValue()J
-
-    move-result-wide v0
-
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/Q0;->d()V
-
-    invoke-virtual {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->l(I)V
-
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->g:[J
-
-    aget-wide v2, p0, p1
-
-    aput-wide v0, p0, p1
-
-    invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final size()I
-    .locals 0
-
-    iget p0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u1;->h:I
+    const/4 p0, -0x1
 
     return p0
 .end method

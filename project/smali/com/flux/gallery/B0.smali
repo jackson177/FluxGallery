@@ -1,76 +1,74 @@
-.class public final synthetic Lcom/flux/gallery/b0;
+.class public final synthetic Lcom/flux/gallery/B0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/a;
+.implements LP4/e;
 
 
 # instance fields
-.field public final synthetic c:I
+.field public final synthetic c:Lo0/f;
 
-.field public final synthetic g:La0/s;
+.field public final synthetic g:Ljava/lang/String;
 
-.field public final synthetic h:Z
+.field public final synthetic h:I
 
-.field public final synthetic i:LQ/V0;
+.field public final synthetic i:J
 
-.field public final synthetic j:LQ/c0;
+.field public final synthetic j:I
 
-.field public final synthetic k:La0/s;
-
-.field public final synthetic l:La0/s;
-
-.field public final synthetic m:LQ/c0;
+.field public final synthetic k:I
 
 
 # direct methods
-.method public synthetic constructor <init>(ILa0/s;ZLQ/V0;LQ/c0;La0/s;La0/s;LQ/c0;)V
+.method public synthetic constructor <init>(Lo0/f;Ljava/lang/String;IJII)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput p1, p0, Lcom/flux/gallery/b0;->c:I
+    iput-object p1, p0, Lcom/flux/gallery/B0;->c:Lo0/f;
 
-    iput-object p2, p0, Lcom/flux/gallery/b0;->g:La0/s;
+    iput-object p2, p0, Lcom/flux/gallery/B0;->g:Ljava/lang/String;
 
-    iput-boolean p3, p0, Lcom/flux/gallery/b0;->h:Z
+    iput p3, p0, Lcom/flux/gallery/B0;->h:I
 
-    iput-object p4, p0, Lcom/flux/gallery/b0;->i:LQ/V0;
+    iput-wide p4, p0, Lcom/flux/gallery/B0;->i:J
 
-    iput-object p5, p0, Lcom/flux/gallery/b0;->j:LQ/c0;
+    iput p6, p0, Lcom/flux/gallery/B0;->j:I
 
-    iput-object p6, p0, Lcom/flux/gallery/b0;->k:La0/s;
-
-    iput-object p7, p0, Lcom/flux/gallery/b0;->l:La0/s;
-
-    iput-object p8, p0, Lcom/flux/gallery/b0;->m:LQ/c0;
+    iput p7, p0, Lcom/flux/gallery/B0;->k:I
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke()Ljava/lang/Object;
-    .locals 8
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 9
 
-    iget-object v4, p0, Lcom/flux/gallery/b0;->j:LQ/c0;
+    move-object v7, p1
 
-    iget-object v5, p0, Lcom/flux/gallery/b0;->k:La0/s;
+    check-cast v7, LQ/m;
 
-    iget v0, p0, Lcom/flux/gallery/b0;->c:I
+    check-cast p2, Ljava/lang/Integer;
 
-    iget-object v1, p0, Lcom/flux/gallery/b0;->g:La0/s;
+    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
 
-    iget-boolean v2, p0, Lcom/flux/gallery/b0;->h:Z
+    move-result v8
 
-    iget-object v3, p0, Lcom/flux/gallery/b0;->i:LQ/V0;
+    iget v5, p0, Lcom/flux/gallery/B0;->j:I
 
-    iget-object v6, p0, Lcom/flux/gallery/b0;->l:La0/s;
+    iget v6, p0, Lcom/flux/gallery/B0;->k:I
 
-    iget-object v7, p0, Lcom/flux/gallery/b0;->m:LQ/c0;
+    iget-object v0, p0, Lcom/flux/gallery/B0;->c:Lo0/f;
 
-    invoke-static/range {v0 .. v7}, Lcom/flux/gallery/EditorKt$Editor$2$1$4$1;->o(ILa0/s;ZLQ/V0;LQ/c0;La0/s;La0/s;LQ/c0;)LC4/n;
+    iget-object v1, p0, Lcom/flux/gallery/B0;->g:Ljava/lang/String;
+
+    iget v2, p0, Lcom/flux/gallery/B0;->h:I
+
+    iget-wide v3, p0, Lcom/flux/gallery/B0;->i:J
+
+    invoke-static/range {v0 .. v8}, Lcom/flux/gallery/MainKt;->E(Lo0/f;Ljava/lang/String;IJIILQ/m;I)LC4/n;
 
     move-result-object p0
 

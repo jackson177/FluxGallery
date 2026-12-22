@@ -1,80 +1,118 @@
-.class public final Lg0/d;
-.super Ljava/lang/Object;
+.class public final LG0/d;
+.super LQ4/l;
 .source "SourceFile"
 
 # interfaces
-.implements LV0/b;
+.implements LP4/c;
+
+
+# static fields
+.field public static final g:LG0/d;
+
+.field public static final h:LG0/d;
+
+.field public static final i:LG0/d;
 
 
 # instance fields
-.field public c:Lg0/b;
-
-.field public g:LQ1/L;
+.field public final synthetic c:I
 
 
 # direct methods
-.method public constructor <init>()V
-    .locals 1
+.method static synthetic constructor <clinit>()V
+    .locals 3
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    new-instance v0, LG0/d;
 
-    sget-object v0, Lg0/h;->c:Lg0/h;
+    const/4 v1, 0x1
 
-    iput-object v0, p0, Lg0/d;->c:Lg0/b;
+    const/4 v2, 0x0
+
+    invoke-direct {v0, v1, v2}, LG0/d;-><init>(II)V
+
+    sput-object v0, LG0/d;->g:LG0/d;
+
+    new-instance v0, LG0/d;
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x1
+
+    invoke-direct {v0, v1, v2}, LG0/d;-><init>(II)V
+
+    sput-object v0, LG0/d;->h:LG0/d;
+
+    new-instance v0, LG0/d;
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x2
+
+    invoke-direct {v0, v1, v2}, LG0/d;-><init>(II)V
+
+    sput-object v0, LG0/d;->i:LG0/d;
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(II)V
+    .locals 0
+
+    iput p2, p0, LG0/d;->c:I
+
+    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a()F
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 0
 
-    iget-object p0, p0, Lg0/d;->c:Lg0/b;
+    iget p0, p0, LG0/d;->c:I
 
-    invoke-interface {p0}, Lg0/b;->a()LV0/b;
+    packed-switch p0, :pswitch_data_0
+
+    check-cast p1, LG0/l;
+
+    iget-object p0, p1, LG0/l;->c:LV0/i;
+
+    iget p1, p0, LV0/i;->d:I
+
+    iget p0, p0, LV0/i;->b:I
+
+    sub-int/2addr p1, p0
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p0
 
-    invoke-interface {p0}, LV0/b;->a()F
+    return-object p0
 
-    move-result p0
+    :pswitch_0
+    check-cast p1, LG0/l;
 
-    return p0
-.end method
+    iget p0, p1, LG0/l;->b:I
 
-.method public final b(LP4/c;)LQ1/L;
-    .locals 3
-
-    new-instance v0, LQ1/L;
-
-    const/16 v1, 0xc
-
-    const/4 v2, 0x0
-
-    invoke-direct {v0, v1, v2}, LQ1/L;-><init>(IZ)V
-
-    check-cast p1, LQ4/l;
-
-    iput-object p1, v0, LQ1/L;->g:Ljava/lang/Object;
-
-    iput-object v0, p0, Lg0/d;->g:LQ1/L;
-
-    return-object v0
-.end method
-
-.method public final q()F
-    .locals 0
-
-    iget-object p0, p0, Lg0/d;->c:Lg0/b;
-
-    invoke-interface {p0}, Lg0/b;->a()LV0/b;
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p0
 
-    invoke-interface {p0}, LV0/b;->q()F
+    return-object p0
 
-    move-result p0
+    :pswitch_1
+    check-cast p1, Ljava/lang/Number;
 
-    return p0
+    invoke-virtual {p1}, Ljava/lang/Number;->longValue()J
+
+    sget-object p0, LC4/n;->a:LC4/n;
+
+    return-object p0
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

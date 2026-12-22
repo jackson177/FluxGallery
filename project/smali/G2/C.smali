@@ -1,142 +1,74 @@
-.class public final Lg2/c;
+.class public final synthetic LG2/C;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LP4/c;
+
 
 # instance fields
-.field public A:I
+.field public final synthetic c:I
 
-.field public B:I
+.field public final synthetic g:Ljava/lang/Object;
 
-.field public C:I
 
-.field public D:I
+# direct methods
+.method public synthetic constructor <init>(ILjava/lang/Object;)V
+    .locals 0
 
-.field public E:F
+    iput p1, p0, LG2/C;->c:I
 
-.field public F:F
+    iput-object p2, p0, LG2/C;->g:Ljava/lang/Object;
 
-.field public G:F
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-.field public H:F
-
-.field public I:F
-
-.field public J:F
-
-.field public K:F
-
-.field public L:F
-
-.field public M:F
-
-.field public N:F
-
-.field public O:[B
-
-.field public P:I
-
-.field public Q:I
-
-.field public R:I
-
-.field public S:J
-
-.field public T:J
-
-.field public U:LQ1/K;
-
-.field public V:Z
-
-.field public W:Z
-
-.field public X:Ljava/lang/String;
-
-.field public Y:LQ1/J;
-
-.field public Z:I
-
-.field public a:Ljava/lang/String;
-
-.field public b:Ljava/lang/String;
-
-.field public c:I
-
-.field public d:I
-
-.field public e:I
-
-.field public f:I
-
-.field public g:I
-
-.field public h:Z
-
-.field public i:[B
-
-.field public j:LQ1/I;
-
-.field public k:[B
-
-.field public l:LA1/n;
-
-.field public m:I
-
-.field public n:I
-
-.field public o:I
-
-.field public p:I
-
-.field public q:I
-
-.field public r:I
-
-.field public s:I
-
-.field public t:F
-
-.field public u:F
-
-.field public v:F
-
-.field public w:[B
-
-.field public x:I
-
-.field public y:Z
-
-.field public z:I
+    return-void
+.end method
 
 
 # virtual methods
-.method public final a(Ljava/lang/String;)[B
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 1
 
-    iget-object p0, p0, Lg2/c;->k:[B
+    iget v0, p0, LG2/C;->c:I
 
-    if-eqz p0, :cond_0
+    packed-switch v0, :pswitch_data_0
+
+    check-cast p1, Ljava/io/IOException;
+
+    const/4 p1, 0x1
+
+    iget-object p0, p0, LG2/C;->g:Ljava/lang/Object;
+
+    check-cast p0, LI2/g;
+
+    iput-boolean p1, p0, LI2/g;->p:Z
+
+    sget-object p0, LC4/n;->a:LC4/n;
 
     return-object p0
 
-    :cond_0
-    new-instance p0, Ljava/lang/StringBuilder;
+    :pswitch_0
+    check-cast p1, LH0/u;
 
-    const-string v0, "Missing CodecPrivate for codec "
+    iget-object p0, p0, LG2/C;->g:Ljava/lang/Object;
 
-    invoke-direct {p0, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    check-cast p0, Ljava/lang/String;
 
-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {p1, p0}, LH0/s;->e(LH0/u;Ljava/lang/String;)V
 
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    const/4 p0, 0x5
 
-    move-result-object p0
+    invoke-static {p1, p0}, LH0/s;->g(LH0/u;I)V
 
-    const/4 p1, 0x0
+    sget-object p0, LC4/n;->a:LC4/n;
 
-    invoke-static {p1, p0}, LA1/M;->a(Ljava/lang/RuntimeException;Ljava/lang/String;)LA1/M;
+    return-object p0
 
-    move-result-object p0
+    nop
 
-    throw p0
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
 .end method

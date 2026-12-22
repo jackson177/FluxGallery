@@ -1,17 +1,6 @@
-.class public abstract Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/c5;
+.class public interface abstract Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/C5;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-
-# static fields
-.field public static final synthetic a:I
-
-
-# direct methods
-.method static constructor <clinit>()V
-    .locals 1
-
-    const-class v0, Llibcore/io/Memory;
-
-    return-void
-.end method
+# interfaces
+.implements Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/E5;

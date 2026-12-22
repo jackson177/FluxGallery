@@ -1,133 +1,75 @@
-.class public final Lk/o0;
+.class public abstract Lk/O0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Landroid/view/View$OnLayoutChangeListener;
 
-
-# instance fields
-.field public final synthetic a:Landroidx/appcompat/widget/SearchView;
+# static fields
+.field public static final synthetic a:I
 
 
 # direct methods
-.method public constructor <init>(Landroidx/appcompat/widget/SearchView;)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 3
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    const-class v0, Landroid/graphics/Rect;
 
-    iput-object p1, p0, Lk/o0;->a:Landroidx/appcompat/widget/SearchView;
+    :try_start_0
+    const-class v1, Landroid/view/View;
 
+    const-string v2, "computeFitSystemWindows"
+
+    filled-new-array {v0, v0}, [Ljava/lang/Class;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v2, v0}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/reflect/AccessibleObject;->isAccessible()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Ljava/lang/reflect/AccessibleObject;->setAccessible(Z)V
+    :try_end_0
+    .catch Ljava/lang/NoSuchMethodException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    const-string v0, "ViewUtils"
+
+    const-string v1, "Could not find method computeFitSystemWindows. Oh well."
+
+    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    :cond_0
+    :goto_0
     return-void
 .end method
 
+.method public static a(Landroid/view/View;)Z
+    .locals 1
 
-# virtual methods
-.method public final onLayoutChange(Landroid/view/View;IIIIIIII)V
-    .locals 0
+    sget-object v0, Ll1/y;->a:Ll1/q;
 
-    iget-object p0, p0, Lk/o0;->a:Landroidx/appcompat/widget/SearchView;
+    invoke-virtual {p0}, Landroid/view/View;->getLayoutDirection()I
 
-    iget-object p1, p0, Landroidx/appcompat/widget/SearchView;->C:Landroid/view/View;
+    move-result p0
 
-    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
+    const/4 v0, 0x1
 
-    move-result p2
-
-    const/4 p3, 0x1
-
-    if-le p2, p3, :cond_2
-
-    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
-
-    move-result-object p2
-
-    invoke-virtual {p2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object p2
-
-    iget-object p3, p0, Landroidx/appcompat/widget/SearchView;->w:Landroid/view/View;
-
-    invoke-virtual {p3}, Landroid/view/View;->getPaddingLeft()I
-
-    move-result p3
-
-    new-instance p4, Landroid/graphics/Rect;
-
-    invoke-direct {p4}, Landroid/graphics/Rect;-><init>()V
-
-    invoke-static {p0}, Lk/O0;->a(Landroid/view/View;)Z
-
-    move-result p5
-
-    iget-boolean p6, p0, Landroidx/appcompat/widget/SearchView;->R:Z
-
-    if-eqz p6, :cond_0
-
-    const p6, 0x7f060029
-
-    invoke-virtual {p2, p6}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
-
-    move-result p6
-
-    const p7, 0x7f06002a
-
-    invoke-virtual {p2, p7}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
-
-    move-result p2
-
-    add-int/2addr p2, p6
+    if-ne p0, v0, :cond_0
 
     goto :goto_0
 
     :cond_0
-    const/4 p2, 0x0
+    const/4 v0, 0x0
 
     :goto_0
-    iget-object p0, p0, Landroidx/appcompat/widget/SearchView;->u:Landroidx/appcompat/widget/SearchView$SearchAutoComplete;
-
-    invoke-virtual {p0}, Landroid/widget/AutoCompleteTextView;->getDropDownBackground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object p6
-
-    invoke-virtual {p6, p4}, Landroid/graphics/drawable/Drawable;->getPadding(Landroid/graphics/Rect;)Z
-
-    if-eqz p5, :cond_1
-
-    iget p5, p4, Landroid/graphics/Rect;->left:I
-
-    neg-int p5, p5
-
-    goto :goto_1
-
-    :cond_1
-    iget p5, p4, Landroid/graphics/Rect;->left:I
-
-    add-int/2addr p5, p2
-
-    sub-int p5, p3, p5
-
-    :goto_1
-    invoke-virtual {p0, p5}, Landroid/widget/AutoCompleteTextView;->setDropDownHorizontalOffset(I)V
-
-    invoke-virtual {p1}, Landroid/view/View;->getWidth()I
-
-    move-result p1
-
-    iget p5, p4, Landroid/graphics/Rect;->left:I
-
-    add-int/2addr p1, p5
-
-    iget p4, p4, Landroid/graphics/Rect;->right:I
-
-    add-int/2addr p1, p4
-
-    add-int/2addr p1, p2
-
-    sub-int/2addr p1, p3
-
-    invoke-virtual {p0, p1}, Landroid/widget/AutoCompleteTextView;->setDropDownWidth(I)V
-
-    :cond_2
-    return-void
+    return v0
 .end method

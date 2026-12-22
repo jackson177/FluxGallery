@@ -1,45 +1,103 @@
-.class public final LO3/y;
-.super LO3/z;
+.class public final LO3/Y;
+.super LO3/b;
 .source "SourceFile"
 
 
 # instance fields
-.field public final synthetic c:[Ljava/lang/Iterable;
-
-
-# direct methods
-.method public constructor <init>([Ljava/lang/Iterable;)V
-    .locals 0
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, LO3/y;->c:[Ljava/lang/Iterable;
-
-    return-void
-.end method
+.field public transient k:LO3/X;
 
 
 # virtual methods
-.method public final iterator()Ljava/util/Iterator;
-    .locals 2
+.method public final c()LC3/t2;
+    .locals 3
 
-    new-instance v0, LO3/x;
+    iget-object v0, p0, LO3/b;->i:Ljava/util/Map;
 
-    iget-object v1, p0, LO3/y;->c:[Ljava/lang/Iterable;
+    instance-of v1, v0, Ljava/util/NavigableMap;
 
-    array-length v1, v1
+    if-eqz v1, :cond_0
 
-    invoke-direct {v0, p0, v1}, LO3/x;-><init>(LO3/y;I)V
+    new-instance v1, LO3/f;
 
-    new-instance p0, LO3/P;
+    check-cast v0, Ljava/util/NavigableMap;
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {v1, p0, v0}, LO3/f;-><init>(LO3/Y;Ljava/util/NavigableMap;)V
 
-    sget-object v1, LO3/O;->i:LO3/O;
+    goto :goto_0
 
-    iput-object v1, p0, LO3/P;->g:Ljava/util/Iterator;
+    :cond_0
+    instance-of v1, v0, Ljava/util/SortedMap;
 
-    iput-object v0, p0, LO3/P;->h:Ljava/util/Iterator;
+    if-eqz v1, :cond_1
+
+    new-instance v1, LO3/i;
+
+    check-cast v0, Ljava/util/SortedMap;
+
+    invoke-direct {v1, p0, v0}, LO3/i;-><init>(LO3/Y;Ljava/util/SortedMap;)V
+
+    goto :goto_0
+
+    :cond_1
+    new-instance v1, LC3/t2;
+
+    const/4 v2, 0x3
+
+    invoke-direct {v1, p0, v0, v2}, LC3/t2;-><init>(Ljava/io/Serializable;Ljava/util/Map;I)V
+
+    :goto_0
+    return-object v1
+.end method
+
+.method public final d()Ljava/util/Collection;
+    .locals 0
+
+    iget-object p0, p0, LO3/Y;->k:LO3/X;
+
+    invoke-virtual {p0}, LO3/X;->get()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/util/List;
 
     return-object p0
+.end method
+
+.method public final e()LO3/e;
+    .locals 2
+
+    iget-object v0, p0, LO3/b;->i:Ljava/util/Map;
+
+    instance-of v1, v0, Ljava/util/NavigableMap;
+
+    if-eqz v1, :cond_0
+
+    new-instance v1, LO3/g;
+
+    check-cast v0, Ljava/util/NavigableMap;
+
+    invoke-direct {v1, p0, v0}, LO3/g;-><init>(LO3/Y;Ljava/util/NavigableMap;)V
+
+    goto :goto_0
+
+    :cond_0
+    instance-of v1, v0, Ljava/util/SortedMap;
+
+    if-eqz v1, :cond_1
+
+    new-instance v1, LO3/j;
+
+    check-cast v0, Ljava/util/SortedMap;
+
+    invoke-direct {v1, p0, v0}, LO3/j;-><init>(LO3/Y;Ljava/util/SortedMap;)V
+
+    goto :goto_0
+
+    :cond_1
+    new-instance v1, LO3/e;
+
+    invoke-direct {v1, p0, v0}, LO3/e;-><init>(LO3/b;Ljava/util/Map;)V
+
+    :goto_0
+    return-object v1
 .end method

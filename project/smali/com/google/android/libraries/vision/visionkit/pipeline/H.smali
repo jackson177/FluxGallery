@@ -1,37 +1,49 @@
-.class public final Lcom/google/android/libraries/vision/visionkit/pipeline/h;
+.class public final Lcom/google/android/libraries/vision/visionkit/pipeline/H;
 .super Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;
 .source "SourceFile"
 
 
 # static fields
-.field private static final zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/h;
+.field private static final zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/H;
 
 
 # instance fields
 .field private zbd:I
 
-.field private zbe:F
+.field private zbe:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/B2;
 
-.field private zbf:J
+.field private zbf:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/E5;
 
-.field private zbg:J
-
-.field private zbh:J
+.field private zbg:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/E5;
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 2
 
-    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/h;
+    new-instance v0, Lcom/google/android/libraries/vision/visionkit/pipeline/H;
 
-    invoke-direct {v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;-><init>()V
+    invoke-direct {v0}, Lcom/google/android/libraries/vision/visionkit/pipeline/H;-><init>()V
 
-    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/h;->zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/h;
+    sput-object v0, Lcom/google/android/libraries/vision/visionkit/pipeline/H;->zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/H;
 
-    const-class v1, Lcom/google/android/libraries/vision/visionkit/pipeline/h;
+    const-class v1, Lcom/google/android/libraries/vision/visionkit/pipeline/H;
 
     invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;->d(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)V
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;-><init>()V
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/W5;->i:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/W5;
+
+    iput-object v0, p0, Lcom/google/android/libraries/vision/visionkit/pipeline/H;->zbf:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/E5;
+
+    iput-object v0, p0, Lcom/google/android/libraries/vision/visionkit/pipeline/H;->zbg:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/E5;
 
     return-void
 .end method
@@ -39,7 +51,7 @@
 
 # virtual methods
 .method public final i(ILcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)Ljava/lang/Object;
-    .locals 2
+    .locals 6
 
     add-int/lit8 p1, p1, -0x1
 
@@ -66,46 +78,48 @@
     return-object p0
 
     :cond_0
-    sget-object p0, Lcom/google/android/libraries/vision/visionkit/pipeline/h;->zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/h;
+    sget-object p0, Lcom/google/android/libraries/vision/visionkit/pipeline/H;->zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/H;
 
     return-object p0
 
     :cond_1
-    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/J6;
+    new-instance p0, Lcom/google/android/libraries/vision/visionkit/pipeline/G;
 
-    sget-object p1, Lcom/google/android/libraries/vision/visionkit/pipeline/h;->zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/h;
+    sget-object p1, Lcom/google/android/libraries/vision/visionkit/pipeline/H;->zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/H;
 
     invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/t5;-><init>(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;)V
 
     return-object p0
 
     :cond_2
-    new-instance p0, Lcom/google/android/libraries/vision/visionkit/pipeline/h;
+    new-instance p0, Lcom/google/android/libraries/vision/visionkit/pipeline/H;
 
-    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/y5;-><init>()V
+    invoke-direct {p0}, Lcom/google/android/libraries/vision/visionkit/pipeline/H;-><init>()V
 
     return-object p0
 
     :cond_3
-    const-string p0, "zbe"
+    const-string v2, "zbf"
 
-    const-string p1, "zbf"
+    const-class v3, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/c3;
 
-    const-string p2, "zbd"
+    const-string v0, "zbd"
 
-    const-string v0, "zbg"
+    const-string v1, "zbe"
 
-    const-string v1, "zbh"
+    const-string v4, "zbg"
 
-    filled-new-array {p2, p0, p1, v0, v1}, [Ljava/lang/Object;
+    const-class v5, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/W1;
+
+    filled-new-array/range {v0 .. v5}, [Ljava/lang/Object;
 
     move-result-object p0
 
-    sget-object p1, Lcom/google/android/libraries/vision/visionkit/pipeline/h;->zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/h;
+    sget-object p1, Lcom/google/android/libraries/vision/visionkit/pipeline/H;->zbb:Lcom/google/android/libraries/vision/visionkit/pipeline/H;
 
     new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/X5;
 
-    const-string v0, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001\u1001\u0000\u0002\u1002\u0001\u0003\u1002\u0002\u0004\u1002\u0003"
+    const-string v0, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u1009\u0000\u0002\u001b\u0003\u001b"
 
     invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/X5;-><init>(Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/a5;Ljava/lang/String;[Ljava/lang/Object;)V
 

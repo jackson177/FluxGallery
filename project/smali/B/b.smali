@@ -1,97 +1,55 @@
-.class public final Lb/b;
-.super Ljava/lang/Object;
+.class public final LB/b;
+.super LI4/c;
 .source "SourceFile"
 
 
 # instance fields
-.field public final a:F
+.field public c:Li0/d;
 
-.field public final b:F
+.field public g:[Ljava/lang/Object;
 
-.field public final c:F
+.field public h:I
 
-.field public final d:I
+.field public i:I
+
+.field public synthetic j:Ljava/lang/Object;
+
+.field public final synthetic k:LB/c;
+
+.field public l:I
 
 
 # direct methods
-.method public constructor <init>(Landroid/window/BackEvent;)V
-    .locals 4
+.method public constructor <init>(LB/c;LI4/c;)V
+    .locals 0
 
-    const-string v0, "backEvent"
+    iput-object p1, p0, LB/b;->k:LB/c;
 
-    invoke-static {p1, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    sget-object v0, Lb/a;->a:Lb/a;
-
-    invoke-virtual {v0, p1}, Lb/a;->d(Landroid/window/BackEvent;)F
-
-    move-result v1
-
-    invoke-virtual {v0, p1}, Lb/a;->e(Landroid/window/BackEvent;)F
-
-    move-result v2
-
-    invoke-virtual {v0, p1}, Lb/a;->b(Landroid/window/BackEvent;)F
-
-    move-result v3
-
-    invoke-virtual {v0, p1}, Lb/a;->c(Landroid/window/BackEvent;)I
-
-    move-result p1
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput v1, p0, Lb/b;->a:F
-
-    iput v2, p0, Lb/b;->b:F
-
-    iput v3, p0, Lb/b;->c:F
-
-    iput p1, p0, Lb/b;->d:I
+    invoke-direct {p0, p2}, LI4/c;-><init>(LG4/d;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final toString()Ljava/lang/String;
-    .locals 2
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    iput-object p1, p0, LB/b;->j:Ljava/lang/Object;
 
-    const-string v1, "BackEventCompat{touchX="
+    iget p1, p0, LB/b;->l:I
 
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    const/high16 v0, -0x80000000
 
-    iget v1, p0, Lb/b;->a:F
+    or-int/2addr p1, v0
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+    iput p1, p0, LB/b;->l:I
 
-    const-string v1, ", touchY="
+    iget-object p1, p0, LB/b;->k:LB/c;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const/4 v0, 0x0
 
-    iget v1, p0, Lb/b;->b:F
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
-
-    const-string v1, ", progress="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget v1, p0, Lb/b;->c:F
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
-
-    const-string v1, ", swipeEdge="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget p0, p0, Lb/b;->d:I
-
-    const/16 v1, 0x7d
-
-    invoke-static {v0, p0, v1}, LQ/n;->k(Ljava/lang/StringBuilder;IC)Ljava/lang/String;
+    invoke-virtual {p1, v0, p0}, LB/c;->a(Li0/d;LI4/c;)Ljava/lang/Object;
 
     move-result-object p0
 

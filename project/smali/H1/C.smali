@@ -1,121 +1,76 @@
-.class public final Lh1/c;
+.class public final synthetic LH1/C;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LH1/r0;
+
 
 # instance fields
-.field public final a:Lh1/d;
+.field public final synthetic a:I
+
+.field public final synthetic b:Ljava/lang/Object;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
-
-    const/4 v0, 0x0
-
-    new-array v0, v0, [Ljava/util/Locale;
-
-    new-instance v1, Landroid/os/LocaleList;
-
-    invoke-direct {v1, v0}, Landroid/os/LocaleList;-><init>([Ljava/util/Locale;)V
-
-    return-void
-.end method
-
-.method public constructor <init>(Lh1/d;)V
+.method public synthetic constructor <init>(ILjava/lang/Object;)V
     .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iput p1, p0, LH1/C;->a:I
 
-    iput-object p1, p0, Lh1/c;->a:Lh1/d;
+    iput-object p2, p0, LH1/C;->b:Ljava/lang/Object;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(I)Ljava/util/Locale;
-    .locals 0
-
-    iget-object p0, p0, Lh1/c;->a:Lh1/d;
-
-    iget-object p0, p0, Lh1/d;->a:Landroid/os/LocaleList;
-
-    invoke-virtual {p0, p1}, Landroid/os/LocaleList;->get(I)Ljava/util/Locale;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final b()I
-    .locals 0
-
-    iget-object p0, p0, Lh1/c;->a:Lh1/d;
-
-    iget-object p0, p0, Lh1/d;->a:Landroid/os/LocaleList;
-
-    invoke-virtual {p0}, Landroid/os/LocaleList;->size()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final equals(Ljava/lang/Object;)Z
+.method public final run()V
     .locals 1
 
-    instance-of v0, p1, Lh1/c;
+    iget v0, p0, LH1/C;->a:I
 
-    if-eqz v0, :cond_0
+    packed-switch v0, :pswitch_data_0
 
-    check-cast p1, Lh1/c;
+    iget-object p0, p0, LH1/C;->b:Ljava/lang/Object;
 
-    iget-object p1, p1, Lh1/c;->a:Lh1/d;
+    check-cast p0, LH1/j0;
 
-    iget-object p0, p0, Lh1/c;->a:Lh1/d;
+    iget-object p0, p0, LH1/j0;->g:LH1/E;
 
-    invoke-virtual {p0, p1}, Lh1/d;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result p0
+    invoke-virtual {p0}, LH1/E;->k()V
 
-    if-eqz p0, :cond_0
+    invoke-static {}, LH1/g;->a()V
 
-    const/4 p0, 0x1
+    return-void
 
-    goto :goto_0
+    :pswitch_0
+    iget-object p0, p0, LH1/C;->b:Ljava/lang/Object;
 
-    :cond_0
-    const/4 p0, 0x0
+    check-cast p0, LH1/E;
 
-    :goto_0
-    return p0
-.end method
+    invoke-virtual {p0}, LH1/E;->f()V
 
-.method public final hashCode()I
-    .locals 0
+    return-void
 
-    iget-object p0, p0, Lh1/c;->a:Lh1/d;
+    :pswitch_1
+    iget-object p0, p0, LH1/C;->b:Ljava/lang/Object;
 
-    iget-object p0, p0, Lh1/d;->a:Landroid/os/LocaleList;
+    check-cast p0, LH1/J;
 
-    invoke-virtual {p0}, Landroid/os/LocaleList;->hashCode()I
+    invoke-interface {p0}, LH1/J;->h()V
 
-    move-result p0
+    return-void
 
-    return p0
-.end method
+    nop
 
-.method public final toString()Ljava/lang/String;
-    .locals 0
-
-    iget-object p0, p0, Lh1/c;->a:Lh1/d;
-
-    iget-object p0, p0, Lh1/d;->a:Landroid/os/LocaleList;
-
-    invoke-virtual {p0}, Landroid/os/LocaleList;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

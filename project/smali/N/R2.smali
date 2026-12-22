@@ -1,180 +1,152 @@
-.class public final LN/r2;
-.super LQ4/l;
+.class public final LN/R2;
+.super LI4/i;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/c;
+.implements LP4/e;
 
 
 # instance fields
-.field public final synthetic c:I
+.field public c:I
 
-.field public final synthetic g:Z
+.field public final synthetic g:LN/U2;
 
-.field public final synthetic h:Ljava/lang/Object;
-
-.field public final synthetic i:Ljava/lang/Object;
+.field public final synthetic h:F
 
 
 # direct methods
-.method public synthetic constructor <init>(ILjava/lang/Object;Ljava/lang/Object;Z)V
+.method public constructor <init>(LN/U2;FLG4/d;)V
     .locals 0
 
-    iput p1, p0, LN/r2;->c:I
+    iput-object p1, p0, LN/R2;->g:LN/U2;
 
-    iput-boolean p4, p0, LN/r2;->g:Z
+    iput p2, p0, LN/R2;->h:F
 
-    iput-object p2, p0, LN/r2;->h:Ljava/lang/Object;
+    const/4 p1, 0x2
 
-    iput-object p3, p0, LN/r2;->i:Ljava/lang/Object;
-
-    const/4 p1, 0x1
-
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
+    invoke-direct {p0, p1, p3}, LI4/i;-><init>(ILG4/d;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 7
+.method public final create(Ljava/lang/Object;LG4/d;)LG4/d;
+    .locals 1
 
-    const/4 v0, 0x1
+    new-instance p1, LN/R2;
 
-    const/4 v1, 0x0
+    iget-object v0, p0, LN/R2;->g:LN/U2;
 
-    sget-object v2, LC4/n;->a:LC4/n;
+    iget p0, p0, LN/R2;->h:F
 
-    iget-object v3, p0, LN/r2;->h:Ljava/lang/Object;
+    invoke-direct {p1, v0, p0, p2}, LN/R2;-><init>(LN/U2;FLG4/d;)V
 
-    iget-boolean v4, p0, LN/r2;->g:Z
+    return-object p1
+.end method
 
-    iget-object v5, p0, LN/r2;->i:Ljava/lang/Object;
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
 
-    iget p0, p0, LN/r2;->c:I
+    check-cast p1, LZ4/w;
 
-    packed-switch p0, :pswitch_data_0
+    check-cast p2, LG4/d;
 
-    check-cast p1, LH0/u;
+    invoke-virtual {p0, p1, p2}, LN/R2;->create(Ljava/lang/Object;LG4/d;)LG4/d;
 
-    check-cast v5, Le5/d;
+    move-result-object p0
 
-    check-cast v3, LA/T;
+    check-cast p0, LN/R2;
 
-    const/4 p0, 0x0
+    sget-object p1, LC4/n;->a:LC4/n;
 
-    if-eqz v4, :cond_0
+    invoke-virtual {p0, p1}, LN/R2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
 
-    new-instance v4, LA/v;
+    move-result-object p0
 
-    invoke-direct {v4, v3, v5, v1}, LA/v;-><init>(LA/T;Le5/d;I)V
+    return-object p0
+.end method
 
-    sget-object v1, LH0/s;->a:[LW4/d;
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 9
 
-    sget-object v1, LH0/h;->w:LH0/t;
+    sget-object v0, LH4/a;->c:LH4/a;
 
-    new-instance v6, LH0/a;
+    iget v1, p0, LN/R2;->c:I
 
-    invoke-direct {v6, p0, v4}, LH0/a;-><init>(Ljava/lang/String;LC4/c;)V
+    const/4 v2, 0x1
 
-    check-cast p1, LH0/i;
+    if-eqz v1, :cond_1
 
-    invoke-virtual {p1, v1, v6}, LH0/i;->h(LH0/t;Ljava/lang/Object;)V
+    if-ne v1, v2, :cond_0
 
-    new-instance v1, LA/v;
+    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
 
-    invoke-direct {v1, v3, v5, v0}, LA/v;-><init>(LA/T;Le5/d;I)V
+    goto :goto_2
 
-    sget-object v0, LH0/h;->y:LH0/t;
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalStateException;
 
-    new-instance v3, LH0/a;
+    const-string p1, "call to \'resume\' before \'invoke\' with coroutine"
 
-    invoke-direct {v3, p0, v1}, LH0/a;-><init>(Ljava/lang/String;LC4/c;)V
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
-    invoke-virtual {p1, v0, v3}, LH0/i;->h(LH0/t;Ljava/lang/Object;)V
+    throw p0
+
+    :cond_1
+    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+
+    iget-object p1, p0, LN/R2;->g:LN/U2;
+
+    iget-object v3, p1, LN/U2;->w:Lq/d;
+
+    if-eqz v3, :cond_4
+
+    new-instance v4, Ljava/lang/Float;
+
+    iget v1, p0, LN/R2;->h:F
+
+    invoke-direct {v4, v1}, Ljava/lang/Float;-><init>(F)V
+
+    iget-boolean p1, p1, LN/U2;->u:Z
+
+    if-eqz p1, :cond_2
+
+    sget-object p1, Landroidx/compose/material3/a;->f:Lq/S;
+
+    :goto_0
+    move-object v5, p1
+
+    goto :goto_1
+
+    :cond_2
+    sget-object p1, Landroidx/compose/material3/a;->g:Lq/m0;
 
     goto :goto_0
 
-    :cond_0
-    new-instance v0, LA/v;
+    :goto_1
+    iput v2, p0, LN/R2;->c:I
 
-    const/4 v1, 0x2
+    const/4 v6, 0x0
 
-    invoke-direct {v0, v3, v5, v1}, LA/v;-><init>(LA/T;Le5/d;I)V
+    const/16 v8, 0xc
 
-    sget-object v1, LH0/s;->a:[LW4/d;
+    move-object v7, p0
 
-    sget-object v1, LH0/h;->x:LH0/t;
+    invoke-static/range {v3 .. v8}, Lq/d;->c(Lq/d;Ljava/lang/Object;Lq/m;LP4/c;LG4/d;I)Ljava/lang/Object;
 
-    new-instance v4, LH0/a;
+    move-result-object p1
 
-    invoke-direct {v4, p0, v0}, LH0/a;-><init>(Ljava/lang/String;LC4/c;)V
+    if-ne p1, v0, :cond_3
 
-    check-cast p1, LH0/i;
+    return-object v0
 
-    invoke-virtual {p1, v1, v4}, LH0/i;->h(LH0/t;Ljava/lang/Object;)V
+    :cond_3
+    :goto_2
+    check-cast p1, Lq/k;
 
-    new-instance v0, LA/v;
+    :cond_4
+    sget-object p0, LC4/n;->a:LC4/n;
 
-    const/4 v1, 0x3
-
-    invoke-direct {v0, v3, v5, v1}, LA/v;-><init>(LA/T;Le5/d;I)V
-
-    sget-object v1, LH0/h;->z:LH0/t;
-
-    new-instance v3, LH0/a;
-
-    invoke-direct {v3, p0, v0}, LH0/a;-><init>(Ljava/lang/String;LC4/c;)V
-
-    invoke-virtual {p1, v1, v3}, LH0/i;->h(LH0/t;Ljava/lang/Object;)V
-
-    :goto_0
-    return-object v2
-
-    :pswitch_0
-    check-cast p1, LH0/u;
-
-    if-nez v4, :cond_1
-
-    invoke-static {p1}, LH0/s;->c(LH0/u;)V
-
-    :cond_1
-    new-instance p0, LN/q2;
-
-    check-cast v3, LV4/a;
-
-    check-cast v5, LN/B1;
-
-    invoke-direct {p0, v3, v5, v0}, LN/q2;-><init>(LV4/a;LN/B1;I)V
-
-    invoke-static {p1, p0}, LH0/s;->f(LH0/u;LP4/c;)V
-
-    return-object v2
-
-    :pswitch_1
-    check-cast p1, LH0/u;
-
-    if-nez v4, :cond_2
-
-    invoke-static {p1}, LH0/s;->c(LH0/u;)V
-
-    :cond_2
-    new-instance p0, LN/q2;
-
-    check-cast v3, LV4/a;
-
-    check-cast v5, LN/B1;
-
-    invoke-direct {p0, v3, v5, v1}, LN/q2;-><init>(LV4/a;LN/B1;I)V
-
-    invoke-static {p1, p0}, LH0/s;->f(LH0/u;LP4/c;)V
-
-    return-object v2
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
+    return-object p0
 .end method

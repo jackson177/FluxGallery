@@ -1,43 +1,29 @@
-.class public final Ls1/b;
+.class public final LS1/b;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final b:Ljava/lang/ThreadLocal;
-
-
 # instance fields
-.field public final a:Landroid/text/TextPaint;
+.field public a:I
+
+.field public b:I
+
+.field public c:I
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 1
-
-    new-instance v0, Ljava/lang/ThreadLocal;
-
-    invoke-direct {v0}, Ljava/lang/ThreadLocal;-><init>()V
-
-    sput-object v0, Ls1/b;->b:Ljava/lang/ThreadLocal;
-
-    return-void
-.end method
-
 .method public constructor <init>()V
     .locals 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    new-instance v0, Landroid/text/TextPaint;
+    const/4 v0, 0x0
 
-    invoke-direct {v0}, Landroid/text/TextPaint;-><init>()V
+    iput v0, p0, LS1/b;->a:I
 
-    iput-object v0, p0, Ls1/b;->a:Landroid/text/TextPaint;
+    iput v0, p0, LS1/b;->b:I
 
-    const/high16 p0, 0x41200000    # 10.0f
-
-    invoke-virtual {v0, p0}, Landroid/graphics/Paint;->setTextSize(F)V
+    iput v0, p0, LS1/b;->c:I
 
     return-void
 .end method

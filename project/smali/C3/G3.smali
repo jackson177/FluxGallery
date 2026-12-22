@@ -1,4 +1,4 @@
-.class public final LC3/g3;
+.class public final LC3/G3;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -7,24 +7,18 @@
 
 
 # static fields
-.field public static final a:LC3/g3;
-
-.field public static final b:LW3/c;
-
-.field public static final c:LW3/c;
-
-.field public static final d:LW3/c;
+.field public static final a:LC3/G3;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 4
+    .locals 3
 
-    new-instance v0, LC3/g3;
+    new-instance v0, LC3/G3;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sput-object v0, LC3/g3;->a:LC3/g3;
+    sput-object v0, LC3/G3;->a:LC3/G3;
 
     new-instance v0, LC3/q;
 
@@ -38,89 +32,48 @@
 
     move-result-object v0
 
-    new-instance v2, LW3/c;
-
-    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
-
-    move-result-object v0
-
-    const-string v3, "maxLabels"
-
-    invoke-direct {v2, v3, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
-
-    sput-object v2, LC3/g3;->b:LW3/c;
-
-    new-instance v0, LC3/q;
-
     const/4 v2, 0x2
 
-    invoke-direct {v0, v2}, LC3/q;-><init>(I)V
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
+
+    move-result-object v0
 
     invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
 
     move-result-object v0
-
-    new-instance v2, LW3/c;
-
-    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
-
-    move-result-object v0
-
-    const-string v3, "confidenceThreshold"
-
-    invoke-direct {v2, v3, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
-
-    sput-object v2, LC3/g3;->c:LW3/c;
-
-    new-instance v0, LC3/q;
 
     const/4 v2, 0x3
 
-    invoke-direct {v0, v2}, LC3/q;-><init>(I)V
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
+
+    move-result-object v0
 
     invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
 
     move-result-object v0
 
-    new-instance v1, LW3/c;
-
-    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
-
-    move-result-object v0
-
-    const-string v2, "customLocalModelOptions"
-
-    invoke-direct {v1, v2, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
-
-    sput-object v1, LC3/g3;->d:LW3/c;
+    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 1
+.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+    .locals 0
 
-    check-cast p1, LC3/h6;
+    if-nez p1, :cond_0
 
     check-cast p2, LW3/e;
 
-    sget-object p0, LC3/g3;->b:LW3/c;
+    const/4 p0, 0x0
 
-    const/4 v0, 0x0
+    throw p0
 
-    invoke-interface {p2, p0, v0}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
+    :cond_0
+    new-instance p0, Ljava/lang/ClassCastException;
 
-    iget-object p0, p1, LC3/h6;->a:Ljava/lang/Float;
+    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
 
-    sget-object p1, LC3/g3;->c:LW3/c;
-
-    invoke-interface {p2, p1, p0}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
-
-    sget-object p0, LC3/g3;->d:LW3/c;
-
-    invoke-interface {p2, p0, v0}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
-
-    return-void
+    throw p0
 .end method

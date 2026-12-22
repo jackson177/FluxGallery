@@ -1,69 +1,36 @@
-.class public final LA3/x2;
+.class public abstract LA3/X2;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LW3/d;
-
-
-# static fields
-.field public static final a:LA3/x2;
-
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 3
-
-    new-instance v0, LA3/x2;
-
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    sput-object v0, LA3/x2;->a:LA3/x2;
-
-    new-instance v0, LA3/b;
-
-    const/4 v1, 0x1
-
-    invoke-direct {v0, v1}, LA3/b;-><init>(I)V
-
-    const-class v1, LA3/f;
-
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    const/4 v2, 0x2
-
-    invoke-static {v0, v2}, LA0/E;->b(Ljava/util/HashMap;I)LA3/b;
-
-    move-result-object v0
-
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+.method public static a(Ljava/lang/Comparable;Ljava/lang/Comparable;)I
     .locals 0
 
-    if-nez p1, :cond_0
-
-    check-cast p2, LW3/e;
+    if-ne p0, p1, :cond_0
 
     const/4 p0, 0x0
 
-    throw p0
+    return p0
 
     :cond_0
-    new-instance p0, Ljava/lang/ClassCastException;
+    if-nez p0, :cond_1
 
-    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
+    const/4 p0, -0x1
 
-    throw p0
+    return p0
+
+    :cond_1
+    if-nez p1, :cond_2
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_2
+    invoke-interface {p0, p1}, Ljava/lang/Comparable;->compareTo(Ljava/lang/Object;)I
+
+    move-result p0
+
+    return p0
 .end method

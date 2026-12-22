@@ -1,50 +1,268 @@
-.class public final synthetic LI1/q;
+.class public final LI1/Q;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LD1/l;
-
 
 # instance fields
-.field public final synthetic c:I
+.field public final a:Lx2/E;
 
-.field public final synthetic g:LA1/S;
+.field public final b:LI1/P;
 
-.field public final synthetic h:LA1/S;
+.field public final c:LD1/y;
+
+.field public d:Ljava/lang/Object;
+
+.field public final e:Landroid/os/Looper;
+
+.field public f:Z
+
+.field public g:Z
+
+.field public h:Z
 
 
 # direct methods
-.method public synthetic constructor <init>(ILA1/S;LA1/S;)V
+.method public constructor <init>(LI1/P;Lx2/E;LA1/X;ILD1/y;Landroid/os/Looper;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput p1, p0, LI1/q;->c:I
+    iput-object p1, p0, LI1/Q;->b:LI1/P;
 
-    iput-object p2, p0, LI1/q;->g:LA1/S;
+    iput-object p2, p0, LI1/Q;->a:Lx2/E;
 
-    iput-object p3, p0, LI1/q;->h:LA1/S;
+    iput-object p6, p0, LI1/Q;->e:Landroid/os/Looper;
+
+    iput-object p5, p0, LI1/Q;->c:LD1/y;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;)V
-    .locals 2
+.method public final declared-synchronized a(J)V
+    .locals 5
 
-    check-cast p1, LA1/Q;
+    monitor-enter p0
+
+    :try_start_0
+    iget-boolean v0, p0, LI1/Q;->f:Z
+
+    invoke-static {v0}, LD1/i;->l(Z)V
+
+    iget-object v0, p0, LI1/Q;->e:Landroid/os/Looper;
+
+    invoke-virtual {v0}, Landroid/os/Looper;->getThread()Ljava/lang/Thread;
+
+    move-result-object v0
+
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    move-result-object v1
+
+    if-eq v0, v1, :cond_0
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    invoke-static {v0}, LD1/i;->l(Z)V
+
+    iget-object v0, p0, LI1/Q;->c:LD1/y;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v0
+
+    add-long/2addr v0, p1
+
+    :goto_1
+    iget-boolean v2, p0, LI1/Q;->h:Z
+
+    if-nez v2, :cond_1
+
+    const-wide/16 v3, 0x0
+
+    cmp-long v3, p1, v3
+
+    if-lez v3, :cond_1
+
+    iget-object v2, p0, LI1/Q;->c:LD1/y;
+
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {p0, p1, p2}, Ljava/lang/Object;->wait(J)V
+
+    iget-object p1, p0, LI1/Q;->c:LD1/y;
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    iget-object v0, p0, LI1/q;->g:LA1/S;
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
-    iget-object v1, p0, LI1/q;->h:LA1/S;
+    move-result-wide p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    iget p0, p0, LI1/q;->c:I
+    sub-long p1, v0, p1
 
-    invoke-interface {p1, p0, v0, v1}, LA1/Q;->r(ILA1/S;LA1/S;)V
+    goto :goto_1
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_2
+
+    :cond_1
+    if-eqz v2, :cond_2
+
+    monitor-exit p0
 
     return-void
+
+    :cond_2
+    :try_start_1
+    new-instance p1, Ljava/util/concurrent/TimeoutException;
+
+    const-string p2, "Message delivery timed out."
+
+    invoke-direct {p1, p2}, Ljava/util/concurrent/TimeoutException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    :goto_2
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw p1
+.end method
+
+.method public final declared-synchronized b(Z)V
+    .locals 1
+
+    monitor-enter p0
+
+    :try_start_0
+    iget-boolean v0, p0, LI1/Q;->g:Z
+
+    or-int/2addr p1, v0
+
+    iput-boolean p1, p0, LI1/Q;->g:Z
+
+    const/4 p1, 0x1
+
+    iput-boolean p1, p0, LI1/Q;->h:Z
+
+    invoke-virtual {p0}, Ljava/lang/Object;->notifyAll()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit p0
+
+    return-void
+
+    :catchall_0
+    move-exception p1
+
+    :try_start_1
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw p1
+.end method
+
+.method public final c()V
+    .locals 3
+
+    iget-boolean v0, p0, LI1/Q;->f:Z
+
+    const/4 v1, 0x1
+
+    xor-int/2addr v0, v1
+
+    invoke-static {v0}, LD1/i;->l(Z)V
+
+    iput-boolean v1, p0, LI1/Q;->f:Z
+
+    iget-object v0, p0, LI1/Q;->b:LI1/P;
+
+    check-cast v0, LI1/y;
+
+    monitor-enter v0
+
+    :try_start_0
+    iget-boolean v1, v0, LI1/y;->H:Z
+
+    if-nez v1, :cond_1
+
+    iget-object v1, v0, LI1/y;->p:Landroid/os/Looper;
+
+    invoke-virtual {v1}, Landroid/os/Looper;->getThread()Ljava/lang/Thread;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Thread;->isAlive()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v1, v0, LI1/y;->n:LD1/A;
+
+    const/16 v2, 0xe
+
+    invoke-virtual {v1, v2, p0}, LD1/A;->a(ILjava/lang/Object;)LD1/z;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, LD1/z;->b()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit v0
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception p0
+
+    goto :goto_2
+
+    :cond_1
+    :goto_0
+    :try_start_1
+    const-string v1, "ExoPlayerImplInternal"
+
+    const-string v2, "Ignoring messages sent after release."
+
+    invoke-static {v1, v2}, LD1/i;->U(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v1}, LI1/Q;->b(Z)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    monitor-exit v0
+
+    :goto_1
+    return-void
+
+    :goto_2
+    :try_start_2
+    monitor-exit v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    throw p0
 .end method

@@ -1,103 +1,99 @@
-.class public abstract LB3/u4;
+.class public final LB3/U4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
+# instance fields
+.field public final a:Ljava/lang/String;
+
+
 # direct methods
-.method public static final a(Ljava/util/ArrayList;)Ljava/util/List;
-    .locals 2
+.method public constructor <init>(Ljava/lang/String;)V
+    .locals 0
 
-    invoke-virtual {p0}, Ljava/util/ArrayList;->size()I
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    move-result v0
+    iput-object p1, p0, LB3/U4;->a:Ljava/lang/String;
 
-    if-eqz v0, :cond_1
-
-    const/4 v1, 0x1
-
-    if-eq v0, v1, :cond_0
-
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0, p0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
-
-    invoke-static {v0}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
-
-    move-result-object p0
-
-    goto :goto_0
-
-    :cond_0
-    invoke-static {p0}, LD4/l;->q(Ljava/util/List;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    invoke-static {p0}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
-
-    move-result-object p0
-
-    goto :goto_0
-
-    :cond_1
-    sget-object p0, LD4/u;->c:LD4/u;
-
-    :goto_0
-    return-object p0
+    return-void
 .end method
 
-.method public static final b(Ljava/util/Map;)Ljava/util/Map;
-    .locals 2
 
-    invoke-interface {p0}, Ljava/util/Map;->size()I
+# virtual methods
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 3
 
-    move-result v0
+    const/4 v0, 0x1
 
-    if-eqz v0, :cond_1
+    if-ne p1, p0, :cond_0
 
-    const/4 v1, 0x1
-
-    if-eq v0, v1, :cond_0
-
-    new-instance v0, Ljava/util/LinkedHashMap;
-
-    invoke-direct {v0, p0}, Ljava/util/LinkedHashMap;-><init>(Ljava/util/Map;)V
-
-    invoke-static {v0}, Ljava/util/Collections;->unmodifiableMap(Ljava/util/Map;)Ljava/util/Map;
-
-    move-result-object p0
-
-    goto :goto_0
+    return v0
 
     :cond_0
-    invoke-interface {p0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+    instance-of v1, p1, LB3/U4;
 
-    move-result-object p0
+    const/4 v2, 0x0
 
-    check-cast p0, Ljava/lang/Iterable;
+    if-eqz v1, :cond_1
 
-    invoke-static {p0}, LD4/l;->p(Ljava/lang/Iterable;)Ljava/lang/Object;
+    check-cast p1, LB3/U4;
 
-    move-result-object p0
+    iget-object p1, p1, LB3/U4;->a:Ljava/lang/String;
 
-    check-cast p0, Ljava/util/Map$Entry;
+    iget-object p0, p0, LB3/U4;->a:Ljava/lang/String;
 
-    invoke-interface {p0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+    invoke-virtual {p0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result-object v0
+    move-result p0
 
-    invoke-interface {p0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    if-eqz p0, :cond_1
 
-    move-result-object p0
-
-    invoke-static {v0, p0}, Ljava/util/Collections;->singletonMap(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
-
-    move-result-object p0
-
-    goto :goto_0
+    return v0
 
     :cond_1
-    sget-object p0, LD4/v;->c:LD4/v;
+    return v2
+.end method
 
-    :goto_0
+.method public final hashCode()I
+    .locals 1
+
+    iget-object p0, p0, LB3/U4;->a:Ljava/lang/String;
+
+    invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
+
+    move-result p0
+
+    const v0, 0xf4243
+
+    xor-int/2addr p0, v0
+
+    mul-int/2addr p0, v0
+
+    xor-int/lit16 p0, p0, 0x4cf
+
+    mul-int/2addr p0, v0
+
+    xor-int/lit8 p0, p0, 0x1
+
+    return p0
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 2
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "MLKitLoggingOptions{libraryName="
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object p0, p0, LB3/U4;->a:Ljava/lang/String;
+
+    const-string v1, ", enableFirelog=true, firelogEventType=1}"
+
+    invoke-static {v0, p0, v1}, LQ/n;->l(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
     return-object p0
 .end method

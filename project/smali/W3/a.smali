@@ -1,3 +1,8 @@
-.class public final Lw3/a;
-.super Ljava/lang/Exception;
+.class public interface abstract LW3/a;
+.super Ljava/lang/Object;
 .source "SourceFile"
+
+
+# virtual methods
+.method public abstract a(Ljava/lang/Object;Ljava/lang/Object;)V
+.end method

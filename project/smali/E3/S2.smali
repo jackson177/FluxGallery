@@ -1,4 +1,4 @@
-.class public final LE3/s2;
+.class public final LE3/S2;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -7,18 +7,18 @@
 
 
 # static fields
-.field public static final a:LE3/s2;
+.field public static final a:LE3/S2;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .locals 3
 
-    new-instance v0, LE3/s2;
+    new-instance v0, LE3/S2;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sput-object v0, LE3/s2;->a:LE3/s2;
+    sput-object v0, LE3/S2;->a:LE3/S2;
 
     new-instance v0, LE3/r;
 
@@ -27,6 +27,16 @@
     invoke-direct {v0, v1}, LE3/r;-><init>(I)V
 
     const-class v1, LE3/v;
+
+    invoke-static {v1, v0}, LA0/E;->m(Ljava/lang/Class;LE3/r;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x2
+
+    invoke-static {v0, v2}, LA0/E;->e(Ljava/util/HashMap;I)LE3/r;
+
+    move-result-object v0
 
     invoke-static {v1, v0}, LA0/E;->m(Ljava/lang/Class;LE3/r;)Ljava/util/HashMap;
 

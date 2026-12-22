@@ -1,336 +1,531 @@
-.class public final Le2/a;
+.class public abstract LE2/a;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LA1/J;
-
-
-# static fields
-.field public static final CREATOR:Landroid/os/Parcelable$Creator;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Landroid/os/Parcelable$Creator<",
-            "Le2/a;",
-            ">;"
-        }
-    .end annotation
-.end field
-
 
 # instance fields
-.field public final c:J
+.field public final a:Ln/e;
 
-.field public final g:J
+.field public final b:Ln/e;
 
-.field public final h:J
-
-.field public final i:J
-
-.field public final j:J
+.field public final c:Ln/e;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
-
-    new-instance v0, LA1/l;
-
-    const/16 v1, 0x1c
-
-    invoke-direct {v0, v1}, LA1/l;-><init>(I)V
-
-    sput-object v0, Le2/a;->CREATOR:Landroid/os/Parcelable$Creator;
-
-    return-void
-.end method
-
-.method public constructor <init>(JJJJJ)V
+.method public constructor <init>(Ln/e;Ln/e;Ln/e;)V
     .locals 0
 
-    .line 1
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2
-    iput-wide p1, p0, Le2/a;->c:J
+    iput-object p1, p0, LE2/a;->a:Ln/e;
 
-    .line 3
-    iput-wide p3, p0, Le2/a;->g:J
+    iput-object p2, p0, LE2/a;->b:Ln/e;
 
-    .line 4
-    iput-wide p5, p0, Le2/a;->h:J
-
-    .line 5
-    iput-wide p7, p0, Le2/a;->i:J
-
-    .line 6
-    iput-wide p9, p0, Le2/a;->j:J
-
-    return-void
-.end method
-
-.method public constructor <init>(Landroid/os/Parcel;)V
-    .locals 2
-
-    .line 7
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 8
-    invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
-
-    move-result-wide v0
-
-    iput-wide v0, p0, Le2/a;->c:J
-
-    .line 9
-    invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
-
-    move-result-wide v0
-
-    iput-wide v0, p0, Le2/a;->g:J
-
-    .line 10
-    invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
-
-    move-result-wide v0
-
-    iput-wide v0, p0, Le2/a;->h:J
-
-    .line 11
-    invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
-
-    move-result-wide v0
-
-    iput-wide v0, p0, Le2/a;->i:J
-
-    .line 12
-    invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
-
-    move-result-wide v0
-
-    iput-wide v0, p0, Le2/a;->j:J
+    iput-object p3, p0, LE2/a;->c:Ln/e;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final describeContents()I
-    .locals 0
-
-    const/4 p0, 0x0
-
-    return p0
+.method public abstract a()LE2/b;
 .end method
 
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 6
+.method public final b(Ljava/lang/Class;)Ljava/lang/Class;
+    .locals 3
 
-    const/4 v0, 0x1
+    invoke-virtual {p1}, Ljava/lang/Class;->getName()Ljava/lang/String;
 
-    if-ne p0, p1, :cond_0
+    move-result-object v0
 
-    return v0
+    iget-object p0, p0, LE2/a;->c:Ln/e;
 
-    :cond_0
+    invoke-virtual {p0, v0}, Ln/K;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Class;
+
+    if-nez v0, :cond_0
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getPackage()Ljava/lang/Package;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Package;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, "."
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, "Parcelizer"
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
     const/4 v1, 0x0
 
-    if-eqz p1, :cond_3
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {p1}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
 
     move-result-object v2
 
-    const-class v3, Le2/a;
+    invoke-static {v0, v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
-    if-eq v3, v2, :cond_1
+    move-result-object v0
 
-    goto :goto_1
+    invoke-virtual {p1}, Ljava/lang/Class;->getName()Ljava/lang/String;
 
-    :cond_1
-    check-cast p1, Le2/a;
+    move-result-object p1
 
-    iget-wide v2, p0, Le2/a;->c:J
+    invoke-virtual {p0, p1, v0}, Ln/K;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    iget-wide v4, p1, Le2/a;->c:J
-
-    cmp-long v2, v2, v4
-
-    if-nez v2, :cond_2
-
-    iget-wide v2, p0, Le2/a;->g:J
-
-    iget-wide v4, p1, Le2/a;->g:J
-
-    cmp-long v2, v2, v4
-
-    if-nez v2, :cond_2
-
-    iget-wide v2, p0, Le2/a;->h:J
-
-    iget-wide v4, p1, Le2/a;->h:J
-
-    cmp-long v2, v2, v4
-
-    if-nez v2, :cond_2
-
-    iget-wide v2, p0, Le2/a;->i:J
-
-    iget-wide v4, p1, Le2/a;->i:J
-
-    cmp-long v2, v2, v4
-
-    if-nez v2, :cond_2
-
-    iget-wide v2, p0, Le2/a;->j:J
-
-    iget-wide p0, p1, Le2/a;->j:J
-
-    cmp-long p0, v2, p0
-
-    if-nez p0, :cond_2
-
-    goto :goto_0
-
-    :cond_2
-    move v0, v1
-
-    :goto_0
-    return v0
-
-    :cond_3
-    :goto_1
-    return v1
+    :cond_0
+    return-object v0
 .end method
 
-.method public final hashCode()I
-    .locals 4
-
-    iget-wide v0, p0, Le2/a;->c:J
-
-    invoke-static {v0, v1}, LB3/o4;->a(J)I
-
-    move-result v0
-
-    add-int/lit16 v0, v0, 0x20f
-
-    mul-int/lit8 v0, v0, 0x1f
-
-    iget-wide v1, p0, Le2/a;->g:J
-
-    invoke-static {v1, v2}, LB3/o4;->a(J)I
-
-    move-result v1
-
-    add-int/2addr v1, v0
-
-    mul-int/lit8 v1, v1, 0x1f
-
-    iget-wide v2, p0, Le2/a;->h:J
-
-    invoke-static {v2, v3}, LB3/o4;->a(J)I
-
-    move-result v0
-
-    add-int/2addr v0, v1
-
-    mul-int/lit8 v0, v0, 0x1f
-
-    iget-wide v1, p0, Le2/a;->i:J
-
-    invoke-static {v1, v2}, LB3/o4;->a(J)I
-
-    move-result v1
-
-    add-int/2addr v1, v0
-
-    mul-int/lit8 v1, v1, 0x1f
-
-    iget-wide v2, p0, Le2/a;->j:J
-
-    invoke-static {v2, v3}, LB3/o4;->a(J)I
-
-    move-result p0
-
-    add-int/2addr p0, v1
-
-    return p0
-.end method
-
-.method public final toString()Ljava/lang/String;
+.method public final c(Ljava/lang/String;)Ljava/lang/reflect/Method;
     .locals 3
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    iget-object p0, p0, LE2/a;->a:Ln/e;
 
-    const-string v1, "Motion photo metadata: photoStartPosition="
+    invoke-virtual {p0, p1}, Ln/K;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    move-result-object v0
 
-    iget-wide v1, p0, Le2/a;->c:J
+    check-cast v0, Ljava/lang/reflect/Method;
 
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    if-nez v0, :cond_0
 
-    const-string v1, ", photoSize="
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-class v0, LE2/a;
 
-    iget-wide v1, p0, Le2/a;->g:J
+    invoke-virtual {v0}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
 
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    move-result-object v1
 
-    const-string v1, ", photoPresentationTimestampUs="
+    const/4 v2, 0x1
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {p1, v2, v1}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
-    iget-wide v1, p0, Le2/a;->h:J
+    move-result-object v1
 
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    const-string v2, "read"
 
-    const-string v1, ", videoStartPosition="
+    filled-new-array {v0}, [Ljava/lang/Class;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v0
 
-    iget-wide v1, p0, Le2/a;->i:J
+    invoke-virtual {v1, v2, v0}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    move-result-object v0
 
-    const-string v1, ", videoSize="
+    invoke-virtual {p0, p1, v0}, Ln/K;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :cond_0
+    return-object v0
+.end method
 
-    iget-wide v1, p0, Le2/a;->j:J
+.method public final d(Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    .locals 3
 
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {p1}, Ljava/lang/Class;->getName()Ljava/lang/String;
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
+
+    iget-object v1, p0, LE2/a;->b:Ln/e;
+
+    invoke-virtual {v1, v0}, Ln/K;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/reflect/Method;
+
+    if-nez v0, :cond_0
+
+    invoke-virtual {p0, p1}, LE2/a;->b(Ljava/lang/Class;)Ljava/lang/Class;
+
+    move-result-object p0
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    const-class v0, LE2/a;
+
+    filled-new-array {p1, v0}, [Ljava/lang/Class;
+
+    move-result-object v0
+
+    const-string v2, "write"
+
+    invoke-virtual {p0, v2, v0}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v1, p0, v0}, Ln/K;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_0
+    return-object v0
+.end method
+
+.method public abstract e(I)Z
+.end method
+
+.method public final f(Landroid/os/Parcelable;I)Landroid/os/Parcelable;
+    .locals 0
+
+    invoke-virtual {p0, p2}, LE2/a;->e(I)Z
+
+    move-result p2
+
+    if-nez p2, :cond_0
+
+    return-object p1
+
+    :cond_0
+    check-cast p0, LE2/b;
+
+    const-class p1, LE2/b;
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
+
+    move-result-object p1
+
+    iget-object p0, p0, LE2/b;->e:Landroid/os/Parcel;
+
+    invoke-virtual {p0, p1}, Landroid/os/Parcel;->readParcelable(Ljava/lang/ClassLoader;)Landroid/os/Parcelable;
 
     move-result-object p0
 
     return-object p0
 .end method
 
-.method public final writeToParcel(Landroid/os/Parcel;I)V
-    .locals 2
+.method public final g()LE2/c;
+    .locals 3
 
-    iget-wide v0, p0, Le2/a;->c:J
+    move-object v0, p0
 
-    invoke-virtual {p1, v0, v1}, Landroid/os/Parcel;->writeLong(J)V
+    check-cast v0, LE2/b;
 
-    iget-wide v0, p0, Le2/a;->g:J
+    iget-object v0, v0, LE2/b;->e:Landroid/os/Parcel;
 
-    invoke-virtual {p1, v0, v1}, Landroid/os/Parcel;->writeLong(J)V
+    invoke-virtual {v0}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
-    iget-wide v0, p0, Le2/a;->h:J
+    move-result-object v0
 
-    invoke-virtual {p1, v0, v1}, Landroid/os/Parcel;->writeLong(J)V
+    const/4 v1, 0x0
 
-    iget-wide v0, p0, Le2/a;->i:J
+    if-nez v0, :cond_0
 
-    invoke-virtual {p1, v0, v1}, Landroid/os/Parcel;->writeLong(J)V
+    return-object v1
 
-    iget-wide v0, p0, Le2/a;->j:J
+    :cond_0
+    invoke-virtual {p0}, LE2/a;->a()LE2/b;
 
-    invoke-virtual {p1, v0, v1}, Landroid/os/Parcel;->writeLong(J)V
+    move-result-object v2
+
+    :try_start_0
+    invoke-virtual {p0, v0}, LE2/a;->c(Ljava/lang/String;)Ljava/lang/reflect/Method;
+
+    move-result-object p0
+
+    filled-new-array {v2}, [Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v1, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, LE2/c;
+    :try_end_0
+    .catch Ljava/lang/IllegalAccessException; {:try_start_0 .. :try_end_0} :catch_3
+    .catch Ljava/lang/reflect/InvocationTargetException; {:try_start_0 .. :try_end_0} :catch_2
+    .catch Ljava/lang/NoSuchMethodException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Ljava/lang/ClassNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object p0
+
+    :catch_0
+    move-exception p0
+
+    goto :goto_0
+
+    :catch_1
+    move-exception p0
+
+    goto :goto_1
+
+    :catch_2
+    move-exception p0
+
+    goto :goto_2
+
+    :catch_3
+    move-exception p0
+
+    goto :goto_3
+
+    :goto_0
+    new-instance v0, Ljava/lang/RuntimeException;
+
+    const-string v1, "VersionedParcel encountered ClassNotFoundException"
+
+    invoke-direct {v0, v1, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v0
+
+    :goto_1
+    new-instance v0, Ljava/lang/RuntimeException;
+
+    const-string v1, "VersionedParcel encountered NoSuchMethodException"
+
+    invoke-direct {v0, v1, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v0
+
+    :goto_2
+    invoke-virtual {p0}, Ljava/lang/reflect/InvocationTargetException;->getCause()Ljava/lang/Throwable;
+
+    move-result-object v0
+
+    instance-of v0, v0, Ljava/lang/RuntimeException;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {p0}, Ljava/lang/reflect/InvocationTargetException;->getCause()Ljava/lang/Throwable;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/RuntimeException;
+
+    throw p0
+
+    :cond_1
+    new-instance v0, Ljava/lang/RuntimeException;
+
+    const-string v1, "VersionedParcel encountered InvocationTargetException"
+
+    invoke-direct {v0, v1, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v0
+
+    :goto_3
+    new-instance v0, Ljava/lang/RuntimeException;
+
+    const-string v1, "VersionedParcel encountered IllegalAccessException"
+
+    invoke-direct {v0, v1, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v0
+.end method
+
+.method public abstract h(I)V
+.end method
+
+.method public final i(LE2/c;)V
+    .locals 3
+
+    const/4 v0, 0x0
+
+    if-nez p1, :cond_0
+
+    check-cast p0, LE2/b;
+
+    iget-object p0, p0, LE2/b;->e:Landroid/os/Parcel;
+
+    invoke-virtual {p0, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
     return-void
+
+    :cond_0
+    :try_start_0
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, LE2/a;->b(Ljava/lang/Class;)Ljava/lang/Class;
+
+    move-result-object v1
+    :try_end_0
+    .catch Ljava/lang/ClassNotFoundException; {:try_start_0 .. :try_end_0} :catch_4
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    move-object v2, p0
+
+    check-cast v2, LE2/b;
+
+    iget-object v2, v2, LE2/b;->e:Landroid/os/Parcel;
+
+    invoke-virtual {v2, v1}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+
+    invoke-virtual {p0}, LE2/a;->a()LE2/b;
+
+    move-result-object v1
+
+    :try_start_1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {p0, v2}, LE2/a;->d(Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object p0
+
+    filled-new-array {p1, v1}, [Ljava/lang/Object;
+
+    move-result-object p1
+
+    invoke-virtual {p0, v0, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_1
+    .catch Ljava/lang/IllegalAccessException; {:try_start_1 .. :try_end_1} :catch_3
+    .catch Ljava/lang/reflect/InvocationTargetException; {:try_start_1 .. :try_end_1} :catch_2
+    .catch Ljava/lang/NoSuchMethodException; {:try_start_1 .. :try_end_1} :catch_1
+    .catch Ljava/lang/ClassNotFoundException; {:try_start_1 .. :try_end_1} :catch_0
+
+    iget p0, v1, LE2/b;->i:I
+
+    if-ltz p0, :cond_1
+
+    iget-object p1, v1, LE2/b;->d:Landroid/util/SparseIntArray;
+
+    invoke-virtual {p1, p0}, Landroid/util/SparseIntArray;->get(I)I
+
+    move-result p0
+
+    iget-object p1, v1, LE2/b;->e:Landroid/os/Parcel;
+
+    invoke-virtual {p1}, Landroid/os/Parcel;->dataPosition()I
+
+    move-result v0
+
+    sub-int v1, v0, p0
+
+    invoke-virtual {p1, p0}, Landroid/os/Parcel;->setDataPosition(I)V
+
+    invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeInt(I)V
+
+    invoke-virtual {p1, v0}, Landroid/os/Parcel;->setDataPosition(I)V
+
+    :cond_1
+    return-void
+
+    :catch_0
+    move-exception p0
+
+    goto :goto_0
+
+    :catch_1
+    move-exception p0
+
+    goto :goto_1
+
+    :catch_2
+    move-exception p0
+
+    goto :goto_2
+
+    :catch_3
+    move-exception p0
+
+    goto :goto_3
+
+    :goto_0
+    new-instance p1, Ljava/lang/RuntimeException;
+
+    const-string v0, "VersionedParcel encountered ClassNotFoundException"
+
+    invoke-direct {p1, v0, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :goto_1
+    new-instance p1, Ljava/lang/RuntimeException;
+
+    const-string v0, "VersionedParcel encountered NoSuchMethodException"
+
+    invoke-direct {p1, v0, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :goto_2
+    invoke-virtual {p0}, Ljava/lang/reflect/InvocationTargetException;->getCause()Ljava/lang/Throwable;
+
+    move-result-object p1
+
+    instance-of p1, p1, Ljava/lang/RuntimeException;
+
+    if-eqz p1, :cond_2
+
+    invoke-virtual {p0}, Ljava/lang/reflect/InvocationTargetException;->getCause()Ljava/lang/Throwable;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/RuntimeException;
+
+    throw p0
+
+    :cond_2
+    new-instance p1, Ljava/lang/RuntimeException;
+
+    const-string v0, "VersionedParcel encountered InvocationTargetException"
+
+    invoke-direct {p1, v0, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :goto_3
+    new-instance p1, Ljava/lang/RuntimeException;
+
+    const-string v0, "VersionedParcel encountered IllegalAccessException"
+
+    invoke-direct {p1, v0, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :catch_4
+    move-exception p0
+
+    new-instance v0, Ljava/lang/RuntimeException;
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string v1, " does not have a Parcelizer"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v0
 .end method

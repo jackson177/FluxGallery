@@ -1,114 +1,59 @@
-.class public final LI/v;
-.super LQ4/l;
+.class public abstract LI/V;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LP4/e;
 
+# static fields
+.field public static final a:Lq/p;
 
-# instance fields
-.field public final synthetic c:I
+.field public static final b:Lq/n0;
 
-.field public final synthetic g:Lc0/o;
+.field public static final c:J
 
-.field public final synthetic h:LY/a;
-
-.field public final synthetic i:I
+.field public static final d:Lq/U;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lc0/o;LY/a;II)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 4
 
-    iput p4, p0, LI/v;->c:I
+    new-instance v0, Lq/p;
 
-    iput-object p1, p0, LI/v;->g:Lc0/o;
+    const/high16 v1, 0x7fc00000    # Float.NaN
 
-    iput-object p2, p0, LI/v;->h:LY/a;
+    invoke-direct {v0, v1, v1}, Lq/p;-><init>(FF)V
 
-    iput p3, p0, LI/v;->i:I
+    sput-object v0, LI/V;->a:Lq/p;
 
-    const/4 p1, 0x2
+    sget-object v0, LI/P;->g:LI/P;
 
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
+    sget-object v1, LI/P;->h:LI/P;
+
+    sget-object v2, Lq/o0;->a:Lq/n0;
+
+    new-instance v2, Lq/n0;
+
+    invoke-direct {v2, v0, v1}, Lq/n0;-><init>(LP4/c;LP4/c;)V
+
+    sput-object v2, LI/V;->b:Lq/n0;
+
+    const v0, 0x3c23d70a    # 0.01f
+
+    invoke-static {v0, v0}, LC3/m4;->a(FF)J
+
+    move-result-wide v0
+
+    sput-wide v0, LI/V;->c:J
+
+    new-instance v2, Lq/U;
+
+    new-instance v3, Li0/c;
+
+    invoke-direct {v3, v0, v1}, Li0/c;-><init>(J)V
+
+    invoke-direct {v2, v3}, Lq/U;-><init>(Ljava/lang/Object;)V
+
+    sput-object v2, LI/V;->d:Lq/U;
 
     return-void
-.end method
-
-
-# virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 1
-
-    iget v0, p0, LI/v;->c:I
-
-    check-cast p1, LQ/m;
-
-    check-cast p2, Ljava/lang/Number;
-
-    invoke-virtual {p2}, Ljava/lang/Number;->intValue()I
-
-    packed-switch v0, :pswitch_data_0
-
-    iget p2, p0, LI/v;->i:I
-
-    or-int/lit8 p2, p2, 0x1
-
-    invoke-static {p2}, LQ/d;->b0(I)I
-
-    move-result p2
-
-    iget-object v0, p0, LI/v;->h:LY/a;
-
-    iget-object p0, p0, LI/v;->g:Lc0/o;
-
-    invoke-static {p0, v0, p1, p2}, LC3/G;->b(Lc0/o;LY/a;LQ/m;I)V
-
-    sget-object p0, LC4/n;->a:LC4/n;
-
-    return-object p0
-
-    :pswitch_0
-    iget p2, p0, LI/v;->i:I
-
-    or-int/lit8 p2, p2, 0x1
-
-    invoke-static {p2}, LQ/d;->b0(I)I
-
-    move-result p2
-
-    iget-object v0, p0, LI/v;->h:LY/a;
-
-    iget-object p0, p0, LI/v;->g:Lc0/o;
-
-    invoke-static {p0, v0, p1, p2}, LI/d0;->f(Lc0/o;LY/a;LQ/m;I)V
-
-    sget-object p0, LC4/n;->a:LC4/n;
-
-    return-object p0
-
-    :pswitch_1
-    iget p2, p0, LI/v;->i:I
-
-    or-int/lit8 p2, p2, 0x1
-
-    invoke-static {p2}, LQ/d;->b0(I)I
-
-    move-result p2
-
-    iget-object v0, p0, LI/v;->h:LY/a;
-
-    iget-object p0, p0, LI/v;->g:Lc0/o;
-
-    invoke-static {p0, v0, p1, p2}, LI/d0;->c(Lc0/o;LY/a;LQ/m;I)V
-
-    sget-object p0, LC4/n;->a:LC4/n;
-
-    return-object p0
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
 .end method

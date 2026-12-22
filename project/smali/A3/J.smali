@@ -1,436 +1,222 @@
-.class public final LA3/j;
+.class public abstract LA3/J;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LW3/g;
-
-
-# instance fields
-.field public final synthetic a:I
-
-.field public b:Z
-
-.field public c:Z
-
-.field public d:LW3/c;
-
-.field public final e:LW3/e;
-
 
 # direct methods
-.method public synthetic constructor <init>(LW3/e;I)V
-    .locals 0
+.method public static varargs a(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    .locals 11
 
-    iput p2, p0, LA3/j;->a:I
+    const/4 v0, 0x0
 
-    const/4 p2, 0x0
+    move v1, v0
 
-    iput-boolean p2, p0, LA3/j;->b:Z
+    :goto_0
+    array-length v2, p1
 
-    iput-boolean p2, p0, LA3/j;->c:Z
+    if-ge v1, v2, :cond_1
 
-    iput-object p1, p0, LA3/j;->e:LW3/e;
+    aget-object v2, p1, v1
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    if-nez v2, :cond_0
 
-    return-void
-.end method
+    const-string v2, "null"
 
-
-# virtual methods
-.method public final a(Ljava/lang/String;)LW3/g;
-    .locals 3
-
-    iget v0, p0, LA3/j;->a:I
-
-    packed-switch v0, :pswitch_data_0
-
-    iget-boolean v0, p0, LA3/j;->b:Z
-
-    if-nez v0, :cond_0
-
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, LA3/j;->b:Z
-
-    iget-object v0, p0, LA3/j;->d:LW3/c;
-
-    iget-boolean v1, p0, LA3/j;->c:Z
-
-    iget-object v2, p0, LA3/j;->e:LW3/e;
-
-    check-cast v2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/w;
-
-    invoke-virtual {v2, v0, p1, v1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/w;->a(LW3/c;Ljava/lang/Object;Z)V
-
-    return-object p0
+    goto :goto_1
 
     :cond_0
-    new-instance p0, LW3/b;
+    :try_start_0
+    invoke-virtual {v2}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
-    const-string p1, "Cannot encode a second value in the ValueEncoderContext"
+    move-result-object v2
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+    goto :goto_1
 
-    throw p0
+    :catch_0
+    move-exception v9
 
-    :pswitch_0
-    iget-boolean v0, p0, LA3/j;->b:Z
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    if-nez v0, :cond_1
+    move-result-object v3
 
-    const/4 v0, 0x1
+    invoke-virtual {v3}, Ljava/lang/Class;->getName()Ljava/lang/String;
 
-    iput-boolean v0, p0, LA3/j;->b:Z
+    move-result-object v3
 
-    iget-object v0, p0, LA3/j;->d:LW3/c;
+    invoke-static {v2}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
 
-    iget-boolean v1, p0, LA3/j;->c:Z
+    move-result v2
 
-    iget-object v2, p0, LA3/j;->e:LW3/e;
+    invoke-static {v2}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
 
-    check-cast v2, LF3/J;
+    move-result-object v2
 
-    invoke-virtual {v2, v0, p1, v1}, LF3/J;->a(LW3/c;Ljava/lang/Object;Z)V
+    const-string v4, "@"
 
-    return-object p0
+    invoke-static {v3, v4, v2}, LQ/n;->j(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "com.google.common.base.Strings"
+
+    invoke-static {v3}, Ljava/util/logging/Logger;->getLogger(Ljava/lang/String;)Ljava/util/logging/Logger;
+
+    move-result-object v3
+
+    sget-object v4, Ljava/util/logging/Level;->WARNING:Ljava/util/logging/Level;
+
+    const-string v5, "Exception during lenientFormat for "
+
+    invoke-virtual {v5, v2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    const-string v5, "com.google.common.base.Strings"
+
+    const-string v6, "lenientToString"
+
+    move-object v8, v9
+
+    invoke-virtual/range {v3 .. v8}, Ljava/util/logging/Logger;->logp(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    invoke-virtual {v9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v3
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    const-string v5, "<"
+
+    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, " threw "
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, ">"
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    :goto_1
+    aput-object v2, p1, v1
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
 
     :cond_1
-    new-instance p0, LW3/b;
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
 
-    const-string p1, "Cannot encode a second value in the ValueEncoderContext"
+    move-result v1
 
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+    mul-int/lit8 v2, v2, 0x10
 
-    throw p0
+    new-instance v3, Ljava/lang/StringBuilder;
 
-    :pswitch_1
-    iget-boolean v0, p0, LA3/j;->b:Z
+    add-int/2addr v1, v2
 
-    if-nez v0, :cond_2
+    invoke-direct {v3, v1}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    const/4 v0, 0x1
+    move v1, v0
 
-    iput-boolean v0, p0, LA3/j;->b:Z
+    :goto_2
+    array-length v2, p1
 
-    iget-object v0, p0, LA3/j;->d:LW3/c;
+    if-ge v0, v2, :cond_3
 
-    iget-boolean v1, p0, LA3/j;->c:Z
+    const-string v4, "%s"
 
-    iget-object v2, p0, LA3/j;->e:LW3/e;
+    invoke-virtual {p0, v4, v1}, Ljava/lang/String;->indexOf(Ljava/lang/String;I)I
 
-    check-cast v2, LE3/x;
+    move-result v4
 
-    invoke-virtual {v2, v0, p1, v1}, LE3/x;->a(LW3/c;Ljava/lang/Object;Z)V
+    const/4 v5, -0x1
 
-    return-object p0
+    if-ne v4, v5, :cond_2
+
+    goto :goto_3
 
     :cond_2
-    new-instance p0, LW3/b;
+    invoke-virtual {v3, p0, v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
 
-    const-string p1, "Cannot encode a second value in the ValueEncoderContext"
+    add-int/lit8 v1, v0, 0x1
 
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+    aget-object v0, p1, v0
 
-    throw p0
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    :pswitch_2
-    iget-boolean v0, p0, LA3/j;->b:Z
+    add-int/lit8 v0, v4, 0x2
 
-    if-nez v0, :cond_3
+    move v10, v1
 
-    const/4 v0, 0x1
+    move v1, v0
 
-    iput-boolean v0, p0, LA3/j;->b:Z
+    move v0, v10
 
-    iget-object v0, p0, LA3/j;->d:LW3/c;
-
-    iget-boolean v1, p0, LA3/j;->c:Z
-
-    iget-object v2, p0, LA3/j;->e:LW3/e;
-
-    check-cast v2, LC3/v;
-
-    invoke-virtual {v2, v0, p1, v1}, LC3/v;->a(LW3/c;Ljava/lang/Object;Z)V
-
-    return-object p0
+    goto :goto_2
 
     :cond_3
-    new-instance p0, LW3/b;
+    :goto_3
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
 
-    const-string p1, "Cannot encode a second value in the ValueEncoderContext"
+    move-result v4
 
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v3, p0, v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
 
-    throw p0
+    if-ge v0, v2, :cond_5
 
-    :pswitch_3
-    iget-boolean v0, p0, LA3/j;->b:Z
+    const-string p0, " ["
 
-    if-nez v0, :cond_4
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const/4 v0, 0x1
+    add-int/lit8 p0, v0, 0x1
 
-    iput-boolean v0, p0, LA3/j;->b:Z
+    aget-object v0, p1, v0
 
-    iget-object v0, p0, LA3/j;->d:LW3/c;
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    iget-boolean v1, p0, LA3/j;->c:Z
+    :goto_4
+    array-length v0, p1
 
-    iget-object v2, p0, LA3/j;->e:LW3/e;
+    if-ge p0, v0, :cond_4
 
-    check-cast v2, LB3/N;
+    const-string v0, ", "
 
-    invoke-virtual {v2, v0, p1, v1}, LB3/N;->a(LW3/c;Ljava/lang/Object;Z)V
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    return-object p0
+    add-int/lit8 v0, p0, 0x1
+
+    aget-object p0, p1, p0
+
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move p0, v0
+
+    goto :goto_4
 
     :cond_4
-    new-instance p0, LW3/b;
+    const/16 p0, 0x5d
 
-    const-string p1, "Cannot encode a second value in the ValueEncoderContext"
-
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :pswitch_4
-    iget-boolean v0, p0, LA3/j;->b:Z
-
-    if-nez v0, :cond_5
-
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, LA3/j;->b:Z
-
-    iget-object v0, p0, LA3/j;->d:LW3/c;
-
-    iget-boolean v1, p0, LA3/j;->c:Z
-
-    iget-object v2, p0, LA3/j;->e:LW3/e;
-
-    check-cast v2, LA3/h;
-
-    invoke-virtual {v2, v0, p1, v1}, LA3/h;->a(LW3/c;Ljava/lang/Object;Z)V
-
-    return-object p0
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     :cond_5
-    new-instance p0, LW3/b;
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    const-string p1, "Cannot encode a second value in the ValueEncoderContext"
-
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
-.end method
-
-.method public final c(Z)LW3/g;
-    .locals 3
-
-    iget v0, p0, LA3/j;->a:I
-
-    packed-switch v0, :pswitch_data_0
-
-    iget-boolean v0, p0, LA3/j;->b:Z
-
-    if-nez v0, :cond_0
-
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, LA3/j;->b:Z
-
-    iget-object v0, p0, LA3/j;->d:LW3/c;
-
-    iget-boolean v1, p0, LA3/j;->c:Z
-
-    iget-object v2, p0, LA3/j;->e:LW3/e;
-
-    check-cast v2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/w;
-
-    invoke-virtual {v2, v0, p1, v1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/w;->c(LW3/c;IZ)V
+    move-result-object p0
 
     return-object p0
-
-    :cond_0
-    new-instance p0, LW3/b;
-
-    const-string p1, "Cannot encode a second value in the ValueEncoderContext"
-
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :pswitch_0
-    iget-boolean v0, p0, LA3/j;->b:Z
-
-    if-nez v0, :cond_1
-
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, LA3/j;->b:Z
-
-    iget-object v0, p0, LA3/j;->d:LW3/c;
-
-    iget-boolean v1, p0, LA3/j;->c:Z
-
-    iget-object v2, p0, LA3/j;->e:LW3/e;
-
-    check-cast v2, LF3/J;
-
-    invoke-virtual {v2, v0, p1, v1}, LF3/J;->c(LW3/c;IZ)V
-
-    return-object p0
-
-    :cond_1
-    new-instance p0, LW3/b;
-
-    const-string p1, "Cannot encode a second value in the ValueEncoderContext"
-
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :pswitch_1
-    iget-boolean v0, p0, LA3/j;->b:Z
-
-    if-nez v0, :cond_2
-
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, LA3/j;->b:Z
-
-    iget-object v0, p0, LA3/j;->d:LW3/c;
-
-    iget-boolean v1, p0, LA3/j;->c:Z
-
-    iget-object v2, p0, LA3/j;->e:LW3/e;
-
-    check-cast v2, LE3/x;
-
-    invoke-virtual {v2, v0, p1, v1}, LE3/x;->c(LW3/c;IZ)V
-
-    return-object p0
-
-    :cond_2
-    new-instance p0, LW3/b;
-
-    const-string p1, "Cannot encode a second value in the ValueEncoderContext"
-
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :pswitch_2
-    iget-boolean v0, p0, LA3/j;->b:Z
-
-    if-nez v0, :cond_3
-
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, LA3/j;->b:Z
-
-    iget-object v0, p0, LA3/j;->d:LW3/c;
-
-    iget-boolean v1, p0, LA3/j;->c:Z
-
-    iget-object v2, p0, LA3/j;->e:LW3/e;
-
-    check-cast v2, LC3/v;
-
-    invoke-virtual {v2, v0, p1, v1}, LC3/v;->c(LW3/c;IZ)V
-
-    return-object p0
-
-    :cond_3
-    new-instance p0, LW3/b;
-
-    const-string p1, "Cannot encode a second value in the ValueEncoderContext"
-
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :pswitch_3
-    iget-boolean v0, p0, LA3/j;->b:Z
-
-    if-nez v0, :cond_4
-
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, LA3/j;->b:Z
-
-    iget-object v0, p0, LA3/j;->d:LW3/c;
-
-    iget-boolean v1, p0, LA3/j;->c:Z
-
-    iget-object v2, p0, LA3/j;->e:LW3/e;
-
-    check-cast v2, LB3/N;
-
-    invoke-virtual {v2, v0, p1, v1}, LB3/N;->c(LW3/c;IZ)V
-
-    return-object p0
-
-    :cond_4
-    new-instance p0, LW3/b;
-
-    const-string p1, "Cannot encode a second value in the ValueEncoderContext"
-
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :pswitch_4
-    iget-boolean v0, p0, LA3/j;->b:Z
-
-    if-nez v0, :cond_5
-
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, LA3/j;->b:Z
-
-    iget-object v0, p0, LA3/j;->d:LW3/c;
-
-    iget-boolean v1, p0, LA3/j;->c:Z
-
-    iget-object v2, p0, LA3/j;->e:LW3/e;
-
-    check-cast v2, LA3/h;
-
-    invoke-virtual {v2, v0, p1, v1}, LA3/h;->c(LW3/c;IZ)V
-
-    return-object p0
-
-    :cond_5
-    new-instance p0, LW3/b;
-
-    const-string p1, "Cannot encode a second value in the ValueEncoderContext"
-
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
 .end method

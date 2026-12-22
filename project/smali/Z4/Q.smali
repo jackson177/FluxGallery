@@ -1,48 +1,40 @@
-.class public final LZ4/q;
-.super LQ4/l;
+.class public final LZ4/Q;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/c;
+.implements LZ4/S;
 
 
-# static fields
-.field public static final c:LZ4/q;
+# instance fields
+.field public final c:LZ4/j0;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public constructor <init>(LZ4/j0;)V
+    .locals 0
 
-    new-instance v0, LZ4/q;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const/4 v1, 0x1
-
-    invoke-direct {v0, v1}, LQ4/l;-><init>(I)V
-
-    sput-object v0, LZ4/q;->c:LZ4/q;
+    iput-object p1, p0, LZ4/Q;->c:LZ4/j0;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+.method public final a()Z
     .locals 0
 
-    check-cast p1, LG4/g;
+    const/4 p0, 0x0
 
-    instance-of p0, p1, LZ4/s;
+    return p0
+.end method
 
-    if-eqz p0, :cond_0
+.method public final d()LZ4/j0;
+    .locals 0
 
-    check-cast p1, LZ4/s;
+    iget-object p0, p0, LZ4/Q;->c:LZ4/j0;
 
-    goto :goto_0
-
-    :cond_0
-    const/4 p1, 0x0
-
-    :goto_0
-    return-object p1
+    return-object p0
 .end method

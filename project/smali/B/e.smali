@@ -1,73 +1,62 @@
-.class public final synthetic Lb/e;
-.super Ljava/lang/Object;
+.class public final synthetic LB/e;
+.super LQ4/i;
 .source "SourceFile"
 
 # interfaces
-.implements Landroidx/lifecycle/s;
+.implements LP4/a;
 
 
 # instance fields
-.field public final synthetic c:I
+.field public final synthetic n:LB/i;
 
-.field public final synthetic g:Lcom/flux/gallery/Main;
+.field public final synthetic o:LA0/h0;
+
+.field public final synthetic p:LQ4/l;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/flux/gallery/Main;I)V
-    .locals 0
+.method public constructor <init>(LB/i;LA0/h0;LP4/a;)V
+    .locals 6
 
-    iput p2, p0, Lb/e;->c:I
+    iput-object p1, p0, LB/e;->n:LB/i;
 
-    iput-object p1, p0, Lb/e;->g:Lcom/flux/gallery/Main;
+    iput-object p2, p0, LB/e;->o:LA0/h0;
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    check-cast p3, LQ4/l;
+
+    iput-object p3, p0, LB/e;->p:LQ4/l;
+
+    const-class v2, LQ4/j;
+
+    const-string v3, "localRect"
+
+    const/4 v1, 0x0
+
+    const-string v4, "bringChildIntoView$localRect(Landroidx/compose/foundation/relocation/BringIntoViewResponderNode;Landroidx/compose/ui/layout/LayoutCoordinates;Lkotlin/jvm/functions/Function0;)Landroidx/compose/ui/geometry/Rect;"
+
+    const/4 v5, 0x0
+
+    move-object v0, p0
+
+    invoke-direct/range {v0 .. v5}, LQ4/i;-><init>(ILjava/lang/Class;Ljava/lang/String;Ljava/lang/String;I)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final e(Landroidx/lifecycle/u;Landroidx/lifecycle/n;)V
-    .locals 1
+.method public final invoke()Ljava/lang/Object;
+    .locals 2
 
-    iget v0, p0, Lb/e;->c:I
+    iget-object v0, p0, LB/e;->p:LQ4/l;
 
-    packed-switch v0, :pswitch_data_0
+    iget-object v1, p0, LB/e;->o:LA0/h0;
 
-    iget-object p0, p0, Lb/e;->g:Lcom/flux/gallery/Main;
+    iget-object p0, p0, LB/e;->n:LB/i;
 
-    invoke-static {p0, p1, p2}, Lb/o;->b(Lcom/flux/gallery/Main;Landroidx/lifecycle/u;Landroidx/lifecycle/n;)V
-
-    return-void
-
-    :pswitch_0
-    iget-object p0, p0, Lb/e;->g:Lcom/flux/gallery/Main;
-
-    sget-object p1, Landroidx/lifecycle/n;->ON_STOP:Landroidx/lifecycle/n;
-
-    if-ne p2, p1, :cond_0
-
-    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    invoke-static {p0, v1, v0}, LB/i;->D0(LB/i;LA0/h0;LP4/a;)Li0/d;
 
     move-result-object p0
 
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Landroid/view/Window;->peekDecorView()Landroid/view/View;
-
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Landroid/view/View;->cancelPendingInputEvents()V
-
-    :cond_0
-    return-void
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
+    return-object p0
 .end method

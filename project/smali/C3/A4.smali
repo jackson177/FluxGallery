@@ -1,69 +1,116 @@
-.class public final LC3/a4;
+.class public abstract LC3/A4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LW3/d;
-
-
-# static fields
-.field public static final a:LC3/a4;
-
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 3
+.method public static a(Ljava/lang/String;)Li5/x;
+    .locals 2
 
-    new-instance v0, LC3/a4;
+    const-string v0, "javaName"
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sput-object v0, LC3/a4;->a:LC3/a4;
+    invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
-    new-instance v0, LC3/q;
+    move-result v0
 
-    const/4 v1, 0x1
+    const v1, 0x4b88569
 
-    invoke-direct {v0, v1}, LC3/q;-><init>(I)V
+    if-eq v0, v1, :cond_1
 
-    const-class v1, LC3/t;
+    const v1, 0x4c38896
 
-    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+    if-eq v0, v1, :cond_0
 
-    move-result-object v0
+    packed-switch v0, :pswitch_data_0
 
-    const/4 v2, 0x2
+    goto :goto_1
 
-    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
+    :pswitch_0
+    const-string v0, "TLSv1.3"
 
-    move-result-object v0
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+    move-result v0
 
-    move-result-object v0
+    if-eqz v0, :cond_2
 
-    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
+    sget-object p0, Li5/x;->g:Li5/x;
 
-    return-void
-.end method
+    goto :goto_0
 
+    :pswitch_1
+    const-string v0, "TLSv1.2"
 
-# virtual methods
-.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 0
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    if-nez p1, :cond_0
+    move-result v0
 
-    check-cast p2, LW3/e;
+    if-eqz v0, :cond_2
 
-    const/4 p0, 0x0
+    sget-object p0, Li5/x;->h:Li5/x;
 
-    throw p0
+    goto :goto_0
+
+    :pswitch_2
+    const-string v0, "TLSv1.1"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    sget-object p0, Li5/x;->i:Li5/x;
+
+    goto :goto_0
 
     :cond_0
-    new-instance p0, Ljava/lang/ClassCastException;
+    const-string v0, "TLSv1"
 
-    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    throw p0
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    sget-object p0, Li5/x;->j:Li5/x;
+
+    goto :goto_0
+
+    :cond_1
+    const-string v0, "SSLv3"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    sget-object p0, Li5/x;->k:Li5/x;
+
+    :goto_0
+    return-object p0
+
+    :cond_2
+    :goto_1
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "Unexpected TLS version: "
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :pswitch_data_0
+    .packed-switch -0x1dfc3f27
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

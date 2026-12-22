@@ -1,103 +1,99 @@
-.class public final synthetic Lcom/flux/gallery/d;
+.class public final synthetic Lcom/flux/gallery/D;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/e;
+.implements LP4/a;
 
 
 # instance fields
 .field public final synthetic c:I
 
-.field public final synthetic g:Lcom/flux/gallery/Gallery;
+.field public final synthetic g:LQ/Y;
 
-.field public final synthetic h:Ljava/util/List;
+.field public final synthetic h:LQ/Z;
 
-.field public final synthetic i:Ljava/lang/String;
+.field public final synthetic i:LQ/c0;
 
-.field public final synthetic j:I
-
-.field public final synthetic k:I
+.field public final synthetic j:LQ/c0;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/flux/gallery/Gallery;Ljava/util/List;Ljava/lang/String;III)V
-    .locals 0
+.method public synthetic constructor <init>(LQ/Y;LQ/Z;LQ/c0;LQ/c0;)V
+    .locals 1
 
-    iput p6, p0, Lcom/flux/gallery/d;->c:I
+    .line 1
+    const/4 v0, 0x1
 
-    iput-object p1, p0, Lcom/flux/gallery/d;->g:Lcom/flux/gallery/Gallery;
-
-    iput-object p2, p0, Lcom/flux/gallery/d;->h:Ljava/util/List;
-
-    iput-object p3, p0, Lcom/flux/gallery/d;->i:Ljava/lang/String;
-
-    iput p4, p0, Lcom/flux/gallery/d;->j:I
-
-    iput p5, p0, Lcom/flux/gallery/d;->k:I
+    iput v0, p0, Lcom/flux/gallery/D;->c:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/flux/gallery/D;->g:LQ/Y;
+
+    iput-object p2, p0, Lcom/flux/gallery/D;->h:LQ/Z;
+
+    iput-object p3, p0, Lcom/flux/gallery/D;->i:LQ/c0;
+
+    iput-object p4, p0, Lcom/flux/gallery/D;->j:LQ/c0;
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(LQ/c0;LQ/c0;LQ/Y;LQ/Z;)V
+    .locals 1
+
+    .line 2
+    const/4 v0, 0x0
+
+    iput v0, p0, Lcom/flux/gallery/D;->c:I
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/flux/gallery/D;->i:LQ/c0;
+
+    iput-object p2, p0, Lcom/flux/gallery/D;->j:LQ/c0;
+
+    iput-object p3, p0, Lcom/flux/gallery/D;->g:LQ/Y;
+
+    iput-object p4, p0, Lcom/flux/gallery/D;->h:LQ/Z;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 8
+.method public final invoke()Ljava/lang/Object;
+    .locals 3
 
-    iget v0, p0, Lcom/flux/gallery/d;->c:I
+    iget v0, p0, Lcom/flux/gallery/D;->c:I
 
     packed-switch v0, :pswitch_data_0
 
-    move-object v6, p1
+    iget-object v0, p0, Lcom/flux/gallery/D;->g:LQ/Y;
 
-    check-cast v6, LQ/m;
+    iget-object v1, p0, Lcom/flux/gallery/D;->h:LQ/Z;
 
-    check-cast p2, Ljava/lang/Integer;
+    iget-object v2, p0, Lcom/flux/gallery/D;->i:LQ/c0;
 
-    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
+    iget-object p0, p0, Lcom/flux/gallery/D;->j:LQ/c0;
 
-    move-result v7
-
-    iget v4, p0, Lcom/flux/gallery/d;->j:I
-
-    iget v5, p0, Lcom/flux/gallery/d;->k:I
-
-    iget-object v1, p0, Lcom/flux/gallery/d;->g:Lcom/flux/gallery/Gallery;
-
-    iget-object v2, p0, Lcom/flux/gallery/d;->h:Ljava/util/List;
-
-    iget-object v3, p0, Lcom/flux/gallery/d;->i:Ljava/lang/String;
-
-    invoke-static/range {v1 .. v7}, Lcom/flux/gallery/BrowseKt;->r(Lcom/flux/gallery/Gallery;Ljava/util/List;Ljava/lang/String;IILQ/m;I)LC4/n;
+    invoke-static {v0, v1, v2, p0}, Lcom/flux/gallery/DetailKt$Player$1$5;->a(LQ/Y;LQ/Z;LQ/c0;LQ/c0;)LC4/n;
 
     move-result-object p0
 
     return-object p0
 
     :pswitch_0
-    move-object v5, p1
+    iget-object v0, p0, Lcom/flux/gallery/D;->i:LQ/c0;
 
-    check-cast v5, LQ/m;
+    iget-object v1, p0, Lcom/flux/gallery/D;->j:LQ/c0;
 
-    check-cast p2, Ljava/lang/Integer;
+    iget-object v2, p0, Lcom/flux/gallery/D;->g:LQ/Y;
 
-    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
+    iget-object p0, p0, Lcom/flux/gallery/D;->h:LQ/Z;
 
-    move-result v6
-
-    iget v3, p0, Lcom/flux/gallery/d;->j:I
-
-    iget v4, p0, Lcom/flux/gallery/d;->k:I
-
-    iget-object v0, p0, Lcom/flux/gallery/d;->g:Lcom/flux/gallery/Gallery;
-
-    iget-object v1, p0, Lcom/flux/gallery/d;->h:Ljava/util/List;
-
-    iget-object v2, p0, Lcom/flux/gallery/d;->i:Ljava/lang/String;
-
-    invoke-static/range {v0 .. v6}, Lcom/flux/gallery/BrowseKt;->l(Lcom/flux/gallery/Gallery;Ljava/util/List;Ljava/lang/String;IILQ/m;I)LC4/n;
+    invoke-static {v2, p0, v0, v1}, Lcom/flux/gallery/DetailKt$Player$1$5;->g(LQ/Y;LQ/Z;LQ/c0;LQ/c0;)LC4/n;
 
     move-result-object p0
 

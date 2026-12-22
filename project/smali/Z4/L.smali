@@ -1,3 +1,7 @@
-.class public final LZ4/l;
-.super LZ4/h0;
+.class public final LZ4/L;
+.super Le5/v;
 .source "SourceFile"
+
+
+# instance fields
+.field public c:J

@@ -1,317 +1,138 @@
-.class public final Ls2/a;
+.class public final LS2/a;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-
-# static fields
-.field public static final c:Ljava/util/regex/Pattern;
-
-.field public static final d:Ljava/util/regex/Pattern;
+# interfaces
+.implements LS2/e;
 
 
 # instance fields
-.field public final a:LD1/w;
+.field public final b:I
 
-.field public final b:Ljava/lang/StringBuilder;
+.field public final c:Z
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 1
-
-    const-string v0, "\\[voice=\"([^\"]*)\"\\]"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Ls2/a;->c:Ljava/util/regex/Pattern;
-
-    const-string v0, "^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Ls2/a;->d:Ljava/util/regex/Pattern;
-
-    return-void
-.end method
-
-.method public constructor <init>()V
+.method public constructor <init>(I)V
     .locals 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    new-instance v0, LD1/w;
-
-    invoke-direct {v0}, LD1/w;-><init>()V
-
-    iput-object v0, p0, Ls2/a;->a:LD1/w;
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    iput-object v0, p0, Ls2/a;->b:Ljava/lang/StringBuilder;
-
-    return-void
-.end method
-
-.method public static a(LD1/w;Ljava/lang/StringBuilder;)Ljava/lang/String;
-    .locals 5
+    iput p1, p0, LS2/a;->b:I
 
     const/4 v0, 0x0
 
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->setLength(I)V
+    iput-boolean v0, p0, LS2/a;->c:Z
 
-    iget v1, p0, LD1/w;->b:I
+    if-lez p1, :cond_0
 
-    iget v2, p0, LD1/w;->c:I
-
-    :goto_0
-    if-ge v1, v2, :cond_5
-
-    if-nez v0, :cond_5
-
-    iget-object v3, p0, LD1/w;->a:[B
-
-    aget-byte v3, v3, v1
-
-    int-to-char v3, v3
-
-    const/16 v4, 0x41
-
-    if-lt v3, v4, :cond_0
-
-    const/16 v4, 0x5a
-
-    if-le v3, v4, :cond_4
+    return-void
 
     :cond_0
-    const/16 v4, 0x61
+    new-instance p0, Ljava/lang/IllegalArgumentException;
 
-    if-lt v3, v4, :cond_1
+    const-string p1, "durationMillis must be > 0."
 
-    const/16 v4, 0x7a
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    if-le v3, v4, :cond_4
-
-    :cond_1
-    const/16 v4, 0x30
-
-    if-lt v3, v4, :cond_2
-
-    const/16 v4, 0x39
-
-    if-le v3, v4, :cond_4
-
-    :cond_2
-    const/16 v4, 0x23
-
-    if-eq v3, v4, :cond_4
-
-    const/16 v4, 0x2d
-
-    if-eq v3, v4, :cond_4
-
-    const/16 v4, 0x2e
-
-    if-eq v3, v4, :cond_4
-
-    const/16 v4, 0x5f
-
-    if-ne v3, v4, :cond_3
-
-    goto :goto_1
-
-    :cond_3
-    const/4 v0, 0x1
-
-    goto :goto_0
-
-    :cond_4
-    :goto_1
-    add-int/lit8 v1, v1, 0x1
-
-    invoke-virtual {p1, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    goto :goto_0
-
-    :cond_5
-    iget v0, p0, LD1/w;->b:I
-
-    sub-int/2addr v1, v0
-
-    invoke-virtual {p0, v1}, LD1/w;->H(I)V
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
+    throw p0
 .end method
 
-.method public static b(LD1/w;Ljava/lang/StringBuilder;)Ljava/lang/String;
+
+# virtual methods
+.method public final a(LG2/s;LQ2/j;)LS2/f;
     .locals 2
 
-    invoke-static {p0}, Ls2/a;->c(LD1/w;)V
-
-    invoke-virtual {p0}, LD1/w;->a()I
-
-    move-result v0
+    instance-of v0, p2, LQ2/p;
 
     if-nez v0, :cond_0
 
-    const/4 p0, 0x0
+    new-instance p0, LS2/d;
+
+    invoke-direct {p0, p1, p2}, LS2/d;-><init>(LG2/s;LQ2/j;)V
 
     return-object p0
 
     :cond_0
-    invoke-static {p0, p1}, Ls2/a;->a(LD1/w;Ljava/lang/StringBuilder;)Ljava/lang/String;
+    move-object v0, p2
 
-    move-result-object p1
+    check-cast v0, LQ2/p;
 
-    const-string v0, ""
+    iget-object v0, v0, LQ2/p;->c:LH2/g;
 
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    sget-object v1, LH2/g;->c:LH2/g;
 
-    move-result v1
+    if-ne v0, v1, :cond_1
 
-    if-nez v1, :cond_1
+    new-instance p0, LS2/d;
 
-    return-object p1
-
-    :cond_1
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {p0}, LD1/w;->u()I
-
-    move-result p0
-
-    int-to-char p0, p0
-
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
+    invoke-direct {p0, p1, p2}, LS2/d;-><init>(LG2/s;LQ2/j;)V
 
     return-object p0
+
+    :cond_1
+    new-instance v0, LS2/b;
+
+    iget v1, p0, LS2/a;->b:I
+
+    iget-boolean p0, p0, LS2/a;->c:Z
+
+    invoke-direct {v0, p1, p2, v1, p0}, LS2/b;-><init>(LG2/s;LQ2/j;IZ)V
+
+    return-object v0
 .end method
 
-.method public static c(LD1/w;)V
-    .locals 8
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 3
 
     const/4 v0, 0x1
 
-    :goto_0
-    move v1, v0
+    if-ne p0, p1, :cond_0
 
-    :goto_1
-    invoke-virtual {p0}, LD1/w;->a()I
-
-    move-result v2
-
-    if-lez v2, :cond_4
-
-    if-eqz v1, :cond_4
-
-    iget v1, p0, LD1/w;->b:I
-
-    iget-object v2, p0, LD1/w;->a:[B
-
-    aget-byte v3, v2, v1
-
-    int-to-char v4, v3
-
-    const/16 v5, 0x9
-
-    if-eq v4, v5, :cond_3
-
-    const/16 v5, 0xa
-
-    if-eq v4, v5, :cond_3
-
-    const/16 v5, 0xc
-
-    if-eq v4, v5, :cond_3
-
-    const/16 v5, 0xd
-
-    if-eq v4, v5, :cond_3
-
-    const/16 v5, 0x20
-
-    if-eq v4, v5, :cond_3
-
-    iget v4, p0, LD1/w;->c:I
-
-    add-int/lit8 v5, v1, 0x2
-
-    if-gt v5, v4, :cond_2
-
-    add-int/lit8 v1, v1, 0x1
-
-    const/16 v6, 0x2f
-
-    if-ne v3, v6, :cond_2
-
-    aget-byte v1, v2, v1
-
-    const/16 v3, 0x2a
-
-    if-ne v1, v3, :cond_2
-
-    :goto_2
-    add-int/lit8 v1, v5, 0x1
-
-    if-ge v1, v4, :cond_1
-
-    aget-byte v7, v2, v5
-
-    int-to-char v7, v7
-
-    if-ne v7, v3, :cond_0
-
-    aget-byte v7, v2, v1
-
-    int-to-char v7, v7
-
-    if-ne v7, v6, :cond_0
-
-    add-int/lit8 v5, v5, 0x2
-
-    move v4, v5
-
-    goto :goto_2
+    return v0
 
     :cond_0
-    move v5, v1
+    instance-of v1, p1, LS2/a;
 
-    goto :goto_2
+    if-eqz v1, :cond_1
+
+    check-cast p1, LS2/a;
+
+    iget v1, p1, LS2/a;->b:I
+
+    iget v2, p0, LS2/a;->b:I
+
+    if-ne v2, v1, :cond_1
+
+    iget-boolean p0, p0, LS2/a;->c:Z
+
+    iget-boolean p1, p1, LS2/a;->c:Z
+
+    if-ne p0, p1, :cond_1
+
+    goto :goto_0
 
     :cond_1
-    iget v1, p0, LD1/w;->b:I
+    const/4 v0, 0x0
 
-    sub-int/2addr v4, v1
+    :goto_0
+    return v0
+.end method
 
-    invoke-virtual {p0, v4}, LD1/w;->H(I)V
+.method public final hashCode()I
+    .locals 1
 
-    goto :goto_0
+    iget v0, p0, LS2/a;->b:I
 
-    :cond_2
-    const/4 v1, 0x0
+    mul-int/lit8 v0, v0, 0x1f
 
-    goto :goto_1
+    iget-boolean p0, p0, LS2/a;->c:Z
 
-    :cond_3
-    invoke-virtual {p0, v0}, LD1/w;->H(I)V
+    invoke-static {p0}, Ljava/lang/Boolean;->hashCode(Z)I
 
-    goto :goto_0
+    move-result p0
 
-    :cond_4
-    return-void
+    add-int/2addr p0, v0
+
+    return p0
 .end method

@@ -1,69 +1,98 @@
-.class public final LA3/s2;
+.class public abstract LA3/S2;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LW3/d;
-
-
-# static fields
-.field public static final a:LA3/s2;
-
 
 # direct methods
-.method static constructor <clinit>()V
+.method public static a(LB3/H;Ljava/util/Collection;)Z
     .locals 3
 
-    new-instance v0, LA3/s2;
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    instance-of v0, p1, LF3/x;
 
-    sput-object v0, LA3/s2;->a:LA3/s2;
+    if-eqz v0, :cond_0
 
-    new-instance v0, LA3/b;
+    check-cast p1, LF3/x;
+
+    invoke-interface {p1}, LF3/x;->a()Ljava/util/Set;
+
+    move-result-object p1
+
+    :cond_0
+    instance-of v0, p1, Ljava/util/Set;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_3
+
+    invoke-interface {p1}, Ljava/util/Collection;->size()I
+
+    move-result v0
+
+    invoke-interface {p0}, Ljava/util/Set;->size()I
+
+    move-result v2
+
+    if-le v0, v2, :cond_3
+
+    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    :cond_1
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-interface {p1, v0}, Ljava/util/Collection;->contains(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    invoke-interface {p0}, Ljava/util/Iterator;->remove()V
 
     const/4 v1, 0x1
 
-    invoke-direct {v0, v1}, LA3/b;-><init>(I)V
+    goto :goto_0
 
-    const-class v1, LA3/f;
+    :cond_2
+    return v1
 
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
+    :cond_3
+    invoke-interface {p1}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :goto_1
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
 
-    const/4 v2, 0x2
+    invoke-interface {p0, v0}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
 
-    invoke-static {v0, v2}, LA0/E;->b(Ljava/util/HashMap;I)LA3/b;
+    move-result v0
 
-    move-result-object v0
+    or-int/2addr v1, v0
 
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
+    goto :goto_1
 
-    move-result-object v0
-
-    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 0
-
-    if-nez p1, :cond_0
-
-    check-cast p2, LW3/e;
-
-    const/4 p0, 0x0
-
-    throw p0
-
-    :cond_0
-    new-instance p0, Ljava/lang/ClassCastException;
-
-    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
-
-    throw p0
+    :cond_4
+    return v1
 .end method

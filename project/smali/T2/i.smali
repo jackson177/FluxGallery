@@ -1,90 +1,52 @@
-.class public final Lt2/i;
-.super Ljava/lang/Object;
+.class public final synthetic LT2/i;
+.super LQ4/i;
 .source "SourceFile"
+
+# interfaces
+.implements LP4/a;
 
 
 # static fields
-.field public static final e:[B
-
-
-# instance fields
-.field public a:Z
-
-.field public b:I
-
-.field public c:I
-
-.field public d:[B
+.field public static final n:LT2/i;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .locals 7
 
-    const/4 v0, 0x3
+    new-instance v6, LT2/i;
 
-    new-array v0, v0, [B
+    const-string v4, "currentTimeMillis()J"
 
-    fill-array-data v0, :array_0
+    const/4 v5, 0x0
 
-    sput-object v0, Lt2/i;->e:[B
+    const/4 v1, 0x0
+
+    const-class v2, Ljava/lang/System;
+
+    const-string v3, "currentTimeMillis"
+
+    move-object v0, v6
+
+    invoke-direct/range {v0 .. v5}, LQ4/i;-><init>(ILjava/lang/Class;Ljava/lang/String;Ljava/lang/String;I)V
+
+    sput-object v6, LT2/i;->n:LT2/i;
 
     return-void
-
-    nop
-
-    :array_0
-    .array-data 1
-        0x0t
-        0x0t
-        0x1t
-    .end array-data
 .end method
 
 
 # virtual methods
-.method public final a([BII)V
-    .locals 3
+.method public final invoke()Ljava/lang/Object;
+    .locals 2
 
-    iget-boolean v0, p0, Lt2/i;->a:Z
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    if-nez v0, :cond_0
+    move-result-wide v0
 
-    return-void
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
-    :cond_0
-    sub-int/2addr p3, p2
+    move-result-object p0
 
-    iget-object v0, p0, Lt2/i;->d:[B
-
-    array-length v1, v0
-
-    iget v2, p0, Lt2/i;->b:I
-
-    add-int/2addr v2, p3
-
-    if-ge v1, v2, :cond_1
-
-    mul-int/lit8 v2, v2, 0x2
-
-    invoke-static {v0, v2}, Ljava/util/Arrays;->copyOf([BI)[B
-
-    move-result-object v0
-
-    iput-object v0, p0, Lt2/i;->d:[B
-
-    :cond_1
-    iget-object v0, p0, Lt2/i;->d:[B
-
-    iget v1, p0, Lt2/i;->b:I
-
-    invoke-static {p1, p2, v0, v1, p3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    iget p1, p0, Lt2/i;->b:I
-
-    add-int/2addr p1, p3
-
-    iput p1, p0, Lt2/i;->b:I
-
-    return-void
+    return-object p0
 .end method

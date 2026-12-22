@@ -1,3 +1,3 @@
-.class public abstract Lcom/google/android/gms/internal/mlkit_vision_face_bundled/c6;
+.class public abstract Lcom/google/android/gms/internal/mlkit_vision_face_bundled/C6;
 .super Ljava/lang/Object;
 .source "SourceFile"

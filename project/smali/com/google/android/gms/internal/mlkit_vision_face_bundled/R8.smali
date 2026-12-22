@@ -1,157 +1,134 @@
-.class public final enum Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-.super Ljava/lang/Enum;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_face_bundled/R8;
+.super Lcom/google/android/gms/internal/mlkit_vision_face_bundled/U8;
 .source "SourceFile"
 
 
-# static fields
-.field public static final enum c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-.field public static final enum g:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-.field public static final enum h:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-.field public static final enum i:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-.field public static final enum j:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-.field public static final enum k:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-.field public static final enum l:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-.field public static final enum m:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-.field public static final enum n:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-.field public static final enum o:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-.field public static final synthetic p:[Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-
 # direct methods
-.method static constructor <clinit>()V
-    .locals 12
+.method public constructor <init>(Lsun/misc/Unsafe;)V
+    .locals 0
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const-string v1, "VOID"
-
-    const/4 v2, 0x0
-
-    invoke-direct {v0, v1, v2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->c:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    new-instance v1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const-string v2, "INT"
-
-    const/4 v3, 0x1
-
-    invoke-direct {v1, v2, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v1, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->g:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    new-instance v2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const-string v3, "LONG"
-
-    const/4 v4, 0x2
-
-    invoke-direct {v2, v3, v4}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v2, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->h:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    new-instance v3, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const-string v4, "FLOAT"
-
-    const/4 v5, 0x3
-
-    invoke-direct {v3, v4, v5}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v3, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->i:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    new-instance v4, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const-string v5, "DOUBLE"
-
-    const/4 v6, 0x4
-
-    invoke-direct {v4, v5, v6}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v4, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->j:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    new-instance v5, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const-string v6, "BOOLEAN"
-
-    const/4 v7, 0x5
-
-    invoke-direct {v5, v6, v7}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v5, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->k:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    new-instance v6, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const-string v7, "STRING"
-
-    const/4 v8, 0x6
-
-    invoke-direct {v6, v7, v8}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v6, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->l:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    new-instance v7, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    sget-object v8, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/W7;->g:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/V7;
-
-    const-string v8, "BYTE_STRING"
-
-    const/4 v9, 0x7
-
-    invoke-direct {v7, v8, v9}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v7, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->m:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    new-instance v8, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const-string v9, "ENUM"
-
-    const/16 v10, 0x8
-
-    invoke-direct {v8, v9, v10}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v8, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->n:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    new-instance v9, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    const-string v10, "MESSAGE"
-
-    const/16 v11, 0x9
-
-    invoke-direct {v9, v10, v11}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v9, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->o:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    filled-new-array/range {v0 .. v9}, [Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-
-    move-result-object v0
-
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->p:[Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
+    invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/U8;-><init>(Lsun/misc/Unsafe;)V
 
     return-void
 .end method
 
-.method public static values()[Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
-    .locals 1
 
-    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->p:[Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
+# virtual methods
+.method public final a(JLjava/lang/Object;)D
+    .locals 0
 
-    invoke-virtual {v0}, [Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;->clone()Ljava/lang/Object;
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/U8;->a:Lsun/misc/Unsafe;
 
-    move-result-object v0
+    invoke-virtual {p0, p3, p1, p2}, Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J
 
-    check-cast v0, [Lcom/google/android/gms/internal/mlkit_vision_face_bundled/r8;
+    move-result-wide p0
 
-    return-object v0
+    invoke-static {p0, p1}, Ljava/lang/Double;->longBitsToDouble(J)D
+
+    move-result-wide p0
+
+    return-wide p0
+.end method
+
+.method public final b(JLjava/lang/Object;)F
+    .locals 0
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/U8;->a:Lsun/misc/Unsafe;
+
+    invoke-virtual {p0, p3, p1, p2}, Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I
+
+    move-result p0
+
+    invoke-static {p0}, Ljava/lang/Float;->intBitsToFloat(I)F
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final c(Ljava/lang/Object;JZ)V
+    .locals 0
+
+    sget-boolean p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/V8;->g:Z
+
+    if-eqz p0, :cond_0
+
+    invoke-static {p1, p2, p3, p4}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/V8;->b(Ljava/lang/Object;JB)V
+
+    return-void
+
+    :cond_0
+    invoke-static {p1, p2, p3, p4}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/V8;->c(Ljava/lang/Object;JB)V
+
+    return-void
+.end method
+
+.method public final d(Ljava/lang/Object;JB)V
+    .locals 0
+
+    sget-boolean p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/V8;->g:Z
+
+    if-eqz p0, :cond_0
+
+    invoke-static {p1, p2, p3, p4}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/V8;->b(Ljava/lang/Object;JB)V
+
+    return-void
+
+    :cond_0
+    invoke-static {p1, p2, p3, p4}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/V8;->c(Ljava/lang/Object;JB)V
+
+    return-void
+.end method
+
+.method public final e(Ljava/lang/Object;JD)V
+    .locals 6
+
+    invoke-static {p4, p5}, Ljava/lang/Double;->doubleToLongBits(D)J
+
+    move-result-wide v4
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/U8;->a:Lsun/misc/Unsafe;
+
+    move-object v1, p1
+
+    move-wide v2, p2
+
+    invoke-virtual/range {v0 .. v5}, Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V
+
+    return-void
+.end method
+
+.method public final f(Ljava/lang/Object;JF)V
+    .locals 0
+
+    invoke-static {p4}, Ljava/lang/Float;->floatToIntBits(F)I
+
+    move-result p4
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/U8;->a:Lsun/misc/Unsafe;
+
+    invoke-virtual {p0, p1, p2, p3, p4}, Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V
+
+    return-void
+.end method
+
+.method public final g(JLjava/lang/Object;)Z
+    .locals 0
+
+    sget-boolean p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/V8;->g:Z
+
+    if-eqz p0, :cond_0
+
+    invoke-static {p1, p2, p3}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/V8;->q(JLjava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+
+    :cond_0
+    invoke-static {p1, p2, p3}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/V8;->r(JLjava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
 .end method

@@ -1,1202 +1,459 @@
-.class public abstract LD1/b;
+.class public final LD1/B;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final a:Ljava/util/regex/Pattern;
+# instance fields
+.field public a:J
 
-.field public static final b:Ljava/util/regex/Pattern;
+.field public b:J
 
-.field public static final c:Ljava/util/regex/Pattern;
+.field public c:J
 
-.field public static final d:Ljava/util/HashMap;
+.field public final d:Ljava/lang/ThreadLocal;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 7
+.method public constructor <init>()V
+    .locals 2
 
-    const-string v0, "^rgb\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$"
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+    new-instance v0, Ljava/lang/ThreadLocal;
 
-    move-result-object v0
+    invoke-direct {v0}, Ljava/lang/ThreadLocal;-><init>()V
 
-    sput-object v0, LD1/b;->a:Ljava/util/regex/Pattern;
+    iput-object v0, p0, LD1/B;->d:Ljava/lang/ThreadLocal;
 
-    const-string v0, "^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$"
+    const-wide/16 v0, 0x0
 
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, LD1/b;->b:Ljava/util/regex/Pattern;
-
-    const-string v0, "^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d*\\.?\\d*?)\\)$"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, LD1/b;->c:Ljava/util/regex/Pattern;
-
-    new-instance v0, Ljava/util/HashMap;
-
-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
-
-    sput-object v0, LD1/b;->d:Ljava/util/HashMap;
-
-    const v1, -0xf0701
-
-    const-string v2, "aliceblue"
-
-    const v3, -0x51429
-
-    const-string v4, "antiquewhite"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xff0001
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "aqua"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v2, -0x80002c
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    const-string v3, "aquamarine"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v2, -0xf0001
-
-    const-string v3, "azure"
-
-    const v4, -0xa0a24
-
-    const-string v5, "beige"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const/16 v2, -0x1b3c
-
-    const-string v3, "bisque"
-
-    const/high16 v4, -0x1000000
-
-    const-string v5, "black"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const/16 v2, -0x1433
-
-    const-string v3, "blanchedalmond"
-
-    const v4, -0xffff01
-
-    const-string v5, "blue"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v2, -0x75d41e
-
-    const-string v3, "blueviolet"
-
-    const v4, -0x5ad5d6
-
-    const-string v5, "brown"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v2, -0x214779
-
-    const-string v3, "burlywood"
-
-    const v4, -0xa06160
-
-    const-string v5, "cadetblue"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v2, -0x800100
-
-    const-string v3, "chartreuse"
-
-    const v4, -0x2d96e2
-
-    const-string v5, "chocolate"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v2, -0x80b0
-
-    const-string v3, "coral"
-
-    const v4, -0x9b6a13
-
-    const-string v5, "cornflowerblue"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const/16 v2, -0x724
-
-    const-string v3, "cornsilk"
-
-    const v4, -0x23ebc4
-
-    const-string v5, "crimson"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const-string v2, "cyan"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v1, -0xffff75
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "darkblue"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v1, -0xff7475
-
-    const-string v2, "darkcyan"
-
-    const v3, -0x4779f5
-
-    const-string v4, "darkgoldenrod"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x565657
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "darkgray"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v2, -0xff9c00
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    const-string v3, "darkgreen"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const-string v2, "darkgrey"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v1, -0x424895
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "darkkhaki"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v1, -0x74ff75
-
-    const-string v2, "darkmagenta"
-
-    const v3, -0xaa94d1
-
-    const-string v4, "darkolivegreen"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const/16 v1, -0x7400
-
-    const-string v2, "darkorange"
-
-    const v3, -0x66cd34
-
-    const-string v4, "darkorchid"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const/high16 v1, -0x750000
-
-    const-string v2, "darkred"
-
-    const v3, -0x166986
-
-    const-string v4, "darksalmon"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x704371
-
-    const-string v2, "darkseagreen"
-
-    const v3, -0xb7c275
-
-    const-string v4, "darkslateblue"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xd0b0b1
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "darkslategray"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const-string v2, "darkslategrey"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v1, -0xff312f
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "darkturquoise"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v1, -0x6bff2d
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "darkviolet"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v1, -0xeb6d
-
-    const-string v2, "deeppink"
-
-    const v3, -0xff4001
-
-    const-string v4, "deepskyblue"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x969697
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "dimgray"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const-string v2, "dimgrey"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v1, -0xe16f01
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "dodgerblue"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v1, -0x4dddde
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "firebrick"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const/16 v1, -0x510
-
-    const-string v2, "floralwhite"
-
-    const v3, -0xdd74de
-
-    const-string v4, "forestgreen"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xff01
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "fuchsia"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v2, -0x232324
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    const-string v3, "gainsboro"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v2, -0x70701
-
-    const-string v3, "ghostwhite"
-
-    const/16 v4, -0x2900
-
-    const-string v5, "gold"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v2, -0x255ae0
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    const-string v3, "goldenrod"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v2, -0x7f7f80
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    const-string v3, "gray"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v3, -0xff8000
-
-    const-string v4, "green"
-
-    const v5, -0x5200d1
-
-    const-string v6, "greenyellow"
-
-    invoke-static {v3, v0, v4, v5, v6}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const-string v3, "grey"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v2, -0xf0010
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    const-string v3, "honeydew"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v2, -0x964c
-
-    const-string v3, "hotpink"
-
-    const v4, -0x32a3a4
-
-    const-string v5, "indianred"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v2, -0xb4ff7e
-
-    const-string v3, "indigo"
-
-    const/16 v4, -0x10
-
-    const-string v5, "ivory"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v2, -0xf1974
-
-    const-string v3, "khaki"
-
-    const v4, -0x191906
-
-    const-string v5, "lavender"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const/16 v2, -0xf0b
-
-    const-string v3, "lavenderblush"
-
-    const v4, -0x830400
-
-    const-string v5, "lawngreen"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const/16 v2, -0x533
-
-    const-string v3, "lemonchiffon"
-
-    const v4, -0x52271a
-
-    const-string v5, "lightblue"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v2, -0xf7f80
-
-    const-string v3, "lightcoral"
-
-    const v4, -0x1f0001
-
-    const-string v5, "lightcyan"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v2, -0x5052e
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    const-string v3, "lightgoldenrodyellow"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v2, -0x2c2c2d
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    const-string v3, "lightgray"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v3, -0x6f1170
-
-    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v3
-
-    const-string v4, "lightgreen"
-
-    invoke-virtual {v0, v4, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const-string v3, "lightgrey"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const/16 v2, -0x493f
-
-    const-string v3, "lightpink"
-
-    const/16 v4, -0x5f86
-
-    const-string v5, "lightsalmon"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v2, -0xdf4d56
-
-    const-string v3, "lightseagreen"
-
-    const v4, -0x783106
-
-    const-string v5, "lightskyblue"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v2, -0x887767
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    const-string v3, "lightslategray"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const-string v3, "lightslategrey"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v2, -0x4f3b22
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    const-string v3, "lightsteelblue"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const/16 v2, -0x20
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    const-string v3, "lightyellow"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v2, -0xff0100
-
-    const-string v3, "lime"
-
-    const v4, -0xcd32ce
-
-    const-string v5, "limegreen"
-
-    invoke-static {v2, v0, v3, v4, v5}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v2, -0x50f1a
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    const-string v3, "linen"
-
-    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const-string v2, "magenta"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const/high16 v1, -0x800000    # Float.NEGATIVE_INFINITY
-
-    const-string v2, "maroon"
-
-    const v3, -0x993256
-
-    const-string v4, "mediumaquamarine"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xffff33
-
-    const-string v2, "mediumblue"
-
-    const v3, -0x45aa2d
-
-    const-string v4, "mediumorchid"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x6c8f25
-
-    const-string v2, "mediumpurple"
-
-    const v3, -0xc34c8f
-
-    const-string v4, "mediumseagreen"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x849712
-
-    const-string v2, "mediumslateblue"
-
-    const v3, -0xff0566
-
-    const-string v4, "mediumspringgreen"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xb72e34
-
-    const-string v2, "mediumturquoise"
-
-    const v3, -0x38ea7b
-
-    const-string v4, "mediumvioletred"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xe6e690
-
-    const-string v2, "midnightblue"
-
-    const v3, -0xa0006
-
-    const-string v4, "mintcream"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const/16 v1, -0x1b1f
-
-    const-string v2, "mistyrose"
-
-    const/16 v3, -0x1b4b
-
-    const-string v4, "moccasin"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const/16 v1, -0x2153
-
-    const-string v2, "navajowhite"
-
-    const v3, -0xffff80
-
-    const-string v4, "navy"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x20a1a
-
-    const-string v2, "oldlace"
-
-    const v3, -0x7f8000
-
-    const-string v4, "olive"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x9471dd
-
-    const-string v2, "olivedrab"
-
-    const/16 v3, -0x5b00
-
-    const-string v4, "orange"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xbb00
-
-    const-string v2, "orangered"
-
-    const v3, -0x258f2a
-
-    const-string v4, "orchid"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x111756
-
-    const-string v2, "palegoldenrod"
-
-    const v3, -0x670468
-
-    const-string v4, "palegreen"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x501112
-
-    const-string v2, "paleturquoise"
-
-    const v3, -0x248f6d
-
-    const-string v4, "palevioletred"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const/16 v1, -0x102b
-
-    const-string v2, "papayawhip"
-
-    const/16 v3, -0x2547
-
-    const-string v4, "peachpuff"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x327ac1
-
-    const-string v2, "peru"
-
-    const/16 v3, -0x3f35
-
-    const-string v4, "pink"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x225f23
-
-    const-string v2, "plum"
-
-    const v3, -0x4f1f1a
-
-    const-string v4, "powderblue"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x7fff80
-
-    const-string v2, "purple"
-
-    const v3, -0x99cc67
-
-    const-string v4, "rebeccapurple"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const/high16 v1, -0x10000
-
-    const-string v2, "red"
-
-    const v3, -0x437071
-
-    const-string v4, "rosybrown"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xbe961f
-
-    const-string v2, "royalblue"
-
-    const v3, -0x74baed
-
-    const-string v4, "saddlebrown"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x57f8e
-
-    const-string v2, "salmon"
-
-    const v3, -0xb5ba0
-
-    const-string v4, "sandybrown"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xd174a9
-
-    const-string v2, "seagreen"
-
-    const/16 v3, -0xa12
-
-    const-string v4, "seashell"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x5fadd3
-
-    const-string v2, "sienna"
-
-    const v3, -0x3f3f40
-
-    const-string v4, "silver"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x783115
-
-    const-string v2, "skyblue"
-
-    const v3, -0x95a533
-
-    const-string v4, "slateblue"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x8f7f70
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "slategray"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const-string v2, "slategrey"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const/16 v1, -0x506
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "snow"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v1, -0xff0081
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "springgreen"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    const v1, -0xb97d4c
-
-    const-string v2, "steelblue"
-
-    const v3, -0x2d4b74
-
-    const-string v4, "tan"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xff7f80
-
-    const-string v2, "teal"
-
-    const v3, -0x274028
-
-    const-string v4, "thistle"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x9cb9
-
-    const-string v2, "tomato"
-
-    const/4 v3, 0x0
-
-    const-string v4, "transparent"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xbf1f30
-
-    const-string v2, "turquoise"
-
-    const v3, -0x117d12
-
-    const-string v4, "violet"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xa214d
-
-    const-string v2, "wheat"
-
-    const/4 v3, -0x1
-
-    const-string v4, "white"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0xa0a0b
-
-    const-string v2, "whitesmoke"
-
-    const/16 v3, -0x100
-
-    const-string v4, "yellow"
-
-    invoke-static {v1, v0, v2, v3, v4}, LA0/E;->q(ILjava/util/HashMap;Ljava/lang/String;ILjava/lang/String;)V
-
-    const v1, -0x6532ce
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    const-string v2, "yellowgreen"
-
-    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {p0, v0, v1}, LD1/B;->e(J)V
 
     return-void
 .end method
 
-.method public static a(Ljava/lang/String;Z)I
-    .locals 5
 
-    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+# virtual methods
+.method public final declared-synchronized a(J)J
+    .locals 4
 
-    move-result v0
+    monitor-enter p0
 
-    const/4 v1, 0x1
+    const-wide v0, -0x7fffffffffffffffL    # -4.9E-324
 
-    xor-int/2addr v0, v1
+    cmp-long v2, p1, v0
 
-    invoke-static {v0}, LD1/i;->e(Z)V
+    if-nez v2, :cond_0
 
-    const-string v0, " "
+    monitor-exit p0
 
-    const-string v2, ""
+    return-wide v0
 
-    invoke-virtual {p0, v0, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+    :cond_0
+    :try_start_0
+    monitor-enter p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    move-result-object p0
+    :try_start_1
+    iget-wide v2, p0, LD1/B;->b:J
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
+    cmp-long v0, v2, v0
+
+    if-eqz v0, :cond_1
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_1
     const/4 v0, 0x0
 
-    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
+    :goto_0
+    :try_start_2
+    monitor-exit p0
 
-    move-result v0
+    if-nez v0, :cond_3
 
-    const/16 v2, 0x23
+    iget-wide v0, p0, LD1/B;->a:J
 
-    if-ne v0, v2, :cond_2
+    const-wide v2, 0x7ffffffffffffffeL
 
-    invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    cmp-long v2, v0, v2
 
-    move-result-object p1
+    if-nez v2, :cond_2
 
-    const/16 v0, 0x10
+    iget-object v0, p0, LD1/B;->d:Ljava/lang/ThreadLocal;
 
-    invoke-static {p1, v0}, Ljava/lang/Long;->parseLong(Ljava/lang/String;I)J
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Long;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
 
     move-result-wide v0
 
-    long-to-int p1, v0
+    goto :goto_1
 
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
+    :catchall_0
+    move-exception p1
 
-    move-result v0
+    goto :goto_2
 
-    const/4 v1, 0x7
+    :cond_2
+    :goto_1
+    sub-long/2addr v0, p1
 
-    if-ne v0, v1, :cond_0
+    iput-wide v0, p0, LD1/B;->b:J
 
-    const/high16 p0, -0x1000000
+    invoke-virtual {p0}, Ljava/lang/Object;->notifyAll()V
 
-    or-int/2addr p0, p1
+    :cond_3
+    iput-wide p1, p0, LD1/B;->c:J
+
+    iget-wide v0, p0, LD1/B;->b:J
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    add-long/2addr p1, v0
+
+    monitor-exit p0
+
+    return-wide p1
+
+    :catchall_1
+    move-exception p1
+
+    :try_start_3
+    monitor-exit p0
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    :try_start_4
+    throw p1
+
+    :goto_2
+    monitor-exit p0
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+
+    throw p1
+.end method
+
+.method public final declared-synchronized b(J)J
+    .locals 10
+
+    monitor-enter p0
+
+    const-wide v0, -0x7fffffffffffffffL    # -4.9E-324
+
+    cmp-long v2, p1, v0
+
+    if-nez v2, :cond_0
+
+    monitor-exit p0
+
+    return-wide v0
+
+    :cond_0
+    :try_start_0
+    iget-wide v3, p0, LD1/B;->c:J
+
+    cmp-long v0, v3, v0
+
+    if-eqz v0, :cond_2
+
+    sget v0, LD1/E;->a:I
+
+    sget-object v9, Ljava/math/RoundingMode;->DOWN:Ljava/math/RoundingMode;
+
+    const-wide/32 v5, 0x15f90
+
+    const-wide/32 v7, 0xf4240
+
+    invoke-static/range {v3 .. v9}, LD1/E;->C(JJJLjava/math/RoundingMode;)J
+
+    move-result-wide v0
+
+    const-wide v2, 0x100000000L
+
+    add-long/2addr v2, v0
+
+    const-wide v4, 0x200000000L
+
+    div-long/2addr v2, v4
+
+    const-wide/16 v6, 0x1
+
+    sub-long v6, v2, v6
+
+    mul-long/2addr v6, v4
+
+    add-long/2addr v6, p1
+
+    mul-long/2addr v2, v4
+
+    add-long/2addr v2, p1
+
+    sub-long p1, v6, v0
+
+    invoke-static {p1, p2}, Ljava/lang/Math;->abs(J)J
+
+    move-result-wide p1
+
+    sub-long v0, v2, v0
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->abs(J)J
+
+    move-result-wide v0
+
+    cmp-long p1, p1, v0
+
+    if-gez p1, :cond_1
+
+    move-wide p1, v6
+
+    goto :goto_0
+
+    :cond_1
+    move-wide p1, v2
+
+    :cond_2
+    :goto_0
+    move-wide v0, p1
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_2
+
+    :goto_1
+    sget p1, LD1/E;->a:I
+
+    sget-object v6, Ljava/math/RoundingMode;->DOWN:Ljava/math/RoundingMode;
+
+    const-wide/32 v2, 0xf4240
+
+    const-wide/32 v4, 0x15f90
+
+    invoke-static/range {v0 .. v6}, LD1/E;->C(JJJLjava/math/RoundingMode;)J
+
+    move-result-wide p1
+
+    invoke-virtual {p0, p1, p2}, LD1/B;->a(J)J
+
+    move-result-wide p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit p0
+
+    return-wide p1
+
+    :goto_2
+    :try_start_1
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw p1
+.end method
+
+.method public final declared-synchronized c(J)J
+    .locals 10
+
+    monitor-enter p0
+
+    const-wide v0, -0x7fffffffffffffffL    # -4.9E-324
+
+    cmp-long v2, p1, v0
+
+    if-nez v2, :cond_0
+
+    monitor-exit p0
+
+    return-wide v0
+
+    :cond_0
+    :try_start_0
+    iget-wide v3, p0, LD1/B;->c:J
+
+    cmp-long v0, v3, v0
+
+    if-eqz v0, :cond_2
+
+    sget v0, LD1/E;->a:I
+
+    sget-object v9, Ljava/math/RoundingMode;->DOWN:Ljava/math/RoundingMode;
+
+    const-wide/32 v5, 0x15f90
+
+    const-wide/32 v7, 0xf4240
+
+    invoke-static/range {v3 .. v9}, LD1/E;->C(JJJLjava/math/RoundingMode;)J
+
+    move-result-wide v0
+
+    const-wide v2, 0x200000000L
+
+    div-long v4, v0, v2
+
+    mul-long v6, v4, v2
+
+    add-long/2addr v6, p1
+
+    const-wide/16 v8, 0x1
+
+    add-long/2addr v4, v8
+
+    mul-long/2addr v4, v2
+
+    add-long/2addr v4, p1
+
+    cmp-long p1, v6, v0
+
+    if-ltz p1, :cond_1
+
+    move-wide p1, v6
+
+    goto :goto_0
+
+    :cond_1
+    move-wide p1, v4
+
+    :cond_2
+    :goto_0
+    move-wide v0, p1
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_2
+
+    :goto_1
+    sget p1, LD1/E;->a:I
+
+    sget-object v6, Ljava/math/RoundingMode;->DOWN:Ljava/math/RoundingMode;
+
+    const-wide/32 v2, 0xf4240
+
+    const-wide/32 v4, 0x15f90
+
+    invoke-static/range {v0 .. v6}, LD1/E;->C(JJJLjava/math/RoundingMode;)J
+
+    move-result-wide p1
+
+    invoke-virtual {p0, p1, p2}, LD1/B;->a(J)J
+
+    move-result-wide p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit p0
+
+    return-wide p1
+
+    :goto_2
+    :try_start_1
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw p1
+.end method
+
+.method public final declared-synchronized d()J
+    .locals 4
+
+    monitor-enter p0
+
+    :try_start_0
+    iget-wide v0, p0, LD1/B;->a:J
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const-wide v2, 0x7fffffffffffffffL
+
+    cmp-long v2, v0, v2
+
+    if-eqz v2, :cond_0
+
+    const-wide v2, 0x7ffffffffffffffeL
+
+    cmp-long v2, v0, v2
+
+    if-nez v2, :cond_1
+
+    :cond_0
+    const-wide v0, -0x7fffffffffffffffL    # -4.9E-324
+
+    :cond_1
+    monitor-exit p0
+
+    return-wide v0
+
+    :catchall_0
+    move-exception v0
+
+    :try_start_1
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw v0
+.end method
+
+.method public final declared-synchronized e(J)V
+    .locals 2
+
+    monitor-enter p0
+
+    :try_start_0
+    iput-wide p1, p0, LD1/B;->a:J
+
+    const-wide v0, 0x7fffffffffffffffL
+
+    cmp-long p1, p1, v0
+
+    const-wide v0, -0x7fffffffffffffffL    # -4.9E-324
+
+    if-nez p1, :cond_0
+
+    const-wide/16 p1, 0x0
 
     goto :goto_0
 
     :cond_0
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result p0
-
-    const/16 v0, 0x9
-
-    if-ne p0, v0, :cond_1
-
-    and-int/lit16 p0, p1, 0xff
-
-    shl-int/lit8 p0, p0, 0x18
-
-    ushr-int/lit8 p1, p1, 0x8
-
-    or-int/2addr p0, p1
+    move-wide p1, v0
 
     :goto_0
-    return p0
+    iput-wide p1, p0, LD1/B;->b:J
 
-    :cond_1
-    new-instance p0, Ljava/lang/IllegalArgumentException;
+    iput-wide v0, p0, LD1/B;->c:J
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    invoke-direct {p0}, Ljava/lang/IllegalArgumentException;-><init>()V
+    monitor-exit p0
 
-    throw p0
+    return-void
 
-    :cond_2
-    const-string v0, "rgba"
+    :catchall_0
+    move-exception p1
 
-    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    :try_start_1
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    move-result v0
-
-    const/4 v2, 0x3
-
-    const/4 v3, 0x2
-
-    const/16 v4, 0xa
-
-    if-eqz v0, :cond_5
-
-    if-eqz p1, :cond_3
-
-    sget-object v0, LD1/b;->c:Ljava/util/regex/Pattern;
-
-    goto :goto_1
-
-    :cond_3
-    sget-object v0, LD1/b;->b:Ljava/util/regex/Pattern;
-
-    :goto_1
-    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/util/regex/Matcher;->matches()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_7
-
-    const/4 v0, 0x4
-
-    if-eqz p1, :cond_4
-
-    invoke-virtual {p0, v0}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {p1}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
-
-    move-result p1
-
-    const/high16 v0, 0x437f0000    # 255.0f
-
-    mul-float/2addr p1, v0
-
-    float-to-int p1, p1
-
-    goto :goto_2
-
-    :cond_4
-    invoke-virtual {p0, v0}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {p1, v4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;I)I
-
-    move-result p1
-
-    :goto_2
-    invoke-virtual {p0, v1}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v0, v4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;I)I
-
-    move-result v0
-
-    invoke-virtual {p0, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v1, v4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;I)I
-
-    move-result v1
-
-    invoke-virtual {p0, v2}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {p0, v4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;I)I
-
-    move-result p0
-
-    invoke-static {p1, v0, v1, p0}, Landroid/graphics/Color;->argb(IIII)I
-
-    move-result p0
-
-    return p0
-
-    :cond_5
-    const-string p1, "rgb"
-
-    invoke-virtual {p0, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_6
-
-    sget-object p1, LD1/b;->a:Ljava/util/regex/Pattern;
-
-    invoke-virtual {p1, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/util/regex/Matcher;->matches()Z
-
-    move-result p1
-
-    if-eqz p1, :cond_7
-
-    invoke-virtual {p0, v1}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {p1, v4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;I)I
-
-    move-result p1
-
-    invoke-virtual {p0, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v0, v4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;I)I
-
-    move-result v0
-
-    invoke-virtual {p0, v2}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {p0, v4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;I)I
-
-    move-result p0
-
-    invoke-static {p1, v0, p0}, Landroid/graphics/Color;->rgb(III)I
-
-    move-result p0
-
-    return p0
-
-    :cond_6
-    sget-object p1, LD1/b;->d:Ljava/util/HashMap;
-
-    invoke-static {p0}, LB3/I3;->b(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {p1, p0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, Ljava/lang/Integer;
-
-    if-eqz p0, :cond_7
-
-    invoke-virtual {p0}, Ljava/lang/Integer;->intValue()I
-
-    move-result p0
-
-    return p0
-
-    :cond_7
-    new-instance p0, Ljava/lang/IllegalArgumentException;
-
-    invoke-direct {p0}, Ljava/lang/IllegalArgumentException;-><init>()V
-
-    throw p0
+    throw p1
 .end method

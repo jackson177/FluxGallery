@@ -1,135 +1,69 @@
-.class public final La1/e;
-.super LC3/H;
+.class public final LA1/E;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
+# direct methods
+.method static constructor <clinit>()V
+    .locals 5
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x2
+
+    const/4 v3, 0x3
+
+    const/4 v4, 0x4
+
+    invoke-static {v0, v1, v2, v3, v4}, LA0/E;->p(IIIII)V
+
+    const/4 v0, 0x5
+
+    invoke-static {v0}, LD1/E;->t(I)V
+
+    const/4 v0, 0x6
+
+    invoke-static {v0}, LD1/E;->t(I)V
+
+    return-void
+.end method
+
+
 # virtual methods
-.method public final a(La1/g;La1/c;La1/c;)Z
+.method public final equals(Ljava/lang/Object;)Z
     .locals 0
 
-    monitor-enter p1
-
-    :try_start_0
-    iget-object p0, p1, La1/g;->g:La1/c;
-
-    if-ne p0, p2, :cond_0
-
-    iput-object p3, p1, La1/g;->g:La1/c;
-
-    monitor-exit p1
+    if-ne p0, p1, :cond_0
 
     const/4 p0, 0x1
 
     return p0
 
-    :catchall_0
-    move-exception p0
-
-    goto :goto_0
-
     :cond_0
-    monitor-exit p1
+    instance-of p0, p1, LA1/E;
+
+    if-nez p0, :cond_1
 
     const/4 p0, 0x0
 
     return p0
 
-    :goto_0
-    monitor-exit p1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :cond_1
+    check-cast p1, LA1/E;
 
-    throw p0
-.end method
-
-.method public final b(La1/g;Ljava/lang/Object;Ljava/lang/Object;)Z
-    .locals 0
-
-    monitor-enter p1
-
-    :try_start_0
-    iget-object p0, p1, La1/g;->c:Ljava/lang/Object;
-
-    if-ne p0, p2, :cond_0
-
-    iput-object p3, p1, La1/g;->c:Ljava/lang/Object;
-
-    monitor-exit p1
-
-    const/4 p0, 0x1
-
-    return p0
-
-    :catchall_0
-    move-exception p0
-
-    goto :goto_0
-
-    :cond_0
-    monitor-exit p1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     const/4 p0, 0x0
 
-    return p0
-
-    :goto_0
-    monitor-exit p1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
     throw p0
 .end method
 
-.method public final c(La1/g;La1/f;La1/f;)Z
+.method public final hashCode()I
     .locals 0
-
-    monitor-enter p1
-
-    :try_start_0
-    iget-object p0, p1, La1/g;->h:La1/f;
-
-    if-ne p0, p2, :cond_0
-
-    iput-object p3, p1, La1/g;->h:La1/f;
-
-    monitor-exit p1
-
-    const/4 p0, 0x1
-
-    return p0
-
-    :catchall_0
-    move-exception p0
-
-    goto :goto_0
-
-    :cond_0
-    monitor-exit p1
 
     const/4 p0, 0x0
 
-    return p0
-
-    :goto_0
-    monitor-exit p1
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
     throw p0
-.end method
-
-.method public final d(La1/f;La1/f;)V
-    .locals 0
-
-    iput-object p2, p1, La1/f;->b:La1/f;
-
-    return-void
-.end method
-
-.method public final e(La1/f;Ljava/lang/Thread;)V
-    .locals 0
-
-    iput-object p2, p1, La1/f;->a:Ljava/lang/Thread;
-
-    return-void
 .end method

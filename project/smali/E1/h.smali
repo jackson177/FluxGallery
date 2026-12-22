@@ -1,39 +1,39 @@
-.class public final Le1/h;
+.class public final LE1/h;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # instance fields
-.field public final a:Landroid/content/res/ColorStateList;
+.field public final a:I
 
-.field public final b:Landroid/content/res/Configuration;
+.field public final b:Z
 
 .field public final c:I
 
+.field public final d:I
+
+.field public final e:[I
+
+.field public final f:I
+
 
 # direct methods
-.method public constructor <init>(Landroid/content/res/ColorStateList;Landroid/content/res/Configuration;Landroid/content/res/Resources$Theme;)V
+.method public constructor <init>(IZII[II)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Le1/h;->a:Landroid/content/res/ColorStateList;
+    iput p1, p0, LE1/h;->a:I
 
-    iput-object p2, p0, Le1/h;->b:Landroid/content/res/Configuration;
+    iput-boolean p2, p0, LE1/h;->b:Z
 
-    if-nez p3, :cond_0
+    iput p3, p0, LE1/h;->c:I
 
-    const/4 p1, 0x0
+    iput p4, p0, LE1/h;->d:I
 
-    goto :goto_0
+    iput-object p5, p0, LE1/h;->e:[I
 
-    :cond_0
-    invoke-virtual {p3}, Landroid/content/res/Resources$Theme;->hashCode()I
-
-    move-result p1
-
-    :goto_0
-    iput p1, p0, Le1/h;->c:I
+    iput p6, p0, LE1/h;->f:I
 
     return-void
 .end method

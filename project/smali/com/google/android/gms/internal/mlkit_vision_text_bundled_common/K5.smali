@@ -1,6 +1,17 @@
-.class public abstract Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/k5;
-.super Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/b5;
+.class public abstract Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/K5;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Ljava/util/RandomAccess;
+
+# static fields
+.field public static final synthetic a:I
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/V5;->c:Lcom/google/android/gms/internal/mlkit_vision_text_bundled_common/V5;
+
+    return-void
+.end method

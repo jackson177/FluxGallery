@@ -1,71 +1,59 @@
-.class public final LF3/i2;
-.super LB3/a;
+.class public final LF3/I2;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LF3/k3;
+.implements LW3/d;
 
 
-# virtual methods
-.method public final j(Lv3/b;LF3/E5;)LF3/H1;
+# static fields
+.field public static final a:LF3/I2;
+
+
+# direct methods
+.method static constructor <clinit>()V
     .locals 2
 
-    invoke-virtual {p0}, LB3/a;->f()Landroid/os/Parcel;
+    new-instance v0, LF3/I2;
 
-    move-result-object v0
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    invoke-static {v0, p1}, LF3/w;->a(Landroid/os/Parcel;Lv3/a;)V
+    sput-object v0, LF3/I2;->a:LF3/I2;
 
-    const/4 p1, 0x1
-
-    invoke-virtual {v0, p1}, Landroid/os/Parcel;->writeInt(I)V
-
-    const/4 v1, 0x0
-
-    invoke-virtual {p2, v0, v1}, LF3/E5;->writeToParcel(Landroid/os/Parcel;I)V
-
-    invoke-virtual {p0, v0, p1}, LB3/a;->h(Landroid/os/Parcel;I)Landroid/os/Parcel;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/os/Parcel;->readStrongBinder()Landroid/os/IBinder;
-
-    move-result-object p1
-
-    if-nez p1, :cond_0
-
-    const/4 p1, 0x0
-
-    goto :goto_0
-
-    :cond_0
-    const-string p2, "com.google.android.gms.vision.text.internal.client.INativeTextRecognizer"
-
-    invoke-interface {p1, p2}, Landroid/os/IBinder;->queryLocalInterface(Ljava/lang/String;)Landroid/os/IInterface;
-
-    move-result-object v0
-
-    instance-of v1, v0, LF3/H1;
-
-    if-eqz v1, :cond_1
-
-    move-object p1, v0
-
-    check-cast p1, LF3/H1;
-
-    goto :goto_0
-
-    :cond_1
-    new-instance v0, LF3/H1;
+    new-instance v0, LF3/E;
 
     const/4 v1, 0x1
 
-    invoke-direct {v0, p1, p2, v1}, LB3/a;-><init>(Landroid/os/IBinder;Ljava/lang/String;I)V
+    invoke-direct {v0, v1}, LF3/E;-><init>(I)V
 
-    move-object p1, v0
+    const-class v1, LF3/H;
 
-    :goto_0
-    invoke-virtual {p0}, Landroid/os/Parcel;->recycle()V
+    invoke-static {v1, v0}, LA0/E;->n(Ljava/lang/Class;LF3/E;)Ljava/util/HashMap;
 
-    return-object p1
+    move-result-object v0
+
+    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+    .locals 0
+
+    if-nez p1, :cond_0
+
+    check-cast p2, LW3/e;
+
+    const/4 p0, 0x0
+
+    throw p0
+
+    :cond_0
+    new-instance p0, Ljava/lang/ClassCastException;
+
+    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
+
+    throw p0
 .end method

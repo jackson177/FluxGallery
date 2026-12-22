@@ -1,4 +1,4 @@
-.class public final synthetic Lcom/flux/gallery/v0;
+.class public final synthetic Lcom/flux/gallery/V0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -9,48 +9,26 @@
 # instance fields
 .field public final synthetic c:I
 
-.field public final synthetic g:Lcom/flux/gallery/Gallery;
+.field public final synthetic g:Z
 
-.field public final synthetic h:Z
+.field public final synthetic h:LQ/c0;
 
-.field public final synthetic i:Ljava/lang/Object;
+.field public final synthetic i:LQ/c0;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/flux/gallery/Gallery;Ljava/lang/String;Z)V
-    .locals 1
+.method public synthetic constructor <init>(ZLQ/c0;LQ/c0;I)V
+    .locals 0
 
-    .line 1
-    const/4 v0, 0x1
+    iput p4, p0, Lcom/flux/gallery/V0;->c:I
 
-    iput v0, p0, Lcom/flux/gallery/v0;->c:I
+    iput-boolean p1, p0, Lcom/flux/gallery/V0;->g:Z
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iput-object p2, p0, Lcom/flux/gallery/V0;->h:LQ/c0;
 
-    iput-object p1, p0, Lcom/flux/gallery/v0;->g:Lcom/flux/gallery/Gallery;
-
-    iput-object p2, p0, Lcom/flux/gallery/v0;->i:Ljava/lang/Object;
-
-    iput-boolean p3, p0, Lcom/flux/gallery/v0;->h:Z
-
-    return-void
-.end method
-
-.method public synthetic constructor <init>(Lcom/flux/gallery/Main;ZLcom/flux/gallery/Gallery;)V
-    .locals 1
-
-    .line 2
-    const/4 v0, 0x0
-
-    iput v0, p0, Lcom/flux/gallery/v0;->c:I
+    iput-object p3, p0, Lcom/flux/gallery/V0;->i:LQ/c0;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Lcom/flux/gallery/v0;->i:Ljava/lang/Object;
-
-    iput-boolean p2, p0, Lcom/flux/gallery/v0;->h:Z
-
-    iput-object p3, p0, Lcom/flux/gallery/v0;->g:Lcom/flux/gallery/Gallery;
 
     return-void
 .end method
@@ -60,34 +38,30 @@
 .method public final invoke()Ljava/lang/Object;
     .locals 2
 
-    iget v0, p0, Lcom/flux/gallery/v0;->c:I
+    iget v0, p0, Lcom/flux/gallery/V0;->c:I
 
     packed-switch v0, :pswitch_data_0
 
-    iget-boolean v0, p0, Lcom/flux/gallery/v0;->h:Z
+    iget-object v0, p0, Lcom/flux/gallery/V0;->i:LQ/c0;
 
-    iget-object v1, p0, Lcom/flux/gallery/v0;->g:Lcom/flux/gallery/Gallery;
+    iget-boolean v1, p0, Lcom/flux/gallery/V0;->g:Z
 
-    iget-object p0, p0, Lcom/flux/gallery/v0;->i:Ljava/lang/Object;
+    iget-object p0, p0, Lcom/flux/gallery/V0;->h:LQ/c0;
 
-    check-cast p0, Ljava/lang/String;
-
-    invoke-static {v1, p0, v0}, Lcom/flux/gallery/MenusKt;->e(Lcom/flux/gallery/Gallery;Ljava/lang/String;Z)LC4/n;
+    invoke-static {v1, p0, v0}, Lcom/flux/gallery/VideoKt$Project$4;->d(ZLQ/c0;LQ/c0;)LC4/n;
 
     move-result-object p0
 
     return-object p0
 
     :pswitch_0
-    iget-object v0, p0, Lcom/flux/gallery/v0;->g:Lcom/flux/gallery/Gallery;
+    iget-object v0, p0, Lcom/flux/gallery/V0;->i:LQ/c0;
 
-    iget-object v1, p0, Lcom/flux/gallery/v0;->i:Ljava/lang/Object;
+    iget-boolean v1, p0, Lcom/flux/gallery/V0;->g:Z
 
-    check-cast v1, Lcom/flux/gallery/Main;
+    iget-object p0, p0, Lcom/flux/gallery/V0;->h:LQ/c0;
 
-    iget-boolean p0, p0, Lcom/flux/gallery/v0;->h:Z
-
-    invoke-static {v1, p0, v0}, Lcom/flux/gallery/Main$onCreate$1$1;->a(Lcom/flux/gallery/Main;ZLcom/flux/gallery/Gallery;)LC4/n;
+    invoke-static {v1, p0, v0}, Lcom/flux/gallery/VideoKt$Project$4;->b(ZLQ/c0;LQ/c0;)LC4/n;
 
     move-result-object p0
 

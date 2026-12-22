@@ -1,14 +1,3 @@
-.class public interface abstract LQ/z0;
-.super Ljava/lang/Object;
+.class public final LQ/Z0;
+.super Ljava/lang/ref/WeakReference;
 .source "SourceFile"
-
-
-# virtual methods
-.method public abstract b()V
-.end method
-
-.method public abstract c()V
-.end method
-
-.method public abstract d()V
-.end method

@@ -1,431 +1,291 @@
-.class public abstract synthetic Lj0/a;
+.class public abstract LJ0/A;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # static fields
-.field public static final synthetic a:[I
+.field public static final a:LQ1/u;
+
+.field public static final b:LQ1/u;
+
+.field public static final c:LQ1/u;
+
+.field public static final d:LQ1/u;
+
+.field public static final e:LQ1/u;
+
+.field public static final f:LQ1/u;
+
+.field public static final g:LQ1/u;
+
+.field public static final h:LQ1/u;
+
+.field public static final i:LQ1/u;
+
+.field public static final j:LQ1/u;
+
+.field public static final k:LQ1/u;
+
+.field public static final l:LQ1/u;
+
+.field public static final m:LQ1/u;
+
+.field public static final n:LQ1/u;
+
+.field public static final o:LQ1/u;
+
+.field public static final p:LJ0/z;
+
+.field public static final q:LJ0/z;
+
+.field public static final r:LJ0/z;
+
+.field public static final s:LQ1/u;
+
+.field public static final t:LQ1/u;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 3
+    .locals 4
 
-    invoke-static {}, Landroid/graphics/BlendMode;->values()[Landroid/graphics/BlendMode;
+    const/4 v0, 0x1
 
-    move-result-object v0
+    sget-object v1, LJ0/x;->g:LJ0/x;
 
-    array-length v0, v0
+    sget-object v2, LJ0/y;->g:LJ0/y;
 
-    new-array v0, v0, [I
+    sget-object v3, LZ/o;->a:LQ1/u;
 
-    :try_start_0
-    sget-object v1, Landroid/graphics/BlendMode;->CLEAR:Landroid/graphics/BlendMode;
+    new-instance v3, LQ1/u;
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    move-result v1
+    sget-object v1, LJ0/x;->h:LJ0/x;
 
-    const/4 v2, 0x1
+    sget-object v2, LJ0/y;->h:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_0
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_0 .. :try_end_0} :catch_0
+    new-instance v3, LQ1/u;
 
-    :catch_0
-    :try_start_1
-    sget-object v1, Landroid/graphics/BlendMode;->SRC:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->a:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->i:LJ0/x;
 
-    const/4 v2, 0x2
+    sget-object v2, LJ0/y;->i:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_1
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_1 .. :try_end_1} :catch_1
+    new-instance v3, LQ1/u;
 
-    :catch_1
-    :try_start_2
-    sget-object v1, Landroid/graphics/BlendMode;->DST:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->b:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->B:LJ0/x;
 
-    const/4 v2, 0x3
+    sget-object v2, LJ0/y;->B:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_2
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_2 .. :try_end_2} :catch_2
+    new-instance v3, LQ1/u;
 
-    :catch_2
-    :try_start_3
-    sget-object v1, Landroid/graphics/BlendMode;->SRC_OVER:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->c:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->A:LJ0/x;
 
-    const/4 v2, 0x4
+    sget-object v2, LJ0/y;->A:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_3
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_3 .. :try_end_3} :catch_3
+    new-instance v3, LQ1/u;
 
-    :catch_3
-    :try_start_4
-    sget-object v1, Landroid/graphics/BlendMode;->DST_OVER:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->d:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->n:LJ0/x;
 
-    const/4 v2, 0x5
+    sget-object v2, LJ0/y;->n:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_4
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_4 .. :try_end_4} :catch_4
+    new-instance v3, LQ1/u;
 
-    :catch_4
-    :try_start_5
-    sget-object v1, Landroid/graphics/BlendMode;->SRC_IN:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->e:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->k:LJ0/x;
 
-    const/4 v2, 0x6
+    sget-object v2, LJ0/y;->k:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_5
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_5 .. :try_end_5} :catch_5
+    new-instance v3, LQ1/u;
 
-    :catch_5
-    :try_start_6
-    sget-object v1, Landroid/graphics/BlendMode;->DST_IN:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->f:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->r:LJ0/x;
 
-    const/4 v2, 0x7
+    sget-object v2, LJ0/y;->r:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_6
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_6 .. :try_end_6} :catch_6
+    new-instance v3, LQ1/u;
 
-    :catch_6
-    :try_start_7
-    sget-object v1, Landroid/graphics/BlendMode;->SRC_OUT:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->g:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->t:LJ0/x;
 
-    const/16 v2, 0x8
+    sget-object v2, LJ0/y;->t:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_7
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_7 .. :try_end_7} :catch_7
+    new-instance v3, LQ1/u;
 
-    :catch_7
-    :try_start_8
-    sget-object v1, Landroid/graphics/BlendMode;->DST_OUT:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->h:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->x:LJ0/x;
 
-    const/16 v2, 0x9
+    sget-object v2, LJ0/y;->x:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_8
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_8 .. :try_end_8} :catch_8
+    new-instance v3, LQ1/u;
 
-    :catch_8
-    :try_start_9
-    sget-object v1, Landroid/graphics/BlendMode;->SRC_ATOP:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->i:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->u:LJ0/x;
 
-    const/16 v2, 0xa
+    sget-object v2, LJ0/y;->u:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_9
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_9 .. :try_end_9} :catch_9
+    new-instance v3, LQ1/u;
 
-    :catch_9
-    :try_start_a
-    sget-object v1, Landroid/graphics/BlendMode;->DST_ATOP:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->j:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->v:LJ0/x;
 
-    const/16 v2, 0xb
+    sget-object v2, LJ0/y;->v:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_a
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_a .. :try_end_a} :catch_a
+    new-instance v3, LQ1/u;
 
-    :catch_a
-    :try_start_b
-    sget-object v1, Landroid/graphics/BlendMode;->XOR:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->k:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->w:LJ0/x;
 
-    const/16 v2, 0xc
+    sget-object v2, LJ0/y;->w:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_b
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_b .. :try_end_b} :catch_b
+    new-instance v3, LQ1/u;
 
-    :catch_b
-    :try_start_c
-    sget-object v1, Landroid/graphics/BlendMode;->PLUS:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->l:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->m:LJ0/x;
 
-    const/16 v2, 0xd
+    sget-object v2, LJ0/y;->m:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_c
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_c .. :try_end_c} :catch_c
+    new-instance v3, LQ1/u;
 
-    :catch_c
-    :try_start_d
-    sget-object v1, Landroid/graphics/BlendMode;->MODULATE:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->m:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->j:LJ0/x;
 
-    const/16 v2, 0xe
+    sget-object v2, LJ0/y;->j:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_d
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_d .. :try_end_d} :catch_d
+    new-instance v3, LQ1/u;
 
-    :catch_d
-    :try_start_e
-    sget-object v1, Landroid/graphics/BlendMode;->SCREEN:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sput-object v3, LJ0/A;->n:LQ1/u;
 
-    move-result v1
+    sget-object v1, LJ0/x;->y:LJ0/x;
 
-    const/16 v2, 0xf
+    sget-object v2, LJ0/y;->y:LJ0/y;
 
-    aput v2, v0, v1
-    :try_end_e
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_e .. :try_end_e} :catch_e
+    new-instance v3, LQ1/u;
 
-    :catch_e
-    :try_start_f
-    sget-object v1, Landroid/graphics/BlendMode;->OVERLAY:Landroid/graphics/BlendMode;
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sget-object v1, LJ0/x;->s:LJ0/x;
 
-    move-result v1
+    sget-object v2, LJ0/y;->s:LJ0/y;
 
-    const/16 v2, 0x10
+    new-instance v3, LQ1/u;
 
-    aput v2, v0, v1
-    :try_end_f
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_f .. :try_end_f} :catch_f
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    :catch_f
-    :try_start_10
-    sget-object v1, Landroid/graphics/BlendMode;->DARKEN:Landroid/graphics/BlendMode;
+    sput-object v3, LJ0/A;->o:LQ1/u;
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sget-object v1, LJ0/x;->l:LJ0/x;
 
-    move-result v1
+    sget-object v2, LJ0/y;->l:LJ0/y;
 
-    const/16 v2, 0x11
+    new-instance v3, LJ0/z;
 
-    aput v2, v0, v1
-    :try_end_10
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_10 .. :try_end_10} :catch_10
+    invoke-direct {v3, v1, v2}, LJ0/z;-><init>(LP4/e;LP4/c;)V
 
-    :catch_10
-    :try_start_11
-    sget-object v1, Landroid/graphics/BlendMode;->LIGHTEN:Landroid/graphics/BlendMode;
+    sput-object v3, LJ0/A;->p:LJ0/z;
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sget-object v1, LJ0/x;->z:LJ0/x;
 
-    move-result v1
+    sget-object v2, LJ0/y;->z:LJ0/y;
 
-    const/16 v2, 0x12
+    new-instance v3, LJ0/z;
 
-    aput v2, v0, v1
-    :try_end_11
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_11 .. :try_end_11} :catch_11
+    invoke-direct {v3, v1, v2}, LJ0/z;-><init>(LP4/e;LP4/c;)V
 
-    :catch_11
-    :try_start_12
-    sget-object v1, Landroid/graphics/BlendMode;->COLOR_DODGE:Landroid/graphics/BlendMode;
+    sput-object v3, LJ0/A;->q:LJ0/z;
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sget-object v1, LJ0/x;->q:LJ0/x;
 
-    move-result v1
+    sget-object v2, LJ0/y;->q:LJ0/y;
 
-    const/16 v2, 0x13
+    new-instance v3, LJ0/z;
 
-    aput v2, v0, v1
-    :try_end_12
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_12 .. :try_end_12} :catch_12
+    invoke-direct {v3, v1, v2}, LJ0/z;-><init>(LP4/e;LP4/c;)V
 
-    :catch_12
-    :try_start_13
-    sget-object v1, Landroid/graphics/BlendMode;->COLOR_BURN:Landroid/graphics/BlendMode;
+    sput-object v3, LJ0/A;->r:LJ0/z;
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sget-object v1, LJ0/x;->o:LJ0/x;
 
-    move-result v1
+    sget-object v2, LJ0/y;->o:LJ0/y;
 
-    const/16 v2, 0x14
+    new-instance v3, LQ1/u;
 
-    aput v2, v0, v1
-    :try_end_13
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_13 .. :try_end_13} :catch_13
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    :catch_13
-    :try_start_14
-    sget-object v1, Landroid/graphics/BlendMode;->HARD_LIGHT:Landroid/graphics/BlendMode;
+    sput-object v3, LJ0/A;->s:LQ1/u;
 
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+    sget-object v1, LJ0/x;->p:LJ0/x;
 
-    move-result v1
+    sget-object v2, LJ0/y;->p:LJ0/y;
 
-    const/16 v2, 0x15
+    new-instance v3, LQ1/u;
 
-    aput v2, v0, v1
-    :try_end_14
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_14 .. :try_end_14} :catch_14
+    invoke-direct {v3, v1, v0, v2}, LQ1/u;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
 
-    :catch_14
-    :try_start_15
-    sget-object v1, Landroid/graphics/BlendMode;->SOFT_LIGHT:Landroid/graphics/BlendMode;
-
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v1
-
-    const/16 v2, 0x16
-
-    aput v2, v0, v1
-    :try_end_15
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_15 .. :try_end_15} :catch_15
-
-    :catch_15
-    :try_start_16
-    sget-object v1, Landroid/graphics/BlendMode;->DIFFERENCE:Landroid/graphics/BlendMode;
-
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v1
-
-    const/16 v2, 0x17
-
-    aput v2, v0, v1
-    :try_end_16
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_16 .. :try_end_16} :catch_16
-
-    :catch_16
-    :try_start_17
-    sget-object v1, Landroid/graphics/BlendMode;->EXCLUSION:Landroid/graphics/BlendMode;
-
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v1
-
-    const/16 v2, 0x18
-
-    aput v2, v0, v1
-    :try_end_17
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_17 .. :try_end_17} :catch_17
-
-    :catch_17
-    :try_start_18
-    sget-object v1, Landroid/graphics/BlendMode;->MULTIPLY:Landroid/graphics/BlendMode;
-
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v1
-
-    const/16 v2, 0x19
-
-    aput v2, v0, v1
-    :try_end_18
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_18 .. :try_end_18} :catch_18
-
-    :catch_18
-    :try_start_19
-    sget-object v1, Landroid/graphics/BlendMode;->HUE:Landroid/graphics/BlendMode;
-
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v1
-
-    const/16 v2, 0x1a
-
-    aput v2, v0, v1
-    :try_end_19
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_19 .. :try_end_19} :catch_19
-
-    :catch_19
-    :try_start_1a
-    sget-object v1, Landroid/graphics/BlendMode;->SATURATION:Landroid/graphics/BlendMode;
-
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v1
-
-    const/16 v2, 0x1b
-
-    aput v2, v0, v1
-    :try_end_1a
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_1a .. :try_end_1a} :catch_1a
-
-    :catch_1a
-    :try_start_1b
-    sget-object v1, Landroid/graphics/BlendMode;->COLOR:Landroid/graphics/BlendMode;
-
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v1
-
-    const/16 v2, 0x1c
-
-    aput v2, v0, v1
-    :try_end_1b
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_1b .. :try_end_1b} :catch_1b
-
-    :catch_1b
-    :try_start_1c
-    sget-object v1, Landroid/graphics/BlendMode;->LUMINOSITY:Landroid/graphics/BlendMode;
-
-    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v1
-
-    const/16 v2, 0x1d
-
-    aput v2, v0, v1
-    :try_end_1c
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_1c .. :try_end_1c} :catch_1c
-
-    :catch_1c
-    sput-object v0, Lj0/a;->a:[I
+    sput-object v3, LJ0/A;->t:LQ1/u;
 
     return-void
+.end method
+
+.method public static final a(Ljava/lang/Object;LZ/n;LZ/b;)Ljava/lang/Object;
+    .locals 0
+
+    if-eqz p0, :cond_0
+
+    invoke-interface {p1, p2, p0}, LZ/n;->j(LZ/b;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    if-nez p0, :cond_1
+
+    :cond_0
+    sget-object p0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    :cond_1
+    return-object p0
 .end method

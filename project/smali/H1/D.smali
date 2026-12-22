@@ -1,61 +1,54 @@
-.class public final Lh1/d;
+.class public final synthetic LH1/D;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LH1/r0;
+
 
 # instance fields
-.field public final a:Landroid/os/LocaleList;
+.field public final synthetic a:LH1/E;
+
+.field public final synthetic b:LA1/t;
+
+.field public final synthetic c:J
 
 
 # direct methods
-.method public constructor <init>(Landroid/os/LocaleList;)V
+.method public synthetic constructor <init>(LH1/E;LA1/t;J)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lh1/d;->a:Landroid/os/LocaleList;
+    iput-object p1, p0, LH1/D;->a:LH1/E;
+
+    iput-object p2, p0, LH1/D;->b:LA1/t;
+
+    iput-wide p3, p0, LH1/D;->c:J
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 0
+.method public final run()V
+    .locals 5
 
-    check-cast p1, Lh1/d;
+    iget-object v0, p0, LH1/D;->a:LH1/E;
 
-    iget-object p1, p1, Lh1/d;->a:Landroid/os/LocaleList;
+    iget-object v1, v0, LH1/E;->h:Ljava/lang/Object;
 
-    iget-object p0, p0, Lh1/d;->a:Landroid/os/LocaleList;
+    check-cast v1, LH1/J;
 
-    invoke-virtual {p0, p1}, Landroid/os/LocaleList;->equals(Ljava/lang/Object;)Z
+    iget-object v0, v0, LH1/E;->g:Ljava/lang/Object;
 
-    move-result p0
+    check-cast v0, LG/v;
 
-    return p0
-.end method
+    iget-object v2, p0, LH1/D;->b:LA1/t;
 
-.method public final hashCode()I
-    .locals 0
+    iget-wide v3, p0, LH1/D;->c:J
 
-    iget-object p0, p0, Lh1/d;->a:Landroid/os/LocaleList;
+    invoke-interface {v1, v0, v2, v3, v4}, LH1/J;->b(LG/v;LA1/t;J)V
 
-    invoke-virtual {p0}, Landroid/os/LocaleList;->hashCode()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final toString()Ljava/lang/String;
-    .locals 0
-
-    iget-object p0, p0, Lh1/d;->a:Landroid/os/LocaleList;
-
-    invoke-virtual {p0}, Landroid/os/LocaleList;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
+    return-void
 .end method

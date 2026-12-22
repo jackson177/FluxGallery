@@ -1,4 +1,4 @@
-.class public final LF3/h2;
+.class public final LF3/H2;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -7,26 +7,18 @@
 
 
 # static fields
-.field public static final a:LF3/h2;
-
-.field public static final b:LW3/c;
-
-.field public static final c:LW3/c;
-
-.field public static final d:LW3/c;
-
-.field public static final e:LW3/c;
+.field public static final a:LF3/H2;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 4
+    .locals 3
 
-    new-instance v0, LF3/h2;
+    new-instance v0, LF3/H2;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sput-object v0, LF3/h2;->a:LF3/h2;
+    sput-object v0, LF3/H2;->a:LF3/H2;
 
     new-instance v0, LF3/E;
 
@@ -40,117 +32,68 @@
 
     move-result-object v0
 
-    new-instance v2, LW3/c;
-
-    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
-
-    move-result-object v0
-
-    const-string v3, "imageFormat"
-
-    invoke-direct {v2, v3, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
-
-    sput-object v2, LF3/h2;->b:LW3/c;
-
-    new-instance v0, LF3/E;
-
     const/4 v2, 0x2
 
-    invoke-direct {v0, v2}, LF3/E;-><init>(I)V
+    invoke-static {v0, v2}, LA0/E;->f(Ljava/util/HashMap;I)LF3/E;
+
+    move-result-object v0
 
     invoke-static {v1, v0}, LA0/E;->n(Ljava/lang/Class;LF3/E;)Ljava/util/HashMap;
 
     move-result-object v0
-
-    new-instance v2, LW3/c;
-
-    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
-
-    move-result-object v0
-
-    const-string v3, "originalImageSize"
-
-    invoke-direct {v2, v3, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
-
-    sput-object v2, LF3/h2;->c:LW3/c;
-
-    new-instance v0, LF3/E;
 
     const/4 v2, 0x3
 
-    invoke-direct {v0, v2}, LF3/E;-><init>(I)V
+    invoke-static {v0, v2}, LA0/E;->f(Ljava/util/HashMap;I)LF3/E;
+
+    move-result-object v0
 
     invoke-static {v1, v0}, LA0/E;->n(Ljava/lang/Class;LF3/E;)Ljava/util/HashMap;
 
     move-result-object v0
-
-    new-instance v2, LW3/c;
-
-    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
-
-    move-result-object v0
-
-    const-string v3, "compressedImageSize"
-
-    invoke-direct {v2, v3, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
-
-    sput-object v2, LF3/h2;->d:LW3/c;
-
-    new-instance v0, LF3/E;
 
     const/4 v2, 0x4
 
-    invoke-direct {v0, v2}, LF3/E;-><init>(I)V
+    invoke-static {v0, v2}, LA0/E;->f(Ljava/util/HashMap;I)LF3/E;
+
+    move-result-object v0
 
     invoke-static {v1, v0}, LA0/E;->n(Ljava/lang/Class;LF3/E;)Ljava/util/HashMap;
 
     move-result-object v0
 
-    new-instance v1, LW3/c;
+    const/4 v2, 0x5
 
-    invoke-static {v0}, LA0/E;->o(Ljava/util/HashMap;)Ljava/util/Map;
+    invoke-static {v0, v2}, LA0/E;->f(Ljava/util/HashMap;I)LF3/E;
 
     move-result-object v0
 
-    const-string v2, "isOdmlImage"
+    invoke-static {v1, v0}, LA0/E;->n(Ljava/lang/Class;LF3/E;)Ljava/util/HashMap;
 
-    invoke-direct {v1, v2, v0}, LW3/c;-><init>(Ljava/lang/String;Ljava/util/Map;)V
+    move-result-object v0
 
-    sput-object v1, LF3/h2;->e:LW3/c;
+    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 1
+.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+    .locals 0
 
-    check-cast p1, LF3/l5;
+    if-nez p1, :cond_0
 
     check-cast p2, LW3/e;
 
-    iget-object p0, p1, LF3/l5;->a:LF3/k5;
+    const/4 p0, 0x0
 
-    sget-object v0, LF3/h2;->b:LW3/c;
+    throw p0
 
-    invoke-interface {p2, v0, p0}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
+    :cond_0
+    new-instance p0, Ljava/lang/ClassCastException;
 
-    sget-object p0, LF3/h2;->c:LW3/c;
+    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
 
-    iget-object p1, p1, LF3/l5;->b:Ljava/lang/Integer;
-
-    invoke-interface {p2, p0, p1}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
-
-    sget-object p0, LF3/h2;->d:LW3/c;
-
-    const/4 p1, 0x0
-
-    invoke-interface {p2, p0, p1}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
-
-    sget-object p0, LF3/h2;->e:LW3/c;
-
-    invoke-interface {p2, p0, p1}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
-
-    return-void
+    throw p0
 .end method

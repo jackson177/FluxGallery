@@ -1,208 +1,224 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;
+.class public abstract Lcom/google/android/gms/internal/mlkit_vision_face_bundled/H;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Ljava/util/ListIterator;
-.implements Ljava/util/Iterator;
-
-
-# instance fields
-.field public final c:I
-
-.field public g:I
-
-.field public final h:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j;
-
 
 # direct methods
-.method public constructor <init>(Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j;I)V
-    .locals 1
+.method public static a(BBBB[CI)V
+    .locals 2
 
-    invoke-virtual {p1}, Ljava/util/AbstractCollection;->size()I
+    invoke-static {p1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/H;->e(B)Z
 
     move-result v0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    if-nez v0, :cond_0
 
-    if-ltz p2, :cond_0
+    shl-int/lit8 v0, p0, 0x1c
 
-    if-gt p2, v0, :cond_0
+    add-int/lit8 v1, p1, 0x70
 
-    iput v0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->c:I
+    add-int/2addr v1, v0
 
-    iput p2, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->g:I
+    shr-int/lit8 v0, v1, 0x1e
 
-    iput-object p1, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->h:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j;
+    if-nez v0, :cond_0
+
+    invoke-static {p2}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/H;->e(B)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    invoke-static {p3}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/H;->e(B)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    and-int/lit8 p0, p0, 0x7
+
+    and-int/lit8 p1, p1, 0x3f
+
+    and-int/lit8 p2, p2, 0x3f
+
+    and-int/lit8 p3, p3, 0x3f
+
+    shl-int/lit8 p0, p0, 0x12
+
+    shl-int/lit8 p1, p1, 0xc
+
+    or-int/2addr p0, p1
+
+    shl-int/lit8 p1, p2, 0x6
+
+    or-int/2addr p0, p1
+
+    or-int/2addr p0, p3
+
+    ushr-int/lit8 p1, p0, 0xa
+
+    const p2, 0xd7c0
+
+    add-int/2addr p1, p2
+
+    int-to-char p1, p1
+
+    aput-char p1, p4, p5
+
+    add-int/lit8 p5, p5, 0x1
+
+    and-int/lit16 p0, p0, 0x3ff
+
+    const p1, 0xdc00
+
+    add-int/2addr p0, p1
+
+    int-to-char p0, p0
+
+    aput-char p0, p4, p5
 
     return-void
 
     :cond_0
-    new-instance p0, Ljava/lang/IndexOutOfBoundsException;
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/q8;
 
-    const-string p1, "index"
+    const-string p1, "Protocol message had invalid UTF-8."
 
-    invoke-static {p1, p2, v0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/z;->c(Ljava/lang/String;II)Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-direct {p0, p1}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw p0
 .end method
 
-
-# virtual methods
-.method public final a(I)Ljava/lang/Object;
-    .locals 0
-
-    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->h:Lcom/google/android/gms/internal/mlkit_vision_face_bundled/j;
-
-    invoke-interface {p0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final add(Ljava/lang/Object;)V
-    .locals 0
-
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
-
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
-.end method
-
-.method public final hasNext()Z
-    .locals 1
-
-    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->g:I
-
-    iget p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->c:I
-
-    if-ge v0, p0, :cond_0
-
-    const/4 p0, 0x1
-
-    return p0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    return p0
-.end method
-
-.method public final hasPrevious()Z
-    .locals 0
-
-    iget p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->g:I
-
-    if-lez p0, :cond_0
-
-    const/4 p0, 0x1
-
-    return p0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    return p0
-.end method
-
-.method public final next()Ljava/lang/Object;
+.method public static b(BBB[CI)V
     .locals 2
 
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->hasNext()Z
+    invoke-static {p1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/H;->e(B)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-nez v0, :cond_2
 
-    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->g:I
+    const/16 v0, -0x60
 
-    add-int/lit8 v1, v0, 0x1
+    const/16 v1, -0x20
 
-    iput v1, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->g:I
+    if-ne p0, v1, :cond_0
 
-    invoke-virtual {p0, v0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->a(I)Ljava/lang/Object;
+    if-lt p1, v0, :cond_2
 
-    move-result-object p0
-
-    return-object p0
+    move p0, v1
 
     :cond_0
-    new-instance p0, Ljava/util/NoSuchElementException;
+    const/16 v1, -0x13
 
-    invoke-direct {p0}, Ljava/util/NoSuchElementException;-><init>()V
+    if-ne p0, v1, :cond_1
+
+    if-ge p1, v0, :cond_2
+
+    move p0, v1
+
+    :cond_1
+    invoke-static {p2}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/H;->e(B)Z
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    and-int/lit8 p0, p0, 0xf
+
+    and-int/lit8 p1, p1, 0x3f
+
+    and-int/lit8 p2, p2, 0x3f
+
+    shl-int/lit8 p0, p0, 0xc
+
+    shl-int/lit8 p1, p1, 0x6
+
+    or-int/2addr p0, p1
+
+    or-int/2addr p0, p2
+
+    int-to-char p0, p0
+
+    aput-char p0, p3, p4
+
+    return-void
+
+    :cond_2
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/q8;
+
+    const-string p1, "Protocol message had invalid UTF-8."
+
+    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw p0
 .end method
 
-.method public final nextIndex()I
-    .locals 0
-
-    iget p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->g:I
-
-    return p0
-.end method
-
-.method public final previous()Ljava/lang/Object;
+.method public static c(BB[CI)V
     .locals 1
 
-    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->hasPrevious()Z
+    const/16 v0, -0x3e
+
+    if-lt p0, v0, :cond_0
+
+    invoke-static {p1}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/H;->e(B)Z
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    if-nez v0, :cond_0
 
-    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->g:I
+    and-int/lit8 p0, p0, 0x1f
 
-    add-int/lit8 v0, v0, -0x1
+    shl-int/lit8 p0, p0, 0x6
 
-    iput v0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->g:I
+    and-int/lit8 p1, p1, 0x3f
 
-    invoke-virtual {p0, v0}, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->a(I)Ljava/lang/Object;
+    or-int/2addr p0, p1
 
-    move-result-object p0
+    int-to-char p0, p0
 
-    return-object p0
+    aput-char p0, p2, p3
+
+    return-void
 
     :cond_0
-    new-instance p0, Ljava/util/NoSuchElementException;
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/q8;
 
-    invoke-direct {p0}, Ljava/util/NoSuchElementException;-><init>()V
+    const-string p1, "Protocol message had invalid UTF-8."
+
+    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw p0
 .end method
 
-.method public final previousIndex()I
+.method public static bridge synthetic d(B)Z
     .locals 0
 
-    iget p0, p0, Lcom/google/android/gms/internal/mlkit_vision_face_bundled/h;->g:I
+    if-ltz p0, :cond_0
 
-    add-int/lit8 p0, p0, -0x1
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
 
     return p0
 .end method
 
-.method public final remove()V
-    .locals 0
+.method public static e(B)Z
+    .locals 1
 
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
+    const/16 v0, -0x41
 
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+    if-le p0, v0, :cond_0
 
-    throw p0
-.end method
+    const/4 p0, 0x1
 
-.method public final set(Ljava/lang/Object;)V
-    .locals 0
+    return p0
 
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
+    :cond_0
+    const/4 p0, 0x0
 
-    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
-
-    throw p0
+    return p0
 .end method

@@ -1,168 +1,192 @@
-.class public final LN/a2;
-.super LQ4/l;
+.class public final LN/A2;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LP4/e;
+
+# static fields
+.field public static final b:J
+
+.field public static final synthetic c:I
 
 
 # instance fields
-.field public final synthetic c:LV4/b;
-
-.field public final synthetic g:LP4/c;
-
-.field public final synthetic h:Lc0/o;
-
-.field public final synthetic i:Z
-
-.field public final synthetic j:LV4/b;
-
-.field public final synthetic k:LP4/a;
-
-.field public final synthetic l:LN/R1;
-
-.field public final synthetic m:Lv/l;
-
-.field public final synthetic n:Lv/l;
-
-.field public final synthetic o:LP4/f;
-
-.field public final synthetic p:LP4/f;
-
-.field public final synthetic q:LP4/f;
-
-.field public final synthetic r:I
-
-.field public final synthetic s:I
-
-.field public final synthetic t:I
+.field public final a:J
 
 
 # direct methods
-.method public constructor <init>(LV4/b;LP4/c;Lc0/o;ZLV4/b;LP4/a;LN/R1;Lv/l;Lv/l;LP4/f;LP4/f;LP4/f;III)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 2
 
-    iput-object p1, p0, LN/a2;->c:LV4/b;
+    const/high16 v0, 0x7fc00000    # Float.NaN
 
-    iput-object p2, p0, LN/a2;->g:LP4/c;
+    invoke-static {v0, v0}, LN/z2;->i(FF)J
 
-    iput-object p3, p0, LN/a2;->h:Lc0/o;
+    move-result-wide v0
 
-    iput-boolean p4, p0, LN/a2;->i:Z
-
-    iput-object p5, p0, LN/a2;->j:LV4/b;
-
-    iput-object p6, p0, LN/a2;->k:LP4/a;
-
-    iput-object p7, p0, LN/a2;->l:LN/R1;
-
-    iput-object p8, p0, LN/a2;->m:Lv/l;
-
-    iput-object p9, p0, LN/a2;->n:Lv/l;
-
-    iput-object p10, p0, LN/a2;->o:LP4/f;
-
-    iput-object p11, p0, LN/a2;->p:LP4/f;
-
-    iput-object p12, p0, LN/a2;->q:LP4/f;
-
-    iput p13, p0, LN/a2;->r:I
-
-    iput p14, p0, LN/a2;->s:I
-
-    iput p15, p0, LN/a2;->t:I
-
-    const/4 p1, 0x2
-
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
+    sput-wide v0, LN/A2;->b:J
 
     return-void
 .end method
 
+.method public synthetic constructor <init>(J)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-wide p1, p0, LN/A2;->a:J
+
+    return-void
+.end method
+
+.method public static final a(J)F
+    .locals 2
+
+    sget-wide v0, LN/A2;->b:J
+
+    cmp-long v0, p0, v0
+
+    if-eqz v0, :cond_0
+
+    const-wide v0, 0xffffffffL
+
+    and-long/2addr p0, v0
+
+    long-to-int p0, p0
+
+    invoke-static {p0}, Ljava/lang/Float;->intBitsToFloat(I)F
+
+    move-result p0
+
+    return p0
+
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    const-string p1, "SliderRange is unspecified"
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public static final b(J)F
+    .locals 2
+
+    sget-wide v0, LN/A2;->b:J
+
+    cmp-long v0, p0, v0
+
+    if-eqz v0, :cond_0
+
+    const/16 v0, 0x20
+
+    shr-long/2addr p0, v0
+
+    long-to-int p0, p0
+
+    invoke-static {p0}, Ljava/lang/Float;->intBitsToFloat(I)F
+
+    move-result p0
+
+    return p0
+
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    const-string p1, "SliderRange is unspecified"
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 17
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 4
 
-    move-object/from16 v0, p0
+    instance-of v0, p1, LN/A2;
 
-    move-object/from16 v13, p1
+    const/4 v1, 0x0
 
-    check-cast v13, LQ/m;
+    if-nez v0, :cond_0
 
-    move-object/from16 v1, p2
+    goto :goto_0
 
-    check-cast v1, Ljava/lang/Number;
+    :cond_0
+    check-cast p1, LN/A2;
 
-    invoke-virtual {v1}, Ljava/lang/Number;->intValue()I
+    iget-wide v2, p1, LN/A2;->a:J
 
-    iget v1, v0, LN/a2;->s:I
+    iget-wide p0, p0, LN/A2;->a:J
 
-    or-int/lit8 v1, v1, 0x1
+    cmp-long p0, p0, v2
 
-    invoke-static {v1}, LQ/d;->b0(I)I
+    if-eqz p0, :cond_1
 
-    move-result v14
+    goto :goto_0
 
-    iget v1, v0, LN/a2;->t:I
+    :cond_1
+    const/4 v1, 0x1
 
-    invoke-static {v1}, LQ/d;->b0(I)I
+    :goto_0
+    return v1
+.end method
 
-    move-result v15
+.method public final hashCode()I
+    .locals 2
 
-    iget-object v9, v0, LN/a2;->o:LP4/f;
+    iget-wide v0, p0, LN/A2;->a:J
 
-    iget-object v10, v0, LN/a2;->p:LP4/f;
+    invoke-static {v0, v1}, Ljava/lang/Long;->hashCode(J)I
 
-    iget-object v1, v0, LN/a2;->c:LV4/b;
+    move-result p0
 
-    iget-object v2, v0, LN/a2;->g:LP4/c;
+    return p0
+.end method
 
-    iget-object v3, v0, LN/a2;->h:Lc0/o;
+.method public final toString()Ljava/lang/String;
+    .locals 4
 
-    iget-boolean v4, v0, LN/a2;->i:Z
+    sget v0, LN/z2;->a:F
 
-    iget-object v5, v0, LN/a2;->j:LV4/b;
+    sget-wide v0, LN/A2;->b:J
 
-    iget-object v6, v0, LN/a2;->k:LP4/a;
+    iget-wide v2, p0, LN/A2;->a:J
 
-    iget-object v7, v0, LN/a2;->l:LN/R1;
+    cmp-long p0, v2, v0
 
-    iget-object v8, v0, LN/a2;->m:Lv/l;
+    if-eqz p0, :cond_0
 
-    iget-object v11, v0, LN/a2;->n:Lv/l;
+    new-instance p0, Ljava/lang/StringBuilder;
 
-    iget-object v12, v0, LN/a2;->q:LP4/f;
+    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget v0, v0, LN/a2;->r:I
+    invoke-static {v2, v3}, LN/A2;->b(J)F
 
-    move/from16 v16, v0
+    move-result v0
 
-    move-object v0, v1
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
 
-    move-object v1, v2
+    const-string v0, ".."
 
-    move-object v2, v3
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move v3, v4
+    invoke-static {v2, v3}, LN/A2;->a(J)F
 
-    move-object v4, v5
+    move-result v0
 
-    move-object v5, v6
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
 
-    move-object v6, v7
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-object v7, v8
+    move-result-object p0
 
-    move-object v8, v11
+    goto :goto_0
 
-    move-object v11, v12
+    :cond_0
+    const-string p0, "FloatRange.Unspecified"
 
-    move/from16 v12, v16
-
-    invoke-static/range {v0 .. v15}, LN/z2;->c(LV4/b;LP4/c;Lc0/o;ZLV4/b;LP4/a;LN/R1;Lv/l;Lv/l;LP4/f;LP4/f;LP4/f;ILQ/m;II)V
-
-    sget-object v0, LC4/n;->a:LC4/n;
-
-    return-object v0
+    :goto_0
+    return-object p0
 .end method

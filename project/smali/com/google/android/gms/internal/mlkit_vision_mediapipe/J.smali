@@ -1,49 +1,82 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_mediapipe/j;
-.super Ljava/lang/Object;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_mediapipe/J;
+.super Lcom/google/android/gms/internal/mlkit_vision_mediapipe/F;
 .source "SourceFile"
 
 
 # static fields
-.field public static final c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/i;
-
-
-# instance fields
-.field public final a:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-.field public final b:Ljava/util/concurrent/atomic/AtomicInteger;
+.field public static final b:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O0;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 2
+    .locals 3
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/i;
+    :try_start_0
+    const-string v0, "dalvik.system.VMStack"
 
-    const/4 v1, 0x0
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
-    invoke-direct {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/i;-><init>(I)V
+    move-result-object v0
 
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/j;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/i;
+    const-string v1, "getStackClass2"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    invoke-static {}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/J;->a()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-class v1, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/I;
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    sget-object v0, Landroid/os/Build;->FINGERPRINT:Ljava/lang/String;
+
+    if-eqz v0, :cond_0
+
+    const-string v1, "robolectric"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    :cond_0
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O0;
+
+    const/4 v1, 0x4
+
+    invoke-direct {v0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O0;-><init>(I)V
+
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/J;->b:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/O0;
 
     return-void
 .end method
 
-.method public synthetic constructor <init>()V
+.method public static a()Ljava/lang/String;
     .locals 1
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    :try_start_0
+    invoke-static {}, Ldalvik/system/VMStack;->getStackClass2()Ljava/lang/Class;
 
-    new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
+    move-result-object v0
 
-    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>()V
+    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
 
-    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/j;->a:Ljava/util/concurrent/atomic/AtomicBoolean;
+    move-result-object v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    new-instance v0, Ljava/util/concurrent/atomic/AtomicInteger;
+    return-object v0
 
-    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicInteger;-><init>()V
+    :catchall_0
+    const/4 v0, 0x0
 
-    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/j;->b:Ljava/util/concurrent/atomic/AtomicInteger;
-
-    return-void
+    return-object v0
 .end method

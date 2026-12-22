@@ -1,22 +1,85 @@
-.class public final Lv/o;
-.super Ljava/lang/Object;
+.class public final LV/o;
+.super LV/n;
 .source "SourceFile"
-
-# interfaces
-.implements Lv/p;
 
 
 # instance fields
-.field public final a:Lv/n;
+.field public final synthetic i:I
 
 
 # direct methods
-.method public constructor <init>(Lv/n;)V
+.method public synthetic constructor <init>(I)V
     .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iput p1, p0, LV/o;->i:I
 
-    iput-object p1, p0, Lv/o;->a:Lv/n;
+    invoke-direct {p0}, LV/n;-><init>()V
 
     return-void
+.end method
+
+
+# virtual methods
+.method public final next()Ljava/lang/Object;
+    .locals 3
+
+    iget v0, p0, LV/o;->i:I
+
+    packed-switch v0, :pswitch_data_0
+
+    iget v0, p0, LV/n;->h:I
+
+    add-int/lit8 v1, v0, 0x2
+
+    iput v1, p0, LV/n;->h:I
+
+    iget-object p0, p0, LV/n;->c:[Ljava/lang/Object;
+
+    add-int/lit8 v0, v0, 0x1
+
+    aget-object p0, p0, v0
+
+    return-object p0
+
+    :pswitch_0
+    iget v0, p0, LV/n;->h:I
+
+    add-int/lit8 v1, v0, 0x2
+
+    iput v1, p0, LV/n;->h:I
+
+    iget-object p0, p0, LV/n;->c:[Ljava/lang/Object;
+
+    aget-object p0, p0, v0
+
+    return-object p0
+
+    :pswitch_1
+    iget v0, p0, LV/n;->h:I
+
+    add-int/lit8 v1, v0, 0x2
+
+    iput v1, p0, LV/n;->h:I
+
+    new-instance v1, LV/a;
+
+    iget-object p0, p0, LV/n;->c:[Ljava/lang/Object;
+
+    aget-object v2, p0, v0
+
+    add-int/lit8 v0, v0, 0x1
+
+    aget-object p0, p0, v0
+
+    invoke-direct {v1, v2, p0}, LV/a;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    return-object v1
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

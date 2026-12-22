@@ -1,36 +1,79 @@
-.class public abstract LC3/g0;
+.class public final LC3/G0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LW3/d;
+
+
+# static fields
+.field public static final a:LC3/G0;
+
 
 # direct methods
-.method public static a(Lc0/o;F)Lc0/o;
+.method static constructor <clinit>()V
     .locals 3
 
-    const/4 v0, 0x0
+    new-instance v0, LC3/G0;
 
-    int-to-float v1, v0
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    invoke-static {p1, v1}, Ljava/lang/Float;->compare(FF)I
+    sput-object v0, LC3/G0;->a:LC3/G0;
 
-    move-result v2
+    new-instance v0, LC3/q;
 
-    if-lez v2, :cond_0
+    const/4 v1, 0x1
 
-    invoke-static {p1, v1}, Ljava/lang/Float;->compare(FF)I
+    invoke-direct {v0, v1}, LC3/q;-><init>(I)V
 
-    move-result v1
+    const-class v1, LC3/t;
+
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x2
+
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    const/4 v2, 0x3
+
+    invoke-static {v0, v2}, LA0/E;->d(Ljava/util/HashMap;I)LC3/q;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, LA0/E;->l(Ljava/lang/Class;LC3/q;)Ljava/util/HashMap;
+
+    move-result-object v0
+
+    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+    .locals 0
+
+    if-nez p1, :cond_0
+
+    check-cast p2, LW3/e;
+
+    const/4 p0, 0x0
+
+    throw p0
 
     :cond_0
-    new-instance v1, Lg0/a;
+    new-instance p0, Ljava/lang/ClassCastException;
 
-    const/4 v2, 0x1
+    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
 
-    invoke-direct {v1, p1, p1, v0, v2}, Lg0/a;-><init>(FFIZ)V
-
-    invoke-static {p0, v1}, Landroidx/compose/ui/graphics/a;->a(Lc0/o;LP4/c;)Lc0/o;
-
-    move-result-object p0
-
-    return-object p0
+    throw p0
 .end method

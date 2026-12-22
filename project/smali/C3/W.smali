@@ -1,151 +1,171 @@
-.class public final LC3/w;
+.class public abstract LC3/W;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LX3/a;
-
-
-# static fields
-.field public static final d:LC3/u;
-
-
-# instance fields
-.field public final a:Ljava/util/HashMap;
-
-.field public final b:Ljava/util/HashMap;
-
-.field public final c:LC3/u;
-
 
 # direct methods
-.method static constructor <clinit>()V
+.method public static a(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/q7;FLcom/google/android/gms/internal/mlkit_vision_internal_vkp/q7;)Lcom/google/android/libraries/vision/visionkit/pipeline/E0;
     .locals 2
 
-    new-instance v0, LC3/u;
+    invoke-static {}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;->s()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/F7;
 
-    const/4 v1, 0x1
+    move-result-object v0
 
-    invoke-direct {v0, v1}, LC3/u;-><init>(I)V
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->f()V
 
-    sput-object v0, LC3/w;->d:LC3/u;
+    iget-object v1, v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
 
-    return-void
-.end method
+    check-cast v1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;
 
-.method public constructor <init>()V
-    .locals 1
-
-    .line 2
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    new-instance v0, Ljava/util/HashMap;
-
-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
-
-    iput-object v0, p0, LC3/w;->a:Ljava/util/HashMap;
-
-    new-instance v0, Ljava/util/HashMap;
-
-    .line 3
-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
-
-    iput-object v0, p0, LC3/w;->b:Ljava/util/HashMap;
-
-    sget-object v0, LC3/w;->d:LC3/u;
-
-    iput-object v0, p0, LC3/w;->c:LC3/u;
-
-    return-void
-.end method
-
-.method public constructor <init>(Ljava/util/HashMap;Ljava/util/HashMap;LC3/u;)V
-    .locals 0
-
-    .line 1
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, LC3/w;->a:Ljava/util/HashMap;
-
-    iput-object p2, p0, LC3/w;->b:Ljava/util/HashMap;
-
-    iput-object p3, p0, LC3/w;->c:LC3/u;
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public bridge synthetic a(Ljava/lang/Class;LW3/d;)LX3/a;
-    .locals 1
-
-    iget-object v0, p0, LC3/w;->a:Ljava/util/HashMap;
-
-    invoke-virtual {v0, p1, p2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    iget-object p2, p0, LC3/w;->b:Ljava/util/HashMap;
-
-    invoke-virtual {p2, p1}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
-
-    return-object p0
-.end method
-
-.method public b(LC3/j5;)[B
-    .locals 5
-
-    const-class v0, LC3/j5;
-
-    new-instance v1, Ljava/io/ByteArrayOutputStream;
-
-    invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
-
-    :try_start_0
-    new-instance v2, LC3/v;
-
-    iget-object v3, p0, LC3/w;->a:Ljava/util/HashMap;
-
-    iget-object v4, p0, LC3/w;->b:Ljava/util/HashMap;
-
-    iget-object p0, p0, LC3/w;->c:LC3/u;
-
-    invoke-direct {v2, v1, v3, v4, p0}, LC3/v;-><init>(Ljava/io/ByteArrayOutputStream;Ljava/util/HashMap;Ljava/util/HashMap;LC3/u;)V
-
-    invoke-virtual {v3, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->c()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
 
     move-result-object p0
 
-    check-cast p0, LW3/d;
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/r7;
 
-    if-eqz p0, :cond_0
+    invoke-static {v1, p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;->t(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/r7;)V
 
-    invoke-interface {p0, p1, v2}, LW3/a;->a(Ljava/lang/Object;Ljava/lang/Object;)V
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->f()V
 
-    goto :goto_0
+    iget-object p0, v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;
+
+    invoke-static {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;->v(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;)V
+
+    const/4 p0, 0x0
+
+    cmpl-float p0, p1, p0
+
+    if-ltz p0, :cond_0
+
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->f()V
+
+    iget-object p0, v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;
+
+    invoke-static {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;->w(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;F)V
 
     :cond_0
-    new-instance p0, LW3/b;
+    if-eqz p2, :cond_1
 
-    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->f()V
+
+    iget-object p0, v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    check-cast p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;
+
+    invoke-virtual {p2}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->c()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
 
     move-result-object p1
 
-    const-string v0, "No encoder for "
+    check-cast p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/r7;
 
-    invoke-virtual {v0, p1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;->u(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/r7;)V
 
-    move-result-object p1
-
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
-
-    :catch_0
-    :goto_0
-    invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+    :cond_1
+    invoke-static {}, Lcom/google/android/libraries/vision/visionkit/pipeline/E0;->t()Lcom/google/android/libraries/vision/visionkit/pipeline/D0;
 
     move-result-object p0
+
+    invoke-static {}, Lcom/google/android/libraries/vision/visionkit/pipeline/T0;->t()Lcom/google/android/libraries/vision/visionkit/pipeline/S0;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->f()V
+
+    iget-object p2, p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    check-cast p2, Lcom/google/android/libraries/vision/visionkit/pipeline/T0;
+
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->c()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;
+
+    invoke-static {p2, v0}, Lcom/google/android/libraries/vision/visionkit/pipeline/T0;->u(Lcom/google/android/libraries/vision/visionkit/pipeline/T0;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H7;)V
+
+    invoke-virtual {p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->f()V
+
+    iget-object p2, p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    check-cast p2, Lcom/google/android/libraries/vision/visionkit/pipeline/T0;
+
+    invoke-static {p2}, Lcom/google/android/libraries/vision/visionkit/pipeline/T0;->v(Lcom/google/android/libraries/vision/visionkit/pipeline/T0;)V
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->f()V
+
+    iget-object p2, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    check-cast p2, Lcom/google/android/libraries/vision/visionkit/pipeline/E0;
+
+    invoke-virtual {p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->c()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/google/android/libraries/vision/visionkit/pipeline/T0;
+
+    invoke-static {p2, p1}, Lcom/google/android/libraries/vision/visionkit/pipeline/E0;->w(Lcom/google/android/libraries/vision/visionkit/pipeline/E0;Lcom/google/android/libraries/vision/visionkit/pipeline/T0;)V
+
+    invoke-static {}, Lcom/google/android/libraries/vision/visionkit/pipeline/k1;->s()Lcom/google/android/libraries/vision/visionkit/pipeline/j1;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->f()V
+
+    iget-object p2, p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    check-cast p2, Lcom/google/android/libraries/vision/visionkit/pipeline/k1;
+
+    invoke-static {p2}, Lcom/google/android/libraries/vision/visionkit/pipeline/k1;->t(Lcom/google/android/libraries/vision/visionkit/pipeline/k1;)V
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->f()V
+
+    iget-object p2, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    check-cast p2, Lcom/google/android/libraries/vision/visionkit/pipeline/E0;
+
+    invoke-virtual {p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->c()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/google/android/libraries/vision/visionkit/pipeline/k1;
+
+    invoke-static {p2, p1}, Lcom/google/android/libraries/vision/visionkit/pipeline/E0;->u(Lcom/google/android/libraries/vision/visionkit/pipeline/E0;Lcom/google/android/libraries/vision/visionkit/pipeline/k1;)V
+
+    invoke-static {}, Lcom/google/android/libraries/vision/visionkit/pipeline/n1;->s()Lcom/google/android/libraries/vision/visionkit/pipeline/m1;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->f()V
+
+    iget-object p2, p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    check-cast p2, Lcom/google/android/libraries/vision/visionkit/pipeline/n1;
+
+    invoke-static {p2}, Lcom/google/android/libraries/vision/visionkit/pipeline/n1;->t(Lcom/google/android/libraries/vision/visionkit/pipeline/n1;)V
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->f()V
+
+    iget-object p2, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    check-cast p2, Lcom/google/android/libraries/vision/visionkit/pipeline/E0;
+
+    invoke-virtual {p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->c()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/google/android/libraries/vision/visionkit/pipeline/n1;
+
+    invoke-static {p2, p1}, Lcom/google/android/libraries/vision/visionkit/pipeline/E0;->x(Lcom/google/android/libraries/vision/visionkit/pipeline/E0;Lcom/google/android/libraries/vision/visionkit/pipeline/n1;)V
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;->c()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/google/android/libraries/vision/visionkit/pipeline/E0;
 
     return-object p0
 .end method

@@ -1,94 +1,154 @@
-.class public final LO3/t;
-.super LO3/b0;
+.class public final LO3/T;
+.super LF3/D;
 .source "SourceFile"
 
 # interfaces
-.implements Ljava/io/Serializable;
+.implements Ljava/util/ListIterator;
 
 
 # instance fields
-.field public final c:Ljava/util/Comparator;
+.field public final synthetic h:I
+
+.field public final synthetic i:Ljava/util/AbstractList;
 
 
 # direct methods
-.method public constructor <init>(Ljava/util/Comparator;)V
+.method public synthetic constructor <init>(Ljava/util/AbstractList;Ljava/util/ListIterator;I)V
     .locals 0
 
-    invoke-direct {p0}, LO3/b0;-><init>()V
+    iput p3, p0, LO3/T;->h:I
 
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    iput-object p1, p0, LO3/T;->i:Ljava/util/AbstractList;
 
-    iput-object p1, p0, LO3/t;->c:Ljava/util/Comparator;
+    const/4 p1, 0x1
+
+    invoke-direct {p0, p2, p1}, LF3/D;-><init>(Ljava/util/Iterator;I)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final compare(Ljava/lang/Object;Ljava/lang/Object;)I
-    .locals 0
-
-    iget-object p0, p0, LO3/t;->c:Ljava/util/Comparator;
-
-    invoke-interface {p0, p1, p2}, Ljava/util/Comparator;->compare(Ljava/lang/Object;Ljava/lang/Object;)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final equals(Ljava/lang/Object;)Z
+.method public final a(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 1
 
-    if-ne p1, p0, :cond_0
+    iget v0, p0, LO3/T;->h:I
 
-    const/4 p0, 0x1
+    packed-switch v0, :pswitch_data_0
 
-    return p0
+    iget-object p0, p0, LO3/T;->i:Ljava/util/AbstractList;
 
-    :cond_0
-    instance-of v0, p1, LO3/t;
+    check-cast p0, LF3/u;
 
-    if-eqz v0, :cond_1
+    iget-object p0, p0, LF3/u;->h:Ljava/lang/Object;
 
-    check-cast p1, LO3/t;
+    check-cast p0, LN3/d;
 
-    iget-object p0, p0, LO3/t;->c:Ljava/util/Comparator;
-
-    iget-object p1, p1, LO3/t;->c:Ljava/util/Comparator;
-
-    invoke-interface {p0, p1}, Ljava/util/Comparator;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    return p0
-
-    :cond_1
-    const/4 p0, 0x0
-
-    return p0
-.end method
-
-.method public final hashCode()I
-    .locals 0
-
-    iget-object p0, p0, LO3/t;->c:Ljava/util/Comparator;
-
-    invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final toString()Ljava/lang/String;
-    .locals 0
-
-    iget-object p0, p0, LO3/t;->c:Ljava/util/Comparator;
-
-    invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+    invoke-interface {p0, p1}, LN3/d;->apply(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
     return-object p0
+
+    :pswitch_0
+    iget-object p0, p0, LO3/T;->i:Ljava/util/AbstractList;
+
+    check-cast p0, LF3/t;
+
+    iget-object p0, p0, LF3/t;->h:Ljava/lang/Object;
+
+    check-cast p0, LN3/d;
+
+    invoke-interface {p0, p1}, LN3/d;->apply(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method
+
+.method public final add(Ljava/lang/Object;)V
+    .locals 0
+
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p0
+.end method
+
+.method public final hasPrevious()Z
+    .locals 0
+
+    iget-object p0, p0, LF3/D;->g:Ljava/util/Iterator;
+
+    check-cast p0, Ljava/util/ListIterator;
+
+    invoke-interface {p0}, Ljava/util/ListIterator;->hasPrevious()Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final nextIndex()I
+    .locals 0
+
+    iget-object p0, p0, LF3/D;->g:Ljava/util/Iterator;
+
+    check-cast p0, Ljava/util/ListIterator;
+
+    invoke-interface {p0}, Ljava/util/ListIterator;->nextIndex()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final previous()Ljava/lang/Object;
+    .locals 1
+
+    iget-object v0, p0, LF3/D;->g:Ljava/util/Iterator;
+
+    check-cast v0, Ljava/util/ListIterator;
+
+    invoke-interface {v0}, Ljava/util/ListIterator;->previous()Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, LF3/D;->a(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final previousIndex()I
+    .locals 0
+
+    iget-object p0, p0, LF3/D;->g:Ljava/util/Iterator;
+
+    check-cast p0, Ljava/util/ListIterator;
+
+    invoke-interface {p0}, Ljava/util/ListIterator;->previousIndex()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final set(Ljava/lang/Object;)V
+    .locals 0
+
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p0
 .end method

@@ -1,302 +1,156 @@
-.class public final Lo1/e;
-.super Ll1/b;
+.class public final LO1/e;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
+# instance fields
+.field public final a:Z
+
+.field public final b:I
+
+.field public c:I
+
+.field public d:I
+
+.field public e:I
+
+.field public f:[LO1/a;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, LO1/e;->a:Z
+
+    const/high16 v0, 0x10000
+
+    iput v0, p0, LO1/e;->b:I
+
+    const/4 v0, 0x0
+
+    iput v0, p0, LO1/e;->e:I
+
+    const/16 v0, 0x64
+
+    new-array v0, v0, [LO1/a;
+
+    iput-object v0, p0, LO1/e;->f:[LO1/a;
+
+    return-void
+.end method
+
+
 # virtual methods
-.method public final b(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V
-    .locals 0
+.method public final declared-synchronized a(I)V
+    .locals 1
 
-    invoke-super {p0, p1, p2}, Ll1/b;->b(Landroid/view/View;Landroid/view/accessibility/AccessibilityEvent;)V
+    monitor-enter p0
 
-    check-cast p1, Landroidx/core/widget/NestedScrollView;
+    :try_start_0
+    iget v0, p0, LO1/e;->c:I
 
-    const-class p0, Landroid/widget/ScrollView;
+    if-ge p1, v0, :cond_0
 
-    invoke-virtual {p0}, Ljava/lang/Class;->getName()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {p2, p0}, Landroid/view/accessibility/AccessibilityRecord;->setClassName(Ljava/lang/CharSequence;)V
-
-    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollRange()I
-
-    move-result p0
-
-    if-lez p0, :cond_0
-
-    const/4 p0, 0x1
+    const/4 v0, 0x1
 
     goto :goto_0
 
     :cond_0
-    const/4 p0, 0x0
+    const/4 v0, 0x0
 
     :goto_0
-    invoke-virtual {p2, p0}, Landroid/view/accessibility/AccessibilityRecord;->setScrollable(Z)V
+    iput p1, p0, LO1/e;->c:I
 
-    invoke-virtual {p1}, Landroid/view/View;->getScrollX()I
+    if-eqz v0, :cond_1
 
-    move-result p0
+    invoke-virtual {p0}, LO1/e;->b()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    invoke-virtual {p2, p0}, Landroid/view/accessibility/AccessibilityRecord;->setScrollX(I)V
+    goto :goto_1
 
-    invoke-virtual {p1}, Landroid/view/View;->getScrollY()I
+    :catchall_0
+    move-exception p1
 
-    move-result p0
+    goto :goto_2
 
-    invoke-virtual {p2, p0}, Landroid/view/accessibility/AccessibilityRecord;->setScrollY(I)V
-
-    invoke-virtual {p1}, Landroid/view/View;->getScrollX()I
-
-    move-result p0
-
-    invoke-virtual {p2, p0}, Landroid/view/accessibility/AccessibilityRecord;->setMaxScrollX(I)V
-
-    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollRange()I
-
-    move-result p0
-
-    invoke-virtual {p2, p0}, Landroid/view/accessibility/AccessibilityRecord;->setMaxScrollY(I)V
+    :cond_1
+    :goto_1
+    monitor-exit p0
 
     return-void
+
+    :goto_2
+    :try_start_1
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw p1
 .end method
 
-.method public final c(Landroid/view/View;Lm1/c;)V
-    .locals 2
+.method public final declared-synchronized b()V
+    .locals 4
 
-    iget-object p0, p0, Ll1/b;->a:Landroid/view/View$AccessibilityDelegate;
+    monitor-enter p0
 
-    iget-object v0, p2, Lm1/c;->a:Landroid/view/accessibility/AccessibilityNodeInfo;
+    :try_start_0
+    iget v0, p0, LO1/e;->c:I
 
-    invoke-virtual {p0, p1, v0}, Landroid/view/View$AccessibilityDelegate;->onInitializeAccessibilityNodeInfo(Landroid/view/View;Landroid/view/accessibility/AccessibilityNodeInfo;)V
+    iget v1, p0, LO1/e;->b:I
 
-    check-cast p1, Landroidx/core/widget/NestedScrollView;
-
-    const-string p0, "android.widget.ScrollView"
-
-    invoke-virtual {p2, p0}, Lm1/c;->f(Ljava/lang/String;)V
-
-    invoke-virtual {p1}, Landroid/view/View;->isEnabled()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_1
-
-    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollRange()I
-
-    move-result p0
-
-    if-lez p0, :cond_1
-
-    const/4 v1, 0x1
-
-    invoke-virtual {v0, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->setScrollable(Z)V
-
-    invoke-virtual {p1}, Landroid/view/View;->getScrollY()I
+    invoke-static {v0, v1}, LD1/E;->e(II)I
 
     move-result v0
 
-    if-lez v0, :cond_0
+    iget v1, p0, LO1/e;->d:I
 
-    sget-object v0, Lm1/b;->f:Lm1/b;
+    sub-int/2addr v0, v1
 
-    invoke-virtual {p2, v0}, Lm1/c;->a(Lm1/b;)V
+    const/4 v1, 0x0
 
-    sget-object v0, Lm1/b;->g:Lm1/b;
+    invoke-static {v1, v0}, Ljava/lang/Math;->max(II)I
 
-    invoke-virtual {p2, v0}, Lm1/c;->a(Lm1/b;)V
+    move-result v0
 
-    :cond_0
-    invoke-virtual {p1}, Landroid/view/View;->getScrollY()I
+    iget v1, p0, LO1/e;->e:I
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    move-result p1
+    if-lt v0, v1, :cond_0
 
-    if-ge p1, p0, :cond_1
+    monitor-exit p0
 
-    sget-object p0, Lm1/b;->e:Lm1/b;
-
-    invoke-virtual {p2, p0}, Lm1/c;->a(Lm1/b;)V
-
-    sget-object p0, Lm1/b;->i:Lm1/b;
-
-    invoke-virtual {p2, p0}, Lm1/c;->a(Lm1/b;)V
-
-    :cond_1
     return-void
-.end method
-
-.method public final d(Landroid/view/View;ILandroid/os/Bundle;)Z
-    .locals 3
-
-    invoke-super {p0, p1, p2, p3}, Ll1/b;->d(Landroid/view/View;ILandroid/os/Bundle;)Z
-
-    move-result p0
-
-    const/4 p3, 0x1
-
-    if-eqz p0, :cond_0
-
-    return p3
 
     :cond_0
-    check-cast p1, Landroidx/core/widget/NestedScrollView;
+    :try_start_1
+    iget-object v2, p0, LO1/e;->f:[LO1/a;
 
-    invoke-virtual {p1}, Landroid/view/View;->isEnabled()Z
+    const/4 v3, 0x0
 
-    move-result p0
+    invoke-static {v2, v0, v1, v3}, Ljava/util/Arrays;->fill([Ljava/lang/Object;IILjava/lang/Object;)V
 
-    const/4 v0, 0x0
+    iput v0, p0, LO1/e;->e:I
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    if-nez p0, :cond_1
+    monitor-exit p0
 
-    return v0
+    return-void
 
-    :cond_1
-    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+    :catchall_0
+    move-exception v0
 
-    move-result p0
+    :try_start_2
+    monitor-exit p0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    new-instance v1, Landroid/graphics/Rect;
-
-    invoke-direct {v1}, Landroid/graphics/Rect;-><init>()V
-
-    invoke-virtual {p1}, Landroid/view/View;->getMatrix()Landroid/graphics/Matrix;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Landroid/graphics/Matrix;->isIdentity()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2
-
-    invoke-virtual {p1, v1}, Landroid/view/View;->getGlobalVisibleRect(Landroid/graphics/Rect;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2
-
-    invoke-virtual {v1}, Landroid/graphics/Rect;->height()I
-
-    move-result p0
-
-    :cond_2
-    const/16 v1, 0x1000
-
-    if-eq p2, v1, :cond_5
-
-    const/16 v1, 0x2000
-
-    if-eq p2, v1, :cond_3
-
-    const v1, 0x1020038
-
-    if-eq p2, v1, :cond_3
-
-    const v1, 0x102003a
-
-    if-eq p2, v1, :cond_5
-
-    return v0
-
-    :cond_3
-    invoke-virtual {p1}, Landroid/view/View;->getPaddingBottom()I
-
-    move-result p2
-
-    sub-int/2addr p0, p2
-
-    invoke-virtual {p1}, Landroid/view/View;->getPaddingTop()I
-
-    move-result p2
-
-    sub-int/2addr p0, p2
-
-    invoke-virtual {p1}, Landroid/view/View;->getScrollY()I
-
-    move-result p2
-
-    sub-int/2addr p2, p0
-
-    invoke-static {p2, v0}, Ljava/lang/Math;->max(II)I
-
-    move-result p0
-
-    invoke-virtual {p1}, Landroid/view/View;->getScrollY()I
-
-    move-result p2
-
-    if-eq p0, p2, :cond_4
-
-    invoke-virtual {p1}, Landroid/view/View;->getScrollX()I
-
-    move-result p2
-
-    sub-int/2addr v0, p2
-
-    invoke-virtual {p1}, Landroid/view/View;->getScrollY()I
-
-    move-result p2
-
-    sub-int/2addr p0, p2
-
-    invoke-virtual {p1, v0, p0, p3}, Landroidx/core/widget/NestedScrollView;->t(IIZ)V
-
-    return p3
-
-    :cond_4
-    return v0
-
-    :cond_5
-    invoke-virtual {p1}, Landroid/view/View;->getPaddingBottom()I
-
-    move-result p2
-
-    sub-int/2addr p0, p2
-
-    invoke-virtual {p1}, Landroid/view/View;->getPaddingTop()I
-
-    move-result p2
-
-    sub-int/2addr p0, p2
-
-    invoke-virtual {p1}, Landroid/view/View;->getScrollY()I
-
-    move-result p2
-
-    add-int/2addr p2, p0
-
-    invoke-virtual {p1}, Landroidx/core/widget/NestedScrollView;->getScrollRange()I
-
-    move-result p0
-
-    invoke-static {p2, p0}, Ljava/lang/Math;->min(II)I
-
-    move-result p0
-
-    invoke-virtual {p1}, Landroid/view/View;->getScrollY()I
-
-    move-result p2
-
-    if-eq p0, p2, :cond_6
-
-    invoke-virtual {p1}, Landroid/view/View;->getScrollX()I
-
-    move-result p2
-
-    sub-int/2addr v0, p2
-
-    invoke-virtual {p1}, Landroid/view/View;->getScrollY()I
-
-    move-result p2
-
-    sub-int/2addr p0, p2
-
-    invoke-virtual {p1, v0, p0, p3}, Landroidx/core/widget/NestedScrollView;->t(IIZ)V
-
-    return p3
-
-    :cond_6
-    return v0
+    throw v0
 .end method

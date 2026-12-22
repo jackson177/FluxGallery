@@ -1,8 +1,115 @@
-.class public interface abstract Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/e2;
-.super Ljava/lang/Object;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/E2;
+.super LA3/a;
 .source "SourceFile"
 
 
+# instance fields
+.field public final g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/F2;
+
+.field public h:LA3/a;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/G2;)V
+    .locals 1
+
+    const/4 v0, 0x5
+
+    invoke-direct {p0, v0}, LA3/a;-><init>(I)V
+
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/F2;
+
+    invoke-direct {v0, p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/F2;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/M1;)V
+
+    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/E2;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/F2;
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/E2;->b()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/I1;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/E2;->h:LA3/a;
+
+    return-void
+.end method
+
+
 # virtual methods
-.method public abstract a(I)Z
+.method public final a()B
+    .locals 2
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/E2;->h:LA3/a;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, LA3/a;->a()B
+
+    move-result v0
+
+    iget-object v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/E2;->h:LA3/a;
+
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/E2;->b()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/I1;
+
+    move-result-object v1
+
+    iput-object v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/E2;->h:LA3/a;
+
+    :cond_0
+    return v0
+
+    :cond_1
+    new-instance p0, Ljava/util/NoSuchElementException;
+
+    invoke-direct {p0}, Ljava/util/NoSuchElementException;-><init>()V
+
+    throw p0
+.end method
+
+.method public final b()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/I1;
+    .locals 1
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/E2;->g:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/F2;
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/F2;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/F2;->a()Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/L1;
+
+    move-result-object p0
+
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/I1;
+
+    invoke-direct {v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/I1;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/M1;)V
+
+    return-object v0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public final hasNext()Z
+    .locals 0
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/E2;->h:LA3/a;
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
 .end method

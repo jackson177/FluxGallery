@@ -1,122 +1,157 @@
-.class public final Lr/e;
-.super LI4/i;
+.class public final LR/e;
+.super LR/C;
 .source "SourceFile"
 
-# interfaces
-.implements LP4/e;
 
-
-# instance fields
-.field public c:I
-
-.field public final synthetic g:Lr/j;
-
-.field public final synthetic h:Lv/n;
+# static fields
+.field public static final c:LR/e;
 
 
 # direct methods
-.method public constructor <init>(Lr/j;Lv/n;LG4/d;)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 4
 
-    iput-object p1, p0, Lr/e;->g:Lr/j;
+    new-instance v0, LR/e;
 
-    iput-object p2, p0, Lr/e;->h:Lv/n;
+    const/4 v1, 0x2
 
-    const/4 p1, 0x2
+    const/4 v2, 0x1
 
-    invoke-direct {p0, p1, p3}, LI4/i;-><init>(ILG4/d;)V
+    const/4 v3, 0x0
+
+    invoke-direct {v0, v3, v1, v2}, LR/C;-><init>(III)V
+
+    sput-object v0, LR/e;->c:LR/e;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final create(Ljava/lang/Object;LG4/d;)LG4/d;
-    .locals 1
-
-    new-instance p1, Lr/e;
-
-    iget-object v0, p0, Lr/e;->g:Lr/j;
-
-    iget-object p0, p0, Lr/e;->h:Lv/n;
-
-    invoke-direct {p1, v0, p0, p2}, Lr/e;-><init>(Lr/j;Lv/n;LG4/d;)V
-
-    return-object p1
-.end method
-
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
-
-    check-cast p1, LZ4/w;
-
-    check-cast p2, LG4/d;
-
-    invoke-virtual {p0, p1, p2}, Lr/e;->create(Ljava/lang/Object;LG4/d;)LG4/d;
-
-    move-result-object p0
-
-    check-cast p0, Lr/e;
-
-    sget-object p1, LC4/n;->a:LC4/n;
-
-    invoke-virtual {p0, p1}, Lr/e;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+.method public final a(LP0/k;LA0/B0;LQ/G0;LA0/b0;)V
     .locals 3
 
-    sget-object v0, LH4/a;->c:LH4/a;
+    const/4 p0, 0x0
 
-    iget v1, p0, Lr/e;->c:I
+    invoke-virtual {p1, p0}, LP0/k;->c(I)Ljava/lang/Object;
 
-    const/4 v2, 0x1
+    move-result-object p0
 
-    if-eqz v1, :cond_1
+    check-cast p0, LQ/c;
 
-    if-ne v1, v2, :cond_0
+    const/4 p2, 0x1
 
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+    invoke-virtual {p1, p2}, LP0/k;->c(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    instance-of v0, p1, LQ/A0;
+
+    if-eqz v0, :cond_0
+
+    move-object v0, p1
+
+    check-cast v0, LQ/A0;
+
+    iget-object v0, v0, LQ/A0;->a:LQ/z0;
+
+    iget-object p4, p4, LA0/b0;->c:Ljava/lang/Object;
+
+    check-cast p4, Ljava/util/ArrayList;
+
+    invoke-virtual {p4, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :cond_0
+    iget p4, p3, LQ/G0;->n:I
+
+    if-nez p4, :cond_2
+
+    iget p4, p3, LQ/G0;->i:I
+
+    iget v0, p3, LQ/G0;->j:I
+
+    invoke-virtual {p3, p0}, LQ/G0;->c(LQ/c;)I
+
+    move-result p0
+
+    iget-object v1, p3, LQ/G0;->b:[I
+
+    add-int/lit8 v2, p0, 0x1
+
+    invoke-virtual {p3, v2}, LQ/G0;->p(I)I
+
+    move-result v2
+
+    invoke-virtual {p3, v1, v2}, LQ/G0;->f([II)I
+
+    move-result v1
+
+    iput v1, p3, LQ/G0;->i:I
+
+    iput v1, p3, LQ/G0;->j:I
+
+    invoke-virtual {p3, p2, p0}, LQ/G0;->s(II)V
+
+    if-lt p4, v1, :cond_1
+
+    add-int/lit8 p4, p4, 0x1
+
+    add-int/lit8 v0, v0, 0x1
+
+    :cond_1
+    iget-object p0, p3, LQ/G0;->c:[Ljava/lang/Object;
+
+    aput-object p1, p0, v1
+
+    iput p4, p3, LQ/G0;->i:I
+
+    iput v0, p3, LQ/G0;->j:I
+
+    return-void
+
+    :cond_2
+    const-string p0, "Can only append a slot if not current inserting"
+
+    invoke-static {p0}, LQ/d;->w(Ljava/lang/String;)V
+
+    const/4 p0, 0x0
+
+    throw p0
+.end method
+
+.method public final c(I)Ljava/lang/String;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-static {p1, v0}, LB3/i4;->a(II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const-string p0, "anchor"
 
     goto :goto_0
 
     :cond_0
-    new-instance p0, Ljava/lang/IllegalStateException;
+    const/4 v0, 0x1
 
-    const-string p1, "call to \'resume\' before \'invoke\' with coroutine"
+    invoke-static {p1, v0}, LB3/i4;->a(II)Z
 
-    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    move-result v0
 
-    throw p0
+    if-eqz v0, :cond_1
+
+    const-string p0, "value"
+
+    goto :goto_0
 
     :cond_1
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
-
-    iget-object p1, p0, Lr/e;->g:Lr/j;
-
-    iget-object p1, p1, Lr/j;->u:Lv/l;
-
-    if-eqz p1, :cond_2
-
-    iput v2, p0, Lr/e;->c:I
-
-    iget-object v1, p0, Lr/e;->h:Lv/n;
-
-    invoke-virtual {p1, v1, p0}, Lv/l;->a(Lv/k;LG4/d;)Ljava/lang/Object;
+    invoke-super {p0, p1}, LR/C;->c(I)Ljava/lang/String;
 
     move-result-object p0
 
-    if-ne p0, v0, :cond_2
-
-    return-object v0
-
-    :cond_2
     :goto_0
-    sget-object p0, LC4/n;->a:LC4/n;
-
     return-object p0
 .end method

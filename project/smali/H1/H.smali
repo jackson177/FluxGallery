@@ -1,24 +1,17 @@
-.class public final synthetic LH1/h;
+.class public interface abstract LH1/H;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LH1/N;
-
 
 # virtual methods
-.method public final a(J)Landroid/graphics/Matrix;
+.method public e(LA1/t;)V
     .locals 0
 
-    new-instance p0, Landroid/graphics/Matrix;
+    return-void
+.end method
 
-    invoke-direct {p0}, Landroid/graphics/Matrix;-><init>()V
+.method public f()V
+    .locals 0
 
-    const/high16 p1, 0x3f800000    # 1.0f
-
-    const/high16 p2, -0x40800000    # -1.0f
-
-    invoke-virtual {p0, p1, p2}, Landroid/graphics/Matrix;->setScale(FF)V
-
-    return-object p0
+    return-void
 .end method

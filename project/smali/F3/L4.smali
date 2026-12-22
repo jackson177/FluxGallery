@@ -1,59 +1,47 @@
-.class public final LF3/l4;
-.super Ljava/lang/Object;
+.class public final LF3/L4;
+.super Lo3/a;
 .source "SourceFile"
-
-# interfaces
-.implements LW3/d;
 
 
 # static fields
-.field public static final a:LF3/l4;
+.field public static final CREATOR:Landroid/os/Parcelable$Creator;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroid/os/Parcelable$Creator<",
+            "LF3/L4;",
+            ">;"
+        }
+    .end annotation
+.end field
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 2
 
-    new-instance v0, LF3/l4;
+    new-instance v0, LF3/g1;
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+    const/4 v1, 0x2
 
-    sput-object v0, LF3/l4;->a:LF3/l4;
+    invoke-direct {v0, v1}, LF3/g1;-><init>(I)V
 
-    new-instance v0, LF3/E;
-
-    const/4 v1, 0x1
-
-    invoke-direct {v0, v1}, LF3/E;-><init>(I)V
-
-    const-class v1, LF3/H;
-
-    invoke-static {v1, v0}, LA0/E;->n(Ljava/lang/Class;LF3/E;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    invoke-static {v0}, LA0/E;->v(Ljava/util/HashMap;)V
+    sput-object v0, LF3/L4;->CREATOR:Landroid/os/Parcelable$Creator;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final synthetic a(Ljava/lang/Object;Ljava/lang/Object;)V
+.method public final writeToParcel(Landroid/os/Parcel;I)V
     .locals 0
 
-    if-nez p1, :cond_0
+    const/16 p0, 0x4f45
 
-    check-cast p2, LW3/e;
+    invoke-static {p1, p0}, LC3/U4;->e(Landroid/os/Parcel;I)I
 
-    const/4 p0, 0x0
+    move-result p0
 
-    throw p0
+    invoke-static {p1, p0}, LC3/U4;->f(Landroid/os/Parcel;I)V
 
-    :cond_0
-    new-instance p0, Ljava/lang/ClassCastException;
-
-    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
-
-    throw p0
+    return-void
 .end method

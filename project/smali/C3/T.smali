@@ -1,14 +1,11 @@
-.class public interface abstract annotation LC3/t;
+.class public final LC3/T;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Ljava/lang/annotation/Annotation;
 
+# instance fields
+.field public a:Ljava/lang/Object;
 
-# annotations
-.annotation system Ldalvik/annotation/AnnotationDefault;
-    value = .subannotation LC3/t;
-        zzb = .enum LC3/s;->c:LC3/s;
-    .end subannotation
-.end annotation
+.field public b:Ljava/lang/Object;
+
+.field public c:Ljava/lang/Object;

@@ -1,64 +1,37 @@
-.class public final Lh0/j;
+.class public abstract LH0/j;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Lh0/i;
+
+# static fields
+.field public static final a:Ljava/util/concurrent/atomic/AtomicInteger;
 
 
-# instance fields
-.field public a:Z
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
 
-.field public b:Lh0/n;
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicInteger;
 
-.field public c:Lh0/n;
+    const/4 v1, 0x0
 
-.field public d:Lh0/n;
+    invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicInteger;-><init>(I)V
 
-.field public e:Lh0/n;
-
-.field public f:Lh0/n;
-
-.field public g:Lh0/n;
-
-.field public h:Lh0/n;
-
-.field public i:Lh0/n;
-
-.field public j:Ljava/lang/Object;
-
-.field public k:Ljava/lang/Object;
-
-
-# virtual methods
-.method public final a(LB0/r;)V
-    .locals 0
-
-    iput-object p1, p0, Lh0/j;->j:Ljava/lang/Object;
+    sput-object v0, LH0/j;->a:Ljava/util/concurrent/atomic/AtomicInteger;
 
     return-void
 .end method
 
-.method public final b()Z
-    .locals 0
+.method public static final a(Lc0/o;ZLP4/c;)Lc0/o;
+    .locals 1
 
-    iget-boolean p0, p0, Lh0/j;->a:Z
+    new-instance v0, Landroidx/compose/ui/semantics/AppendedSemanticsElement;
 
-    return p0
-.end method
+    invoke-direct {v0, p2, p1}, Landroidx/compose/ui/semantics/AppendedSemanticsElement;-><init>(LP4/c;Z)V
 
-.method public final c(Z)V
-    .locals 0
+    invoke-interface {p0, v0}, Lc0/o;->i(Lc0/o;)Lc0/o;
 
-    iput-boolean p1, p0, Lh0/j;->a:Z
+    move-result-object p0
 
-    return-void
-.end method
-
-.method public final d(LB0/r;)V
-    .locals 0
-
-    iput-object p1, p0, Lh0/j;->k:Ljava/lang/Object;
-
-    return-void
+    return-object p0
 .end method

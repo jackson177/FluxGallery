@@ -1,37 +1,55 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;
 .super Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;
 .source "SourceFile"
 
 
 # static fields
-.field private static final zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;
+.field private static final zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;
 
 
 # instance fields
 .field private zzd:I
 
-.field private zze:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/ka;
+.field private zze:J
 
-.field private zzf:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/oa;
+.field private zzf:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/g2;
 
-.field private zzg:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/i;
+.field private zzg:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/g2;
 
-.field private zzh:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/j;
+.field private zzh:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/g2;
+
+.field private zzi:I
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 2
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;
 
-    invoke-direct {v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;-><init>()V
+    invoke-direct {v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;-><init>()V
 
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;
 
-    const-class v1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;
+    const-class v1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;
 
     invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;->l(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;-><init>()V
+
+    sget-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/d2;->i:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/d2;
+
+    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;->zzf:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/g2;
+
+    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;->zzg:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/g2;
+
+    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;->zzh:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/g2;
 
     return-void
 .end method
@@ -39,7 +57,7 @@
 
 # virtual methods
 .method public final q(ILcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)Ljava/lang/Object;
-    .locals 2
+    .locals 9
 
     add-int/lit8 p1, p1, -0x1
 
@@ -66,46 +84,54 @@
     return-object p0
 
     :cond_0
-    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;
+    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;
 
     return-object p0
 
     :cond_1
-    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/a;
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/H;
 
-    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;
 
     invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
 
     return-object p0
 
     :cond_2
-    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;
 
-    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;-><init>()V
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;-><init>()V
 
     return-object p0
 
     :cond_3
-    const-string p0, "zze"
+    sget-object v7, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/f;->o:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/f;
 
-    const-string p1, "zzf"
+    const-string v2, "zzf"
 
-    const-string p2, "zzd"
+    const-string v4, "zzg"
 
-    const-string v0, "zzg"
+    const-string v0, "zzd"
 
-    const-string v1, "zzh"
+    const-string v1, "zze"
 
-    filled-new-array {p2, p0, p1, v0, v1}, [Ljava/lang/Object;
+    const-string v6, "zzh"
+
+    const-string v8, "zzi"
+
+    move-object v3, v7
+
+    move-object v5, v7
+
+    filled-new-array/range {v0 .. v8}, [Ljava/lang/Object;
 
     move-result-object p0
 
-    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/k;
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;->zzb:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/K;
 
     new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;
 
-    const-string v0, "\u0004\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001\u1009\u0000\u0002\u1009\u0001\u0003\u1009\u0002\u0004\u1009\u0003"
+    const-string v0, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0003\u0000\u0001\u1003\u0000\u0002\u081e\u0003\u081e\u0004\u081e\u0005\u1004\u0001"
 
     invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D1;Ljava/lang/String;[Ljava/lang/Object;)V
 

@@ -1,63 +1,35 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u;
-.super Lcom/google/android/gms/internal/mlkit_vision_mediapipe/D0;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U;
+.super Lcom/google/android/gms/internal/mlkit_vision_mediapipe/T;
 .source "SourceFile"
 
 
 # static fields
-.field public static final a:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u;
+.field public static final a:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .locals 2
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u;
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u;->a:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/u;
+    new-instance v1, Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-direct {v1}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>()V
+
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U;->a:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/U;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a()I
+.method public final toString()Ljava/lang/String;
     .locals 0
 
-    const/4 p0, 0x0
-
-    return p0
-.end method
-
-.method public final f(I)Lcom/google/android/gms/internal/mlkit_vision_mediapipe/f;
-    .locals 0
-
-    new-instance p0, Ljava/lang/IndexOutOfBoundsException;
-
-    const-string p1, "cannot read from empty metadata"
-
-    invoke-direct {p0, p1}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-.end method
-
-.method public final g(Lcom/google/android/gms/internal/mlkit_vision_mediapipe/f;)Ljava/lang/Object;
-    .locals 0
-
-    const/4 p0, 0x0
+    const-string p0, "No-op Provider"
 
     return-object p0
-.end method
-
-.method public final i(I)Ljava/lang/Object;
-    .locals 0
-
-    new-instance p0, Ljava/lang/IndexOutOfBoundsException;
-
-    const-string p1, "cannot read from empty metadata"
-
-    invoke-direct {p0, p1}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
-
-    throw p0
 .end method

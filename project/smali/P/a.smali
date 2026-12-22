@@ -1,125 +1,165 @@
-.class public final Lp/a;
+.class public abstract LP/a;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# instance fields
-.field public final a:F
+# static fields
+.field public static final a:J
 
-.field public final b:F
+.field public static final b:J
+
+.field public static final c:J
+
+.field public static final d:J
+
+.field public static final e:J
+
+.field public static final f:J
+
+.field public static final g:J
+
+.field public static final h:J
+
+.field public static final i:J
+
+.field public static final j:J
+
+.field public static final k:J
+
+.field public static final l:J
+
+.field public static final m:J
+
+.field public static final n:J
+
+.field public static final o:J
+
+.field public static final p:J
+
+.field public static final q:J
+
+.field public static final r:J
+
+.field public static final s:J
+
+.field public static final t:J
+
+.field public static final u:J
+
+.field public static final v:J
+
+.field public static final w:J
 
 
 # direct methods
-.method public constructor <init>(FF)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 6
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    sget-wide v0, LP/o;->q:J
 
-    iput p1, p0, Lp/a;->a:F
+    sput-wide v0, LP/a;->a:J
 
-    iput p2, p0, Lp/a;->b:F
+    sget-wide v2, LP/o;->f:J
+
+    sput-wide v2, LP/a;->b:J
+
+    sget-wide v2, LP/o;->d:J
+
+    sput-wide v2, LP/a;->c:J
+
+    sget-wide v2, LP/o;->m:J
+
+    sput-wide v2, LP/a;->d:J
+
+    sget-wide v2, LP/o;->H:J
+
+    sput-wide v2, LP/a;->e:J
+
+    sget-wide v2, LP/o;->s:J
+
+    sput-wide v2, LP/a;->f:J
+
+    sput-wide v2, LP/a;->g:J
+
+    sget-wide v2, LP/o;->c:J
+
+    sput-wide v2, LP/a;->h:J
+
+    sget-wide v2, LP/o;->g:J
+
+    sput-wide v2, LP/a;->i:J
+
+    sget-wide v2, LP/o;->F:J
+
+    sget-wide v2, LP/o;->J:J
+
+    sget-wide v2, LP/o;->M:J
+
+    sput-wide v2, LP/a;->j:J
+
+    sget-wide v2, LP/o;->Q:J
+
+    sget-wide v2, LP/o;->B:J
+
+    sget-wide v2, LP/o;->T:J
+
+    sput-wide v2, LP/a;->k:J
+
+    sget-wide v2, LP/o;->X:J
+
+    sput-wide v2, LP/a;->l:J
+
+    sget-wide v2, LP/o;->A:J
+
+    sput-wide v2, LP/a;->m:J
+
+    sget-wide v2, LP/o;->y:J
+
+    sput-wide v2, LP/a;->n:J
+
+    sget-wide v4, LP/o;->I:J
+
+    sget-wide v4, LP/o;->G:J
+
+    sget-wide v4, LP/o;->h:J
+
+    sput-wide v4, LP/a;->o:J
+
+    sget-wide v4, LP/o;->P:J
+
+    sput-wide v4, LP/a;->p:J
+
+    sget-wide v4, LP/o;->N:J
+
+    sget-wide v4, LP/o;->o:J
+
+    sput-wide v4, LP/a;->q:J
+
+    sget-wide v4, LP/o;->k:J
+
+    sget-wide v4, LP/o;->l:J
+
+    sput-wide v4, LP/a;->r:J
+
+    sget-wide v4, LP/o;->n:J
+
+    sget-wide v4, LP/o;->i:J
+
+    sget-wide v4, LP/o;->p:J
+
+    sput-wide v4, LP/a;->s:J
+
+    sput-wide v0, LP/a;->t:J
+
+    sput-wide v2, LP/a;->u:J
+
+    sget-wide v0, LP/o;->W:J
+
+    sput-wide v0, LP/a;->v:J
+
+    sget-wide v0, LP/o;->U:J
+
+    sput-wide v0, LP/a;->w:J
 
     return-void
-.end method
-
-
-# virtual methods
-.method public final equals(Ljava/lang/Object;)Z
-    .locals 4
-
-    const/4 v0, 0x1
-
-    if-ne p0, p1, :cond_0
-
-    return v0
-
-    :cond_0
-    instance-of v1, p1, Lp/a;
-
-    const/4 v2, 0x0
-
-    if-nez v1, :cond_1
-
-    return v2
-
-    :cond_1
-    check-cast p1, Lp/a;
-
-    iget v1, p1, Lp/a;->a:F
-
-    iget v3, p0, Lp/a;->a:F
-
-    invoke-static {v3, v1}, Ljava/lang/Float;->compare(FF)I
-
-    move-result v1
-
-    if-eqz v1, :cond_2
-
-    return v2
-
-    :cond_2
-    iget p0, p0, Lp/a;->b:F
-
-    iget p1, p1, Lp/a;->b:F
-
-    invoke-static {p0, p1}, Ljava/lang/Float;->compare(FF)I
-
-    move-result p0
-
-    if-eqz p0, :cond_3
-
-    return v2
-
-    :cond_3
-    return v0
-.end method
-
-.method public final hashCode()I
-    .locals 1
-
-    iget v0, p0, Lp/a;->a:F
-
-    invoke-static {v0}, Ljava/lang/Float;->hashCode(F)I
-
-    move-result v0
-
-    mul-int/lit8 v0, v0, 0x1f
-
-    iget p0, p0, Lp/a;->b:F
-
-    invoke-static {p0}, Ljava/lang/Float;->hashCode(F)I
-
-    move-result p0
-
-    add-int/2addr p0, v0
-
-    return p0
-.end method
-
-.method public final toString()Ljava/lang/String;
-    .locals 2
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    const-string v1, "FlingResult(distanceCoefficient="
-
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    iget v1, p0, Lp/a;->a:F
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
-
-    const-string v1, ", velocityCoefficient="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget p0, p0, Lp/a;->b:F
-
-    const/16 v1, 0x29
-
-    invoke-static {v0, p0, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->g(Ljava/lang/StringBuilder;FC)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
 .end method

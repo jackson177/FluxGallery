@@ -1,4 +1,4 @@
-.class public abstract LN/o1;
+.class public abstract LN/O1;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -6,36 +6,32 @@
 # static fields
 .field public static final a:F
 
-.field public static final b:I
-
-.field public static final c:I
-
-.field public static final d:F
-
-.field public static final e:F
+.field public static final b:Lq/m0;
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .locals 4
 
-    sget v0, LP/p;->c:F
+    const/16 v0, 0x16
 
-    sput v0, LN/o1;->a:F
+    int-to-float v0, v0
 
-    const/4 v0, 0x1
+    sput v0, LN/O1;->a:F
 
-    sput v0, LN/o1;->b:I
+    sget-object v0, Lq/B;->a:Lq/w;
 
-    sput v0, LN/o1;->c:I
+    const/16 v1, 0x12c
 
-    sget v0, LP/p;->b:F
+    const/4 v2, 0x0
 
-    sput v0, LN/o1;->d:F
+    const/4 v3, 0x2
 
-    sget v0, LP/p;->a:F
+    invoke-static {v1, v2, v0, v3}, Lq/e;->r(IILq/A;I)Lq/m0;
 
-    sput v0, LN/o1;->e:F
+    move-result-object v0
+
+    sput-object v0, LN/O1;->b:Lq/m0;
 
     return-void
 .end method

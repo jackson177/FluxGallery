@@ -1,15 +1,14 @@
-.class public interface abstract Lv5/h;
+.class public interface abstract Lv5/H;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Lv5/F;
-.implements Ljava/nio/channels/WritableByteChannel;
+.implements Ljava/io/Closeable;
 
 
 # virtual methods
-.method public abstract p(Ljava/lang/String;)Lv5/h;
+.method public abstract d()Lv5/J;
 .end method
 
-.method public abstract v(I)Lv5/h;
+.method public abstract x(Lv5/g;J)J
 .end method

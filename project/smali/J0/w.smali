@@ -1,806 +1,142 @@
-.class public abstract Lj0/w;
+.class public final LJ0/w;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
+# instance fields
+.field public final a:LJ0/v;
+
+.field public final b:LJ0/u;
+
+
 # direct methods
-.method public static final a(Lk0/c;)Landroid/graphics/ColorSpace;
-    .locals 23
+.method public constructor <init>(LJ0/v;LJ0/u;)V
+    .locals 0
 
-    move-object/from16 v0, p0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    sget-object v1, Lk0/d;->c:Lk0/q;
+    iput-object p1, p0, LJ0/w;->a:LJ0/v;
 
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+    iput-object p2, p0, LJ0/w;->b:LJ0/u;
 
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->SRGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_0
-    sget-object v1, Lk0/d;->o:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->ACES:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_1
-    sget-object v1, Lk0/d;->p:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_2
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->ACESCG:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_2
-    sget-object v1, Lk0/d;->m:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_3
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->ADOBE_RGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_3
-    sget-object v1, Lk0/d;->h:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_4
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->BT2020:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_4
-    sget-object v1, Lk0/d;->g:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_5
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->BT709:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_5
-    sget-object v1, Lk0/d;->r:Lk0/k;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_6
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->CIE_LAB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_6
-    sget-object v1, Lk0/d;->q:Lk0/k;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_7
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->CIE_XYZ:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_7
-    sget-object v1, Lk0/d;->i:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_8
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->DCI_P3:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_8
-    sget-object v1, Lk0/d;->j:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_9
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->DISPLAY_P3:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_9
-    sget-object v1, Lk0/d;->e:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_a
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->EXTENDED_SRGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_a
-    sget-object v1, Lk0/d;->f:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_b
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->LINEAR_EXTENDED_SRGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_b
-    sget-object v1, Lk0/d;->d:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_c
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->LINEAR_SRGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_c
-    sget-object v1, Lk0/d;->k:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_d
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->NTSC_1953:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_d
-    sget-object v1, Lk0/d;->n:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_e
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->PRO_PHOTO_RGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_e
-    sget-object v1, Lk0/d;->l:Lk0/q;
-
-    invoke-static {v0, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_f
-
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->SMPTE_C:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    goto/16 :goto_2
-
-    :cond_f
-    instance-of v1, v0, Lk0/q;
-
-    if-eqz v1, :cond_12
-
-    move-object v1, v0
-
-    check-cast v1, Lk0/q;
-
-    iget-object v2, v1, Lk0/q;->d:Lk0/s;
-
-    invoke-virtual {v2}, Lk0/s;->a()[F
-
-    move-result-object v6
-
-    iget-object v2, v1, Lk0/q;->g:Lk0/r;
-
-    if-eqz v2, :cond_10
-
-    new-instance v3, Landroid/graphics/ColorSpace$Rgb$TransferParameters;
-
-    iget-wide v4, v2, Lk0/r;->g:D
-
-    iget-wide v14, v2, Lk0/r;->a:D
-
-    iget-wide v8, v2, Lk0/r;->b:D
-
-    iget-wide v10, v2, Lk0/r;->c:D
-
-    iget-wide v12, v2, Lk0/r;->d:D
-
-    move-wide/from16 v16, v14
-
-    iget-wide v14, v2, Lk0/r;->e:D
-
-    move-object/from16 v22, v1
-
-    iget-wide v1, v2, Lk0/r;->f:D
-
-    move-object v7, v3
-
-    move-wide/from16 v20, v16
-
-    move-wide/from16 v16, v1
-
-    move-wide/from16 v18, v4
-
-    invoke-direct/range {v7 .. v21}, Landroid/graphics/ColorSpace$Rgb$TransferParameters;-><init>(DDDDDDD)V
-
-    goto :goto_0
-
-    :cond_10
-    move-object/from16 v22, v1
-
-    const/4 v3, 0x0
-
-    :goto_0
-    if-eqz v3, :cond_11
-
-    new-instance v1, Landroid/graphics/ColorSpace$Rgb;
-
-    iget-object v0, v0, Lk0/c;->a:Ljava/lang/String;
-
-    move-object/from16 v2, v22
-
-    iget-object v2, v2, Lk0/q;->h:[F
-
-    invoke-direct {v1, v0, v2, v6, v3}, Landroid/graphics/ColorSpace$Rgb;-><init>(Ljava/lang/String;[F[FLandroid/graphics/ColorSpace$Rgb$TransferParameters;)V
-
-    :goto_1
-    move-object v0, v1
-
-    goto :goto_2
-
-    :cond_11
-    move-object/from16 v2, v22
-
-    new-instance v1, Landroid/graphics/ColorSpace$Rgb;
-
-    iget-object v4, v0, Lk0/c;->a:Ljava/lang/String;
-
-    iget-object v3, v2, Lk0/q;->l:Lk0/p;
-
-    new-instance v7, Lj0/u;
-
-    const/4 v5, 0x0
-
-    invoke-direct {v7, v3, v5}, Lj0/u;-><init>(LQ4/l;I)V
-
-    new-instance v8, Lj0/u;
-
-    iget-object v3, v2, Lk0/q;->o:Lk0/p;
-
-    const/4 v5, 0x1
-
-    invoke-direct {v8, v3, v5}, Lj0/u;-><init>(LQ4/l;I)V
-
-    check-cast v0, Lk0/q;
-
-    iget v9, v0, Lk0/q;->e:F
-
-    iget v10, v0, Lk0/q;->f:F
-
-    iget-object v5, v2, Lk0/q;->h:[F
-
-    move-object v3, v1
-
-    invoke-direct/range {v3 .. v10}, Landroid/graphics/ColorSpace$Rgb;-><init>(Ljava/lang/String;[F[FLjava/util/function/DoubleUnaryOperator;Ljava/util/function/DoubleUnaryOperator;FF)V
-
-    goto :goto_1
-
-    :cond_12
-    sget-object v0, Landroid/graphics/ColorSpace$Named;->SRGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
-
-    move-result-object v0
-
-    :goto_2
-    return-object v0
+    return-void
 .end method
 
-.method public static final b(Landroid/graphics/ColorSpace;)Lk0/c;
-    .locals 27
 
-    move-object/from16 v0, p0
+# virtual methods
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 4
 
-    invoke-virtual/range {p0 .. p0}, Landroid/graphics/ColorSpace;->getId()I
+    const/4 v0, 0x1
 
-    move-result v1
+    if-ne p0, p1, :cond_0
 
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->SRGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_0
-
-    sget-object v0, Lk0/d;->c:Lk0/q;
-
-    goto/16 :goto_3
+    return v0
 
     :cond_0
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->ACES:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_1
-
-    sget-object v0, Lk0/d;->o:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_1
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->ACESCG:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_2
-
-    sget-object v0, Lk0/d;->p:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_2
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->ADOBE_RGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_3
-
-    sget-object v0, Lk0/d;->m:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_3
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->BT2020:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_4
-
-    sget-object v0, Lk0/d;->h:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_4
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->BT709:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_5
-
-    sget-object v0, Lk0/d;->g:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_5
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->CIE_LAB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_6
-
-    sget-object v0, Lk0/d;->r:Lk0/k;
-
-    goto/16 :goto_3
-
-    :cond_6
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->CIE_XYZ:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_7
-
-    sget-object v0, Lk0/d;->q:Lk0/k;
-
-    goto/16 :goto_3
-
-    :cond_7
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->DCI_P3:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_8
-
-    sget-object v0, Lk0/d;->i:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_8
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->DISPLAY_P3:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_9
-
-    sget-object v0, Lk0/d;->j:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_9
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->EXTENDED_SRGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_a
-
-    sget-object v0, Lk0/d;->e:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_a
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->LINEAR_EXTENDED_SRGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_b
-
-    sget-object v0, Lk0/d;->f:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_b
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->LINEAR_SRGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_c
-
-    sget-object v0, Lk0/d;->d:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_c
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->NTSC_1953:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_d
-
-    sget-object v0, Lk0/d;->k:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_d
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->PRO_PHOTO_RGB:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_e
-
-    sget-object v0, Lk0/d;->n:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_e
-    sget-object v2, Landroid/graphics/ColorSpace$Named;->SMPTE_C:Landroid/graphics/ColorSpace$Named;
-
-    invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v2
-
-    if-ne v1, v2, :cond_f
-
-    sget-object v0, Lk0/d;->l:Lk0/q;
-
-    goto/16 :goto_3
-
-    :cond_f
-    instance-of v1, v0, Landroid/graphics/ColorSpace$Rgb;
-
-    if-eqz v1, :cond_12
-
-    move-object v1, v0
-
-    check-cast v1, Landroid/graphics/ColorSpace$Rgb;
-
-    invoke-virtual {v1}, Landroid/graphics/ColorSpace$Rgb;->getTransferParameters()Landroid/graphics/ColorSpace$Rgb$TransferParameters;
-
-    move-result-object v2
-
-    invoke-virtual {v1}, Landroid/graphics/ColorSpace$Rgb;->getWhitePoint()[F
-
-    move-result-object v3
-
-    array-length v3, v3
-
-    const/4 v4, 0x3
-
-    const/4 v5, 0x1
-
-    const/4 v6, 0x0
-
-    if-ne v3, v4, :cond_10
-
-    new-instance v3, Lk0/s;
-
-    invoke-virtual {v1}, Landroid/graphics/ColorSpace$Rgb;->getWhitePoint()[F
-
-    move-result-object v4
-
-    aget v4, v4, v6
-
-    invoke-virtual {v1}, Landroid/graphics/ColorSpace$Rgb;->getWhitePoint()[F
-
-    move-result-object v7
-
-    aget v5, v7, v5
-
-    invoke-virtual {v1}, Landroid/graphics/ColorSpace$Rgb;->getWhitePoint()[F
-
-    move-result-object v7
-
-    const/4 v8, 0x2
-
-    aget v7, v7, v8
-
-    add-float v8, v4, v5
-
-    add-float/2addr v8, v7
-
-    div-float/2addr v4, v8
-
-    div-float/2addr v5, v8
-
-    invoke-direct {v3, v4, v5}, Lk0/s;-><init>(FF)V
-
-    :goto_0
-    move-object v10, v3
-
-    goto :goto_1
-
-    :cond_10
-    new-instance v3, Lk0/s;
-
-    invoke-virtual {v1}, Landroid/graphics/ColorSpace$Rgb;->getWhitePoint()[F
-
-    move-result-object v4
-
-    aget v4, v4, v6
-
-    invoke-virtual {v1}, Landroid/graphics/ColorSpace$Rgb;->getWhitePoint()[F
-
-    move-result-object v7
-
-    aget v5, v7, v5
-
-    invoke-direct {v3, v4, v5}, Lk0/s;-><init>(FF)V
-
-    goto :goto_0
-
-    :goto_1
-    if-eqz v2, :cond_11
-
-    new-instance v3, Lk0/r;
-
-    iget-wide v12, v2, Landroid/graphics/ColorSpace$Rgb$TransferParameters;->g:D
-
-    iget-wide v14, v2, Landroid/graphics/ColorSpace$Rgb$TransferParameters;->a:D
-
-    iget-wide v4, v2, Landroid/graphics/ColorSpace$Rgb$TransferParameters;->b:D
-
-    iget-wide v7, v2, Landroid/graphics/ColorSpace$Rgb$TransferParameters;->c:D
-
-    move-wide/from16 v18, v7
-
-    iget-wide v6, v2, Landroid/graphics/ColorSpace$Rgb$TransferParameters;->d:D
-
-    move-object/from16 v26, v10
-
-    iget-wide v9, v2, Landroid/graphics/ColorSpace$Rgb$TransferParameters;->e:D
-
-    move-wide/from16 v22, v9
-
-    iget-wide v8, v2, Landroid/graphics/ColorSpace$Rgb$TransferParameters;->f:D
-
-    move-object v11, v3
-
-    move-wide/from16 v16, v4
-
-    move-wide/from16 v20, v6
-
-    move-wide/from16 v24, v8
-
-    invoke-direct/range {v11 .. v25}, Lk0/r;-><init>(DDDDDDD)V
-
-    move-object/from16 v16, v3
-
-    goto :goto_2
-
-    :cond_11
-    move-object/from16 v26, v10
+    instance-of v1, p1, LJ0/w;
 
     const/4 v2, 0x0
 
-    move-object/from16 v16, v2
+    if-nez v1, :cond_1
 
-    :goto_2
-    new-instance v2, Lk0/q;
+    return v2
 
-    invoke-virtual {v1}, Landroid/graphics/ColorSpace;->getName()Ljava/lang/String;
+    :cond_1
+    check-cast p1, LJ0/w;
 
-    move-result-object v8
+    iget-object v1, p1, LJ0/w;->b:LJ0/u;
 
-    invoke-virtual {v1}, Landroid/graphics/ColorSpace$Rgb;->getPrimaries()[F
+    iget-object v3, p0, LJ0/w;->b:LJ0/u;
 
-    move-result-object v9
+    invoke-static {v3, v1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    invoke-virtual {v1}, Landroid/graphics/ColorSpace$Rgb;->getTransform()[F
+    move-result v1
 
-    move-result-object v11
+    if-nez v1, :cond_2
 
-    new-instance v12, Lj0/v;
+    return v2
 
-    const/4 v3, 0x0
+    :cond_2
+    iget-object p0, p0, LJ0/w;->a:LJ0/v;
 
-    invoke-direct {v12, v0, v3}, Lj0/v;-><init>(Landroid/graphics/ColorSpace;I)V
+    iget-object p1, p1, LJ0/w;->a:LJ0/v;
 
-    new-instance v13, Lj0/v;
+    invoke-static {p0, p1}, LQ4/k;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    const/4 v3, 0x1
+    move-result p0
 
-    invoke-direct {v13, v0, v3}, Lj0/v;-><init>(Landroid/graphics/ColorSpace;I)V
+    if-nez p0, :cond_3
 
-    const/4 v3, 0x0
+    return v2
 
-    invoke-virtual {v0, v3}, Landroid/graphics/ColorSpace;->getMinValue(I)F
+    :cond_3
+    return v0
+.end method
 
-    move-result v14
+.method public final hashCode()I
+    .locals 2
 
-    invoke-virtual {v0, v3}, Landroid/graphics/ColorSpace;->getMaxValue(I)F
+    const/4 v0, 0x0
 
-    move-result v15
+    iget-object v1, p0, LJ0/w;->a:LJ0/v;
 
-    invoke-virtual {v1}, Landroid/graphics/ColorSpace;->getId()I
+    if-eqz v1, :cond_0
 
-    move-result v17
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
 
-    move-object v7, v2
+    move-result v1
 
-    move-object/from16 v10, v26
+    goto :goto_0
 
-    invoke-direct/range {v7 .. v17}, Lk0/q;-><init>(Ljava/lang/String;[FLk0/s;[FLk0/i;Lk0/i;FFLk0/r;I)V
+    :cond_0
+    move v1, v0
 
-    move-object v0, v2
+    :goto_0
+    mul-int/lit8 v1, v1, 0x1f
 
-    goto :goto_3
+    iget-object p0, p0, LJ0/w;->b:LJ0/u;
 
-    :cond_12
-    sget-object v0, Lk0/d;->c:Lk0/q;
+    if-eqz p0, :cond_1
 
-    :goto_3
-    return-object v0
+    invoke-virtual {p0}, LJ0/u;->hashCode()I
+
+    move-result v0
+
+    :cond_1
+    add-int/2addr v1, v0
+
+    return v1
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 2
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "PlatformTextStyle(spanStyle="
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v1, p0, LJ0/w;->a:LJ0/v;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", paragraphSyle="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object p0, p0, LJ0/w;->b:LJ0/u;
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const/16 p0, 0x29
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
 .end method

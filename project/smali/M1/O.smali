@@ -1,141 +1,91 @@
-.class public abstract LM1/o;
-.super LA1/X;
+.class public final LM1/O;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # instance fields
-.field public final b:LA1/X;
+.field public final a:I
+
+.field public final b:Z
 
 
 # direct methods
-.method public constructor <init>(LA1/X;)V
+.method public constructor <init>(IZ)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LM1/o;->b:LA1/X;
+    iput p1, p0, LM1/O;->a:I
+
+    iput-boolean p2, p0, LM1/O;->b:Z
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(Z)I
-    .locals 0
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 4
 
-    iget-object p0, p0, LM1/o;->b:LA1/X;
+    const/4 v0, 0x1
 
-    invoke-virtual {p0, p1}, LA1/X;->a(Z)I
+    if-ne p0, p1, :cond_0
 
-    move-result p0
+    return v0
 
-    return p0
+    :cond_0
+    const/4 v1, 0x0
+
+    if-eqz p1, :cond_3
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    const-class v3, LM1/O;
+
+    if-eq v3, v2, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    check-cast p1, LM1/O;
+
+    iget v2, p0, LM1/O;->a:I
+
+    iget v3, p1, LM1/O;->a:I
+
+    if-ne v2, v3, :cond_2
+
+    iget-boolean p0, p0, LM1/O;->b:Z
+
+    iget-boolean p1, p1, LM1/O;->b:Z
+
+    if-ne p0, p1, :cond_2
+
+    goto :goto_0
+
+    :cond_2
+    move v0, v1
+
+    :goto_0
+    return v0
+
+    :cond_3
+    :goto_1
+    return v1
 .end method
 
-.method public b(Ljava/lang/Object;)I
-    .locals 0
+.method public final hashCode()I
+    .locals 1
 
-    iget-object p0, p0, LM1/o;->b:LA1/X;
+    iget v0, p0, LM1/O;->a:I
 
-    invoke-virtual {p0, p1}, LA1/X;->b(Ljava/lang/Object;)I
+    mul-int/lit8 v0, v0, 0x1f
 
-    move-result p0
+    iget-boolean p0, p0, LM1/O;->b:Z
 
-    return p0
-.end method
+    add-int/2addr v0, p0
 
-.method public final c(Z)I
-    .locals 0
-
-    iget-object p0, p0, LM1/o;->b:LA1/X;
-
-    invoke-virtual {p0, p1}, LA1/X;->c(Z)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final e(IIZ)I
-    .locals 0
-
-    iget-object p0, p0, LM1/o;->b:LA1/X;
-
-    invoke-virtual {p0, p1, p2, p3}, LA1/X;->e(IIZ)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public f(ILA1/V;Z)LA1/V;
-    .locals 0
-
-    iget-object p0, p0, LM1/o;->b:LA1/X;
-
-    invoke-virtual {p0, p1, p2, p3}, LA1/X;->f(ILA1/V;Z)LA1/V;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final h()I
-    .locals 0
-
-    iget-object p0, p0, LM1/o;->b:LA1/X;
-
-    invoke-virtual {p0}, LA1/X;->h()I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public final k(IIZ)I
-    .locals 0
-
-    iget-object p0, p0, LM1/o;->b:LA1/X;
-
-    invoke-virtual {p0, p1, p2, p3}, LA1/X;->k(IIZ)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method public l(I)Ljava/lang/Object;
-    .locals 0
-
-    iget-object p0, p0, LM1/o;->b:LA1/X;
-
-    invoke-virtual {p0, p1}, LA1/X;->l(I)Ljava/lang/Object;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public m(ILA1/W;J)LA1/W;
-    .locals 0
-
-    iget-object p0, p0, LM1/o;->b:LA1/X;
-
-    invoke-virtual {p0, p1, p2, p3, p4}, LA1/X;->m(ILA1/W;J)LA1/W;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method public final o()I
-    .locals 0
-
-    iget-object p0, p0, LM1/o;->b:LA1/X;
-
-    invoke-virtual {p0}, LA1/X;->o()I
-
-    move-result p0
-
-    return p0
+    return v0
 .end method

@@ -1,177 +1,155 @@
-.class public final synthetic Lb/g;
-.super Ljava/lang/Object;
+.class public final LB/g;
+.super LI4/i;
 .source "SourceFile"
 
 # interfaces
-.implements Landroidx/lifecycle/s;
+.implements LP4/e;
 
 
 # instance fields
-.field public final synthetic c:I
+.field public c:I
 
-.field public final synthetic g:Ljava/lang/Object;
+.field public final synthetic g:LB/i;
 
-.field public final synthetic h:Ljava/lang/Object;
+.field public final synthetic h:LA/l;
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/lang/Object;ILjava/lang/Object;)V
+.method public constructor <init>(LB/i;LA/l;LG4/d;)V
     .locals 0
 
-    iput p2, p0, Lb/g;->c:I
+    iput-object p1, p0, LB/g;->g:LB/i;
 
-    iput-object p1, p0, Lb/g;->g:Ljava/lang/Object;
+    iput-object p2, p0, LB/g;->h:LA/l;
 
-    iput-object p3, p0, Lb/g;->h:Ljava/lang/Object;
+    const/4 p1, 0x2
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0, p1, p3}, LI4/i;-><init>(ILG4/d;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final e(Landroidx/lifecycle/u;Landroidx/lifecycle/n;)V
-    .locals 4
+.method public final create(Ljava/lang/Object;LG4/d;)LG4/d;
+    .locals 1
 
-    iget p1, p0, Lb/g;->c:I
+    new-instance p1, LB/g;
 
-    packed-switch p1, :pswitch_data_0
+    iget-object v0, p0, LB/g;->h:LA/l;
 
-    iget-object p1, p0, Lb/g;->g:Ljava/lang/Object;
+    iget-object p0, p0, LB/g;->g:LB/i;
 
-    check-cast p1, Ll1/g;
+    invoke-direct {p1, p0, v0, p2}, LB/g;-><init>(LB/i;LA/l;LG4/d;)V
 
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    return-object p1
+.end method
 
-    sget-object v0, Landroidx/lifecycle/n;->Companion:Landroidx/lifecycle/l;
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
 
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    check-cast p1, LZ4/w;
 
-    iget-object p0, p0, Lb/g;->h:Ljava/lang/Object;
+    check-cast p2, LG4/d;
 
-    check-cast p0, Landroidx/lifecycle/o;
+    invoke-virtual {p0, p1, p2}, LB/g;->create(Ljava/lang/Object;LG4/d;)LG4/d;
 
-    const-string v0, "state"
+    move-result-object p0
 
-    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+    check-cast p0, LB/g;
 
-    invoke-virtual {p0}, Ljava/lang/Enum;->ordinal()I
+    sget-object p1, LC4/n;->a:LC4/n;
 
-    move-result v0
+    invoke-virtual {p0, p1}, LB/g;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
 
-    const/4 v1, 0x2
+    move-result-object p0
 
-    const/4 v2, 0x0
+    return-object p0
+.end method
 
-    if-eq v0, v1, :cond_2
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 3
 
-    const/4 v1, 0x3
+    sget-object v0, LH4/a;->c:LH4/a;
 
-    if-eq v0, v1, :cond_1
+    iget v1, p0, LB/g;->c:I
 
-    const/4 v1, 0x4
+    const/4 v2, 0x1
 
-    if-eq v0, v1, :cond_0
+    if-eqz v1, :cond_1
 
-    move-object v0, v2
+    if-ne v1, v2, :cond_0
 
-    goto :goto_0
+    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+
+    goto :goto_1
 
     :cond_0
-    sget-object v0, Landroidx/lifecycle/n;->ON_RESUME:Landroidx/lifecycle/n;
+    new-instance p0, Ljava/lang/IllegalStateException;
 
-    goto :goto_0
+    const-string p1, "call to \'resume\' before \'invoke\' with coroutine"
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
 
     :cond_1
-    sget-object v0, Landroidx/lifecycle/n;->ON_START:Landroidx/lifecycle/n;
+    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+
+    iget-object p1, p0, LB/g;->g:LB/i;
+
+    iget-boolean v1, p1, Lc0/n;->r:Z
+
+    if-eqz v1, :cond_4
+
+    iget-object v1, p1, Lc0/n;->c:Lc0/n;
+
+    iget-boolean v1, v1, Lc0/n;->r:Z
+
+    if-nez v1, :cond_2
+
+    const/4 v1, 0x0
 
     goto :goto_0
 
     :cond_2
-    sget-object v0, Landroidx/lifecycle/n;->ON_CREATE:Landroidx/lifecycle/n;
+    sget-object v1, LB/i;->u:Lg4/a;
 
-    :goto_0
-    iget-object v1, p1, Ll1/g;->a:Ljava/lang/Runnable;
+    invoke-static {p1, v1}, LA0/f;->j(LA0/m;Ljava/lang/Object;)LA0/z0;
 
-    iget-object v3, p1, Ll1/g;->b:Ljava/util/concurrent/CopyOnWriteArrayList;
+    move-result-object v1
 
-    if-ne p2, v0, :cond_3
+    check-cast v1, LB/a;
 
-    invoke-virtual {v3, v2}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
+    if-nez v1, :cond_3
 
-    invoke-interface {v1}, Ljava/lang/Runnable;->run()V
+    new-instance v1, LB/j;
 
-    goto :goto_1
+    invoke-direct {v1, p1}, LB/j;-><init>(LA0/m;)V
 
     :cond_3
-    sget-object v0, Landroidx/lifecycle/n;->ON_DESTROY:Landroidx/lifecycle/n;
+    :goto_0
+    if-eqz v1, :cond_4
 
-    if-ne p2, v0, :cond_4
+    invoke-static {p1}, LA0/f;->u(LA0/m;)LA0/h0;
 
-    invoke-virtual {p1}, Ll1/g;->a()V
+    move-result-object p1
 
-    goto :goto_1
+    iput v2, p0, LB/g;->c:I
+
+    iget-object v2, p0, LB/g;->h:LA/l;
+
+    invoke-interface {v1, p1, v2, p0}, LB/a;->q0(LA0/h0;LP4/a;LI4/c;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    if-ne p0, v0, :cond_4
+
+    return-object v0
 
     :cond_4
-    invoke-static {p0}, Landroidx/lifecycle/l;->a(Landroidx/lifecycle/o;)Landroidx/lifecycle/n;
-
-    move-result-object p0
-
-    if-ne p2, p0, :cond_5
-
-    invoke-virtual {v3, v2}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
-
-    invoke-interface {v1}, Ljava/lang/Runnable;->run()V
-
-    :cond_5
     :goto_1
-    return-void
+    sget-object p0, LC4/n;->a:LC4/n;
 
-    :pswitch_0
-    iget-object p1, p0, Lb/g;->g:Ljava/lang/Object;
-
-    check-cast p1, Lb/E;
-
-    const-string v0, "$dispatcher"
-
-    invoke-static {p1, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    iget-object p0, p0, Lb/g;->h:Ljava/lang/Object;
-
-    check-cast p0, Lb/o;
-
-    const-string v0, "this$0"
-
-    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    sget-object v0, Landroidx/lifecycle/n;->ON_CREATE:Landroidx/lifecycle/n;
-
-    if-ne p2, v0, :cond_6
-
-    sget-object p2, Lb/h;->a:Lb/h;
-
-    invoke-virtual {p2, p0}, Lb/h;->a(Landroid/app/Activity;)Landroid/window/OnBackInvokedDispatcher;
-
-    move-result-object p0
-
-    const-string p2, "invoker"
-
-    invoke-static {p0, p2}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    iput-object p0, p1, Lb/E;->e:Landroid/window/OnBackInvokedDispatcher;
-
-    iget-boolean p0, p1, Lb/E;->g:Z
-
-    invoke-virtual {p1, p0}, Lb/E;->d(Z)V
-
-    :cond_6
-    return-void
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
+    return-object p0
 .end method

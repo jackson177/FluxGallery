@@ -1,23 +1,11 @@
-.class public abstract LB3/b;
+.class public interface abstract LB3/B;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements Ljava/util/Collection;
 
-# static fields
-.field public static final synthetic a:I
 
-
-# direct methods
-.method static constructor <clinit>()V
-    .locals 1
-
-    const-class v0, LB3/b;
-
-    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {v0}, Ljava/util/logging/Logger;->getLogger(Ljava/lang/String;)Ljava/util/logging/Logger;
-
-    return-void
+# virtual methods
+.method public abstract a()Ljava/util/Set;
 .end method

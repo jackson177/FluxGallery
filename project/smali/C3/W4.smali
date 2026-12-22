@@ -1,278 +1,63 @@
-.class public abstract LC3/w4;
+.class public final LC3/W4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
+# instance fields
+.field public final a:Ljava/lang/Long;
+
+.field public final b:LC3/h5;
+
+.field public final c:Ljava/lang/Boolean;
+
+.field public final d:Ljava/lang/Boolean;
+
+.field public final e:Ljava/lang/Boolean;
+
+.field public final f:LC3/l;
+
+
 # direct methods
-.method public static a(Ljava/lang/String;)V
-    .locals 4
+.method public synthetic constructor <init>(LB3/m3;)V
+    .locals 1
 
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    move-result v0
+    iget-object v0, p1, LB3/m3;->c:Ljava/lang/Object;
 
-    if-lez v0, :cond_2
+    check-cast v0, Ljava/lang/Long;
 
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
+    iput-object v0, p0, LC3/W4;->a:Ljava/lang/Long;
 
-    move-result v0
+    iget-object v0, p1, LB3/m3;->g:Ljava/lang/Object;
 
-    const/4 v1, 0x0
+    check-cast v0, LC3/h5;
 
-    :goto_0
-    if-ge v1, v0, :cond_1
+    iput-object v0, p0, LC3/W4;->b:LC3/h5;
 
-    invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
+    iget-object v0, p1, LB3/m3;->j:Ljava/lang/Object;
 
-    move-result v2
+    check-cast v0, Ljava/lang/Boolean;
 
-    const/16 v3, 0x21
+    iput-object v0, p0, LC3/W4;->c:Ljava/lang/Boolean;
 
-    if-gt v3, v2, :cond_0
+    iget-object v0, p1, LB3/m3;->h:Ljava/lang/Object;
 
-    const/16 v3, 0x7f
+    check-cast v0, Ljava/lang/Boolean;
 
-    if-ge v2, v3, :cond_0
+    iput-object v0, p0, LC3/W4;->d:Ljava/lang/Boolean;
 
-    add-int/lit8 v1, v1, 0x1
+    iget-object v0, p1, LB3/m3;->i:Ljava/lang/Object;
 
-    goto :goto_0
+    check-cast v0, Ljava/lang/Boolean;
 
-    :cond_0
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    iput-object v0, p0, LC3/W4;->e:Ljava/lang/Boolean;
 
-    move-result-object v0
+    iget-object p1, p1, LB3/m3;->k:Ljava/lang/Object;
 
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    check-cast p1, LC3/l;
 
-    move-result-object v1
+    iput-object p1, p0, LC3/W4;->f:LC3/l;
 
-    filled-new-array {v0, v1, p0}, [Ljava/lang/Object;
-
-    move-result-object p0
-
-    const-string v0, "Unexpected char %#04x at %d in header name: %s"
-
-    invoke-static {v0, p0}, Lj5/b;->i(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    new-instance v0, Ljava/lang/IllegalArgumentException;
-
-    invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-
-    :cond_1
     return-void
-
-    :cond_2
-    new-instance p0, Ljava/lang/IllegalArgumentException;
-
-    const-string v0, "name is empty"
-
-    invoke-direct {p0, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-.end method
-
-.method public static b(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 4
-
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v0
-
-    const/4 v1, 0x0
-
-    :goto_0
-    if-ge v1, v0, :cond_3
-
-    invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v2
-
-    const/16 v3, 0x9
-
-    if-eq v2, v3, :cond_2
-
-    const/16 v3, 0x20
-
-    if-gt v3, v2, :cond_0
-
-    const/16 v3, 0x7f
-
-    if-ge v2, v3, :cond_0
-
-    goto :goto_2
-
-    :cond_0
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v2
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v1
-
-    filled-new-array {v2, v1, p1}, [Ljava/lang/Object;
-
-    move-result-object v1
-
-    const-string v2, "Unexpected char %#04x at %d in %s value"
-
-    invoke-static {v2, v1}, Lj5/b;->i(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-static {p1}, Lj5/b;->q(Ljava/lang/String;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_1
-
-    const-string p0, ""
-
-    goto :goto_1
-
-    :cond_1
-    const-string p1, ": "
-
-    invoke-virtual {p1, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    :goto_1
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    new-instance p1, Ljava/lang/IllegalArgumentException;
-
-    invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-direct {p1, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw p1
-
-    :cond_2
-    :goto_2
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_0
-
-    :cond_3
-    return-void
-.end method
-
-.method public static varargs c([Ljava/lang/String;)Li5/l;
-    .locals 5
-
-    array-length v0, p0
-
-    const/4 v1, 0x2
-
-    rem-int/2addr v0, v1
-
-    if-nez v0, :cond_3
-
-    invoke-virtual {p0}, Ljava/lang/Object;->clone()Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, [Ljava/lang/String;
-
-    array-length v0, p0
-
-    const/4 v2, 0x0
-
-    move v3, v2
-
-    :goto_0
-    if-ge v3, v0, :cond_1
-
-    aget-object v4, p0, v3
-
-    if-eqz v4, :cond_0
-
-    invoke-static {v4}, LY4/i;->S(Ljava/lang/String;)Ljava/lang/CharSequence;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    aput-object v4, p0, v3
-
-    add-int/lit8 v3, v3, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    new-instance p0, Ljava/lang/IllegalArgumentException;
-
-    const-string v0, "Headers cannot be null"
-
-    invoke-direct {p0, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :cond_1
-    array-length v0, p0
-
-    add-int/lit8 v0, v0, -0x1
-
-    invoke-static {v2, v0, v1}, LA3/w3;->a(III)I
-
-    move-result v0
-
-    if-ltz v0, :cond_2
-
-    :goto_1
-    aget-object v1, p0, v2
-
-    add-int/lit8 v3, v2, 0x1
-
-    aget-object v3, p0, v3
-
-    invoke-static {v1}, LC3/w4;->a(Ljava/lang/String;)V
-
-    invoke-static {v3, v1}, LC3/w4;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    if-eq v2, v0, :cond_2
-
-    add-int/lit8 v2, v2, 0x2
-
-    goto :goto_1
-
-    :cond_2
-    new-instance v0, Li5/l;
-
-    invoke-direct {v0, p0}, Li5/l;-><init>([Ljava/lang/String;)V
-
-    return-object v0
-
-    :cond_3
-    new-instance p0, Ljava/lang/IllegalArgumentException;
-
-    const-string v0, "Expected alternating header names and values"
-
-    invoke-direct {p0, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw p0
 .end method

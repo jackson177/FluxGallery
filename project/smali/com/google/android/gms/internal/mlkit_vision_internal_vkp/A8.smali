@@ -1,90 +1,140 @@
-.class public final Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/a8;
-.super Ljava/lang/Object;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;
+.super Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Z1;
 .source "SourceFile"
 
 
+# static fields
+.field private static final zzd:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;
+
+
 # instance fields
-.field public a:[Ljava/lang/Object;
+.field private zze:I
 
-.field public b:I
+.field private zzf:Z
 
-.field public c:Z
+.field private zzg:B
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;
+
+    invoke-direct {v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;-><init>()V
+
+    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;->zzd:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;
+
+    const-class v1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;
+
+    invoke-static {v1, v0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;->l(Ljava/lang/Class;Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/Z1;-><init>()V
+
+    const/4 v0, 0x2
+
+    iput-byte v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;->zzg:B
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;->zzf:Z
+
+    return-void
+.end method
 
 
 # virtual methods
-.method public final a(Ljava/lang/Object;)V
-    .locals 6
+.method public final q(ILcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)Ljava/lang/Object;
+    .locals 1
 
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    add-int/lit8 p1, p1, -0x1
 
-    iget v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/a8;->b:I
+    if-eqz p1, :cond_5
 
-    add-int/lit8 v1, v0, 0x1
+    const/4 v0, 0x2
 
-    iget-object v2, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/a8;->a:[Ljava/lang/Object;
+    if-eq p1, v0, :cond_4
 
-    array-length v3, v2
+    const/4 v0, 0x3
 
-    const/4 v4, 0x0
+    if-eq p1, v0, :cond_3
 
-    if-ge v3, v1, :cond_2
+    const/4 v0, 0x4
 
-    shr-int/lit8 v5, v3, 0x1
+    if-eq p1, v0, :cond_2
 
-    add-int/2addr v3, v5
+    const/4 v0, 0x5
 
-    add-int/lit8 v3, v3, 0x1
+    if-eq p1, v0, :cond_1
 
-    if-ge v3, v1, :cond_0
+    if-nez p2, :cond_0
 
-    invoke-static {v0}, Ljava/lang/Integer;->highestOneBit(I)I
-
-    move-result v0
-
-    add-int v3, v0, v0
-
-    :cond_0
-    if-gez v3, :cond_1
-
-    const v3, 0x7fffffff
-
-    :cond_1
-    invoke-static {v2, v3}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/a8;->a:[Ljava/lang/Object;
-
-    iput-boolean v4, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/a8;->c:Z
+    const/4 p1, 0x0
 
     goto :goto_0
 
+    :cond_0
+    const/4 p1, 0x1
+
+    :goto_0
+    iput-byte p1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;->zzg:B
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_1
+    sget-object p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;->zzd:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;
+
+    return-object p0
+
     :cond_2
-    iget-boolean v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/a8;->c:Z
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/v0;
 
-    if-eqz v0, :cond_3
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;->zzd:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;
 
-    invoke-virtual {v2}, [Ljava/lang/Object;->clone()Ljava/lang/Object;
+    invoke-direct {p0, p1}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/X1;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/c2;)V
 
-    move-result-object v0
-
-    check-cast v0, [Ljava/lang/Object;
-
-    iput-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/a8;->a:[Ljava/lang/Object;
-
-    iput-boolean v4, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/a8;->c:Z
+    return-object p0
 
     :cond_3
-    :goto_0
-    iget-object v0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/a8;->a:[Ljava/lang/Object;
+    new-instance p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;
 
-    iget v1, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/a8;->b:I
+    invoke-direct {p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;-><init>()V
 
-    add-int/lit8 v2, v1, 0x1
+    return-object p0
 
-    iput v2, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/a8;->b:I
+    :cond_4
+    const-string p0, "zze"
 
-    aput-object p1, v0, v1
+    const-string p1, "zzf"
 
-    return-void
+    filled-new-array {p0, p1}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    sget-object p1, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;->zzd:Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;
+
+    new-instance p2, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;
+
+    const-string v0, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001\u1007\u0000"
+
+    invoke-direct {p2, p1, v0, p0}, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D2;-><init>(Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/D1;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-object p2
+
+    :cond_5
+    iget-byte p0, p0, Lcom/google/android/gms/internal/mlkit_vision_internal_vkp/A8;->zzg:B
+
+    invoke-static {p0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+
+    move-result-object p0
+
+    return-object p0
 .end method

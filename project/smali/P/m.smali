@@ -1,32 +1,29 @@
-.class public final Lp/m;
+.class public abstract LP/m;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Lc0/m;
 
+# static fields
+.field public static final a:F
 
-# instance fields
-.field public final a:LQ/j0;
+.field public static final b:F
 
 
 # direct methods
-.method public constructor <init>(Z)V
-    .locals 1
+.method static constructor <clinit>()V
+    .locals 2
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    const-wide/high16 v0, 0x4038000000000000L    # 24.0
 
-    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    double-to-float v0, v0
 
-    move-result-object p1
+    sput v0, LP/m;->a:F
 
-    sget-object v0, LQ/T;->k:LQ/T;
+    const-wide/high16 v0, 0x4044000000000000L    # 40.0
 
-    invoke-static {p1, v0}, LQ/d;->M(Ljava/lang/Object;LQ/L0;)LQ/j0;
+    double-to-float v0, v0
 
-    move-result-object p1
-
-    iput-object p1, p0, Lp/m;->a:LQ/j0;
+    sput v0, LP/m;->b:F
 
     return-void
 .end method

@@ -1,263 +1,217 @@
-.class public abstract Lp/b;
+.class public abstract LP/b;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # static fields
-.field public static final a:[F
+.field public static final A:J
+
+.field public static final B:J
+
+.field public static final C:J
+
+.field public static final D:J
+
+.field public static final E:J
+
+.field public static final F:J
+
+.field public static final G:J
+
+.field public static final H:J
+
+.field public static final I:J
+
+.field public static final a:J
+
+.field public static final b:J
+
+.field public static final c:J
+
+.field public static final d:J
+
+.field public static final e:J
+
+.field public static final f:J
+
+.field public static final g:J
+
+.field public static final h:J
+
+.field public static final i:J
+
+.field public static final j:J
+
+.field public static final k:J
+
+.field public static final l:J
+
+.field public static final m:J
+
+.field public static final n:J
+
+.field public static final o:J
+
+.field public static final p:J
+
+.field public static final q:J
+
+.field public static final r:J
+
+.field public static final s:J
+
+.field public static final t:J
+
+.field public static final u:J
+
+.field public static final v:J
+
+.field public static final w:J
+
+.field public static final x:J
+
+.field public static final y:J
+
+.field public static final z:J
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 20
+    .locals 6
 
-    const/16 v0, 0x65
+    sget-wide v0, LP/o;->x:J
 
-    new-array v1, v0, [F
+    sput-wide v0, LP/b;->a:J
 
-    sput-object v1, Lp/b;->a:[F
+    sget-wide v2, LP/o;->e:J
 
-    new-array v0, v0, [F
+    sput-wide v2, LP/b;->b:J
 
-    const/4 v2, 0x0
+    sget-wide v2, LP/o;->g:J
 
-    const/4 v3, 0x0
+    sput-wide v2, LP/b;->c:J
 
-    move v4, v3
+    sget-wide v2, LP/o;->v:J
 
-    move v3, v2
+    sput-wide v2, LP/b;->d:J
 
-    :goto_0
-    const/16 v5, 0x64
+    sget-wide v2, LP/o;->I:J
 
-    const/high16 v6, 0x3f800000    # 1.0f
+    sput-wide v2, LP/b;->e:J
 
-    if-ge v4, v5, :cond_4
+    sget-wide v2, LP/o;->m:J
 
-    int-to-float v7, v4
+    sput-wide v2, LP/b;->f:J
 
-    int-to-float v5, v5
+    sget-wide v2, LP/o;->i:J
 
-    div-float/2addr v7, v5
+    sput-wide v2, LP/b;->g:J
 
-    move v5, v6
+    sget-wide v4, LP/o;->b:J
 
-    :goto_1
-    sub-float v8, v5, v2
+    sput-wide v4, LP/b;->h:J
 
-    const/high16 v9, 0x40000000    # 2.0f
+    sget-wide v4, LP/o;->a:J
 
-    div-float/2addr v8, v9
+    sput-wide v4, LP/b;->i:J
 
-    add-float/2addr v8, v2
+    sget-wide v4, LP/o;->E:J
 
-    const/high16 v10, 0x40400000    # 3.0f
+    sput-wide v4, LP/b;->j:J
 
-    mul-float v11, v8, v10
+    sget-wide v4, LP/o;->D:J
 
-    sub-float v12, v6, v8
+    sput-wide v4, LP/b;->k:J
 
-    mul-float/2addr v11, v12
+    sget-wide v4, LP/o;->L:J
 
-    const v13, 0x3e333333    # 0.175f
+    sput-wide v4, LP/b;->l:J
 
-    mul-float v14, v12, v13
+    sget-wide v4, LP/o;->K:J
 
-    const v15, 0x3eb33334    # 0.35000002f
+    sput-wide v4, LP/b;->m:J
 
-    mul-float v16, v8, v15
+    sput-wide v2, LP/b;->n:J
 
-    add-float v16, v16, v14
+    sget-wide v2, LP/o;->y:J
 
-    mul-float v16, v16, v11
+    sput-wide v2, LP/b;->o:J
 
-    mul-float v14, v8, v8
+    sget-wide v2, LP/o;->S:J
 
-    mul-float/2addr v14, v8
+    sput-wide v2, LP/b;->p:J
 
-    add-float v16, v16, v14
+    sget-wide v2, LP/o;->R:J
 
-    sub-float v17, v16, v7
+    sput-wide v2, LP/b;->q:J
 
-    invoke-static/range {v17 .. v17}, Ljava/lang/Math;->abs(F)F
+    sget-wide v2, LP/o;->z:J
 
-    move-result v15
+    sput-wide v2, LP/b;->r:J
 
-    float-to-double v9, v15
+    sget-wide v2, LP/o;->B:J
 
-    const-wide v18, 0x3ee4f8b588e368f1L    # 1.0E-5
+    sput-wide v2, LP/b;->s:J
 
-    cmpg-double v9, v9, v18
+    sget-wide v2, LP/o;->H:J
 
-    if-ltz v9, :cond_1
+    sput-wide v2, LP/b;->t:J
 
-    cmpl-float v9, v16, v7
+    sget-wide v2, LP/o;->J:J
 
-    if-lez v9, :cond_0
+    sput-wide v2, LP/b;->u:J
 
-    move v5, v8
+    sget-wide v2, LP/o;->h:J
 
-    goto :goto_1
+    sput-wide v2, LP/b;->v:J
 
-    :cond_0
-    move v2, v8
+    sget-wide v2, LP/o;->O:J
 
-    goto :goto_1
+    sput-wide v2, LP/b;->w:J
 
-    :cond_1
-    const/high16 v5, 0x3f000000    # 0.5f
+    sget-wide v2, LP/o;->Q:J
 
-    mul-float/2addr v12, v5
+    sput-wide v2, LP/b;->x:J
 
-    add-float/2addr v12, v8
+    sput-wide v0, LP/b;->y:J
 
-    mul-float/2addr v12, v11
+    sput-wide v0, LP/b;->z:J
 
-    add-float/2addr v12, v14
+    sget-wide v0, LP/o;->u:J
 
-    aput v12, v1, v4
+    sput-wide v0, LP/b;->A:J
 
-    move v8, v6
+    sget-wide v0, LP/o;->t:J
 
-    :goto_2
-    sub-float v9, v8, v3
+    sput-wide v0, LP/b;->B:J
 
-    const/high16 v10, 0x40000000    # 2.0f
+    sget-wide v0, LP/o;->s:J
 
-    div-float/2addr v9, v10
+    sput-wide v0, LP/b;->C:J
 
-    add-float/2addr v9, v3
+    sget-wide v0, LP/o;->w:J
 
-    const/high16 v11, 0x40400000    # 3.0f
+    sput-wide v0, LP/b;->D:J
 
-    mul-float v12, v9, v11
+    sget-wide v0, LP/o;->j:J
 
-    sub-float v14, v6, v9
+    sput-wide v0, LP/b;->E:J
 
-    mul-float/2addr v12, v14
+    sget-wide v0, LP/o;->r:J
 
-    mul-float v15, v14, v5
+    sput-wide v0, LP/b;->F:J
 
-    add-float/2addr v15, v9
+    sget-wide v0, LP/o;->C:J
 
-    mul-float/2addr v15, v12
+    sput-wide v0, LP/b;->G:J
 
-    mul-float v16, v9, v9
+    sget-wide v0, LP/o;->V:J
 
-    mul-float v16, v16, v9
+    sput-wide v0, LP/b;->H:J
 
-    add-float v15, v15, v16
+    sget-wide v0, LP/o;->X:J
 
-    sub-float v17, v15, v7
-
-    invoke-static/range {v17 .. v17}, Ljava/lang/Math;->abs(F)F
-
-    move-result v5
-
-    float-to-double v10, v5
-
-    cmpg-double v5, v10, v18
-
-    if-ltz v5, :cond_3
-
-    cmpl-float v5, v15, v7
-
-    if-lez v5, :cond_2
-
-    move v8, v9
-
-    :goto_3
-    const/high16 v5, 0x3f000000    # 0.5f
-
-    goto :goto_2
-
-    :cond_2
-    move v3, v9
-
-    goto :goto_3
-
-    :cond_3
-    mul-float/2addr v14, v13
-
-    const v5, 0x3eb33334    # 0.35000002f
-
-    mul-float/2addr v9, v5
-
-    add-float/2addr v9, v14
-
-    mul-float/2addr v9, v12
-
-    add-float v9, v9, v16
-
-    aput v9, v0, v4
-
-    add-int/lit8 v4, v4, 0x1
-
-    goto/16 :goto_0
-
-    :cond_4
-    aput v6, v0, v5
-
-    aput v6, v1, v5
+    sput-wide v0, LP/b;->I:J
 
     return-void
-.end method
-
-.method public static a(F)Lp/a;
-    .locals 5
-
-    const/4 v0, 0x0
-
-    const/high16 v1, 0x3f800000    # 1.0f
-
-    invoke-static {p0, v0, v1}, LB3/T4;->e(FFF)F
-
-    move-result p0
-
-    const/16 v2, 0x64
-
-    int-to-float v3, v2
-
-    mul-float v4, v3, p0
-
-    float-to-int v4, v4
-
-    if-ge v4, v2, :cond_0
-
-    int-to-float v0, v4
-
-    div-float/2addr v0, v3
-
-    add-int/lit8 v1, v4, 0x1
-
-    int-to-float v2, v1
-
-    div-float/2addr v2, v3
-
-    sget-object v3, Lp/b;->a:[F
-
-    aget v4, v3, v4
-
-    aget v1, v3, v1
-
-    sub-float/2addr v1, v4
-
-    sub-float/2addr v2, v0
-
-    div-float/2addr v1, v2
-
-    invoke-static {p0, v0, v1, v4}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/B1;->a(FFFF)F
-
-    move-result p0
-
-    move v0, v1
-
-    move v1, p0
-
-    :cond_0
-    new-instance p0, Lp/a;
-
-    invoke-direct {p0, v1, v0}, Lp/a;-><init>(FF)V
-
-    return-object p0
 .end method

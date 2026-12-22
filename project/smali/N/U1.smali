@@ -1,42 +1,46 @@
-.class public final LN/u1;
+.class public final LN/U1;
 .super LQ4/l;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/c;
+.implements LP4/e;
 
 
 # instance fields
-.field public final synthetic c:I
+.field public final synthetic c:LN/Y1;
 
-.field public final synthetic g:F
+.field public final synthetic g:Lv/l;
 
-.field public final synthetic h:LP4/a;
+.field public final synthetic h:Lc0/o;
 
-.field public final synthetic i:J
+.field public final synthetic i:LN/R1;
 
-.field public final synthetic j:J
+.field public final synthetic j:Z
 
-.field public final synthetic k:LP4/c;
+.field public final synthetic k:J
+
+.field public final synthetic l:I
 
 
 # direct methods
-.method public constructor <init>(IFLP4/a;JJLP4/c;)V
+.method public constructor <init>(LN/Y1;Lv/l;Lc0/o;LN/R1;ZJI)V
     .locals 0
 
-    iput p1, p0, LN/u1;->c:I
+    iput-object p1, p0, LN/U1;->c:LN/Y1;
 
-    iput p2, p0, LN/u1;->g:F
+    iput-object p2, p0, LN/U1;->g:Lv/l;
 
-    iput-object p3, p0, LN/u1;->h:LP4/a;
+    iput-object p3, p0, LN/U1;->h:Lc0/o;
 
-    iput-wide p4, p0, LN/u1;->i:J
+    iput-object p4, p0, LN/U1;->i:LN/R1;
 
-    iput-wide p6, p0, LN/u1;->j:J
+    iput-boolean p5, p0, LN/U1;->j:Z
 
-    iput-object p8, p0, LN/u1;->k:LP4/c;
+    iput-wide p6, p0, LN/U1;->k:J
 
-    const/4 p1, 0x1
+    iput p8, p0, LN/U1;->l:I
+
+    const/4 p1, 0x2
 
     invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
 
@@ -45,130 +49,38 @@
 
 
 # virtual methods
-.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
     .locals 9
 
-    check-cast p1, Ll0/f;
+    move-object v7, p1
 
-    invoke-interface {p1}, Ll0/f;->e()J
+    check-cast v7, LQ/m;
 
-    move-result-wide v0
+    check-cast p2, Ljava/lang/Number;
 
-    invoke-static {v0, v1}, Li0/f;->b(J)F
+    invoke-virtual {p2}, Ljava/lang/Number;->intValue()I
 
-    move-result v7
+    iget p1, p0, LN/U1;->l:I
 
-    iget v0, p0, LN/u1;->c:I
+    or-int/lit8 p1, p1, 0x1
 
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Lj0/J;->r(II)Z
-
-    move-result v0
-
-    iget v1, p0, LN/u1;->g:F
-
-    if-nez v0, :cond_1
-
-    invoke-interface {p1}, Ll0/f;->e()J
-
-    move-result-wide v2
-
-    invoke-static {v2, v3}, Li0/f;->b(J)F
-
-    move-result v0
-
-    invoke-interface {p1}, Ll0/f;->e()J
-
-    move-result-wide v2
-
-    invoke-static {v2, v3}, Li0/f;->d(J)F
-
-    move-result v2
-
-    cmpl-float v0, v0, v2
-
-    if-lez v0, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    invoke-interface {p1, v7}, LV0/b;->l0(F)F
-
-    move-result v0
-
-    add-float/2addr v1, v0
-
-    :cond_1
-    :goto_0
-    invoke-interface {p1}, Ll0/f;->e()J
-
-    move-result-wide v2
-
-    invoke-static {v2, v3}, Li0/f;->d(J)F
-
-    move-result v0
-
-    invoke-interface {p1, v0}, LV0/b;->l0(F)F
-
-    move-result v0
-
-    div-float/2addr v1, v0
-
-    iget-object v0, p0, LN/u1;->h:LP4/a;
-
-    invoke-interface {v0}, LP4/a;->invoke()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Ljava/lang/Number;
-
-    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+    invoke-static {p1}, LQ/d;->b0(I)I
 
     move-result v8
 
-    invoke-static {v8, v1}, Ljava/lang/Math;->min(FF)F
+    iget-object v2, p0, LN/U1;->h:Lc0/o;
 
-    move-result v0
+    iget-object v3, p0, LN/U1;->i:LN/R1;
 
-    add-float v1, v0, v8
+    iget-object v0, p0, LN/U1;->c:LN/Y1;
 
-    const/high16 v0, 0x3f800000    # 1.0f
+    iget-object v1, p0, LN/U1;->g:Lv/l;
 
-    cmpg-float v0, v1, v0
+    iget-boolean v4, p0, LN/U1;->j:Z
 
-    if-gtz v0, :cond_2
+    iget-wide v5, p0, LN/U1;->k:J
 
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    iget-wide v3, p0, LN/u1;->i:J
-
-    iget v6, p0, LN/u1;->c:I
-
-    move-object v0, p1
-
-    move v5, v7
-
-    invoke-static/range {v0 .. v6}, LN/x1;->d(Ll0/f;FFJFI)V
-
-    :cond_2
-    const/4 v1, 0x0
-
-    iget-wide v3, p0, LN/u1;->j:J
-
-    iget v6, p0, LN/u1;->c:I
-
-    move-object v0, p1
-
-    move v2, v8
-
-    move v5, v7
-
-    invoke-static/range {v0 .. v6}, LN/x1;->d(Ll0/f;FFJFI)V
-
-    iget-object p0, p0, LN/u1;->k:LP4/c;
-
-    invoke-interface {p0, p1}, LP4/c;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual/range {v0 .. v8}, LN/Y1;->a(Lv/l;Lc0/o;LN/R1;ZJLQ/m;I)V
 
     sget-object p0, LC4/n;->a:LC4/n;
 

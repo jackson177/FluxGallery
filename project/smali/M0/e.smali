@@ -1,48 +1,41 @@
-.class public final Lm0/e;
-.super Ljava/lang/Object;
+.class public final LM0/e;
+.super Landroid/text/style/MetricAffectingSpan;
 .source "SourceFile"
 
 
-# static fields
-.field public static final a:Lm0/e;
+# instance fields
+.field public final a:F
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 1
+.method public constructor <init>(F)V
+    .locals 0
 
-    new-instance v0, Lm0/e;
+    invoke-direct {p0}, Landroid/text/style/MetricAffectingSpan;-><init>()V
 
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    sput-object v0, Lm0/e;->a:Lm0/e;
+    iput p1, p0, LM0/e;->a:F
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(Landroid/graphics/Outline;Lj0/I;)V
+.method public final updateDrawState(Landroid/text/TextPaint;)V
     .locals 0
 
-    instance-of p0, p2, Lj0/h;
+    iget p0, p0, LM0/e;->a:F
 
-    if-eqz p0, :cond_0
-
-    check-cast p2, Lj0/h;
-
-    iget-object p0, p2, Lj0/h;->a:Landroid/graphics/Path;
-
-    invoke-virtual {p1, p0}, Landroid/graphics/Outline;->setPath(Landroid/graphics/Path;)V
+    invoke-virtual {p1, p0}, Landroid/graphics/Paint;->setLetterSpacing(F)V
 
     return-void
+.end method
 
-    :cond_0
-    new-instance p0, Ljava/lang/UnsupportedOperationException;
+.method public final updateMeasureState(Landroid/text/TextPaint;)V
+    .locals 0
 
-    const-string p1, "Unable to obtain android.graphics.Path"
+    iget p0, p0, LM0/e;->a:F
 
-    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+    invoke-virtual {p1, p0}, Landroid/graphics/Paint;->setLetterSpacing(F)V
 
-    throw p0
+    return-void
 .end method

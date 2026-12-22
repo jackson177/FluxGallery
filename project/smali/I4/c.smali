@@ -1,273 +1,173 @@
-.class public abstract Li4/c;
-.super Ljava/lang/Object;
+.class public abstract LI4/c;
+.super LI4/a;
 .source "SourceFile"
-
-# interfaces
-.implements Ljava/io/Closeable;
-.implements Landroidx/lifecycle/t;
-
-
-# static fields
-.field public static final j:LQ1/u;
 
 
 # instance fields
-.field public final c:Ljava/util/concurrent/atomic/AtomicBoolean;
+.field private final _context:LG4/i;
 
-.field public final g:Lf4/e;
-
-.field public final h:LA/z;
-
-.field public final i:Ljava/util/concurrent/Executor;
+.field private transient intercepted:LG4/d;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "LG4/d;"
+        }
+    .end annotation
+.end field
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public constructor <init>(LG4/d;)V
+    .locals 1
 
-    new-instance v0, LQ1/u;
+    if-eqz p1, :cond_0
 
-    const-string v1, "MobileVisionBase"
+    .line 3
+    invoke-interface {p1}, LG4/d;->getContext()LG4/i;
 
-    invoke-direct {v0, v1}, LQ1/u;-><init>(Ljava/lang/String;)V
+    move-result-object v0
 
-    sput-object v0, Li4/c;->j:LQ1/u;
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    invoke-direct {p0, p1, v0}, LI4/c;-><init>(LG4/d;LG4/i;)V
 
     return-void
 .end method
 
-.method public constructor <init>(Lf4/e;Ljava/util/concurrent/Executor;)V
-    .locals 2
+.method public constructor <init>(LG4/d;LG4/i;)V
+    .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    .line 1
+    invoke-direct {p0, p1}, LI4/a;-><init>(LG4/d;)V
 
-    new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    const/4 v1, 0x0
-
-    invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
-
-    iput-object v0, p0, Li4/c;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    iput-object p1, p0, Li4/c;->g:Lf4/e;
-
-    new-instance v0, LA/z;
-
-    const/16 v1, 0xd
-
-    invoke-direct {v0, v1}, LA/z;-><init>(I)V
-
-    iput-object v0, p0, Li4/c;->h:LA/z;
-
-    iput-object p2, p0, Li4/c;->i:Ljava/util/concurrent/Executor;
-
-    iget-object p0, p1, Lf4/e;->b:Ljava/util/concurrent/atomic/AtomicInteger;
-
-    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicInteger;->incrementAndGet()I
-
-    sget-object p0, Li4/h;->a:Li4/h;
-
-    iget-object v0, v0, LA/z;->g:Ljava/lang/Object;
-
-    check-cast v0, LA/z;
-
-    invoke-virtual {p1, p2, p0, v0}, Lf4/e;->a(Ljava/util/concurrent/Executor;Ljava/util/concurrent/Callable;LA/z;)LJ3/h;
-
-    move-result-object p0
-
-    sget-object p1, Li4/b;->g:Li4/b;
-
-    invoke-virtual {p0, p1}, LJ3/h;->a(LJ3/b;)V
+    .line 2
+    iput-object p2, p0, LI4/c;->_context:LG4/i;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public declared-synchronized close()V
-    .locals 5
-    .annotation runtime Landroidx/lifecycle/A;
-        value = .enum Landroidx/lifecycle/n;->ON_DESTROY:Landroidx/lifecycle/n;
+.method public getContext()LG4/i;
+    .locals 0
+
+    iget-object p0, p0, LI4/c;->_context:LG4/i;
+
+    invoke-static {p0}, LQ4/k;->b(Ljava/lang/Object;)V
+
+    return-object p0
+.end method
+
+.method public final intercepted()LG4/d;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "LG4/d;"
+        }
     .end annotation
 
-    monitor-enter p0
-
-    :try_start_0
-    iget-object v0, p0, Li4/c;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    const/4 v1, 0x1
-
-    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
-
-    move-result v0
+    iget-object v0, p0, LI4/c;->intercepted:LG4/d;
 
     if-nez v0, :cond_1
 
-    iget-object v0, p0, Li4/c;->h:LA/z;
+    invoke-virtual {p0}, LI4/c;->getContext()LG4/i;
 
-    invoke-virtual {v0}, LA/z;->k()V
+    move-result-object v0
 
-    iget-object v0, p0, Li4/c;->g:Lf4/e;
+    sget-object v1, LG4/e;->c:LG4/e;
 
-    iget-object v2, p0, Li4/c;->i:Ljava/util/concurrent/Executor;
+    invoke-interface {v0, v1}, LG4/i;->l(LG4/h;)LG4/g;
 
-    iget-object v3, v0, Lf4/e;->b:Ljava/util/concurrent/atomic/AtomicInteger;
+    move-result-object v0
 
-    invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
-
-    move-result v3
-
-    if-lez v3, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v1, 0x0
-
-    :goto_0
-    invoke-static {v1}, Ln3/s;->h(Z)V
-
-    new-instance v1, LJ3/c;
-
-    invoke-direct {v1}, LJ3/c;-><init>()V
-
-    new-instance v3, LS3/q;
-
-    const/16 v4, 0xd
-
-    invoke-direct {v3, v0, v4, v1}, LS3/q;-><init>(Ljava/lang/Object;ILjava/lang/Object;)V
-
-    iget-object v0, v0, Lf4/e;->a:LI2/b;
-
-    invoke-virtual {v0, v2, v3}, LI2/b;->g(Ljava/util/concurrent/Executor;Ljava/lang/Runnable;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    monitor-exit p0
-
-    return-void
-
-    :catchall_0
-    move-exception v0
-
-    goto :goto_1
-
-    :cond_1
-    monitor-exit p0
-
-    return-void
-
-    :goto_1
-    :try_start_1
-    monitor-exit p0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    throw v0
-.end method
-
-.method public final declared-synchronized g(Lh4/a;)LJ3/h;
-    .locals 3
-
-    monitor-enter p0
-
-    :try_start_0
-    iget-object v0, p0, Li4/c;->c:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
-
-    move-result v0
+    check-cast v0, LG4/f;
 
     if-eqz v0, :cond_0
 
-    new-instance p1, Lb4/a;
+    check-cast v0, LZ4/s;
 
-    const-string v0, "This detector is already closed!"
+    new-instance v1, Le5/g;
 
-    const/16 v1, 0xe
+    invoke-direct {v1, v0, p0}, Le5/g;-><init>(LZ4/s;LI4/c;)V
 
-    invoke-direct {p1, v1, v0}, Lb4/a;-><init>(ILjava/lang/String;)V
-
-    new-instance v0, LJ3/h;
-
-    invoke-direct {v0}, LJ3/h;-><init>()V
-
-    invoke-virtual {v0, p1}, LJ3/h;->f(Ljava/lang/Exception;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    monitor-exit p0
-
-    return-object v0
-
-    :catchall_0
-    move-exception p1
+    move-object v0, v1
 
     goto :goto_0
 
     :cond_0
-    :try_start_1
-    iget v0, p1, Lh4/a;->c:I
-
-    const/16 v1, 0x20
-
-    if-lt v0, v1, :cond_1
-
-    iget v0, p1, Lh4/a;->d:I
-
-    if-lt v0, v1, :cond_1
-
-    iget-object v0, p0, Li4/c;->g:Lf4/e;
-
-    iget-object v1, p0, Li4/c;->i:Ljava/util/concurrent/Executor;
-
-    new-instance v2, Li4/g;
-
-    invoke-direct {v2, p0, p1}, Li4/g;-><init>(Li4/c;Lh4/a;)V
-
-    iget-object p1, p0, Li4/c;->h:LA/z;
-
-    iget-object p1, p1, LA/z;->g:Ljava/lang/Object;
-
-    check-cast p1, LA/z;
-
-    invoke-virtual {v0, v1, v2, p1}, Lf4/e;->a(Ljava/util/concurrent/Executor;Ljava/util/concurrent/Callable;LA/z;)LJ3/h;
-
-    move-result-object p1
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    monitor-exit p0
-
-    return-object p1
-
-    :cond_1
-    :try_start_2
-    new-instance p1, Lb4/a;
-
-    const-string v0, "InputImage width and height should be at least 32!"
-
-    const/4 v1, 0x3
-
-    invoke-direct {p1, v1, v0}, Lb4/a;-><init>(ILjava/lang/String;)V
-
-    new-instance v0, LJ3/h;
-
-    invoke-direct {v0}, LJ3/h;-><init>()V
-
-    invoke-virtual {v0, p1}, LJ3/h;->f(Ljava/lang/Exception;)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
-
-    monitor-exit p0
-
-    return-object v0
+    move-object v0, p0
 
     :goto_0
-    :try_start_3
-    monitor-exit p0
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+    iput-object v0, p0, LI4/c;->intercepted:LG4/d;
 
-    throw p1
+    :cond_1
+    return-object v0
+.end method
+
+.method public releaseIntercepted()V
+    .locals 4
+
+    iget-object v0, p0, LI4/c;->intercepted:LG4/d;
+
+    if-eqz v0, :cond_2
+
+    if-eq v0, p0, :cond_2
+
+    invoke-virtual {p0}, LI4/c;->getContext()LG4/i;
+
+    move-result-object v1
+
+    sget-object v2, LG4/e;->c:LG4/e;
+
+    invoke-interface {v1, v2}, LG4/i;->l(LG4/h;)LG4/g;
+
+    move-result-object v1
+
+    invoke-static {v1}, LQ4/k;->b(Ljava/lang/Object;)V
+
+    check-cast v1, LG4/f;
+
+    check-cast v0, Le5/g;
+
+    :cond_0
+    sget-object v1, Le5/g;->m:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    invoke-virtual {v1, v0}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    sget-object v3, Le5/a;->d:LN3/e;
+
+    if-eq v2, v3, :cond_0
+
+    invoke-virtual {v1, v0}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    instance-of v1, v0, LZ4/g;
+
+    if-eqz v1, :cond_1
+
+    check-cast v0, LZ4/g;
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v0, 0x0
+
+    :goto_0
+    if-eqz v0, :cond_2
+
+    invoke-virtual {v0}, LZ4/g;->l()V
+
+    :cond_2
+    sget-object v0, LI4/b;->c:LI4/b;
+
+    iput-object v0, p0, LI4/c;->intercepted:LG4/d;
+
+    return-void
 .end method

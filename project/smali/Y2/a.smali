@@ -1,181 +1,396 @@
-.class public final Ly2/a;
+.class public final LY2/a;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # instance fields
-.field public final a:I
+.field public final a:Ljava/lang/String;
 
-.field public b:I
+.field public final b:Ljava/lang/Integer;
 
-.field public c:I
+.field public final c:LY2/d;
 
-.field public d:I
+.field public final d:J
 
-.field public e:I
+.field public final e:J
 
-.field public f:I
-
-.field public g:I
-
-.field public h:I
-
-.field public i:I
-
-.field public final synthetic j:Ly2/b;
+.field public final f:Ljava/util/HashMap;
 
 
 # direct methods
-.method public constructor <init>(Ly2/b;II)V
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/Integer;LY2/d;JJLjava/util/HashMap;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Ly2/a;->j:Ly2/b;
+    iput-object p1, p0, LY2/a;->a:Ljava/lang/String;
 
-    iput p2, p0, Ly2/a;->a:I
+    iput-object p2, p0, LY2/a;->b:Ljava/lang/Integer;
 
-    iput p3, p0, Ly2/a;->b:I
+    iput-object p3, p0, LY2/a;->c:LY2/d;
 
-    invoke-virtual {p0}, Ly2/a;->a()V
+    iput-wide p4, p0, LY2/a;->d:J
+
+    iput-wide p6, p0, LY2/a;->e:J
+
+    iput-object p8, p0, LY2/a;->f:Ljava/util/HashMap;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a()V
-    .locals 13
+.method public final a(Ljava/lang/String;)Ljava/lang/String;
+    .locals 0
 
-    iget-object v0, p0, Ly2/a;->j:Ly2/b;
+    iget-object p0, p0, LY2/a;->f:Ljava/util/HashMap;
 
-    iget-object v1, v0, Ly2/b;->a:[I
+    invoke-virtual {p0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    iget-object v0, v0, Ly2/b;->b:[I
+    move-result-object p0
 
-    iget v2, p0, Ly2/a;->a:I
+    check-cast p0, Ljava/lang/String;
 
-    const v3, 0x7fffffff
+    if-nez p0, :cond_0
 
-    const/high16 v4, -0x80000000
-
-    const/4 v5, 0x0
-
-    move v6, v4
-
-    move v7, v6
-
-    move v8, v7
-
-    move v9, v5
-
-    move v4, v3
-
-    move v5, v4
-
-    :goto_0
-    iget v10, p0, Ly2/a;->b:I
-
-    if-gt v2, v10, :cond_6
-
-    aget v10, v1, v2
-
-    aget v11, v0, v10
-
-    add-int/2addr v9, v11
-
-    shr-int/lit8 v11, v10, 0xa
-
-    and-int/lit8 v11, v11, 0x1f
-
-    shr-int/lit8 v12, v10, 0x5
-
-    and-int/lit8 v12, v12, 0x1f
-
-    and-int/lit8 v10, v10, 0x1f
-
-    if-le v11, v6, :cond_0
-
-    move v6, v11
+    const-string p0, ""
 
     :cond_0
-    if-ge v11, v3, :cond_1
+    return-object p0
+.end method
 
-    move v3, v11
+.method public final b(Ljava/lang/String;)I
+    .locals 0
 
-    :cond_1
-    if-le v12, v7, :cond_2
+    iget-object p0, p0, LY2/a;->f:Ljava/util/HashMap;
 
-    move v7, v12
+    invoke-virtual {p0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    :cond_2
-    if-ge v12, v4, :cond_3
+    move-result-object p0
 
-    move v4, v12
+    check-cast p0, Ljava/lang/String;
 
-    :cond_3
-    if-le v10, v8, :cond_4
+    if-nez p0, :cond_0
 
-    move v8, v10
-
-    :cond_4
-    if-ge v10, v5, :cond_5
-
-    move v5, v10
-
-    :cond_5
-    add-int/lit8 v2, v2, 0x1
+    const/4 p0, 0x0
 
     goto :goto_0
 
-    :cond_6
-    iput v3, p0, Ly2/a;->d:I
+    :cond_0
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
 
-    iput v6, p0, Ly2/a;->e:I
+    move-result-object p0
 
-    iput v4, p0, Ly2/a;->f:I
+    invoke-virtual {p0}, Ljava/lang/Integer;->intValue()I
 
-    iput v7, p0, Ly2/a;->g:I
+    move-result p0
 
-    iput v5, p0, Ly2/a;->h:I
-
-    iput v8, p0, Ly2/a;->i:I
-
-    iput v9, p0, Ly2/a;->c:I
-
-    return-void
+    :goto_0
+    return p0
 .end method
 
-.method public final b()I
+.method public final c()LB3/m3;
     .locals 3
 
-    iget v0, p0, Ly2/a;->e:I
+    new-instance v0, LB3/m3;
 
-    iget v1, p0, Ly2/a;->d:I
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sub-int/2addr v0, v1
+    iget-object v1, p0, LY2/a;->a:Ljava/lang/String;
 
-    add-int/lit8 v0, v0, 0x1
+    if-eqz v1, :cond_1
 
-    iget v1, p0, Ly2/a;->g:I
+    iput-object v1, v0, LB3/m3;->c:Ljava/lang/Object;
 
-    iget v2, p0, Ly2/a;->f:I
+    iget-object v1, p0, LY2/a;->b:Ljava/lang/Integer;
 
-    sub-int/2addr v1, v2
+    iput-object v1, v0, LB3/m3;->g:Ljava/lang/Object;
 
-    add-int/lit8 v1, v1, 0x1
+    iget-object v1, p0, LY2/a;->c:LY2/d;
 
-    mul-int/2addr v1, v0
+    if-eqz v1, :cond_0
 
-    iget v0, p0, Ly2/a;->i:I
+    iput-object v1, v0, LB3/m3;->h:Ljava/lang/Object;
 
-    iget p0, p0, Ly2/a;->h:I
+    iget-wide v1, p0, LY2/a;->d:J
 
-    sub-int/2addr v0, p0
+    invoke-static {v1, v2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
-    add-int/lit8 v0, v0, 0x1
+    move-result-object v1
+
+    iput-object v1, v0, LB3/m3;->i:Ljava/lang/Object;
+
+    iget-wide v1, p0, LY2/a;->e:J
+
+    invoke-static {v1, v2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v1
+
+    iput-object v1, v0, LB3/m3;->j:Ljava/lang/Object;
+
+    new-instance v1, Ljava/util/HashMap;
+
+    iget-object p0, p0, LY2/a;->f:Ljava/util/HashMap;
+
+    invoke-direct {v1, p0}, Ljava/util/HashMap;-><init>(Ljava/util/Map;)V
+
+    iput-object v1, v0, LB3/m3;->k:Ljava/lang/Object;
+
+    return-object v0
+
+    :cond_0
+    new-instance p0, Ljava/lang/NullPointerException;
+
+    const-string v0, "Null encodedPayload"
+
+    invoke-direct {p0, v0}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_1
+    new-instance p0, Ljava/lang/NullPointerException;
+
+    const-string v0, "Null transportName"
+
+    invoke-direct {p0, v0}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 7
+
+    const/4 v0, 0x1
+
+    if-ne p1, p0, :cond_0
+
+    return v0
+
+    :cond_0
+    instance-of v1, p1, LY2/a;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_3
+
+    check-cast p1, LY2/a;
+
+    iget-object v1, p1, LY2/a;->a:Ljava/lang/String;
+
+    iget-object v3, p0, LY2/a;->a:Ljava/lang/String;
+
+    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    iget-object v1, p1, LY2/a;->b:Ljava/lang/Integer;
+
+    iget-object v3, p0, LY2/a;->b:Ljava/lang/Integer;
+
+    if-nez v3, :cond_1
+
+    if-nez v1, :cond_2
+
+    goto :goto_0
+
+    :cond_1
+    invoke-virtual {v3, v1}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    :goto_0
+    iget-object v1, p0, LY2/a;->c:LY2/d;
+
+    iget-object v3, p1, LY2/a;->c:LY2/d;
+
+    invoke-virtual {v1, v3}, LY2/d;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    iget-wide v3, p0, LY2/a;->d:J
+
+    iget-wide v5, p1, LY2/a;->d:J
+
+    cmp-long v1, v3, v5
+
+    if-nez v1, :cond_2
+
+    iget-wide v3, p0, LY2/a;->e:J
+
+    iget-wide v5, p1, LY2/a;->e:J
+
+    cmp-long v1, v3, v5
+
+    if-nez v1, :cond_2
+
+    iget-object p0, p0, LY2/a;->f:Ljava/util/HashMap;
+
+    iget-object p1, p1, LY2/a;->f:Ljava/util/HashMap;
+
+    invoke-interface {p0, p1}, Ljava/util/Map;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_2
+
+    goto :goto_1
+
+    :cond_2
+    move v0, v2
+
+    :goto_1
+    return v0
+
+    :cond_3
+    return v2
+.end method
+
+.method public final hashCode()I
+    .locals 7
+
+    iget-object v0, p0, LY2/a;->a:Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+
+    move-result v0
+
+    const v1, 0xf4243
+
+    xor-int/2addr v0, v1
 
     mul-int/2addr v0, v1
 
-    return v0
+    iget-object v2, p0, LY2/a;->b:Ljava/lang/Integer;
+
+    if-nez v2, :cond_0
+
+    const/4 v2, 0x0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {v2}, Ljava/lang/Integer;->hashCode()I
+
+    move-result v2
+
+    :goto_0
+    xor-int/2addr v0, v2
+
+    mul-int/2addr v0, v1
+
+    iget-object v2, p0, LY2/a;->c:LY2/d;
+
+    invoke-virtual {v2}, LY2/d;->hashCode()I
+
+    move-result v2
+
+    xor-int/2addr v0, v2
+
+    mul-int/2addr v0, v1
+
+    iget-wide v2, p0, LY2/a;->d:J
+
+    const/16 v4, 0x20
+
+    ushr-long v5, v2, v4
+
+    xor-long/2addr v2, v5
+
+    long-to-int v2, v2
+
+    xor-int/2addr v0, v2
+
+    mul-int/2addr v0, v1
+
+    iget-wide v2, p0, LY2/a;->e:J
+
+    ushr-long v4, v2, v4
+
+    xor-long/2addr v2, v4
+
+    long-to-int v2, v2
+
+    xor-int/2addr v0, v2
+
+    mul-int/2addr v0, v1
+
+    iget-object p0, p0, LY2/a;->f:Ljava/util/HashMap;
+
+    invoke-interface {p0}, Ljava/util/Map;->hashCode()I
+
+    move-result p0
+
+    xor-int/2addr p0, v0
+
+    return p0
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 3
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "EventInternal{transportName="
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v1, p0, LY2/a;->a:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", code="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, LY2/a;->b:Ljava/lang/Integer;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", encodedPayload="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, LY2/a;->c:LY2/d;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", eventMillis="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-wide v1, p0, LY2/a;->d:J
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string v1, ", uptimeMillis="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-wide v1, p0, LY2/a;->e:J
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string v1, ", autoMetadata="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object p0, p0, LY2/a;->f:Ljava/util/HashMap;
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string p0, "}"
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
 .end method

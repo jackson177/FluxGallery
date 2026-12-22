@@ -1,162 +1,285 @@
-.class public final Lh0/h;
-.super LQ4/l;
+.class public abstract LH0/h;
+.super Ljava/lang/Object;
 .source "SourceFile"
-
-# interfaces
-.implements LP4/c;
 
 
 # static fields
-.field public static final g:Lh0/h;
+.field public static final A:LH0/t;
 
-.field public static final h:Lh0/h;
+.field public static final a:LH0/t;
 
-.field public static final i:Lh0/h;
+.field public static final b:LH0/t;
 
-.field public static final j:Lh0/h;
+.field public static final c:LH0/t;
 
-.field public static final k:Lh0/h;
+.field public static final d:LH0/t;
 
+.field public static final e:LH0/t;
 
-# instance fields
-.field public final synthetic c:I
+.field public static final f:LH0/t;
+
+.field public static final g:LH0/t;
+
+.field public static final h:LH0/t;
+
+.field public static final i:LH0/t;
+
+.field public static final j:LH0/t;
+
+.field public static final k:LH0/t;
+
+.field public static final l:LH0/t;
+
+.field public static final m:LH0/t;
+
+.field public static final n:LH0/t;
+
+.field public static final o:LH0/t;
+
+.field public static final p:LH0/t;
+
+.field public static final q:LH0/t;
+
+.field public static final r:LH0/t;
+
+.field public static final s:LH0/t;
+
+.field public static final t:LH0/t;
+
+.field public static final u:LH0/t;
+
+.field public static final v:LH0/t;
+
+.field public static final w:LH0/t;
+
+.field public static final x:LH0/t;
+
+.field public static final y:LH0/t;
+
+.field public static final z:LH0/t;
 
 
 # direct methods
-.method static synthetic constructor <clinit>()V
+.method static constructor <clinit>()V
     .locals 3
 
-    new-instance v0, Lh0/h;
+    sget-object v0, LH0/p;->q:LH0/p;
 
-    const/4 v1, 0x1
+    const-string v1, "GetTextLayoutResult"
 
-    const/4 v2, 0x0
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
 
-    invoke-direct {v0, v1, v2}, Lh0/h;-><init>(II)V
+    move-result-object v1
 
-    sput-object v0, Lh0/h;->g:Lh0/h;
+    sput-object v1, LH0/h;->a:LH0/t;
 
-    new-instance v0, Lh0/h;
+    const-string v1, "OnClick"
 
-    const/4 v1, 0x1
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
 
-    const/4 v2, 0x1
+    move-result-object v1
 
-    invoke-direct {v0, v1, v2}, Lh0/h;-><init>(II)V
+    sput-object v1, LH0/h;->b:LH0/t;
 
-    sput-object v0, Lh0/h;->h:Lh0/h;
+    const-string v1, "OnLongClick"
 
-    new-instance v0, Lh0/h;
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
 
-    const/4 v1, 0x1
+    move-result-object v1
 
-    const/4 v2, 0x2
+    sput-object v1, LH0/h;->c:LH0/t;
 
-    invoke-direct {v0, v1, v2}, Lh0/h;-><init>(II)V
+    const-string v1, "ScrollBy"
 
-    sput-object v0, Lh0/h;->i:Lh0/h;
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
 
-    new-instance v0, Lh0/h;
+    move-result-object v1
 
-    const/4 v1, 0x1
+    sput-object v1, LH0/h;->d:LH0/t;
 
-    const/4 v2, 0x3
+    new-instance v1, LH0/t;
 
-    invoke-direct {v0, v1, v2}, Lh0/h;-><init>(II)V
+    const-string v2, "ScrollByOffset"
 
-    sput-object v0, Lh0/h;->j:Lh0/h;
+    invoke-direct {v1, v2}, LH0/t;-><init>(Ljava/lang/String;)V
 
-    new-instance v0, Lh0/h;
+    sput-object v1, LH0/h;->e:LH0/t;
 
-    const/4 v1, 0x1
+    const-string v1, "ScrollToIndex"
 
-    const/4 v2, 0x4
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
 
-    invoke-direct {v0, v1, v2}, Lh0/h;-><init>(II)V
+    move-result-object v1
 
-    sput-object v0, Lh0/h;->k:Lh0/h;
+    sput-object v1, LH0/h;->f:LH0/t;
+
+    const-string v1, "SetProgress"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->g:LH0/t;
+
+    const-string v1, "SetSelection"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->h:LH0/t;
+
+    const-string v1, "SetText"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->i:LH0/t;
+
+    const-string v1, "SetTextSubstitution"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->j:LH0/t;
+
+    const-string v1, "ShowTextSubstitution"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->k:LH0/t;
+
+    const-string v1, "ClearTextSubstitution"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->l:LH0/t;
+
+    const-string v1, "InsertTextAtCursor"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->m:LH0/t;
+
+    const-string v1, "PerformImeAction"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->n:LH0/t;
+
+    const-string v1, "CopyText"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->o:LH0/t;
+
+    const-string v1, "CutText"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->p:LH0/t;
+
+    const-string v1, "PasteText"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->q:LH0/t;
+
+    const-string v1, "Expand"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->r:LH0/t;
+
+    const-string v1, "Collapse"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->s:LH0/t;
+
+    const-string v1, "Dismiss"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->t:LH0/t;
+
+    const-string v1, "RequestFocus"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->u:LH0/t;
+
+    const-string v1, "CustomActions"
+
+    invoke-static {v1}, LH0/s;->a(Ljava/lang/String;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->v:LH0/t;
+
+    const-string v1, "PageUp"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->w:LH0/t;
+
+    const-string v1, "PageLeft"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->x:LH0/t;
+
+    const-string v1, "PageDown"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->y:LH0/t;
+
+    const-string v1, "PageRight"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v1
+
+    sput-object v1, LH0/h;->z:LH0/t;
+
+    const-string v1, "GetScrollViewportLength"
+
+    invoke-static {v1, v0}, LH0/s;->b(Ljava/lang/String;LP4/e;)LH0/t;
+
+    move-result-object v0
+
+    sput-object v0, LH0/h;->A:LH0/t;
 
     return-void
-.end method
-
-.method public synthetic constructor <init>(II)V
-    .locals 0
-
-    iput p2, p0, Lh0/h;->c:I
-
-    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
-
-    iget p0, p0, Lh0/h;->c:I
-
-    packed-switch p0, :pswitch_data_0
-
-    check-cast p1, Lh0/r;
-
-    invoke-static {p1}, Lh0/d;->B(Lh0/r;)Z
-
-    move-result p0
-
-    invoke-static {p0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_0
-    check-cast p1, Lh0/r;
-
-    invoke-static {p1}, Lh0/d;->B(Lh0/r;)Z
-
-    move-result p0
-
-    invoke-static {p0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object p0
-
-    return-object p0
-
-    :pswitch_1
-    check-cast p1, Lh0/b;
-
-    iget p0, p1, Lh0/b;->a:I
-
-    sget-object p0, Lh0/n;->b:Lh0/n;
-
-    return-object p0
-
-    :pswitch_2
-    check-cast p1, Lh0/b;
-
-    iget p0, p1, Lh0/b;->a:I
-
-    sget-object p0, Lh0/n;->b:Lh0/n;
-
-    return-object p0
-
-    :pswitch_3
-    check-cast p1, Lh0/i;
-
-    const/4 p0, 0x0
-
-    invoke-interface {p1, p0}, Lh0/i;->c(Z)V
-
-    sget-object p0, LC4/n;->a:LC4/n;
-
-    return-object p0
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
 .end method

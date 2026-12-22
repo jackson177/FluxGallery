@@ -1,87 +1,245 @@
-.class public final Lo1/g;
-.super Landroid/view/View$BaseSavedState;
+.class public final LO1/g;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final CREATOR:Landroid/os/Parcelable$Creator;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Landroid/os/Parcelable$Creator<",
-            "Lo1/g;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-
 # instance fields
-.field public c:I
+.field public final a:Landroid/content/Context;
+
+.field public final b:Ljava/util/HashMap;
+
+.field public final c:I
+
+.field public final d:LD1/y;
+
+.field public final e:Z
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public constructor <init>(Landroid/content/Context;)V
+    .locals 9
 
-    new-instance v0, Le2/b;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const/16 v1, 0x10
+    if-nez p1, :cond_0
 
-    invoke-direct {v0, v1}, Le2/b;-><init>(I)V
+    const/4 v0, 0x0
 
-    sput-object v0, Lo1/g;->CREATOR:Landroid/os/Parcelable$Creator;
+    goto :goto_0
 
-    return-void
-.end method
+    :cond_0
+    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
+    move-result-object v0
 
-# virtual methods
-.method public final toString()Ljava/lang/String;
-    .locals 2
+    :goto_0
+    iput-object v0, p0, LO1/g;->a:Landroid/content/Context;
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    sget v0, LD1/E;->a:I
 
-    const-string v1, "HorizontalScrollView.SavedState{"
+    if-eqz p1, :cond_1
 
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    const-string v0, "phone"
 
-    invoke-static {p0}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
+    invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
-    move-result v1
+    move-result-object p1
 
-    invoke-static {v1}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+    check-cast p1, Landroid/telephony/TelephonyManager;
 
-    move-result-object v1
+    if-eqz p1, :cond_1
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p1}, Landroid/telephony/TelephonyManager;->getNetworkCountryIso()Ljava/lang/String;
 
-    const-string v1, " scrollPosition="
+    move-result-object p1
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
-    iget p0, p0, Lo1/g;->c:I
+    move-result v0
 
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    if-nez v0, :cond_1
 
-    const-string p0, "}"
+    invoke-static {p1}, LB3/I3;->c(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object p1
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    goto :goto_1
 
-    move-result-object p0
+    :cond_1
+    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
-    return-object p0
-.end method
+    move-result-object p1
 
-.method public final writeToParcel(Landroid/os/Parcel;I)V
-    .locals 0
+    invoke-virtual {p1}, Ljava/util/Locale;->getCountry()Ljava/lang/String;
 
-    invoke-super {p0, p1, p2}, Landroid/view/View$BaseSavedState;->writeToParcel(Landroid/os/Parcel;I)V
+    move-result-object p1
 
-    iget p0, p0, Lo1/g;->c:I
+    invoke-static {p1}, LB3/I3;->c(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {p1, p0}, Landroid/os/Parcel;->writeInt(I)V
+    move-result-object p1
+
+    :goto_1
+    invoke-static {p1}, LO1/h;->a(Ljava/lang/String;)[I
+
+    move-result-object p1
+
+    new-instance v0, Ljava/util/HashMap;
+
+    const/16 v1, 0x8
+
+    invoke-direct {v0, v1}, Ljava/util/HashMap;-><init>(I)V
+
+    const/4 v1, 0x0
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const-wide/32 v3, 0xf4240
+
+    invoke-static {v3, v4}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/4 v2, 0x2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    sget-object v4, LO1/h;->n:LO3/d0;
+
+    aget v5, p1, v1
+
+    invoke-virtual {v4, v5}, LO3/d0;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/lang/Long;
+
+    invoke-virtual {v0, v3, v5}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/4 v3, 0x3
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    sget-object v6, LO1/h;->o:LO3/d0;
+
+    const/4 v7, 0x1
+
+    aget v8, p1, v7
+
+    invoke-virtual {v6, v8}, LO3/d0;->get(I)Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, Ljava/lang/Long;
+
+    invoke-virtual {v0, v5, v6}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/4 v5, 0x4
+
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v6
+
+    sget-object v8, LO1/h;->p:LO3/d0;
+
+    aget v2, p1, v2
+
+    invoke-virtual {v8, v2}, LO3/d0;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Long;
+
+    invoke-virtual {v0, v6, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/4 v2, 0x5
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v6
+
+    sget-object v8, LO1/h;->q:LO3/d0;
+
+    aget v3, p1, v3
+
+    invoke-virtual {v8, v3}, LO3/d0;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/Long;
+
+    invoke-virtual {v0, v6, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/16 v3, 0xa
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    sget-object v6, LO1/h;->r:LO3/d0;
+
+    aget v5, p1, v5
+
+    invoke-virtual {v6, v5}, LO3/d0;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/lang/Long;
+
+    invoke-virtual {v0, v3, v5}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/16 v3, 0x9
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    sget-object v5, LO1/h;->s:LO3/d0;
+
+    aget v2, p1, v2
+
+    invoke-virtual {v5, v2}, LO3/d0;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Long;
+
+    invoke-virtual {v0, v3, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/4 v2, 0x7
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    aget p1, p1, v1
+
+    invoke-virtual {v4, p1}, LO3/d0;->get(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/Long;
+
+    invoke-virtual {v0, v2, p1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    iput-object v0, p0, LO1/g;->b:Ljava/util/HashMap;
+
+    const/16 p1, 0x7d0
+
+    iput p1, p0, LO1/g;->c:I
+
+    sget-object p1, LD1/y;->a:LD1/y;
+
+    iput-object p1, p0, LO1/g;->d:LD1/y;
+
+    iput-boolean v7, p0, LO1/g;->e:Z
 
     return-void
 .end method

@@ -1,4 +1,4 @@
-.class public final LA3/m1;
+.class public final LA3/M1;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -7,18 +7,18 @@
 
 
 # static fields
-.field public static final a:LA3/m1;
+.field public static final a:LA3/M1;
 
 
 # direct methods
 .method static constructor <clinit>()V
     .locals 3
 
-    new-instance v0, LA3/m1;
+    new-instance v0, LA3/M1;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sput-object v0, LA3/m1;->a:LA3/m1;
+    sput-object v0, LA3/M1;->a:LA3/M1;
 
     new-instance v0, LA3/b;
 
@@ -43,46 +43,6 @@
     move-result-object v0
 
     const/4 v2, 0x3
-
-    invoke-static {v0, v2}, LA0/E;->b(Ljava/util/HashMap;I)LA3/b;
-
-    move-result-object v0
-
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    const/4 v2, 0x4
-
-    invoke-static {v0, v2}, LA0/E;->b(Ljava/util/HashMap;I)LA3/b;
-
-    move-result-object v0
-
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    const/4 v2, 0x5
-
-    invoke-static {v0, v2}, LA0/E;->b(Ljava/util/HashMap;I)LA3/b;
-
-    move-result-object v0
-
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    const/4 v2, 0x6
-
-    invoke-static {v0, v2}, LA0/E;->b(Ljava/util/HashMap;I)LA3/b;
-
-    move-result-object v0
-
-    invoke-static {v1, v0}, LA0/E;->j(Ljava/lang/Class;LA3/b;)Ljava/util/HashMap;
-
-    move-result-object v0
-
-    const/4 v2, 0x7
 
     invoke-static {v0, v2}, LA0/E;->b(Ljava/util/HashMap;I)LA3/b;
 

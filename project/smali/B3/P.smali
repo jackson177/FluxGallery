@@ -1,141 +1,81 @@
-.class public abstract LB3/p;
-.super Landroid/os/Binder;
+.class public final LB3/P;
+.super Lo3/a;
 .source "SourceFile"
 
-# interfaces
-.implements Landroid/os/IInterface;
+
+# static fields
+.field public static final CREATOR:Landroid/os/Parcelable$Creator;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroid/os/Parcelable$Creator<",
+            "LB3/P;",
+            ">;"
+        }
+    .end annotation
+.end field
 
 
 # instance fields
-.field public final synthetic a:I
+.field public final c:[Landroid/graphics/PointF;
+
+.field public final g:I
 
 
 # direct methods
-.method public constructor <init>(ILjava/lang/String;)V
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, LB3/n0;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, LB3/n0;-><init>(I)V
+
+    sput-object v0, LB3/P;->CREATOR:Landroid/os/Parcelable$Creator;
+
+    return-void
+.end method
+
+.method public constructor <init>([Landroid/graphics/PointF;I)V
     .locals 0
 
-    iput p1, p0, LB3/p;->a:I
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    packed-switch p1, :pswitch_data_0
+    iput-object p1, p0, LB3/P;->c:[Landroid/graphics/PointF;
 
-    invoke-direct {p0}, Landroid/os/Binder;-><init>()V
-
-    invoke-virtual {p0, p0, p2}, Landroid/os/Binder;->attachInterface(Landroid/os/IInterface;Ljava/lang/String;)V
+    iput p2, p0, LB3/P;->g:I
 
     return-void
-
-    :pswitch_0
-    invoke-direct {p0}, Landroid/os/Binder;-><init>()V
-
-    invoke-virtual {p0, p0, p2}, Landroid/os/Binder;->attachInterface(Landroid/os/IInterface;Ljava/lang/String;)V
-
-    return-void
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x3
-        :pswitch_0
-    .end packed-switch
 .end method
 
 
 # virtual methods
-.method public asBinder()Landroid/os/IBinder;
-    .locals 1
+.method public final writeToParcel(Landroid/os/Parcel;I)V
+    .locals 3
 
-    iget v0, p0, LB3/p;->a:I
+    const/16 v0, 0x4f45
 
-    return-object p0
-.end method
+    invoke-static {p1, v0}, LC3/U4;->e(Landroid/os/Parcel;I)I
 
-.method public abstract h(ILandroid/os/Parcel;Landroid/os/Parcel;)Z
-.end method
+    move-result v0
 
-.method public i(ILandroid/os/Parcel;Landroid/os/Parcel;)Z
-    .locals 0
+    iget-object v1, p0, LB3/P;->c:[Landroid/graphics/PointF;
 
-    const/4 p0, 0x0
+    const/4 v2, 0x2
 
-    return p0
-.end method
+    invoke-static {p1, v2, v1, p2}, LC3/U4;->c(Landroid/os/Parcel;I[Landroid/os/Parcelable;I)V
 
-.method public onTransact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
-    .locals 1
+    const/4 p2, 0x4
 
-    iget v0, p0, LB3/p;->a:I
+    const/4 v1, 0x3
 
-    packed-switch v0, :pswitch_data_0
+    invoke-static {p1, v1, p2}, LC3/U4;->g(Landroid/os/Parcel;II)V
 
-    invoke-super {p0, p1, p2, p3, p4}, Landroid/os/Binder;->onTransact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
+    iget p0, p0, LB3/P;->g:I
 
-    move-result p0
+    invoke-virtual {p1, p0}, Landroid/os/Parcel;->writeInt(I)V
 
-    return p0
+    invoke-static {p1, v0}, LC3/U4;->f(Landroid/os/Parcel;I)V
 
-    :pswitch_0
-    const v0, 0xffffff
-
-    if-le p1, v0, :cond_0
-
-    invoke-super {p0, p1, p2, p3, p4}, Landroid/os/Binder;->onTransact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
-
-    move-result p4
-
-    if-eqz p4, :cond_1
-
-    const/4 p0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    invoke-virtual {p0}, Landroid/os/Binder;->getInterfaceDescriptor()Ljava/lang/String;
-
-    move-result-object p4
-
-    invoke-virtual {p2, p4}, Landroid/os/Parcel;->enforceInterface(Ljava/lang/String;)V
-
-    :cond_1
-    invoke-virtual {p0, p1, p2, p3}, LB3/p;->i(ILandroid/os/Parcel;Landroid/os/Parcel;)Z
-
-    move-result p0
-
-    :goto_0
-    return p0
-
-    :pswitch_1
-    const v0, 0xffffff
-
-    if-le p1, v0, :cond_2
-
-    invoke-super {p0, p1, p2, p3, p4}, Landroid/os/Binder;->onTransact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
-
-    move-result p4
-
-    if-eqz p4, :cond_3
-
-    const/4 p0, 0x1
-
-    goto :goto_1
-
-    :cond_2
-    invoke-virtual {p0}, Landroid/os/Binder;->getInterfaceDescriptor()Ljava/lang/String;
-
-    move-result-object p4
-
-    invoke-virtual {p2, p4}, Landroid/os/Parcel;->enforceInterface(Ljava/lang/String;)V
-
-    :cond_3
-    invoke-virtual {p0, p1, p2, p3}, LB3/p;->h(ILandroid/os/Parcel;Landroid/os/Parcel;)Z
-
-    move-result p0
-
-    :goto_1
-    return p0
-
-    :pswitch_data_0
-    .packed-switch 0x2
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
+    return-void
 .end method

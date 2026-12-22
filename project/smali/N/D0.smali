@@ -1,132 +1,79 @@
-.class public final LN/d0;
-.super LI4/i;
+.class public final LN/D0;
+.super LQ4/l;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/e;
+.implements LP4/c;
 
 
 # instance fields
-.field public c:I
+.field public final synthetic c:I
 
-.field public synthetic g:Ljava/lang/Object;
-
-.field public final synthetic h:Lv/l;
-
-.field public final synthetic i:LN/h0;
+.field public final synthetic g:LN/E0;
 
 
 # direct methods
-.method public constructor <init>(Lv/l;LN/h0;LG4/d;)V
+.method public synthetic constructor <init>(LN/E0;I)V
     .locals 0
 
-    iput-object p1, p0, LN/d0;->h:Lv/l;
+    iput p2, p0, LN/D0;->c:I
 
-    iput-object p2, p0, LN/d0;->i:LN/h0;
+    iput-object p1, p0, LN/D0;->g:LN/E0;
 
-    const/4 p1, 0x2
+    const/4 p1, 0x1
 
-    invoke-direct {p0, p1, p3}, LI4/i;-><init>(ILG4/d;)V
+    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final create(Ljava/lang/Object;LG4/d;)LG4/d;
-    .locals 2
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
 
-    new-instance v0, LN/d0;
+    iget v0, p0, LN/D0;->c:I
 
-    iget-object v1, p0, LN/d0;->h:Lv/l;
+    packed-switch v0, :pswitch_data_0
 
-    iget-object p0, p0, LN/d0;->i:LN/h0;
+    check-cast p1, LQ/H;
 
-    invoke-direct {v0, v1, p0, p2}, LN/d0;-><init>(Lv/l;LN/h0;LG4/d;)V
+    iget-object p0, p0, LN/D0;->g:LN/E0;
 
-    iput-object p1, v0, LN/d0;->g:Ljava/lang/Object;
+    invoke-virtual {p0}, Landroid/app/Dialog;->show()V
 
-    return-object v0
-.end method
+    new-instance p1, LB0/Z;
 
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
+    const/4 v0, 0x3
 
-    check-cast p1, LZ4/w;
+    invoke-direct {p1, v0, p0}, LB0/Z;-><init>(ILjava/lang/Object;)V
 
-    check-cast p2, LG4/d;
+    return-object p1
 
-    invoke-virtual {p0, p1, p2}, LN/d0;->create(Ljava/lang/Object;LG4/d;)LG4/d;
+    :pswitch_0
+    check-cast p1, Lb/w;
 
-    move-result-object p0
+    iget-object p0, p0, LN/D0;->g:LN/E0;
 
-    check-cast p0, LN/d0;
+    iget-object p1, p0, LN/E0;->j:LN/a1;
 
-    sget-object p1, LC4/n;->a:LC4/n;
+    iget-boolean p1, p1, LN/a1;->a:Z
 
-    invoke-virtual {p0, p1}, LN/d0;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    if-eqz p1, :cond_0
 
-    move-result-object p0
+    iget-object p0, p0, LN/E0;->i:LP4/a;
 
-    return-object p0
-.end method
+    invoke-interface {p0}, LP4/a;->invoke()Ljava/lang/Object;
 
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 7
-
-    sget-object v0, LH4/a;->c:LH4/a;
-
-    iget v1, p0, LN/d0;->c:I
-
-    const/4 v2, 0x1
-
-    if-eqz v1, :cond_1
-
-    if-ne v1, v2, :cond_0
-
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
-
+    :cond_0
     sget-object p0, LC4/n;->a:LC4/n;
 
     return-object p0
 
-    :cond_0
-    new-instance p0, Ljava/lang/IllegalStateException;
+    nop
 
-    const-string p1, "call to \'resume\' before \'invoke\' with coroutine"
-
-    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :cond_1
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
-
-    iget-object p1, p0, LN/d0;->g:Ljava/lang/Object;
-
-    check-cast p1, LZ4/w;
-
-    new-instance v1, Ljava/util/ArrayList;
-
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
-
-    iget-object v3, p0, LN/d0;->h:Lv/l;
-
-    iget-object v3, v3, Lv/l;->a:Lc5/A;
-
-    new-instance v4, LN/c0;
-
-    iget-object v5, p0, LN/d0;->i:LN/h0;
-
-    const/4 v6, 0x0
-
-    invoke-direct {v4, v1, p1, v5, v6}, LN/c0;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
-
-    iput v2, p0, LN/d0;->c:I
-
-    invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v3, v4, p0}, Lc5/A;->j(Lc5/A;Lc5/f;LG4/d;)V
-
-    return-object v0
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
 .end method

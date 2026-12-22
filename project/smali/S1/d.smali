@@ -1,23 +1,40 @@
-.class public final Ls1/d;
+.class public final LS1/d;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
+# interfaces
+.implements LS1/a;
+
 
 # instance fields
-.field public final a:Ls1/g;
+.field public final a:I
 
-.field public volatile b:Ll0/b;
+.field public final b:I
 
-.field public volatile c:LC3/f6;
+.field public final c:I
 
 
 # direct methods
-.method public constructor <init>(Ls1/g;)V
+.method public constructor <init>(III)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Ls1/d;->a:Ls1/g;
+    iput p1, p0, LS1/d;->a:I
+
+    iput p2, p0, LS1/d;->b:I
+
+    iput p3, p0, LS1/d;->c:I
 
     return-void
+.end method
+
+
+# virtual methods
+.method public final getType()I
+    .locals 0
+
+    const p0, 0x68697661
+
+    return p0
 .end method

@@ -1,106 +1,148 @@
-.class public final LN/x2;
-.super LI4/i;
+.class public abstract LN/X2;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LP4/f;
 
-
-# instance fields
-.field public synthetic c:J
-
-.field public final synthetic g:LN/D2;
+# static fields
+.field public static final a:LQ/W0;
 
 
 # direct methods
-.method public constructor <init>(LN/D2;LG4/d;)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 2
 
-    iput-object p1, p0, LN/x2;->g:LN/D2;
+    sget-object v0, LN/N;->s:LN/N;
 
-    const/4 p1, 0x3
+    new-instance v1, LQ/W0;
 
-    invoke-direct {p0, p1, p2}, LI4/i;-><init>(ILG4/d;)V
+    invoke-direct {v1, v0}, LQ/p0;-><init>(LP4/a;)V
+
+    sput-object v1, LN/X2;->a:LQ/W0;
 
     return-void
 .end method
 
-
-# virtual methods
-.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+.method public static final a(LQ/m;I)LJ0/J;
     .locals 1
 
-    check-cast p1, Lt/d0;
+    check-cast p0, LQ/r;
 
-    check-cast p2, Li0/c;
+    sget-object v0, LN/X2;->a:LQ/W0;
 
-    iget-wide p1, p2, Li0/c;->a:J
+    invoke-virtual {p0, v0}, LQ/r;->k(LQ/p0;)Ljava/lang/Object;
 
-    check-cast p3, LG4/d;
+    move-result-object p0
 
-    new-instance v0, LN/x2;
+    check-cast p0, LN/W2;
 
-    iget-object p0, p0, LN/x2;->g:LN/D2;
-
-    invoke-direct {v0, p0, p3}, LN/x2;-><init>(LN/D2;LG4/d;)V
-
-    iput-wide p1, v0, LN/x2;->c:J
-
-    sget-object p0, LC4/n;->a:LC4/n;
-
-    invoke-virtual {v0, p0}, LN/x2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-
-    return-object p0
-.end method
-
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 2
-
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
-
-    iget-wide v0, p0, LN/x2;->c:J
-
-    iget-object p0, p0, LN/x2;->g:LN/D2;
-
-    iget-boolean p1, p0, LN/D2;->m:Z
-
-    if-eqz p1, :cond_0
-
-    iget-object p1, p0, LN/D2;->l:LQ/g0;
-
-    invoke-virtual {p1}, LQ/g0;->i()I
+    invoke-static {p1}, Lq/j;->d(I)I
 
     move-result p1
 
-    int-to-float p1, p1
+    packed-switch p1, :pswitch_data_0
 
-    invoke-static {v0, v1}, Li0/c;->e(J)F
+    new-instance p0, LB2/c;
 
-    move-result v0
+    const/4 p1, 0x2
 
-    sub-float/2addr p1, v0
+    invoke-direct {p0, p1}, LB2/c;-><init>(I)V
+
+    throw p0
+
+    :pswitch_0
+    iget-object p0, p0, LN/W2;->i:LJ0/J;
 
     goto :goto_0
 
-    :cond_0
-    invoke-static {v0, v1}, Li0/c;->e(J)F
+    :pswitch_1
+    iget-object p0, p0, LN/W2;->h:LJ0/J;
 
-    move-result p1
+    goto :goto_0
+
+    :pswitch_2
+    iget-object p0, p0, LN/W2;->g:LJ0/J;
+
+    goto :goto_0
+
+    :pswitch_3
+    iget-object p0, p0, LN/W2;->o:LJ0/J;
+
+    goto :goto_0
+
+    :pswitch_4
+    iget-object p0, p0, LN/W2;->n:LJ0/J;
+
+    goto :goto_0
+
+    :pswitch_5
+    iget-object p0, p0, LN/W2;->m:LJ0/J;
+
+    goto :goto_0
+
+    :pswitch_6
+    iget-object p0, p0, LN/W2;->f:LJ0/J;
+
+    goto :goto_0
+
+    :pswitch_7
+    iget-object p0, p0, LN/W2;->e:LJ0/J;
+
+    goto :goto_0
+
+    :pswitch_8
+    iget-object p0, p0, LN/W2;->d:LJ0/J;
+
+    goto :goto_0
+
+    :pswitch_9
+    iget-object p0, p0, LN/W2;->c:LJ0/J;
+
+    goto :goto_0
+
+    :pswitch_a
+    iget-object p0, p0, LN/W2;->b:LJ0/J;
+
+    goto :goto_0
+
+    :pswitch_b
+    iget-object p0, p0, LN/W2;->a:LJ0/J;
+
+    goto :goto_0
+
+    :pswitch_c
+    iget-object p0, p0, LN/W2;->l:LJ0/J;
+
+    goto :goto_0
+
+    :pswitch_d
+    iget-object p0, p0, LN/W2;->k:LJ0/J;
+
+    goto :goto_0
+
+    :pswitch_e
+    iget-object p0, p0, LN/W2;->j:LJ0/J;
 
     :goto_0
-    iget-object v0, p0, LN/D2;->r:LQ/f0;
-
-    invoke-virtual {v0}, LQ/f0;->i()F
-
-    move-result v0
-
-    sub-float/2addr p1, v0
-
-    iget-object p0, p0, LN/D2;->s:LQ/f0;
-
-    invoke-virtual {p0, p1}, LQ/f0;->j(F)V
-
-    sget-object p0, LC4/n;->a:LC4/n;
-
     return-object p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_e
+        :pswitch_d
+        :pswitch_c
+        :pswitch_b
+        :pswitch_a
+        :pswitch_9
+        :pswitch_8
+        :pswitch_7
+        :pswitch_6
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

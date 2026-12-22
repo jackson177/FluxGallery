@@ -1,3 +1,3 @@
-.class public interface abstract Lv/k;
-.super Ljava/lang/Object;
+.class public final LV/k;
+.super LV/d;
 .source "SourceFile"

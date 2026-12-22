@@ -1,21 +1,8 @@
-.class public abstract LZ4/v;
-.super LG4/a;
+.class public interface abstract LZ4/V;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final g:LZ4/t;
-
-
-# direct methods
-.method static constructor <clinit>()V
-    .locals 1
-
-    new-instance v0, LZ4/t;
-
-    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
-
-    sput-object v0, LZ4/v;->g:LZ4/t;
-
-    return-void
+# virtual methods
+.method public abstract c(Ljava/lang/Throwable;)V
 .end method

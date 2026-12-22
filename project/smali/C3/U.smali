@@ -1,86 +1,128 @@
-.class public final synthetic LC3/u;
+.class public final LC3/U;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LW3/d;
-
 
 # instance fields
-.field public final synthetic a:I
+.field public final a:LC3/h5;
+
+.field public final b:Ljava/lang/Boolean;
+
+.field public final c:LC3/h6;
 
 
 # direct methods
-.method public synthetic constructor <init>(I)V
-    .locals 0
-
-    iput p1, p0, LC3/u;->a:I
+.method public synthetic constructor <init>(LC3/T;)V
+    .locals 1
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iget-object v0, p1, LC3/T;->a:Ljava/lang/Object;
+
+    check-cast v0, LC3/h5;
+
+    iput-object v0, p0, LC3/U;->a:LC3/h5;
+
+    iget-object v0, p1, LC3/T;->b:Ljava/lang/Object;
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    iput-object v0, p0, LC3/U;->b:Ljava/lang/Boolean;
+
+    iget-object p1, p1, LC3/T;->c:Ljava/lang/Object;
+
+    check-cast p1, LC3/h6;
+
+    iput-object p1, p0, LC3/U;->c:LC3/h6;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(Ljava/lang/Object;Ljava/lang/Object;)V
-    .locals 1
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 4
 
-    iget p0, p0, LC3/u;->a:I
+    const/4 v0, 0x1
 
-    packed-switch p0, :pswitch_data_0
+    if-ne p1, p0, :cond_0
 
-    check-cast p2, LW3/e;
+    return v0
 
-    new-instance p0, LW3/b;
+    :cond_0
+    instance-of v1, p1, LC3/U;
 
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const/4 v2, 0x0
 
-    move-result-object p1
+    if-nez v1, :cond_1
 
-    invoke-virtual {p1}, Ljava/lang/Class;->getCanonicalName()Ljava/lang/String;
+    return v2
 
-    move-result-object p1
+    :cond_1
+    check-cast p1, LC3/U;
 
-    invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+    iget-object v1, p1, LC3/U;->a:LC3/h5;
 
-    move-result-object p1
+    iget-object v3, p0, LC3/U;->a:LC3/h5;
 
-    const-string p2, "Couldn\'t find encoder for type "
+    invoke-static {v3, v1}, Ln3/s;->i(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    invoke-virtual {p2, p1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+    move-result v1
 
-    move-result-object p1
+    if-eqz v1, :cond_2
 
-    invoke-direct {p0, p1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+    iget-object v1, p0, LC3/U;->b:Ljava/lang/Boolean;
 
-    throw p0
+    iget-object v3, p1, LC3/U;->b:Ljava/lang/Boolean;
 
-    :pswitch_0
-    check-cast p1, Ljava/util/Map$Entry;
+    invoke-static {v1, v3}, Ln3/s;->i(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    check-cast p2, LW3/e;
+    move-result v1
 
-    invoke-interface {p1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+    if-eqz v1, :cond_2
+
+    const/4 v1, 0x0
+
+    invoke-static {v1, v1}, Ln3/s;->i(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    iget-object p0, p0, LC3/U;->c:LC3/h6;
+
+    iget-object p1, p1, LC3/U;->c:LC3/h6;
+
+    invoke-static {p0, p1}, Ln3/s;->i(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_2
+
+    return v0
+
+    :cond_2
+    return v2
+.end method
+
+.method public final hashCode()I
+    .locals 3
+
+    const/4 v0, 0x0
+
+    iget-object v1, p0, LC3/U;->c:LC3/h6;
+
+    iget-object v2, p0, LC3/U;->a:LC3/h5;
+
+    iget-object p0, p0, LC3/U;->b:Ljava/lang/Boolean;
+
+    filled-new-array {v2, p0, v0, v1}, [Ljava/lang/Object;
 
     move-result-object p0
 
-    sget-object v0, LC3/v;->g:LW3/c;
+    invoke-static {p0}, Ljava/util/Arrays;->hashCode([Ljava/lang/Object;)I
 
-    invoke-interface {p2, v0, p0}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
+    move-result p0
 
-    sget-object p0, LC3/v;->h:LW3/c;
-
-    invoke-interface {p1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
-
-    move-result-object p1
-
-    invoke-interface {p2, p0, p1}, LW3/e;->d(LW3/c;Ljava/lang/Object;)LW3/e;
-
-    return-void
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
+    return p0
 .end method

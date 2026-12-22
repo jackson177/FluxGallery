@@ -1,4 +1,4 @@
-.class public abstract LA3/b4;
+.class public abstract LA3/B4;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -9,9 +9,9 @@
 
 # direct methods
 .method public static final a()Lo0/f;
-    .locals 13
+    .locals 12
 
-    sget-object v0, LA3/b4;->a:Lo0/f;
+    sget-object v0, LA3/B4;->a:Lo0/f;
 
     if-eqz v0, :cond_0
 
@@ -24,7 +24,7 @@
 
     const/4 v10, 0x0
 
-    const-string v2, "Rounded.Close"
+    const-string v2, "Rounded.Folder"
 
     const/high16 v3, 0x41c00000    # 24.0f
 
@@ -50,117 +50,107 @@
 
     invoke-direct {v1, v2, v3}, Lj0/T;-><init>(J)V
 
-    const v2, 0x41926666    # 18.3f
+    const v2, 0x412970a4    # 10.59f
 
-    const v3, 0x40b6b852    # 5.71f
+    const v3, 0x4092e148    # 4.59f
 
     invoke-static {v2, v3}, LA0/E;->g(FF)LQ/U0;
 
     move-result-object v2
 
-    const v7, -0x407d70a4    # -1.02f
+    const v7, 0x411b3333    # 9.7f
 
-    const v8, -0x413851ec    # -0.39f
+    const/high16 v8, 0x40800000    # 4.0f
 
-    const v5, -0x413851ec    # -0.39f
+    const v5, 0x41235c29    # 10.21f
 
-    const v6, -0x413851ec    # -0.39f
+    const v6, 0x4086b852    # 4.21f
 
-    const v9, -0x404b851f    # -1.41f
+    const v9, 0x4112b852    # 9.17f
 
-    const/4 v10, 0x0
+    const/high16 v10, 0x40800000    # 4.0f
+
+    move-object v4, v2
+
+    invoke-virtual/range {v4 .. v10}, LQ/U0;->f(FFFFFF)V
+
+    const/high16 v3, 0x40800000    # 4.0f
+
+    invoke-virtual {v2, v3}, LQ/U0;->h(F)V
+
+    const v7, -0x400147ae    # -1.99f
+
+    const v8, 0x3f666666    # 0.9f
+
+    const v5, -0x40733333    # -1.1f
+
+    const/4 v6, 0x0
+
+    const v9, -0x400147ae    # -1.99f
+
+    const/high16 v10, 0x40000000    # 2.0f
+
+    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+
+    const/high16 v3, 0x40000000    # 2.0f
+
+    const/high16 v4, 0x41900000    # 18.0f
+
+    invoke-virtual {v2, v3, v4}, LQ/U0;->j(FF)V
+
+    const v7, 0x3f666666    # 0.9f
+
+    const/high16 v8, 0x40000000    # 2.0f
+
+    const/4 v5, 0x0
+
+    const v6, 0x3f8ccccd    # 1.1f
+
+    const/high16 v9, 0x40000000    # 2.0f
 
     move-object v4, v2
 
     invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
 
-    const/high16 v3, 0x41400000    # 12.0f
+    const/high16 v3, 0x41800000    # 16.0f
 
-    const v11, 0x412970a4    # 10.59f
+    invoke-virtual {v2, v3}, LQ/U0;->i(F)V
 
-    invoke-virtual {v2, v3, v11}, LQ/U0;->j(FF)V
+    const/high16 v7, 0x40000000    # 2.0f
 
-    const v4, 0x40e3851f    # 7.11f
+    const v8, -0x4099999a    # -0.9f
 
-    const v12, 0x40b66666    # 5.7f
+    const v5, 0x3f8ccccd    # 1.1f
 
-    invoke-virtual {v2, v4, v12}, LQ/U0;->j(FF)V
+    const/4 v6, 0x0
 
-    move-object v4, v2
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
-
-    const v7, -0x413851ec    # -0.39f
-
-    const v8, 0x3f828f5c    # 1.02f
-
-    const v6, 0x3ec7ae14    # 0.39f
-
-    const/4 v9, 0x0
-
-    const v10, 0x3fb47ae1    # 1.41f
+    const/high16 v10, -0x40000000    # -2.0f
 
     invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
 
-    invoke-virtual {v2, v11, v3}, LQ/U0;->j(FF)V
+    const/high16 v3, 0x41000000    # 8.0f
 
-    const v4, 0x41871eb8    # 16.89f
+    invoke-virtual {v2, v3}, LQ/U0;->p(F)V
 
-    invoke-virtual {v2, v12, v4}, LQ/U0;->j(FF)V
+    const v7, -0x4099999a    # -0.9f
 
-    move-object v4, v2
+    const/high16 v8, -0x40000000    # -2.0f
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    const/4 v5, 0x0
 
-    const v7, 0x3f828f5c    # 1.02f
+    const v6, -0x40733333    # -1.1f
 
-    const v8, 0x3ec7ae14    # 0.39f
-
-    const v5, 0x3ec7ae14    # 0.39f
-
-    const v9, 0x3fb47ae1    # 1.41f
-
-    const/4 v10, 0x0
+    const/high16 v9, -0x40000000    # -2.0f
 
     invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
 
-    const v11, 0x41568f5c    # 13.41f
+    const/high16 v3, -0x3f000000    # -8.0f
 
-    invoke-virtual {v2, v3, v11}, LQ/U0;->j(FF)V
+    invoke-virtual {v2, v3}, LQ/U0;->i(F)V
 
-    const v12, 0x409c7ae1    # 4.89f
+    const v3, -0x404b851f    # -1.41f
 
-    invoke-virtual {v2, v12, v12}, LQ/U0;->k(FF)V
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
-
-    const v7, 0x3ec7ae14    # 0.39f
-
-    const v8, -0x407d70a4    # -1.02f
-
-    const v6, -0x413851ec    # -0.39f
-
-    const/4 v9, 0x0
-
-    const v10, -0x404b851f    # -1.41f
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
-
-    invoke-virtual {v2, v11, v3}, LQ/U0;->j(FF)V
-
-    const v3, -0x3f63851f    # -4.89f
-
-    invoke-virtual {v2, v12, v3}, LQ/U0;->k(FF)V
-
-    const v7, 0x3ec28f5c    # 0.38f
-
-    const v5, 0x3ec28f5c    # 0.38f
-
-    const v6, -0x413d70a4    # -0.38f
-
-    const v10, -0x404ccccd    # -1.4f
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    invoke-virtual {v2, v3, v3}, LQ/U0;->k(FF)V
 
     invoke-virtual {v2}, LQ/U0;->e()V
 
@@ -174,7 +164,7 @@
 
     move-result-object v0
 
-    sput-object v0, LA3/b4;->a:Lo0/f;
+    sput-object v0, LA3/B4;->a:Lo0/f;
 
     return-object v0
 .end method

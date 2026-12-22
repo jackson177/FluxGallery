@@ -1,10 +1,11 @@
-.class public final Lw0/a;
-.super Lc0/n;
+.class public interface abstract LW0/a;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements LA0/m;
 
+# virtual methods
+.method public abstract a(F)F
+.end method
 
-# instance fields
-.field public s:LB0/p;
+.method public abstract b(F)F
+.end method

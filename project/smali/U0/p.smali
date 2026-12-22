@@ -1,410 +1,165 @@
-.class public abstract Lu0/p;
+.class public final LU0/p;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # static fields
-.field public static final a:Lu0/a;
+.field public static final c:LU0/p;
 
-.field public static final b:[Ljava/lang/StackTraceElement;
+
+# instance fields
+.field public final a:J
+
+.field public final b:J
 
 
 # direct methods
-.method static synthetic constructor <clinit>()V
-    .locals 2
+.method static constructor <clinit>()V
+    .locals 6
 
-    new-instance v0, Lu0/a;
+    new-instance v0, LU0/p;
 
-    const/16 v1, 0x3e8
+    const/4 v1, 0x0
 
-    invoke-direct {v0, v1}, Lu0/a;-><init>(I)V
+    invoke-static {v1}, LB3/R4;->b(I)J
 
-    sput-object v0, Lu0/p;->a:Lu0/a;
+    move-result-wide v2
 
-    new-instance v0, Lu0/a;
+    invoke-static {v1}, LB3/R4;->b(I)J
 
-    const/16 v1, 0x3ef
+    move-result-wide v4
 
-    invoke-direct {v0, v1}, Lu0/a;-><init>(I)V
+    invoke-direct {v0, v2, v3, v4, v5}, LU0/p;-><init>(JJ)V
 
-    new-instance v0, Lu0/a;
-
-    const/16 v1, 0x3f0
-
-    invoke-direct {v0, v1}, Lu0/a;-><init>(I)V
-
-    new-instance v0, Lu0/a;
-
-    const/16 v1, 0x3ea
-
-    invoke-direct {v0, v1}, Lu0/a;-><init>(I)V
-
-    const/4 v0, 0x0
-
-    new-array v0, v0, [Ljava/lang/StackTraceElement;
-
-    sput-object v0, Lu0/p;->b:[Ljava/lang/StackTraceElement;
+    sput-object v0, LU0/p;->c:LU0/p;
 
     return-void
 .end method
 
-.method public static final a(Lu0/r;)Z
-    .locals 1
-
-    iget-boolean v0, p0, Lu0/r;->h:Z
-
-    if-nez v0, :cond_0
-
-    iget-boolean p0, p0, Lu0/r;->d:Z
-
-    if-eqz p0, :cond_0
-
-    const/4 p0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    :goto_0
-    return p0
-.end method
-
-.method public static final b(Lu0/r;)Z
-    .locals 1
-
-    invoke-virtual {p0}, Lu0/r;->b()Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    iget-boolean v0, p0, Lu0/r;->h:Z
-
-    if-eqz v0, :cond_0
-
-    iget-boolean p0, p0, Lu0/r;->d:Z
-
-    if-nez p0, :cond_0
-
-    const/4 p0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    :goto_0
-    return p0
-.end method
-
-.method public static final c(Lu0/r;)Z
-    .locals 1
-
-    iget-boolean v0, p0, Lu0/r;->h:Z
-
-    if-eqz v0, :cond_0
-
-    iget-boolean p0, p0, Lu0/r;->d:Z
-
-    if-nez p0, :cond_0
-
-    const/4 p0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    :goto_0
-    return p0
-.end method
-
-.method public static final d(II)Z
+.method public constructor <init>(JJ)V
     .locals 0
 
-    if-ne p0, p1, :cond_0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const/4 p0, 0x1
+    iput-wide p1, p0, LU0/p;->a:J
 
-    goto :goto_0
+    iput-wide p3, p0, LU0/p;->b:J
 
-    :cond_0
-    const/4 p0, 0x0
-
-    :goto_0
-    return p0
+    return-void
 .end method
 
-.method public static final e(II)Z
-    .locals 0
 
-    if-ne p0, p1, :cond_0
-
-    const/4 p0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    :goto_0
-    return p0
-.end method
-
-.method public static final f(Lu0/r;J)Z
-    .locals 4
-
-    iget-wide v0, p0, Lu0/r;->c:J
-
-    invoke-static {v0, v1}, Li0/c;->e(J)F
-
-    move-result p0
-
-    invoke-static {v0, v1}, Li0/c;->f(J)F
-
-    move-result v0
-
-    const/16 v1, 0x20
-
-    shr-long v1, p1, v1
-
-    long-to-int v1, v1
-
-    const-wide v2, 0xffffffffL
-
-    and-long/2addr p1, v2
-
-    long-to-int p1, p1
-
-    const/4 p2, 0x0
-
-    cmpg-float v2, p0, p2
-
-    if-ltz v2, :cond_1
-
-    int-to-float v1, v1
-
-    cmpl-float p0, p0, v1
-
-    if-gtz p0, :cond_1
-
-    cmpg-float p0, v0, p2
-
-    if-ltz p0, :cond_1
-
-    int-to-float p0, p1
-
-    cmpl-float p0, v0, p0
-
-    if-lez p0, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    goto :goto_1
-
-    :cond_1
-    :goto_0
-    const/4 p0, 0x1
-
-    :goto_1
-    return p0
-.end method
-
-.method public static final g(Lu0/r;JJ)Z
+# virtual methods
+.method public final equals(Ljava/lang/Object;)Z
     .locals 7
 
-    iget v0, p0, Lu0/r;->i:I
+    const/4 v0, 0x1
 
-    const/4 v1, 0x1
+    if-ne p0, p1, :cond_0
 
-    invoke-static {v0, v1}, Lu0/p;->e(II)Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    invoke-static {p0, p1, p2}, Lu0/p;->f(Lu0/r;J)Z
-
-    move-result p0
-
-    return p0
+    return v0
 
     :cond_0
-    iget-wide v2, p0, Lu0/r;->c:J
+    instance-of v1, p1, LU0/p;
 
-    invoke-static {v2, v3}, Li0/c;->e(J)F
+    const/4 v2, 0x0
 
-    move-result p0
+    if-nez v1, :cond_1
 
-    invoke-static {v2, v3}, Li0/c;->f(J)F
-
-    move-result v0
-
-    invoke-static {p3, p4}, Li0/f;->d(J)F
-
-    move-result v2
-
-    neg-float v2, v2
-
-    const/16 v3, 0x20
-
-    shr-long v3, p1, v3
-
-    long-to-int v3, v3
-
-    int-to-float v3, v3
-
-    invoke-static {p3, p4}, Li0/f;->d(J)F
-
-    move-result v4
-
-    add-float/2addr v4, v3
-
-    invoke-static {p3, p4}, Li0/f;->b(J)F
-
-    move-result v3
-
-    neg-float v3, v3
-
-    const-wide v5, 0xffffffffL
-
-    and-long/2addr p1, v5
-
-    long-to-int p1, p1
-
-    int-to-float p1, p1
-
-    invoke-static {p3, p4}, Li0/f;->b(J)F
-
-    move-result p2
-
-    add-float/2addr p2, p1
-
-    cmpg-float p1, p0, v2
-
-    if-ltz p1, :cond_2
-
-    cmpl-float p0, p0, v4
-
-    if-gtz p0, :cond_2
-
-    cmpg-float p0, v0, v3
-
-    if-ltz p0, :cond_2
-
-    cmpl-float p0, v0, p2
-
-    if-lez p0, :cond_1
-
-    goto :goto_0
+    return v2
 
     :cond_1
-    const/4 v1, 0x0
+    check-cast p1, LU0/p;
 
-    :cond_2
-    :goto_0
-    return v1
-.end method
+    iget-wide v3, p1, LU0/p;->a:J
 
-.method public static final h(Lu0/r;Z)J
-    .locals 4
+    iget-wide v5, p0, LU0/p;->a:J
 
-    iget-wide v0, p0, Lu0/r;->g:J
-
-    iget-wide v2, p0, Lu0/r;->c:J
-
-    invoke-static {v2, v3, v0, v1}, Li0/c;->h(JJ)J
-
-    move-result-wide v0
-
-    if-nez p1, :cond_0
-
-    invoke-virtual {p0}, Lu0/r;->b()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_0
-
-    const-wide/16 v0, 0x0
-
-    :cond_0
-    return-wide v0
-.end method
-
-.method public static final i(Lu0/h;JLP4/c;Z)V
-    .locals 2
-
-    iget-object p0, p0, Lu0/h;->b:LI1/b;
-
-    if-eqz p0, :cond_0
-
-    iget-object p0, p0, LI1/b;->c:Ljava/lang/Object;
-
-    check-cast p0, LQ1/u;
-
-    iget-object p0, p0, LQ1/u;->h:Ljava/lang/Object;
-
-    check-cast p0, Landroid/view/MotionEvent;
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    :goto_0
-    if-eqz p0, :cond_2
-
-    invoke-virtual {p0}, Landroid/view/MotionEvent;->getAction()I
-
-    move-result v0
-
-    if-eqz p4, :cond_1
-
-    const/4 p4, 0x3
-
-    invoke-virtual {p0, p4}, Landroid/view/MotionEvent;->setAction(I)V
-
-    :cond_1
-    invoke-static {p1, p2}, Li0/c;->e(J)F
-
-    move-result p4
-
-    neg-float p4, p4
-
-    invoke-static {p1, p2}, Li0/c;->f(J)F
+    invoke-static {v5, v6, v3, v4}, LV0/m;->a(JJ)Z
 
     move-result v1
 
-    neg-float v1, v1
+    if-nez v1, :cond_2
 
-    invoke-virtual {p0, p4, v1}, Landroid/view/MotionEvent;->offsetLocation(FF)V
-
-    invoke-interface {p3, p0}, LP4/c;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
-
-    invoke-static {p1, p2}, Li0/c;->e(J)F
-
-    move-result p3
-
-    invoke-static {p1, p2}, Li0/c;->f(J)F
-
-    move-result p1
-
-    invoke-virtual {p0, p3, p1}, Landroid/view/MotionEvent;->offsetLocation(FF)V
-
-    invoke-virtual {p0, v0}, Landroid/view/MotionEvent;->setAction(I)V
-
-    return-void
+    return v2
 
     :cond_2
-    new-instance p0, Ljava/lang/IllegalArgumentException;
+    iget-wide v3, p0, LU0/p;->b:J
 
-    const-string p1, "The PointerEvent receiver cannot have a null MotionEvent."
+    iget-wide p0, p1, LU0/p;->b:J
 
-    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    invoke-static {v3, v4, p0, p1}, LV0/m;->a(JJ)Z
 
-    throw p0
+    move-result p0
+
+    if-nez p0, :cond_3
+
+    return v2
+
+    :cond_3
+    return v0
+.end method
+
+.method public final hashCode()I
+    .locals 3
+
+    sget-object v0, LV0/m;->b:[LV0/n;
+
+    iget-wide v0, p0, LU0/p;->a:J
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->hashCode(J)I
+
+    move-result v0
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget-wide v1, p0, LU0/p;->b:J
+
+    invoke-static {v1, v2}, Ljava/lang/Long;->hashCode(J)I
+
+    move-result p0
+
+    add-int/2addr p0, v0
+
+    return p0
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 3
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "TextIndent(firstLine="
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-wide v1, p0, LU0/p;->a:J
+
+    invoke-static {v1, v2}, LV0/m;->d(J)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", restLine="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-wide v1, p0, LU0/p;->b:J
+
+    invoke-static {v1, v2}, LV0/m;->d(J)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const/16 p0, 0x29
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
 .end method

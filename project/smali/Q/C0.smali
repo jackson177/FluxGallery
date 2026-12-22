@@ -1,124 +1,84 @@
-.class public final Lq/c0;
+.class public final LQ/C0;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements LQ/V0;
+.implements LQ/U;
 
 
-# instance fields
-.field public final c:Lq/g0;
-
-.field public g:LQ4/l;
-
-.field public h:LQ4/l;
-
-.field public final synthetic i:Lq/d0;
+# static fields
+.field public static final c:LQ/C0;
 
 
 # direct methods
-.method public constructor <init>(Lq/d0;Lq/g0;LP4/c;LP4/c;)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 1
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    new-instance v0, LQ/C0;
 
-    iput-object p1, p0, Lq/c0;->i:Lq/d0;
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p2, p0, Lq/c0;->c:Lq/g0;
-
-    check-cast p3, LQ4/l;
-
-    iput-object p3, p0, Lq/c0;->g:LQ4/l;
-
-    check-cast p4, LQ4/l;
-
-    iput-object p4, p0, Lq/c0;->h:LQ4/l;
+    sput-object v0, LQ/C0;->c:LQ/C0;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final a(Lq/e0;)V
-    .locals 4
+.method public final g(LP4/c;LI4/c;)Ljava/lang/Object;
+    .locals 2
 
-    iget-object v0, p0, Lq/c0;->h:LQ4/l;
+    sget-object p0, LZ4/E;->a:Lg5/e;
 
-    invoke-interface {p1}, Lq/e0;->c()Ljava/lang/Object;
+    sget-object p0, Le5/m;->a:La5/e;
 
-    move-result-object v1
+    new-instance v0, LQ/B0;
 
-    invoke-interface {v0, v1}, LP4/c;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    const/4 v1, 0x0
 
-    move-result-object v0
+    invoke-direct {v0, p1, v1}, LQ/B0;-><init>(LP4/c;LG4/d;)V
 
-    iget-object v1, p0, Lq/c0;->i:Lq/d0;
-
-    iget-object v1, v1, Lq/d0;->c:Lq/j0;
-
-    invoke-virtual {v1}, Lq/j0;->g()Z
-
-    move-result v1
-
-    iget-object v2, p0, Lq/c0;->c:Lq/g0;
-
-    if-eqz v1, :cond_0
-
-    iget-object v1, p0, Lq/c0;->h:LQ4/l;
-
-    invoke-interface {p1}, Lq/e0;->b()Ljava/lang/Object;
-
-    move-result-object v3
-
-    invoke-interface {v1, v3}, LP4/c;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    iget-object p0, p0, Lq/c0;->g:LQ4/l;
-
-    invoke-interface {p0, p1}, LP4/c;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {p0, v0, p2}, LZ4/y;->B(LG4/i;LP4/e;LG4/d;)Ljava/lang/Object;
 
     move-result-object p0
 
-    check-cast p0, Lq/C;
-
-    invoke-virtual {v2, v1, v0, p0}, Lq/g0;->g(Ljava/lang/Object;Ljava/lang/Object;Lq/C;)V
-
-    goto :goto_0
-
-    :cond_0
-    iget-object p0, p0, Lq/c0;->g:LQ4/l;
-
-    invoke-interface {p0, p1}, LP4/c;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, Lq/C;
-
-    invoke-virtual {v2, v0, p0}, Lq/g0;->h(Ljava/lang/Object;Lq/C;)V
-
-    :goto_0
-    return-void
+    return-object p0
 .end method
 
-.method public final getValue()Ljava/lang/Object;
-    .locals 1
+.method public final j(LG4/i;)LG4/i;
+    .locals 0
 
-    iget-object v0, p0, Lq/c0;->i:Lq/d0;
+    invoke-static {p0, p1}, LA3/d3;->c(LG4/g;LG4/i;)LG4/i;
 
-    iget-object v0, v0, Lq/d0;->c:Lq/j0;
+    move-result-object p0
 
-    invoke-virtual {v0}, Lq/j0;->f()Lq/e0;
+    return-object p0
+.end method
 
-    move-result-object v0
+.method public final l(LG4/h;)LG4/g;
+    .locals 0
 
-    invoke-virtual {p0, v0}, Lq/c0;->a(Lq/e0;)V
+    invoke-static {p0, p1}, LA3/d3;->a(LG4/g;LG4/h;)LG4/g;
 
-    iget-object p0, p0, Lq/c0;->c:Lq/g0;
+    move-result-object p0
 
-    iget-object p0, p0, Lq/g0;->m:LQ/j0;
+    return-object p0
+.end method
 
-    invoke-virtual {p0}, LQ/j0;->getValue()Ljava/lang/Object;
+.method public final r(LG4/h;)LG4/i;
+    .locals 0
+
+    invoke-static {p0, p1}, LA3/d3;->b(LG4/g;LG4/h;)LG4/i;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final t(Ljava/lang/Object;LP4/e;)Ljava/lang/Object;
+    .locals 0
+
+    invoke-interface {p2, p1, p0}, LP4/e;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 

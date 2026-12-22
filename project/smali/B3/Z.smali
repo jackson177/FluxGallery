@@ -1,190 +1,166 @@
-.class public final LB3/z;
+.class public abstract LB3/Z;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Ljava/util/Iterator;
 
-
-# instance fields
-.field public final synthetic c:I
-
-.field public final g:Ljava/util/Iterator;
+# static fields
+.field public static a:Lo0/f;
 
 
 # direct methods
-.method public constructor <init>(Ljava/util/Iterator;I)V
-    .locals 0
+.method public static final a()Lo0/f;
+    .locals 15
 
-    iput p2, p0, LB3/z;->c:I
+    sget-object v0, LB3/Z;->a:Lo0/f;
 
-    packed-switch p2, :pswitch_data_0
+    if-eqz v0, :cond_0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    return-object v0
 
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    :cond_0
+    new-instance v0, Lo0/e;
 
-    iput-object p1, p0, LB3/z;->g:Ljava/util/Iterator;
+    const/4 v9, 0x0
 
-    return-void
+    const/4 v10, 0x0
 
-    :pswitch_0
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    const-string v2, "Rounded.Pause"
 
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const/high16 v3, 0x41c00000    # 24.0f
 
-    iput-object p1, p0, LB3/z;->g:Ljava/util/Iterator;
+    const/high16 v4, 0x41c00000    # 24.0f
 
-    return-void
+    const/high16 v5, 0x41c00000    # 24.0f
 
-    :pswitch_1
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    const/high16 v6, 0x41c00000    # 24.0f
 
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    const-wide/16 v7, 0x0
 
-    iput-object p1, p0, LB3/z;->g:Ljava/util/Iterator;
+    const/16 v11, 0x60
 
-    return-void
+    move-object v1, v0
 
-    :pswitch_data_0
-    .packed-switch 0x1
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
-.end method
+    invoke-direct/range {v1 .. v11}, Lo0/e;-><init>(Ljava/lang/String;FFFFJIZI)V
 
+    sget v1, Lo0/G;->a:I
 
-# virtual methods
-.method public final hasNext()Z
-    .locals 1
+    new-instance v1, Lj0/T;
 
-    iget v0, p0, LB3/z;->c:I
+    sget-wide v2, Lj0/s;->b:J
 
-    packed-switch v0, :pswitch_data_0
+    invoke-direct {v1, v2, v3}, Lj0/T;-><init>(J)V
 
-    iget-object p0, p0, LB3/z;->g:Ljava/util/Iterator;
+    const/high16 v2, 0x41000000    # 8.0f
 
-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+    const/high16 v3, 0x41980000    # 19.0f
 
-    move-result p0
+    invoke-static {v2, v3}, LA0/E;->g(FF)LQ/U0;
 
-    return p0
+    move-result-object v2
 
-    :pswitch_0
-    iget-object p0, p0, LB3/z;->g:Ljava/util/Iterator;
+    const/high16 v7, 0x40000000    # 2.0f
 
-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+    const v8, -0x4099999a    # -0.9f
 
-    move-result p0
+    const v5, 0x3f8ccccd    # 1.1f
 
-    return p0
+    const/4 v6, 0x0
 
-    :pswitch_1
-    iget-object p0, p0, LB3/z;->g:Ljava/util/Iterator;
+    const/high16 v9, 0x40000000    # 2.0f
 
-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+    const/high16 v10, -0x40000000    # -2.0f
 
-    move-result p0
+    move-object v4, v2
 
-    return p0
+    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
 
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
-.end method
+    const/high16 v3, 0x41200000    # 10.0f
 
-.method public final next()Ljava/lang/Object;
-    .locals 1
+    const/high16 v11, 0x40e00000    # 7.0f
 
-    iget v0, p0, LB3/z;->c:I
+    invoke-virtual {v2, v3, v11}, LQ/U0;->j(FF)V
 
-    packed-switch v0, :pswitch_data_0
+    const v7, -0x4099999a    # -0.9f
 
-    iget-object p0, p0, LB3/z;->g:Ljava/util/Iterator;
+    const/high16 v8, -0x40000000    # -2.0f
 
-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    const/4 v5, 0x0
 
-    move-result-object p0
+    const v6, -0x40733333    # -1.1f
 
-    check-cast p0, Ljava/util/Map$Entry;
+    const/high16 v9, -0x40000000    # -2.0f
 
-    invoke-interface {p0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
 
-    move-result-object p0
+    const/high16 v12, -0x40000000    # -2.0f
 
-    return-object p0
+    const v13, 0x3f666666    # 0.9f
 
-    :pswitch_0
-    iget-object p0, p0, LB3/z;->g:Ljava/util/Iterator;
+    const/high16 v14, 0x40000000    # 2.0f
 
-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-virtual {v2, v12, v13, v12, v14}, LQ/U0;->n(FFFF)V
 
-    move-result-object p0
+    invoke-virtual {v2, v3}, LQ/U0;->q(F)V
 
-    check-cast p0, Ljava/util/Map$Entry;
+    const v7, 0x3f666666    # 0.9f
 
-    invoke-interface {p0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    const/high16 v8, 0x40000000    # 2.0f
 
-    move-result-object p0
+    const v6, 0x3f8ccccd    # 1.1f
 
-    return-object p0
+    const/high16 v9, 0x40000000    # 2.0f
 
-    :pswitch_1
-    iget-object p0, p0, LB3/z;->g:Ljava/util/Iterator;
+    const/high16 v10, 0x40000000    # 2.0f
 
-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
 
-    move-result-object p0
+    invoke-virtual {v2}, LQ/U0;->e()V
 
-    check-cast p0, Ljava/util/Map$Entry;
+    const/high16 v4, 0x41600000    # 14.0f
 
-    invoke-interface {p0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    invoke-virtual {v2, v4, v11}, LQ/U0;->l(FF)V
 
-    move-result-object p0
+    invoke-virtual {v2, v3}, LQ/U0;->q(F)V
 
-    return-object p0
+    move-object v4, v2
 
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
-.end method
+    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
 
-.method public final remove()V
-    .locals 1
+    const v3, -0x4099999a    # -0.9f
 
-    iget v0, p0, LB3/z;->c:I
+    invoke-virtual {v2, v14, v3, v14, v12}, LQ/U0;->n(FFFF)V
 
-    packed-switch v0, :pswitch_data_0
+    const/high16 v3, 0x41900000    # 18.0f
 
-    iget-object p0, p0, LB3/z;->g:Ljava/util/Iterator;
+    invoke-virtual {v2, v3, v11}, LQ/U0;->j(FF)V
 
-    invoke-interface {p0}, Ljava/util/Iterator;->remove()V
+    const v7, -0x4099999a    # -0.9f
 
-    return-void
+    const/high16 v8, -0x40000000    # -2.0f
 
-    :pswitch_0
-    iget-object p0, p0, LB3/z;->g:Ljava/util/Iterator;
+    const v6, -0x40733333    # -1.1f
 
-    invoke-interface {p0}, Ljava/util/Iterator;->remove()V
+    const/high16 v9, -0x40000000    # -2.0f
 
-    return-void
+    const/high16 v10, -0x40000000    # -2.0f
 
-    :pswitch_1
-    iget-object p0, p0, LB3/z;->g:Ljava/util/Iterator;
+    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
 
-    invoke-interface {p0}, Ljava/util/Iterator;->remove()V
+    invoke-virtual {v2, v12, v13, v12, v14}, LQ/U0;->n(FFFF)V
 
-    return-void
+    invoke-virtual {v2}, LQ/U0;->e()V
 
-    nop
+    iget-object v2, v2, LQ/U0;->c:Ljava/util/ArrayList;
 
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
+    const/4 v3, 0x0
+
+    invoke-static {v0, v2, v3, v1}, Lo0/e;->a(Lo0/e;Ljava/util/ArrayList;ILj0/T;)V
+
+    invoke-virtual {v0}, Lo0/e;->b()Lo0/f;
+
+    move-result-object v0
+
+    sput-object v0, LB3/Z;->a:Lo0/f;
+
+    return-object v0
 .end method

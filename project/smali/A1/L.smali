@@ -1,809 +1,1739 @@
-.class public final LA1/l;
+.class public abstract LA1/L;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Landroid/os/Parcelable$Creator;
 
+# static fields
+.field public static final a:Ljava/util/ArrayList;
 
-# instance fields
-.field public final synthetic a:I
+.field public static final b:Ljava/util/regex/Pattern;
 
 
 # direct methods
-.method public synthetic constructor <init>(I)V
-    .locals 0
+.method static constructor <clinit>()V
+    .locals 1
 
-    iput p1, p0, LA1/l;->a:I
+    new-instance v0, Ljava/util/ArrayList;
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    sput-object v0, LA1/L;->a:Ljava/util/ArrayList;
+
+    const-string v0, "^mp4a\\.([a-zA-Z0-9]{2})(?:\\.([0-9]{1,2}))?$"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, LA1/L;->b:Ljava/util/regex/Pattern;
 
     return-void
 .end method
 
+.method public static a(Ljava/lang/String;Ljava/lang/String;)Z
+    .locals 7
 
-# virtual methods
-.method public final createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
-    .locals 6
+    const/16 v0, 0xa
 
-    iget p0, p0, LA1/l;->a:I
+    const/4 v1, 0x5
 
-    packed-switch p0, :pswitch_data_0
+    const/4 v2, 0x2
 
-    new-instance p0, Ljava/util/ArrayList;
+    const/4 v3, 0x1
 
-    invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
+    const/4 v4, 0x0
 
-    const-class v0, Le2/c;
+    if-nez p0, :cond_0
 
-    invoke-virtual {v0}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
+    return v4
 
-    move-result-object v0
+    :cond_0
+    const/4 v5, -0x1
 
-    invoke-virtual {p1, p0, v0}, Landroid/os/Parcel;->readList(Ljava/util/List;Ljava/lang/ClassLoader;)V
+    invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
-    new-instance p1, Le2/d;
+    move-result v6
 
-    invoke-direct {p1, p0}, Le2/d;-><init>(Ljava/util/ArrayList;)V
+    sparse-switch v6, :sswitch_data_0
 
-    return-object p1
+    goto/16 :goto_0
+
+    :sswitch_0
+    const-string v6, "audio/g711-mlaw"
+
+    invoke-virtual {p0, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_1
+
+    goto/16 :goto_0
+
+    :cond_1
+    move v5, v0
+
+    goto/16 :goto_0
+
+    :sswitch_1
+    const-string v6, "audio/g711-alaw"
+
+    invoke-virtual {p0, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_2
+
+    goto/16 :goto_0
+
+    :cond_2
+    const/16 v5, 0x9
+
+    goto/16 :goto_0
+
+    :sswitch_2
+    const-string v6, "audio/mpeg"
+
+    invoke-virtual {p0, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_3
+
+    goto/16 :goto_0
+
+    :cond_3
+    const/16 v5, 0x8
+
+    goto/16 :goto_0
+
+    :sswitch_3
+    const-string v6, "audio/flac"
+
+    invoke-virtual {p0, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_4
+
+    goto :goto_0
+
+    :cond_4
+    const/4 v5, 0x7
+
+    goto :goto_0
+
+    :sswitch_4
+    const-string v6, "audio/eac3"
+
+    invoke-virtual {p0, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_5
+
+    goto :goto_0
+
+    :cond_5
+    const/4 v5, 0x6
+
+    goto :goto_0
+
+    :sswitch_5
+    const-string v6, "audio/raw"
+
+    invoke-virtual {p0, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_6
+
+    goto :goto_0
+
+    :cond_6
+    move v5, v1
+
+    goto :goto_0
+
+    :sswitch_6
+    const-string v6, "audio/ac3"
+
+    invoke-virtual {p0, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_7
+
+    goto :goto_0
+
+    :cond_7
+    const/4 v5, 0x4
+
+    goto :goto_0
+
+    :sswitch_7
+    const-string v6, "audio/mp4a-latm"
+
+    invoke-virtual {p0, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_8
+
+    goto :goto_0
+
+    :cond_8
+    const/4 v5, 0x3
+
+    goto :goto_0
+
+    :sswitch_8
+    const-string v6, "audio/mpeg-L2"
+
+    invoke-virtual {p0, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_9
+
+    goto :goto_0
+
+    :cond_9
+    move v5, v2
+
+    goto :goto_0
+
+    :sswitch_9
+    const-string v6, "audio/mpeg-L1"
+
+    invoke-virtual {p0, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_a
+
+    goto :goto_0
+
+    :cond_a
+    move v5, v3
+
+    goto :goto_0
+
+    :sswitch_a
+    const-string v6, "audio/eac3-joc"
+
+    invoke-virtual {p0, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_b
+
+    goto :goto_0
+
+    :cond_b
+    move v5, v4
+
+    :goto_0
+    packed-switch v5, :pswitch_data_0
+
+    return v4
 
     :pswitch_0
-    new-instance p0, Le2/a;
+    if-nez p1, :cond_c
 
-    invoke-direct {p0, p1}, Le2/a;-><init>(Landroid/os/Parcel;)V
+    return v4
 
-    return-object p0
+    :cond_c
+    invoke-static {p1}, LA1/L;->d(Ljava/lang/String;)LA1/j;
 
+    move-result-object p0
+
+    if-nez p0, :cond_d
+
+    return v4
+
+    :cond_d
+    const/16 p1, 0x10
+
+    iget p0, p0, LA1/j;->b:I
+
+    if-eq p0, v2, :cond_13
+
+    if-eq p0, v1, :cond_12
+
+    const/16 v0, 0x1d
+
+    if-eq p0, v0, :cond_11
+
+    const/16 v0, 0x2a
+
+    if-eq p0, v0, :cond_10
+
+    const/16 v0, 0x16
+
+    if-eq p0, v0, :cond_f
+
+    const/16 v0, 0x17
+
+    if-eq p0, v0, :cond_e
+
+    move v0, v4
+
+    goto :goto_1
+
+    :cond_e
+    const/16 v0, 0xf
+
+    goto :goto_1
+
+    :cond_f
+    const/high16 v0, 0x40000000    # 2.0f
+
+    goto :goto_1
+
+    :cond_10
+    move v0, p1
+
+    goto :goto_1
+
+    :cond_11
+    const/16 v0, 0xc
+
+    goto :goto_1
+
+    :cond_12
+    const/16 v0, 0xb
+
+    :cond_13
+    :goto_1
+    if-eqz v0, :cond_14
+
+    if-eq v0, p1, :cond_14
+
+    goto :goto_2
+
+    :cond_14
+    move v3, v4
+
+    :goto_2
     :pswitch_1
-    const-string p0, "inParcel"
+    return v3
 
-    invoke-static {p1, p0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
+    nop
 
-    new-instance p0, Le/l;
+    :sswitch_data_0
+    .sparse-switch
+        -0x7e929daa -> :sswitch_a
+        -0x19cc928c -> :sswitch_9
+        -0x19cc928b -> :sswitch_8
+        -0x3313c2e -> :sswitch_7
+        0xb269698 -> :sswitch_6
+        0xb26d66f -> :sswitch_5
+        0x59ae0c65 -> :sswitch_4
+        0x59aeaa01 -> :sswitch_3
+        0x59b1e81e -> :sswitch_2
+        0x71710385 -> :sswitch_1
+        0x717677f9 -> :sswitch_0
+    .end sparse-switch
 
-    const-class v0, Landroid/content/IntentSender;
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+        :pswitch_0
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+    .end packed-switch
+.end method
 
-    invoke-virtual {v0}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
+.method public static b(Ljava/lang/String;Ljava/lang/String;)Z
+    .locals 9
 
-    move-result-object v0
+    const/4 v0, 0x1
 
-    invoke-virtual {p1, v0}, Landroid/os/Parcel;->readParcelable(Ljava/lang/ClassLoader;)Landroid/os/Parcelable;
+    const/4 v1, 0x0
 
-    move-result-object v0
+    const/4 v2, 0x0
 
-    invoke-static {v0}, LQ4/k;->b(Ljava/lang/Object;)V
+    if-eqz p0, :cond_2a
 
-    check-cast v0, Landroid/content/IntentSender;
+    sget v3, LD1/E;->a:I
 
-    const-class v1, Landroid/content/Intent;
+    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
-    invoke-virtual {v1}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
+    move-result v3
 
-    move-result-object v1
+    if-eqz v3, :cond_0
 
-    invoke-virtual {p1, v1}, Landroid/os/Parcel;->readParcelable(Ljava/lang/ClassLoader;)Landroid/os/Parcelable;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/content/Intent;
-
-    invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
-
-    move-result v2
-
-    invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
-
-    move-result p1
-
-    invoke-direct {p0, v0, v1, v2, p1}, Le/l;-><init>(Landroid/content/IntentSender;Landroid/content/Intent;II)V
-
-    return-object p0
-
-    :pswitch_2
-    const-string p0, "parcel"
-
-    invoke-static {p1, p0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    new-instance p0, Le/a;
-
-    invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
-
-    move-result v0
-
-    invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
-
-    move-result v1
-
-    if-nez v1, :cond_0
-
-    const/4 p1, 0x0
+    new-array p0, v1, [Ljava/lang/String;
 
     goto :goto_0
 
     :cond_0
-    sget-object v1, Landroid/content/Intent;->CREATOR:Landroid/os/Parcelable$Creator;
-
-    invoke-interface {v1, p1}, Landroid/os/Parcelable$Creator;->createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Landroid/content/Intent;
-
-    :goto_0
-    invoke-direct {p0, p1, v0}, Le/a;-><init>(Landroid/content/Intent;I)V
-
-    return-object p0
-
-    :pswitch_3
-    new-instance p0, Ld2/o;
-
-    invoke-direct {p0, p1}, Ld2/o;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_4
-    new-instance p0, Ld2/n;
-
-    invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {p1}, Landroid/os/Parcel;->createStringArray()[Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {p1}, LO3/H;->r([Ljava/lang/Object;)LO3/d0;
-
-    move-result-object p1
-
-    invoke-direct {p0, v0, v1, p1}, Ld2/n;-><init>(Ljava/lang/String;Ljava/lang/String;LO3/d0;)V
-
-    return-object p0
-
-    :pswitch_5
-    new-instance p0, Ld2/m;
-
-    invoke-direct {p0, p1}, Ld2/m;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_6
-    new-instance p0, Ld2/l;
-
-    invoke-direct {p0, p1}, Ld2/l;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_7
-    new-instance p0, Ld2/k;
-
-    invoke-direct {p0, p1}, Ld2/k;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_8
-    new-instance p0, Ld2/f;
-
-    invoke-direct {p0, p1}, Ld2/f;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_9
-    new-instance p0, Ld2/e;
-
-    invoke-direct {p0, p1}, Ld2/e;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_a
-    new-instance p0, Ld2/d;
-
-    invoke-direct {p0, p1}, Ld2/d;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_b
-    new-instance p0, Ld2/c;
-
-    invoke-direct {p0, p1}, Ld2/c;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_c
-    new-instance p0, Ld2/b;
-
-    invoke-direct {p0, p1}, Ld2/b;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_d
-    new-instance p0, Ld2/a;
-
-    invoke-direct {p0, p1}, Ld2/a;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_e
-    new-instance p0, Lc2/a;
-
-    invoke-direct {p0, p1}, Lc2/a;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_f
-    new-instance p0, Lb2/b;
-
-    invoke-direct {p0, p1}, Lb2/b;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_10
-    new-instance p0, Lb2/a;
-
-    invoke-direct {p0, p1}, Lb2/a;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_11
-    new-instance p0, La2/a;
-
-    invoke-direct {p0, p1}, La2/a;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_12
-    invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
 
-    invoke-static {p0}, LQ4/k;->b(Ljava/lang/Object;)V
+    const/4 v3, -0x1
 
-    invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
+    const-string v4, "(\\s*,\\s*)"
 
-    move-result v0
+    invoke-virtual {p0, v4, v3}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
 
-    new-instance v1, Ljava/util/LinkedHashMap;
+    move-result-object p0
 
-    invoke-direct {v1, v0}, Ljava/util/LinkedHashMap;-><init>(I)V
+    :goto_0
+    new-instance v3, Ljava/lang/StringBuilder;
 
-    const/4 v2, 0x0
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    array-length v4, p0
+
+    move v5, v1
 
     :goto_1
-    if-ge v2, v0, :cond_1
+    if-ge v5, v4, :cond_29
 
-    invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
+    aget-object v6, p0, v5
 
-    move-result-object v3
-
-    invoke-static {v3}, LQ4/k;->b(Ljava/lang/Object;)V
-
-    invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-static {v4}, LQ4/k;->b(Ljava/lang/Object;)V
-
-    invoke-interface {v1, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_1
-
-    :cond_1
-    new-instance p1, LO2/a;
-
-    invoke-direct {p1, p0, v1}, LO2/a;-><init>(Ljava/lang/String;Ljava/util/Map;)V
-
-    return-object p1
-
-    :pswitch_13
-    invoke-static {p1}, LC3/T4;->l(Landroid/os/Parcel;)I
-
-    move-result p0
-
-    const/4 v0, 0x0
-
-    const/4 v1, 0x0
-
-    move v2, v1
-
-    move-object v1, v0
+    if-nez v6, :cond_1
 
     :goto_2
-    invoke-virtual {p1}, Landroid/os/Parcel;->dataPosition()I
+    move-object v7, v2
 
-    move-result v3
+    goto/16 :goto_e
 
-    if-ge v3, p0, :cond_5
+    :cond_1
+    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
+    move-result-object v7
 
-    move-result v3
+    invoke-static {v7}, LB3/I3;->b(Ljava/lang/String;)Ljava/lang/String;
 
-    int-to-char v4, v3
+    move-result-object v7
 
-    const/4 v5, 0x1
+    const-string v8, "avc1"
 
-    if-eq v4, v5, :cond_4
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    const/4 v5, 0x2
+    move-result v8
 
-    if-eq v4, v5, :cond_3
+    if-nez v8, :cond_25
 
-    const/4 v5, 0x3
+    const-string v8, "avc3"
 
-    if-eq v4, v5, :cond_2
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    invoke-static {p1, v3}, LC3/T4;->k(Landroid/os/Parcel;I)V
+    move-result v8
 
-    goto :goto_2
+    if-eqz v8, :cond_2
+
+    goto/16 :goto_d
 
     :cond_2
-    sget-object v1, Ln3/o;->CREATOR:Landroid/os/Parcelable$Creator;
+    const-string v8, "hev1"
 
-    invoke-static {p1, v3, v1}, LC3/T4;->a(Landroid/os/Parcel;ILandroid/os/Parcelable$Creator;)Landroid/os/Parcelable;
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    move-result-object v1
+    move-result v8
 
-    check-cast v1, Ln3/o;
+    if-nez v8, :cond_24
 
-    goto :goto_2
+    const-string v8, "hvc1"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_3
+
+    goto/16 :goto_c
 
     :cond_3
-    sget-object v0, Lk3/a;->CREATOR:Landroid/os/Parcelable$Creator;
+    const-string v8, "dvav"
 
-    invoke-static {p1, v3, v0}, LC3/T4;->a(Landroid/os/Parcel;ILandroid/os/Parcelable$Creator;)Landroid/os/Parcelable;
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    move-result-object v0
+    move-result v8
 
-    check-cast v0, Lk3/a;
+    if-nez v8, :cond_23
 
-    goto :goto_2
+    const-string v8, "dva1"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_23
+
+    const-string v8, "dvhe"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_23
+
+    const-string v8, "dvh1"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_4
+
+    goto/16 :goto_b
 
     :cond_4
-    invoke-static {p1, v3}, LC3/T4;->h(Landroid/os/Parcel;I)I
+    const-string v8, "av01"
 
-    move-result v2
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    goto :goto_2
+    move-result v8
+
+    if-eqz v8, :cond_5
+
+    const-string v7, "video/av01"
+
+    goto/16 :goto_e
 
     :cond_5
-    invoke-static {p1, p0}, LC3/T4;->e(Landroid/os/Parcel;I)V
+    const-string v8, "vp9"
 
-    new-instance p0, LI3/f;
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    invoke-direct {p0, v2, v0, v1}, LI3/f;-><init>(ILk3/a;Ln3/o;)V
+    move-result v8
 
-    return-object p0
+    if-nez v8, :cond_22
 
-    :pswitch_14
-    invoke-static {p1}, LC3/T4;->l(Landroid/os/Parcel;)I
+    const-string v8, "vp09"
 
-    move-result p0
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    const/4 v0, 0x0
+    move-result v8
 
-    move-object v1, v0
+    if-eqz v8, :cond_6
 
-    move-object v2, v1
-
-    :goto_3
-    invoke-virtual {p1}, Landroid/os/Parcel;->dataPosition()I
-
-    move-result v3
-
-    if-ge v3, p0, :cond_9
-
-    invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
-
-    move-result v3
-
-    int-to-char v4, v3
-
-    const/4 v5, 0x1
-
-    if-eq v4, v5, :cond_7
-
-    const/4 v5, 0x2
-
-    if-eq v4, v5, :cond_6
-
-    invoke-static {p1, v3}, LC3/T4;->k(Landroid/os/Parcel;I)V
-
-    goto :goto_3
+    goto/16 :goto_a
 
     :cond_6
-    invoke-static {p1, v3}, LC3/T4;->b(Landroid/os/Parcel;I)Ljava/lang/String;
+    const-string v8, "vp8"
 
-    move-result-object v2
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    goto :goto_3
+    move-result v8
+
+    if-nez v8, :cond_21
+
+    const-string v8, "vp08"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_7
+
+    goto/16 :goto_9
 
     :cond_7
-    invoke-static {p1, v3}, LC3/T4;->j(Landroid/os/Parcel;I)I
+    const-string v8, "mp4a"
 
-    move-result v1
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    invoke-virtual {p1}, Landroid/os/Parcel;->dataPosition()I
+    move-result v8
 
-    move-result v3
+    if-eqz v8, :cond_9
 
-    if-nez v1, :cond_8
+    const-string v8, "mp4a."
 
-    move-object v1, v0
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_8
+
+    invoke-static {v7}, LA1/L;->d(Ljava/lang/String;)LA1/j;
+
+    move-result-object v7
+
+    if-eqz v7, :cond_8
+
+    iget v7, v7, LA1/j;->a:I
+
+    invoke-static {v7}, LA1/L;->c(I)Ljava/lang/String;
+
+    move-result-object v7
 
     goto :goto_3
 
     :cond_8
-    invoke-virtual {p1}, Landroid/os/Parcel;->createStringArrayList()Ljava/util/ArrayList;
+    move-object v7, v2
 
-    move-result-object v4
+    :goto_3
+    if-nez v7, :cond_26
 
-    add-int/2addr v3, v1
+    const-string v7, "audio/mp4a-latm"
 
-    invoke-virtual {p1, v3}, Landroid/os/Parcel;->setDataPosition(I)V
-
-    move-object v1, v4
-
-    goto :goto_3
+    goto/16 :goto_e
 
     :cond_9
-    invoke-static {p1, p0}, LC3/T4;->e(Landroid/os/Parcel;I)V
+    const-string v8, "mha1"
 
-    new-instance p0, LI3/e;
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
-    invoke-direct {p0, v2, v1}, LI3/e;-><init>(Ljava/lang/String;Ljava/util/ArrayList;)V
+    move-result v8
 
-    return-object p0
+    if-eqz v8, :cond_a
 
-    :pswitch_15
-    invoke-static {p1}, LC3/T4;->l(Landroid/os/Parcel;)I
+    const-string v7, "audio/mha1"
+
+    goto/16 :goto_e
+
+    :cond_a
+    const-string v8, "mhm1"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_b
+
+    const-string v7, "audio/mhm1"
+
+    goto/16 :goto_e
+
+    :cond_b
+    const-string v8, "ac-3"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_20
+
+    const-string v8, "dac3"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_c
+
+    goto/16 :goto_8
+
+    :cond_c
+    const-string v8, "ec-3"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_1f
+
+    const-string v8, "dec3"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_d
+
+    goto/16 :goto_7
+
+    :cond_d
+    const-string v8, "ec+3"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_e
+
+    const-string v7, "audio/eac3-joc"
+
+    goto/16 :goto_e
+
+    :cond_e
+    const-string v8, "ac-4"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_1e
+
+    const-string v8, "dac4"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_f
+
+    goto/16 :goto_6
+
+    :cond_f
+    const-string v8, "dtsc"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_10
+
+    const-string v7, "audio/vnd.dts"
+
+    goto/16 :goto_e
+
+    :cond_10
+    const-string v8, "dtse"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_11
+
+    const-string v7, "audio/vnd.dts.hd;profile=lbr"
+
+    goto/16 :goto_e
+
+    :cond_11
+    const-string v8, "dtsh"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_1d
+
+    const-string v8, "dtsl"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_12
+
+    goto/16 :goto_5
+
+    :cond_12
+    const-string v8, "dtsx"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_13
+
+    const-string v7, "audio/vnd.dts.uhd;profile=p2"
+
+    goto/16 :goto_e
+
+    :cond_13
+    const-string v8, "opus"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_14
+
+    const-string v7, "audio/opus"
+
+    goto/16 :goto_e
+
+    :cond_14
+    const-string v8, "vorbis"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_15
+
+    const-string v7, "audio/vorbis"
+
+    goto/16 :goto_e
+
+    :cond_15
+    const-string v8, "flac"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_16
+
+    const-string v7, "audio/flac"
+
+    goto/16 :goto_e
+
+    :cond_16
+    const-string v8, "stpp"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_17
+
+    const-string v7, "application/ttml+xml"
+
+    goto :goto_e
+
+    :cond_17
+    const-string v8, "wvtt"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_18
+
+    const-string v7, "text/vtt"
+
+    goto :goto_e
+
+    :cond_18
+    const-string v8, "cea708"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_19
+
+    const-string v7, "application/cea-708"
+
+    goto :goto_e
+
+    :cond_19
+    const-string v8, "eia608"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_1c
+
+    const-string v8, "cea608"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_1a
+
+    goto :goto_4
+
+    :cond_1a
+    sget-object v7, LA1/L;->a:Ljava/util/ArrayList;
+
+    invoke-virtual {v7}, Ljava/util/ArrayList;->size()I
+
+    move-result v8
+
+    if-gtz v8, :cond_1b
+
+    goto/16 :goto_2
+
+    :cond_1b
+    invoke-virtual {v7, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    new-instance p0, Ljava/lang/ClassCastException;
+
+    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
+
+    throw p0
+
+    :cond_1c
+    :goto_4
+    const-string v7, "application/cea-608"
+
+    goto :goto_e
+
+    :cond_1d
+    :goto_5
+    const-string v7, "audio/vnd.dts.hd"
+
+    goto :goto_e
+
+    :cond_1e
+    :goto_6
+    const-string v7, "audio/ac4"
+
+    goto :goto_e
+
+    :cond_1f
+    :goto_7
+    const-string v7, "audio/eac3"
+
+    goto :goto_e
+
+    :cond_20
+    :goto_8
+    const-string v7, "audio/ac3"
+
+    goto :goto_e
+
+    :cond_21
+    :goto_9
+    const-string v7, "video/x-vnd.on2.vp8"
+
+    goto :goto_e
+
+    :cond_22
+    :goto_a
+    const-string v7, "video/x-vnd.on2.vp9"
+
+    goto :goto_e
+
+    :cond_23
+    :goto_b
+    const-string v7, "video/dolby-vision"
+
+    goto :goto_e
+
+    :cond_24
+    :goto_c
+    const-string v7, "video/hevc"
+
+    goto :goto_e
+
+    :cond_25
+    :goto_d
+    const-string v7, "video/avc"
+
+    :cond_26
+    :goto_e
+    invoke-virtual {p1, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_28
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v7
+
+    if-lez v7, :cond_27
+
+    const-string v7, ","
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_27
+    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_28
+    add-int/2addr v5, v0
+
+    goto/16 :goto_1
+
+    :cond_29
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
 
     move-result p0
 
-    const/4 v0, 0x0
+    if-lez p0, :cond_2a
 
-    const/4 v1, 0x0
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move v2, v1
+    move-result-object v2
 
-    :goto_4
-    invoke-virtual {p1}, Landroid/os/Parcel;->dataPosition()I
+    :cond_2a
+    if-eqz v2, :cond_2b
 
-    move-result v3
+    goto :goto_f
 
-    if-ge v3, p0, :cond_d
+    :cond_2b
+    move v0, v1
 
-    invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
-
-    move-result v3
-
-    int-to-char v4, v3
-
-    const/4 v5, 0x1
-
-    if-eq v4, v5, :cond_c
-
-    const/4 v5, 0x2
-
-    if-eq v4, v5, :cond_b
-
-    const/4 v5, 0x3
-
-    if-eq v4, v5, :cond_a
-
-    invoke-static {p1, v3}, LC3/T4;->k(Landroid/os/Parcel;I)V
-
-    goto :goto_4
-
-    :cond_a
-    sget-object v0, Landroid/content/Intent;->CREATOR:Landroid/os/Parcelable$Creator;
-
-    invoke-static {p1, v3, v0}, LC3/T4;->a(Landroid/os/Parcel;ILandroid/os/Parcelable$Creator;)Landroid/os/Parcelable;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/content/Intent;
-
-    goto :goto_4
-
-    :cond_b
-    invoke-static {p1, v3}, LC3/T4;->h(Landroid/os/Parcel;I)I
-
-    move-result v2
-
-    goto :goto_4
-
-    :cond_c
-    invoke-static {p1, v3}, LC3/T4;->h(Landroid/os/Parcel;I)I
-
-    move-result v1
-
-    goto :goto_4
-
-    :cond_d
-    invoke-static {p1, p0}, LC3/T4;->e(Landroid/os/Parcel;I)V
-
-    new-instance p0, LI3/b;
-
-    invoke-direct {p0, v1, v2, v0}, LI3/b;-><init>(IILandroid/content/Intent;)V
-
-    return-object p0
-
-    :pswitch_16
-    new-instance p0, Landroidx/versionedparcelable/ParcelImpl;
-
-    invoke-direct {p0, p1}, Landroidx/versionedparcelable/ParcelImpl;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_17
-    new-instance p0, LE1/f;
-
-    invoke-direct {p0, p1}, LE1/f;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_18
-    new-instance p0, LE1/e;
-
-    invoke-direct {p0, p1}, LE1/e;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_19
-    new-instance p0, LE1/a;
-
-    invoke-direct {p0, p1}, LE1/a;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_1a
-    new-instance p0, LA1/K;
-
-    invoke-direct {p0, p1}, LA1/K;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_1b
-    new-instance p0, LA1/m;
-
-    invoke-direct {p0, p1}, LA1/m;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_1c
-    new-instance p0, LA1/n;
-
-    invoke-direct {p0, p1}, LA1/n;-><init>(Landroid/os/Parcel;)V
-
-    return-object p0
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_1c
-        :pswitch_1b
-        :pswitch_1a
-        :pswitch_19
-        :pswitch_18
-        :pswitch_17
-        :pswitch_16
-        :pswitch_15
-        :pswitch_14
-        :pswitch_13
-        :pswitch_12
-        :pswitch_11
-        :pswitch_10
-        :pswitch_f
-        :pswitch_e
-        :pswitch_d
-        :pswitch_c
-        :pswitch_b
-        :pswitch_a
-        :pswitch_9
-        :pswitch_8
-        :pswitch_7
-        :pswitch_6
-        :pswitch_5
-        :pswitch_4
-        :pswitch_3
-        :pswitch_2
-        :pswitch_1
-        :pswitch_0
-    .end packed-switch
+    :goto_f
+    return v0
 .end method
 
-.method public final newArray(I)[Ljava/lang/Object;
-    .locals 0
+.method public static c(I)Ljava/lang/String;
+    .locals 1
 
-    iget p0, p0, LA1/l;->a:I
+    const/16 v0, 0x20
+
+    if-eq p0, v0, :cond_8
+
+    const/16 v0, 0x21
+
+    if-eq p0, v0, :cond_7
+
+    const/16 v0, 0x23
+
+    if-eq p0, v0, :cond_6
+
+    const/16 v0, 0x40
+
+    if-eq p0, v0, :cond_5
+
+    const/16 v0, 0xa3
+
+    if-eq p0, v0, :cond_4
+
+    const/16 v0, 0xb1
+
+    if-eq p0, v0, :cond_3
+
+    const/16 v0, 0xdd
+
+    if-eq p0, v0, :cond_2
+
+    const/16 v0, 0xa5
+
+    if-eq p0, v0, :cond_1
+
+    const/16 v0, 0xa6
+
+    if-eq p0, v0, :cond_0
 
     packed-switch p0, :pswitch_data_0
 
-    new-array p0, p1, [Le2/d;
+    packed-switch p0, :pswitch_data_1
+
+    const/4 p0, 0x0
 
     return-object p0
 
     :pswitch_0
-    new-array p0, p1, [Le2/a;
+    const-string p0, "audio/ac4"
 
     return-object p0
 
     :pswitch_1
-    new-array p0, p1, [Le/l;
+    const-string p0, "audio/opus"
 
     return-object p0
 
     :pswitch_2
-    new-array p0, p1, [Le/a;
+    const-string p0, "audio/vnd.dts.hd"
 
     return-object p0
 
     :pswitch_3
-    new-array p0, p1, [Ld2/o;
+    const-string p0, "audio/vnd.dts"
 
     return-object p0
 
     :pswitch_4
-    new-array p0, p1, [Ld2/n;
+    const-string p0, "image/jpeg"
 
     return-object p0
 
     :pswitch_5
-    new-array p0, p1, [Ld2/m;
+    const-string p0, "video/mpeg"
 
     return-object p0
 
     :pswitch_6
-    new-array p0, p1, [Ld2/l;
+    const-string p0, "audio/mpeg"
 
     return-object p0
 
     :pswitch_7
-    new-array p0, p1, [Ld2/k;
+    const-string p0, "video/mpeg2"
 
     return-object p0
 
+    :cond_0
+    const-string p0, "audio/eac3"
+
+    return-object p0
+
+    :cond_1
+    const-string p0, "audio/ac3"
+
+    return-object p0
+
+    :cond_2
+    const-string p0, "audio/vorbis"
+
+    return-object p0
+
+    :cond_3
+    const-string p0, "video/x-vnd.on2.vp9"
+
+    return-object p0
+
+    :cond_4
+    const-string p0, "video/wvc1"
+
+    return-object p0
+
+    :cond_5
     :pswitch_8
-    new-array p0, p1, [Ld2/f;
+    const-string p0, "audio/mp4a-latm"
 
     return-object p0
 
-    :pswitch_9
-    new-array p0, p1, [Ld2/e;
+    :cond_6
+    const-string p0, "video/hevc"
 
     return-object p0
 
-    :pswitch_a
-    new-array p0, p1, [Ld2/d;
+    :cond_7
+    const-string p0, "video/avc"
 
     return-object p0
 
-    :pswitch_b
-    new-array p0, p1, [Ld2/c;
-
-    return-object p0
-
-    :pswitch_c
-    new-array p0, p1, [Ld2/b;
-
-    return-object p0
-
-    :pswitch_d
-    new-array p0, p1, [Ld2/a;
-
-    return-object p0
-
-    :pswitch_e
-    new-array p0, p1, [Lc2/a;
-
-    return-object p0
-
-    :pswitch_f
-    new-array p0, p1, [Lb2/b;
-
-    return-object p0
-
-    :pswitch_10
-    new-array p0, p1, [Lb2/a;
-
-    return-object p0
-
-    :pswitch_11
-    new-array p0, p1, [La2/a;
-
-    return-object p0
-
-    :pswitch_12
-    new-array p0, p1, [LO2/a;
-
-    return-object p0
-
-    :pswitch_13
-    new-array p0, p1, [LI3/f;
-
-    return-object p0
-
-    :pswitch_14
-    new-array p0, p1, [LI3/e;
-
-    return-object p0
-
-    :pswitch_15
-    new-array p0, p1, [LI3/b;
-
-    return-object p0
-
-    :pswitch_16
-    new-array p0, p1, [Landroidx/versionedparcelable/ParcelImpl;
-
-    return-object p0
-
-    :pswitch_17
-    new-array p0, p1, [LE1/f;
-
-    return-object p0
-
-    :pswitch_18
-    new-array p0, p1, [LE1/e;
-
-    return-object p0
-
-    :pswitch_19
-    new-array p0, p1, [LE1/a;
-
-    return-object p0
-
-    :pswitch_1a
-    new-array p0, p1, [LA1/K;
-
-    return-object p0
-
-    :pswitch_1b
-    new-array p0, p1, [LA1/m;
-
-    return-object p0
-
-    :pswitch_1c
-    new-array p0, p1, [LA1/n;
+    :cond_8
+    const-string p0, "video/mp4v-es"
 
     return-object p0
 
     nop
 
     :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_1c
-        :pswitch_1b
-        :pswitch_1a
-        :pswitch_19
-        :pswitch_18
-        :pswitch_17
-        :pswitch_16
-        :pswitch_15
-        :pswitch_14
-        :pswitch_13
-        :pswitch_12
-        :pswitch_11
-        :pswitch_10
-        :pswitch_f
-        :pswitch_e
-        :pswitch_d
-        :pswitch_c
-        :pswitch_b
-        :pswitch_a
-        :pswitch_9
-        :pswitch_8
+    .packed-switch 0x60
         :pswitch_7
+        :pswitch_7
+        :pswitch_7
+        :pswitch_7
+        :pswitch_7
+        :pswitch_7
+        :pswitch_8
+        :pswitch_8
+        :pswitch_8
+        :pswitch_6
+        :pswitch_5
+        :pswitch_6
+        :pswitch_4
+    .end packed-switch
+
+    :pswitch_data_1
+    .packed-switch 0xa9
+        :pswitch_3
+        :pswitch_2
+        :pswitch_2
+        :pswitch_3
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
+.end method
+
+.method public static d(Ljava/lang/String;)LA1/j;
+    .locals 3
+
+    sget-object v0, LA1/L;->b:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/util/regex/Matcher;->matches()Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_0
+
+    return-object v1
+
+    :cond_0
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, v0}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/4 v2, 0x2
+
+    invoke-virtual {p0, v2}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    const/16 v2, 0x10
+
+    :try_start_0
+    invoke-static {v0, v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;I)I
+
+    move-result v0
+
+    if-eqz p0, :cond_1
+
+    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result p0
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :cond_1
+    const/4 p0, 0x0
+
+    :goto_0
+    new-instance v1, LA1/j;
+
+    invoke-direct {v1, v0, p0}, LA1/j;-><init>(II)V
+
+    :catch_0
+    return-object v1
+.end method
+
+.method public static e(Ljava/lang/String;)Ljava/lang/String;
+    .locals 3
+
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    return-object v0
+
+    :cond_0
+    const/16 v1, 0x2f
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v1
+
+    const/4 v2, -0x1
+
+    if-ne v1, v2, :cond_1
+
+    return-object v0
+
+    :cond_1
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static f(Ljava/lang/String;)I
+    .locals 3
+
+    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    const/4 v1, -0x1
+
+    if-eqz v0, :cond_0
+
+    return v1
+
+    :cond_0
+    invoke-static {p0}, LA1/L;->g(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_1
+    invoke-static {p0}, LA1/L;->i(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    const/4 p0, 0x2
+
+    return p0
+
+    :cond_2
+    const-string v0, "text"
+
+    invoke-static {p0}, LA1/L;->e(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "application/x-media3-cues"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "application/cea-608"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "application/cea-708"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "application/x-mp4-cea-608"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "application/x-subrip"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "application/ttml+xml"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "application/x-quicktime-tx3g"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "application/x-mp4-vtt"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "application/x-rawcc"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "application/vobsub"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "application/pgs"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "application/dvbsubs"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
+    goto :goto_1
+
+    :cond_3
+    invoke-static {p0}, LA1/L;->h(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    const/4 p0, 0x4
+
+    return p0
+
+    :cond_4
+    const-string v0, "application/id3"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_8
+
+    const-string v0, "application/x-emsg"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_8
+
+    const-string v0, "application/x-scte35"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_8
+
+    const-string v0, "application/x-icy"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_8
+
+    const-string v0, "application/vnd.dvb.ait"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5
+
+    goto :goto_0
+
+    :cond_5
+    const-string v0, "application/x-camera-motion"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_6
+
+    const/4 p0, 0x6
+
+    return p0
+
+    :cond_6
+    sget-object p0, LA1/L;->a:Ljava/util/ArrayList;
+
+    invoke-virtual {p0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    if-gtz v0, :cond_7
+
+    return v1
+
+    :cond_7
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    new-instance p0, Ljava/lang/ClassCastException;
+
+    invoke-direct {p0}, Ljava/lang/ClassCastException;-><init>()V
+
+    throw p0
+
+    :cond_8
+    :goto_0
+    const/4 p0, 0x5
+
+    return p0
+
+    :cond_9
+    :goto_1
+    const/4 p0, 0x3
+
+    return p0
+.end method
+
+.method public static g(Ljava/lang/String;)Z
+    .locals 1
+
+    const-string v0, "audio"
+
+    invoke-static {p0}, LA1/L;->e(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static h(Ljava/lang/String;)Z
+    .locals 2
+
+    const-string v0, "image"
+
+    invoke-static {p0}, LA1/L;->e(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    const-string v0, "application/x-image-uri"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    const/4 p0, 0x1
+
+    :goto_1
+    return p0
+.end method
+
+.method public static i(Ljava/lang/String;)Z
+    .locals 1
+
+    const-string v0, "video"
+
+    invoke-static {p0}, LA1/L;->e(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static j(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_0
+    invoke-static {p0}, LB3/I3;->b(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/4 v0, -0x1
+
+    invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
+
+    move-result v1
+
+    sparse-switch v1, :sswitch_data_0
+
+    goto :goto_0
+
+    :sswitch_0
+    const-string v1, "audio/mp3"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v0, 0x6
+
+    goto :goto_0
+
+    :sswitch_1
+    const-string v1, "audio/mpeg-l2"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_2
+
+    goto :goto_0
+
+    :cond_2
+    const/4 v0, 0x5
+
+    goto :goto_0
+
+    :sswitch_2
+    const-string v1, "audio/mpeg-l1"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_3
+
+    goto :goto_0
+
+    :cond_3
+    const/4 v0, 0x4
+
+    goto :goto_0
+
+    :sswitch_3
+    const-string v1, "audio/x-wav"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    goto :goto_0
+
+    :cond_4
+    const/4 v0, 0x3
+
+    goto :goto_0
+
+    :sswitch_4
+    const-string v1, "application/x-mpegurl"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_5
+
+    goto :goto_0
+
+    :cond_5
+    const/4 v0, 0x2
+
+    goto :goto_0
+
+    :sswitch_5
+    const-string v1, "audio/x-flac"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_6
+
+    goto :goto_0
+
+    :cond_6
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :sswitch_6
+    const-string v1, "video/x-mvhevc"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_7
+
+    goto :goto_0
+
+    :cond_7
+    const/4 v0, 0x0
+
+    :goto_0
+    packed-switch v0, :pswitch_data_0
+
+    return-object p0
+
+    :pswitch_0
+    const-string p0, "audio/mpeg"
+
+    return-object p0
+
+    :pswitch_1
+    const-string p0, "audio/mpeg-L2"
+
+    return-object p0
+
+    :pswitch_2
+    const-string p0, "audio/mpeg-L1"
+
+    return-object p0
+
+    :pswitch_3
+    const-string p0, "audio/wav"
+
+    return-object p0
+
+    :pswitch_4
+    const-string p0, "application/x-mpegURL"
+
+    return-object p0
+
+    :pswitch_5
+    const-string p0, "audio/flac"
+
+    return-object p0
+
+    :pswitch_6
+    const-string p0, "video/mv-hevc"
+
+    return-object p0
+
+    nop
+
+    :sswitch_data_0
+    .sparse-switch
+        -0x6d4a8464 -> :sswitch_6
+        -0x3c11ec0a -> :sswitch_5
+        -0x3a5bd08a -> :sswitch_4
+        -0x22f81362 -> :sswitch_3
+        -0x19cc8eac -> :sswitch_2
+        -0x19cc8eab -> :sswitch_1
+        0xb26c537 -> :sswitch_0
+    .end sparse-switch
+
+    :pswitch_data_0
+    .packed-switch 0x0
         :pswitch_6
         :pswitch_5
         :pswitch_4

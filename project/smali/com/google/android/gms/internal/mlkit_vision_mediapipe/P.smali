@@ -1,27 +1,27 @@
-.class public abstract Lcom/google/android/gms/internal/mlkit_vision_mediapipe/p;
+.class public final Lcom/google/android/gms/internal/mlkit_vision_mediapipe/P;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final a:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/f;
+# instance fields
+.field public final a:Ljava/util/logging/Level;
+
+.field public final b:Ljava/util/Set;
+
+.field public final c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/x;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 4
+.method public constructor <init>(Ljava/util/logging/Level;Ljava/util/Set;Lcom/google/android/gms/internal/mlkit_vision_mediapipe/x;)V
+    .locals 0
 
-    new-instance v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/f;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const/4 v1, 0x0
+    iput-object p1, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/P;->a:Ljava/util/logging/Level;
 
-    const-string v2, "do_not_log_to_logcat"
+    iput-object p2, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/P;->b:Ljava/util/Set;
 
-    const-class v3, Ljava/lang/Boolean;
-
-    invoke-direct {v0, v2, v3, v1, v1}, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/f;-><init>(Ljava/lang/String;Ljava/lang/Class;ZZ)V
-
-    sput-object v0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/p;->a:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/f;
+    iput-object p3, p0, Lcom/google/android/gms/internal/mlkit_vision_mediapipe/P;->c:Lcom/google/android/gms/internal/mlkit_vision_mediapipe/x;
 
     return-void
 .end method

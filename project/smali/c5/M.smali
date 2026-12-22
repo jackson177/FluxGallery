@@ -1,53 +1,71 @@
-.class public final Lc5/m;
-.super LI4/c;
+.class public final Lc5/M;
+.super Ld5/d;
 .source "SourceFile"
 
 
 # instance fields
-.field public c:LN/c0;
-
-.field public g:Ljava/lang/Object;
-
-.field public synthetic h:Ljava/lang/Object;
-
-.field public final synthetic i:LN/c0;
-
-.field public j:I
+.field public final a:Ljava/util/concurrent/atomic/AtomicReference;
 
 
 # direct methods
-.method public constructor <init>(LN/c0;LG4/d;)V
-    .locals 0
+.method public constructor <init>()V
+    .locals 2
 
-    iput-object p1, p0, Lc5/m;->i:LN/c0;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-direct {p0, p2}, LI4/c;-><init>(LG4/d;)V
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicReference;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicReference;-><init>(Ljava/lang/Object;)V
+
+    iput-object v0, p0, Lc5/M;->a:Ljava/util/concurrent/atomic/AtomicReference;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 1
+.method public final a(Ld5/b;)Z
+    .locals 0
 
-    iput-object p1, p0, Lc5/m;->h:Ljava/lang/Object;
+    check-cast p1, Lc5/L;
 
-    iget p1, p0, Lc5/m;->j:I
+    iget-object p0, p0, Lc5/M;->a:Ljava/util/concurrent/atomic/AtomicReference;
 
-    const/high16 v0, -0x80000000
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
 
-    or-int/2addr p1, v0
+    move-result-object p1
 
-    iput p1, p0, Lc5/m;->j:I
+    if-eqz p1, :cond_0
 
-    iget-object p1, p0, Lc5/m;->i:LN/c0;
+    const/4 p0, 0x0
 
-    const/4 v0, 0x0
+    goto :goto_0
 
-    invoke-virtual {p1, v0, p0}, LN/c0;->emit(Ljava/lang/Object;LG4/d;)Ljava/lang/Object;
+    :cond_0
+    sget-object p1, Lc5/B;->b:LN3/e;
 
-    move-result-object p0
+    invoke-virtual {p0, p1}, Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V
+
+    const/4 p0, 0x1
+
+    :goto_0
+    return p0
+.end method
+
+.method public final b(Ld5/b;)[LG4/d;
+    .locals 0
+
+    check-cast p1, Lc5/L;
+
+    iget-object p0, p0, Lc5/M;->a:Ljava/util/concurrent/atomic/AtomicReference;
+
+    const/4 p1, 0x0
+
+    invoke-virtual {p0, p1}, Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V
+
+    sget-object p0, Ld5/c;->a:[LG4/d;
 
     return-object p0
 .end method

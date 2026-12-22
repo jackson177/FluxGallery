@@ -1,84 +1,134 @@
-.class public final synthetic Lj0/u;
+.class public final LJ0/u;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-# interfaces
-.implements Ljava/util/function/DoubleUnaryOperator;
+
+# static fields
+.field public static final b:LJ0/u;
 
 
 # instance fields
-.field public final synthetic a:I
-
-.field public final synthetic b:LQ4/l;
+.field public final a:Z
 
 
 # direct methods
-.method public synthetic constructor <init>(LQ4/l;I)V
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, LJ0/u;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, LJ0/u;-><init>(Z)V
+
+    sput-object v0, LJ0/u;->b:LJ0/u;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v0, 0x0
+
+    .line 2
+    iput-boolean v0, p0, LJ0/u;->a:Z
+
+    return-void
+.end method
+
+.method public constructor <init>(Z)V
     .locals 0
 
-    iput p2, p0, Lj0/u;->a:I
-
-    iput-object p1, p0, Lj0/u;->b:LQ4/l;
-
+    .line 3
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 4
+    iput-boolean p1, p0, LJ0/u;->a:Z
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final applyAsDouble(D)D
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 3
+
+    const/4 v0, 0x1
+
+    if-ne p0, p1, :cond_0
+
+    return v0
+
+    :cond_0
+    instance-of v1, p1, LJ0/u;
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_1
+
+    return v2
+
+    :cond_1
+    check-cast p1, LJ0/u;
+
+    iget-boolean p1, p1, LJ0/u;->a:Z
+
+    iget-boolean p0, p0, LJ0/u;->a:Z
+
+    if-eq p0, p1, :cond_2
+
+    return v2
+
+    :cond_2
+    return v0
+.end method
+
+.method public final hashCode()I
     .locals 1
 
-    iget v0, p0, Lj0/u;->a:I
+    iget-boolean p0, p0, LJ0/u;->a:Z
 
-    packed-switch v0, :pswitch_data_0
+    invoke-static {p0}, Ljava/lang/Boolean;->hashCode(Z)I
 
-    invoke-static {p1, p2}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+    move-result p0
 
-    move-result-object p1
+    mul-int/lit8 p0, p0, 0x1f
 
-    iget-object p0, p0, Lj0/u;->b:LQ4/l;
+    const/4 v0, 0x0
 
-    check-cast p0, Lk0/p;
+    invoke-static {v0}, Ljava/lang/Integer;->hashCode(I)I
 
-    invoke-virtual {p0, p1}, Lk0/p;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result v0
+
+    add-int/2addr v0, p0
+
+    return v0
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 2
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "PlatformParagraphStyle(includeFontPadding="
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-boolean p0, p0, LJ0/u;->a:Z
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string p0, ", emojiSupportMatch=EmojiSupportMatch.Default)"
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
-    check-cast p0, Ljava/lang/Number;
-
-    invoke-virtual {p0}, Ljava/lang/Number;->doubleValue()D
-
-    move-result-wide p0
-
-    return-wide p0
-
-    :pswitch_0
-    invoke-static {p1, p2}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
-
-    move-result-object p1
-
-    iget-object p0, p0, Lj0/u;->b:LQ4/l;
-
-    check-cast p0, Lk0/p;
-
-    invoke-virtual {p0, p1}, Lk0/p;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, Ljava/lang/Number;
-
-    invoke-virtual {p0}, Ljava/lang/Number;->doubleValue()D
-
-    move-result-wide p0
-
-    return-wide p0
-
-    nop
-
-    :pswitch_data_0
-    .packed-switch 0x0
-        :pswitch_0
-    .end packed-switch
+    return-object p0
 .end method

@@ -1,131 +1,64 @@
-.class public final Li4/i;
-.super Ljava/lang/Object;
+.class public abstract LI4/i;
+.super LI4/c;
 .source "SourceFile"
 
 # interfaces
-.implements Landroid/os/Parcelable$Creator;
+.implements LQ4/h;
+
+
+# instance fields
+.field private final arity:I
+
+
+# direct methods
+.method public constructor <init>(ILG4/d;)V
+    .locals 0
+
+    invoke-direct {p0, p2}, LI4/c;-><init>(LG4/d;)V
+
+    iput p1, p0, LI4/i;->arity:I
+
+    return-void
+.end method
 
 
 # virtual methods
-.method public final createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
-    .locals 10
+.method public getArity()I
+    .locals 0
 
-    invoke-static {p1}, LC3/T4;->l(Landroid/os/Parcel;)I
+    iget p0, p0, LI4/i;->arity:I
 
-    move-result p0
+    return p0
+.end method
 
-    const/4 v0, 0x0
+.method public toString()Ljava/lang/String;
+    .locals 1
 
-    const-wide/16 v1, 0x0
+    invoke-virtual {p0}, LI4/a;->getCompletion()LG4/d;
 
-    move v4, v0
+    move-result-object v0
 
-    move v5, v4
+    if-nez v0, :cond_0
 
-    move v6, v5
+    sget-object v0, LQ4/w;->a:LQ4/x;
 
-    move v7, v6
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-wide v8, v1
+    invoke-static {p0}, LQ4/x;->a(LQ4/h;)Ljava/lang/String;
 
-    :goto_0
-    invoke-virtual {p1}, Landroid/os/Parcel;->dataPosition()I
+    move-result-object p0
 
-    move-result v0
+    const-string v0, "renderLambdaToString(...)"
 
-    if-ge v0, p0, :cond_5
-
-    invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
-
-    move-result v0
-
-    int-to-char v1, v0
-
-    const/4 v2, 0x1
-
-    if-eq v1, v2, :cond_4
-
-    const/4 v2, 0x2
-
-    if-eq v1, v2, :cond_3
-
-    const/4 v2, 0x3
-
-    if-eq v1, v2, :cond_2
-
-    const/4 v2, 0x4
-
-    if-eq v1, v2, :cond_1
-
-    const/4 v2, 0x5
-
-    if-eq v1, v2, :cond_0
-
-    invoke-static {p1, v0}, LC3/T4;->k(Landroid/os/Parcel;I)V
+    invoke-static {p0, v0}, LQ4/k;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     goto :goto_0
 
     :cond_0
-    invoke-static {p1, v0}, LC3/T4;->h(Landroid/os/Parcel;I)I
+    invoke-super {p0}, LI4/a;->toString()Ljava/lang/String;
 
-    move-result v0
+    move-result-object p0
 
-    move v7, v0
-
-    goto :goto_0
-
-    :cond_1
-    invoke-static {p1, v0}, LC3/T4;->i(Landroid/os/Parcel;I)J
-
-    move-result-wide v0
-
-    move-wide v8, v0
-
-    goto :goto_0
-
-    :cond_2
-    invoke-static {p1, v0}, LC3/T4;->h(Landroid/os/Parcel;I)I
-
-    move-result v0
-
-    move v6, v0
-
-    goto :goto_0
-
-    :cond_3
-    invoke-static {p1, v0}, LC3/T4;->h(Landroid/os/Parcel;I)I
-
-    move-result v0
-
-    move v5, v0
-
-    goto :goto_0
-
-    :cond_4
-    invoke-static {p1, v0}, LC3/T4;->h(Landroid/os/Parcel;I)I
-
-    move-result v0
-
-    move v4, v0
-
-    goto :goto_0
-
-    :cond_5
-    invoke-static {p1, p0}, LC3/T4;->e(Landroid/os/Parcel;I)V
-
-    new-instance p0, Li4/f;
-
-    move-object v3, p0
-
-    invoke-direct/range {v3 .. v9}, Li4/f;-><init>(IIIIJ)V
-
-    return-object p0
-.end method
-
-.method public final synthetic newArray(I)[Ljava/lang/Object;
-    .locals 0
-
-    new-array p0, p1, [Li4/f;
-
+    :goto_0
     return-object p0
 .end method

@@ -1,128 +1,114 @@
-.class public final LO/m;
-.super LI4/i;
+.class public final LO/M;
+.super LQ4/l;
 .source "SourceFile"
 
 # interfaces
-.implements LP4/c;
+.implements LP4/a;
 
 
 # instance fields
-.field public c:I
+.field public final synthetic c:I
 
-.field public final synthetic g:LO/s;
-
-.field public final synthetic h:LO/r;
+.field public final synthetic g:Lq/g0;
 
 
 # direct methods
-.method public constructor <init>(LG4/d;LO/r;LO/s;)V
+.method public synthetic constructor <init>(Lq/g0;I)V
     .locals 0
 
-    iput-object p3, p0, LO/m;->g:LO/s;
+    iput p2, p0, LO/M;->c:I
 
-    iput-object p2, p0, LO/m;->h:LO/r;
+    iput-object p1, p0, LO/M;->g:Lq/g0;
 
-    const/4 p2, 0x1
+    const/4 p1, 0x0
 
-    invoke-direct {p0, p2, p1}, LI4/i;-><init>(ILG4/d;)V
+    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final create(LG4/d;)LG4/d;
-    .locals 2
+.method public final invoke()Ljava/lang/Object;
+    .locals 1
 
-    new-instance v0, LO/m;
+    iget v0, p0, LO/M;->c:I
 
-    iget-object v1, p0, LO/m;->g:LO/s;
+    packed-switch v0, :pswitch_data_0
 
-    iget-object p0, p0, LO/m;->h:LO/r;
+    iget-object p0, p0, LO/M;->g:Lq/g0;
 
-    invoke-direct {v0, p1, p0, v1}, LO/m;-><init>(LG4/d;LO/r;LO/s;)V
+    iget-object p0, p0, Lq/g0;->m:LQ/j0;
 
-    return-object v0
-.end method
-
-.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 0
-
-    check-cast p1, LG4/d;
-
-    invoke-virtual {p0, p1}, LO/m;->create(LG4/d;)LG4/d;
+    invoke-virtual {p0}, LQ/j0;->getValue()Ljava/lang/Object;
 
     move-result-object p0
 
-    check-cast p0, LO/m;
+    check-cast p0, Ljava/lang/Number;
 
-    sget-object p1, LC4/n;->a:LC4/n;
+    invoke-virtual {p0}, Ljava/lang/Number;->floatValue()F
 
-    invoke-virtual {p0, p1}, LO/m;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result p0
 
-    move-result-object p0
+    const/4 v0, 0x0
 
-    return-object p0
-.end method
+    cmpl-float p0, p0, v0
 
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-    .locals 6
+    if-lez p0, :cond_0
 
-    sget-object v0, LH4/a;->c:LH4/a;
-
-    iget v1, p0, LO/m;->c:I
-
-    const/4 v2, 0x1
-
-    if-eqz v1, :cond_1
-
-    if-ne v1, v2, :cond_0
-
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
+    const/4 p0, 0x1
 
     goto :goto_0
 
     :cond_0
-    new-instance p0, Ljava/lang/IllegalStateException;
+    const/4 p0, 0x0
 
-    const-string p1, "call to \'resume\' before \'invoke\' with coroutine"
-
-    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
-
-    throw p0
-
-    :cond_1
-    invoke-static {p1}, LA3/M;->b(Ljava/lang/Object;)V
-
-    new-instance p1, LO/k;
-
-    iget-object v1, p0, LO/m;->g:LO/s;
-
-    const/4 v3, 0x0
-
-    invoke-direct {p1, v1, v3}, LO/k;-><init>(LO/s;I)V
-
-    new-instance v3, LO/l;
-
-    iget-object v4, p0, LO/m;->h:LO/r;
-
-    const/4 v5, 0x0
-
-    invoke-direct {v3, v5, v4, v1}, LO/l;-><init>(LG4/d;LO/r;LO/s;)V
-
-    iput v2, p0, LO/m;->c:I
-
-    invoke-static {p1, v3, p0}, Landroidx/compose/material3/internal/a;->a(LP4/a;LP4/e;LI4/c;)Ljava/lang/Object;
+    :goto_0
+    invoke-static {p0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object p0
 
-    if-ne p0, v0, :cond_2
+    return-object p0
 
-    return-object v0
+    :pswitch_0
+    iget-object p0, p0, LO/M;->g:Lq/g0;
 
-    :cond_2
-    :goto_0
-    sget-object p0, LC4/n;->a:LC4/n;
+    iget-object p0, p0, Lq/g0;->m:LQ/j0;
+
+    invoke-virtual {p0}, LQ/j0;->getValue()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/Number;
+
+    invoke-virtual {p0}, Ljava/lang/Number;->floatValue()F
+
+    move-result p0
+
+    const/4 v0, 0x0
+
+    cmpl-float p0, p0, v0
+
+    if-lez p0, :cond_1
+
+    const/4 p0, 0x1
+
+    goto :goto_1
+
+    :cond_1
+    const/4 p0, 0x0
+
+    :goto_1
+    invoke-static {p0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p0
 
     return-object p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
 .end method

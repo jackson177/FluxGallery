@@ -1,85 +1,190 @@
-.class public final enum Lu0/i;
-.super Ljava/lang/Enum;
+.class public final LU0/i;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final enum c:Lu0/i;
-
-.field public static final enum g:Lu0/i;
-
-.field public static final enum h:Lu0/i;
-
-.field public static final synthetic i:[Lu0/i;
+# instance fields
+.field public final a:I
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 5
+.method public synthetic constructor <init>(I)V
+    .locals 0
 
-    new-instance v0, Lu0/i;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const-string v1, "Initial"
-
-    const/4 v2, 0x0
-
-    invoke-direct {v0, v1, v2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v0, Lu0/i;->c:Lu0/i;
-
-    new-instance v1, Lu0/i;
-
-    const-string v2, "Main"
-
-    const/4 v3, 0x1
-
-    invoke-direct {v1, v2, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v1, Lu0/i;->g:Lu0/i;
-
-    new-instance v2, Lu0/i;
-
-    const-string v3, "Final"
-
-    const/4 v4, 0x2
-
-    invoke-direct {v2, v3, v4}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    sput-object v2, Lu0/i;->h:Lu0/i;
-
-    filled-new-array {v0, v1, v2}, [Lu0/i;
-
-    move-result-object v0
-
-    sput-object v0, Lu0/i;->i:[Lu0/i;
+    iput p1, p0, LU0/i;->a:I
 
     return-void
 .end method
 
-.method public static valueOf(Ljava/lang/String;)Lu0/i;
+.method public static final a(II)Z
+    .locals 0
+
+    if-ne p0, p1, :cond_0
+
+    const/4 p0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    :goto_0
+    return p0
+.end method
+
+.method public static b(I)Ljava/lang/String;
     .locals 1
 
-    const-class v0, Lu0/i;
+    const/4 v0, 0x1
 
-    invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+    invoke-static {p0, v0}, LU0/i;->a(II)Z
 
-    move-result-object p0
+    move-result v0
 
-    check-cast p0, Lu0/i;
+    if-eqz v0, :cond_0
 
+    const-string p0, "Left"
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x2
+
+    invoke-static {p0, v0}, LU0/i;->a(II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    const-string p0, "Right"
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v0, 0x3
+
+    invoke-static {p0, v0}, LU0/i;->a(II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    const-string p0, "Center"
+
+    goto :goto_0
+
+    :cond_2
+    const/4 v0, 0x4
+
+    invoke-static {p0, v0}, LU0/i;->a(II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
+    const-string p0, "Justify"
+
+    goto :goto_0
+
+    :cond_3
+    const/4 v0, 0x5
+
+    invoke-static {p0, v0}, LU0/i;->a(II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    const-string p0, "Start"
+
+    goto :goto_0
+
+    :cond_4
+    const/4 v0, 0x6
+
+    invoke-static {p0, v0}, LU0/i;->a(II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5
+
+    const-string p0, "End"
+
+    goto :goto_0
+
+    :cond_5
+    const/high16 v0, -0x80000000
+
+    invoke-static {p0, v0}, LU0/i;->a(II)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_6
+
+    const-string p0, "Unspecified"
+
+    goto :goto_0
+
+    :cond_6
+    const-string p0, "Invalid"
+
+    :goto_0
     return-object p0
 .end method
 
-.method public static values()[Lu0/i;
-    .locals 1
 
-    sget-object v0, Lu0/i;->i:[Lu0/i;
+# virtual methods
+.method public final equals(Ljava/lang/Object;)Z
+    .locals 2
 
-    invoke-virtual {v0}, [Ljava/lang/Object;->clone()Ljava/lang/Object;
+    instance-of v0, p1, LU0/i;
 
-    move-result-object v0
+    const/4 v1, 0x0
 
-    check-cast v0, [Lu0/i;
+    if-nez v0, :cond_0
 
-    return-object v0
+    goto :goto_0
+
+    :cond_0
+    check-cast p1, LU0/i;
+
+    iget p1, p1, LU0/i;->a:I
+
+    iget p0, p0, LU0/i;->a:I
+
+    if-eq p0, p1, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v1, 0x1
+
+    :goto_0
+    return v1
+.end method
+
+.method public final hashCode()I
+    .locals 0
+
+    iget p0, p0, LU0/i;->a:I
+
+    invoke-static {p0}, Ljava/lang/Integer;->hashCode(I)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 0
+
+    iget p0, p0, LU0/i;->a:I
+
+    invoke-static {p0}, LU0/i;->b(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
 .end method

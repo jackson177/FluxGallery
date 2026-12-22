@@ -1,272 +1,267 @@
-.class public abstract LB3/a3;
+.class public abstract LB3/A3;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static a:Lo0/f;
-
-
 # direct methods
-.method public static final a()Lo0/f;
-    .locals 17
+.method public static final a(Landroid/text/Layout;ILandroid/graphics/Paint;)F
+    .locals 4
 
-    sget-object v0, LB3/a3;->a:Lo0/f;
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getLineLeft(I)F
 
-    if-eqz v0, :cond_0
+    move-result v0
 
-    return-object v0
+    sget-object v1, LK0/y;->a:LK0/w;
+
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getEllipsisCount(I)I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    if-lez v1, :cond_2
+
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getParagraphDirection(I)I
+
+    move-result v1
+
+    const/4 v3, 0x1
+
+    if-ne v1, v3, :cond_2
+
+    cmpg-float v1, v0, v2
+
+    if-gez v1, :cond_2
+
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getLineStart(I)I
+
+    move-result v1
+
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getEllipsisStart(I)I
+
+    move-result v2
+
+    add-int/2addr v2, v1
+
+    invoke-virtual {p0, v2}, Landroid/text/Layout;->getPrimaryHorizontal(I)F
+
+    move-result v1
+
+    sub-float/2addr v1, v0
+
+    const-string v2, "\u2026"
+
+    invoke-virtual {p2, v2}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
+
+    move-result p2
+
+    add-float/2addr p2, v1
+
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getParagraphAlignment(I)Landroid/text/Layout$Alignment;
+
+    move-result-object p1
+
+    if-nez p1, :cond_0
+
+    const/4 p1, -0x1
+
+    goto :goto_0
 
     :cond_0
-    new-instance v0, Lo0/e;
+    sget-object v1, LM0/d;->a:[I
 
-    const/4 v9, 0x0
+    invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
 
-    const/4 v10, 0x0
+    move-result p1
 
-    const-string v2, "Rounded.Storage"
+    aget p1, v1, p1
 
-    const/high16 v3, 0x41c00000    # 24.0f
+    :goto_0
+    if-ne p1, v3, :cond_1
 
-    const/high16 v4, 0x41c00000    # 24.0f
+    invoke-static {v0}, Ljava/lang/Math;->abs(F)F
 
-    const/high16 v5, 0x41c00000    # 24.0f
+    move-result p1
 
-    const/high16 v6, 0x41c00000    # 24.0f
+    invoke-virtual {p0}, Landroid/text/Layout;->getWidth()I
 
-    const-wide/16 v7, 0x0
+    move-result p0
 
-    const/16 v11, 0x60
+    int-to-float p0, p0
 
-    move-object v1, v0
+    sub-float/2addr p0, p2
 
-    invoke-direct/range {v1 .. v11}, Lo0/e;-><init>(Ljava/lang/String;FFFFJIZI)V
+    const/high16 p2, 0x40000000    # 2.0f
 
-    sget v1, Lo0/G;->a:I
+    div-float/2addr p0, p2
 
-    new-instance v1, Lj0/T;
+    :goto_1
+    add-float/2addr p0, p1
 
-    sget-wide v2, Lj0/s;->b:J
+    goto :goto_2
 
-    invoke-direct {v1, v2, v3}, Lj0/T;-><init>(J)V
+    :cond_1
+    invoke-static {v0}, Ljava/lang/Math;->abs(F)F
 
-    new-instance v2, LQ/U0;
+    move-result p1
 
-    const/4 v3, 0x2
+    invoke-virtual {p0}, Landroid/text/Layout;->getWidth()I
 
-    invoke-direct {v2, v3}, LQ/U0;-><init>(I)V
+    move-result p0
 
-    const/high16 v3, 0x40800000    # 4.0f
+    int-to-float p0, p0
 
-    const/high16 v4, 0x41a00000    # 20.0f
+    sub-float/2addr p0, p2
 
-    invoke-virtual {v2, v3, v4}, LQ/U0;->l(FF)V
+    goto :goto_1
 
-    const/high16 v11, 0x41800000    # 16.0f
+    :goto_2
+    return p0
 
-    invoke-virtual {v2, v11}, LQ/U0;->i(F)V
+    :cond_2
+    return v2
+.end method
 
-    const/high16 v7, 0x40000000    # 2.0f
+.method public static final b(Landroid/text/Layout;ILandroid/graphics/Paint;)F
+    .locals 3
 
-    const v8, -0x4099999a    # -0.9f
+    sget-object v0, LK0/y;->a:LK0/w;
 
-    const v5, 0x3f8ccccd    # 1.1f
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getEllipsisCount(I)I
 
-    const/4 v6, 0x0
+    move-result v0
 
-    const/high16 v9, 0x40000000    # 2.0f
+    if-lez v0, :cond_2
 
-    const/high16 v10, -0x40000000    # -2.0f
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getParagraphDirection(I)I
 
-    move-object v4, v2
+    move-result v0
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    const/4 v1, -0x1
 
-    const v12, -0x4099999a    # -0.9f
+    if-ne v0, v1, :cond_2
 
-    const/high16 v13, -0x40000000    # -2.0f
+    invoke-virtual {p0}, Landroid/text/Layout;->getWidth()I
 
-    invoke-virtual {v2, v12, v13, v13, v13}, LQ/U0;->n(FFFF)V
+    move-result v0
 
-    invoke-virtual {v2, v3, v11}, LQ/U0;->j(FF)V
+    int-to-float v0, v0
 
-    const/high16 v7, -0x40000000    # -2.0f
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getLineRight(I)F
 
-    const v8, 0x3f666666    # 0.9f
+    move-result v2
 
-    const v5, -0x40733333    # -1.1f
+    cmpg-float v0, v0, v2
 
-    const/high16 v9, -0x40000000    # -2.0f
+    if-gez v0, :cond_2
 
-    const/high16 v10, 0x40000000    # 2.0f
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getLineStart(I)I
 
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
+    move-result v0
 
-    const v14, 0x3f666666    # 0.9f
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getEllipsisStart(I)I
 
-    const/high16 v15, 0x40000000    # 2.0f
+    move-result v2
 
-    invoke-virtual {v2, v14, v15, v15, v15}, LQ/U0;->n(FFFF)V
+    add-int/2addr v2, v0
 
-    invoke-virtual {v2}, LQ/U0;->e()V
+    invoke-virtual {p0, v2}, Landroid/text/Layout;->getPrimaryHorizontal(I)F
 
-    const/high16 v4, 0x41880000    # 17.0f
+    move-result v0
 
-    invoke-virtual {v2, v3, v4}, LQ/U0;->l(FF)V
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getLineRight(I)F
 
-    invoke-virtual {v2, v15}, LQ/U0;->i(F)V
+    move-result v2
 
-    invoke-virtual {v2, v15}, LQ/U0;->q(F)V
+    sub-float/2addr v2, v0
 
-    const/high16 v4, 0x41980000    # 19.0f
+    const-string v0, "\u2026"
 
-    invoke-virtual {v2, v3, v4}, LQ/U0;->j(FF)V
+    invoke-virtual {p2, v0}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
 
-    invoke-virtual {v2, v13}, LQ/U0;->q(F)V
+    move-result p2
 
-    invoke-virtual {v2}, LQ/U0;->e()V
+    add-float/2addr p2, v2
 
-    const/high16 v10, 0x40c00000    # 6.0f
-
-    invoke-virtual {v2, v15, v10}, LQ/U0;->l(FF)V
-
-    const v7, 0x3f666666    # 0.9f
-
-    const/high16 v8, 0x40000000    # 2.0f
-
-    const/4 v5, 0x0
-
-    const v6, 0x3f8ccccd    # 1.1f
-
-    const/high16 v9, 0x40000000    # 2.0f
-
-    const/high16 v16, 0x40000000    # 2.0f
-
-    move-object v4, v2
-
-    move v14, v10
-
-    move/from16 v10, v16
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
-
-    invoke-virtual {v2, v11}, LQ/U0;->i(F)V
-
-    const/high16 v7, 0x40000000    # 2.0f
-
-    const v8, -0x4099999a    # -0.9f
-
-    const v5, 0x3f8ccccd    # 1.1f
-
-    const/4 v6, 0x0
-
-    const/high16 v10, -0x40000000    # -2.0f
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
-
-    invoke-virtual {v2, v12, v13, v13, v13}, LQ/U0;->n(FFFF)V
-
-    invoke-virtual {v2, v3, v3}, LQ/U0;->j(FF)V
-
-    const/high16 v7, -0x40000000    # -2.0f
-
-    const v8, 0x3f666666    # 0.9f
-
-    const v5, -0x40733333    # -1.1f
-
-    const/high16 v9, -0x40000000    # -2.0f
-
-    const/high16 v10, 0x40000000    # 2.0f
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
-
-    const/high16 v4, 0x40e00000    # 7.0f
-
-    invoke-static {v2, v14, v4, v3, v4}, LA0/E;->r(LQ/U0;FFFF)V
-
-    const/high16 v4, 0x40a00000    # 5.0f
-
-    invoke-virtual {v2, v3, v4}, LQ/U0;->j(FF)V
-
-    invoke-virtual {v2, v15}, LQ/U0;->i(F)V
-
-    invoke-virtual {v2, v15}, LQ/U0;->q(F)V
-
-    invoke-virtual {v2}, LQ/U0;->e()V
-
-    const/high16 v4, 0x41600000    # 14.0f
-
-    invoke-virtual {v2, v3, v4}, LQ/U0;->l(FF)V
-
-    invoke-virtual {v2, v11}, LQ/U0;->i(F)V
-
-    const/high16 v7, 0x40000000    # 2.0f
-
-    const v8, -0x4099999a    # -0.9f
-
-    const v5, 0x3f8ccccd    # 1.1f
-
-    const/high16 v9, 0x40000000    # 2.0f
-
-    const/high16 v10, -0x40000000    # -2.0f
-
-    move-object v4, v2
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
-
-    invoke-virtual {v2, v12, v13, v13, v13}, LQ/U0;->n(FFFF)V
-
-    const/high16 v4, 0x41200000    # 10.0f
-
-    invoke-virtual {v2, v3, v4}, LQ/U0;->j(FF)V
-
-    const/high16 v7, -0x40000000    # -2.0f
-
-    const v8, 0x3f666666    # 0.9f
-
-    const v5, -0x40733333    # -1.1f
-
-    const/high16 v9, -0x40000000    # -2.0f
-
-    const/high16 v10, 0x40000000    # 2.0f
-
-    move-object v4, v2
-
-    invoke-virtual/range {v4 .. v10}, LQ/U0;->g(FFFFFF)V
-
-    const v4, 0x3f666666    # 0.9f
-
-    invoke-virtual {v2, v4, v15, v15, v15}, LQ/U0;->n(FFFF)V
-
-    invoke-virtual {v2}, LQ/U0;->e()V
-
-    const/high16 v4, 0x41300000    # 11.0f
-
-    invoke-virtual {v2, v3, v4}, LQ/U0;->l(FF)V
-
-    invoke-virtual {v2, v15}, LQ/U0;->i(F)V
-
-    invoke-virtual {v2, v15}, LQ/U0;->q(F)V
-
-    const/high16 v4, 0x41500000    # 13.0f
-
-    invoke-virtual {v2, v3, v4}, LQ/U0;->j(FF)V
-
-    invoke-virtual {v2, v13}, LQ/U0;->q(F)V
-
-    invoke-virtual {v2}, LQ/U0;->e()V
-
-    iget-object v2, v2, LQ/U0;->c:Ljava/util/ArrayList;
-
-    const/4 v3, 0x0
-
-    invoke-static {v0, v2, v3, v1}, Lo0/e;->a(Lo0/e;Ljava/util/ArrayList;ILj0/T;)V
-
-    invoke-virtual {v0}, Lo0/e;->b()Lo0/f;
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getParagraphAlignment(I)Landroid/text/Layout$Alignment;
 
     move-result-object v0
 
-    sput-object v0, LB3/a3;->a:Lo0/f;
+    if-nez v0, :cond_0
 
-    return-object v0
+    goto :goto_0
+
+    :cond_0
+    sget-object v1, LM0/d;->a:[I
+
+    invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v0
+
+    aget v1, v1, v0
+
+    :goto_0
+    const/4 v0, 0x1
+
+    if-ne v1, v0, :cond_1
+
+    invoke-virtual {p0}, Landroid/text/Layout;->getWidth()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getLineRight(I)F
+
+    move-result p1
+
+    sub-float/2addr v0, p1
+
+    invoke-virtual {p0}, Landroid/text/Layout;->getWidth()I
+
+    move-result p0
+
+    int-to-float p0, p0
+
+    sub-float/2addr p0, p2
+
+    const/high16 p1, 0x40000000    # 2.0f
+
+    div-float/2addr p0, p1
+
+    :goto_1
+    sub-float/2addr v0, p0
+
+    goto :goto_2
+
+    :cond_1
+    invoke-virtual {p0}, Landroid/text/Layout;->getWidth()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    invoke-virtual {p0, p1}, Landroid/text/Layout;->getLineRight(I)F
+
+    move-result p1
+
+    sub-float/2addr v0, p1
+
+    invoke-virtual {p0}, Landroid/text/Layout;->getWidth()I
+
+    move-result p0
+
+    int-to-float p0, p0
+
+    sub-float/2addr p0, p2
+
+    goto :goto_1
+
+    :goto_2
+    return v0
+
+    :cond_2
+    const/4 p0, 0x0
+
+    return p0
 .end method

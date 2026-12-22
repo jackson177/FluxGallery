@@ -1,23 +1,21 @@
-.class public abstract Lk/v;
+.class public abstract Lk/V;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 
 # direct methods
-.method public static a(Ljava/lang/String;)Landroid/os/LocaleList;
+.method public static a(Landroid/widget/PopupWindow;Landroid/graphics/Rect;)V
     .locals 0
 
-    invoke-static {p0}, Landroid/os/LocaleList;->forLanguageTags(Ljava/lang/String;)Landroid/os/LocaleList;
+    invoke-virtual {p0, p1}, Landroid/widget/PopupWindow;->setEpicenterBounds(Landroid/graphics/Rect;)V
 
-    move-result-object p0
-
-    return-object p0
+    return-void
 .end method
 
-.method public static b(Landroid/widget/TextView;Landroid/os/LocaleList;)V
+.method public static b(Landroid/widget/PopupWindow;Z)V
     .locals 0
 
-    invoke-virtual {p0, p1}, Landroid/widget/TextView;->setTextLocales(Landroid/os/LocaleList;)V
+    invoke-virtual {p0, p1}, Landroid/widget/PopupWindow;->setIsClippedToScreen(Z)V
 
     return-void
 .end method

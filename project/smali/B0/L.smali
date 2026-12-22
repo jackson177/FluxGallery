@@ -1,54 +1,53 @@
-.class public final synthetic LB0/l;
-.super Ljava/lang/Object;
+.class public final LB0/L;
+.super LI4/c;
 .source "SourceFile"
-
-# interfaces
-.implements Landroid/view/ViewTreeObserver$OnTouchModeChangeListener;
 
 
 # instance fields
-.field public final synthetic c:LB0/C;
+.field public c:LB0/P;
+
+.field public g:Ln/u;
+
+.field public h:Lb5/b;
+
+.field public synthetic i:Ljava/lang/Object;
+
+.field public final synthetic j:LB0/P;
+
+.field public k:I
 
 
 # direct methods
-.method public synthetic constructor <init>(LB0/C;)V
+.method public constructor <init>(LB0/P;LI4/c;)V
     .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iput-object p1, p0, LB0/L;->j:LB0/P;
 
-    iput-object p1, p0, LB0/l;->c:LB0/C;
+    invoke-direct {p0, p2}, LI4/c;-><init>(LG4/d;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onTouchModeChanged(Z)V
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 1
 
-    iget-object p0, p0, LB0/l;->c:LB0/C;
+    iput-object p1, p0, LB0/L;->i:Ljava/lang/Object;
 
-    iget-object p0, p0, LB0/C;->p0:Lr0/c;
+    iget p1, p0, LB0/L;->k:I
 
-    if-eqz p1, :cond_0
+    const/high16 v0, -0x80000000
 
-    const/4 p1, 0x1
+    or-int/2addr p1, v0
 
-    goto :goto_0
+    iput p1, p0, LB0/L;->k:I
 
-    :cond_0
-    const/4 p1, 0x2
+    iget-object p1, p0, LB0/L;->j:LB0/P;
 
-    :goto_0
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {p1, p0}, LB0/P;->g(LI4/c;)Ljava/lang/Object;
 
-    new-instance v0, Lr0/a;
+    move-result-object p0
 
-    invoke-direct {v0, p1}, Lr0/a;-><init>(I)V
-
-    iget-object p0, p0, Lr0/c;->a:LQ/j0;
-
-    invoke-virtual {p0, v0}, LQ/j0;->setValue(Ljava/lang/Object;)V
-
-    return-void
+    return-object p0
 .end method

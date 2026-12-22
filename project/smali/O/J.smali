@@ -1,51 +1,146 @@
-.class public final LO/j;
-.super LI4/c;
+.class public final LO/J;
+.super LQ4/l;
 .source "SourceFile"
+
+# interfaces
+.implements LP4/c;
 
 
 # instance fields
-.field public c:LO/s;
+.field public final synthetic c:I
 
-.field public synthetic g:Ljava/lang/Object;
-
-.field public final synthetic h:LO/s;
-
-.field public i:I
+.field public final synthetic g:Lq/g0;
 
 
 # direct methods
-.method public constructor <init>(LO/s;LI4/c;)V
+.method public synthetic constructor <init>(Lq/g0;I)V
     .locals 0
 
-    iput-object p1, p0, LO/j;->h:LO/s;
+    iput p2, p0, LO/J;->c:I
 
-    invoke-direct {p0, p2}, LI4/c;-><init>(LG4/d;)V
+    iput-object p1, p0, LO/J;->g:Lq/g0;
+
+    const/4 p1, 0x1
+
+    invoke-direct {p0, p1}, LQ4/l;-><init>(I)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 1
 
-    iput-object p1, p0, LO/j;->g:Ljava/lang/Object;
+    iget v0, p0, LO/J;->c:I
 
-    iget p1, p0, LO/j;->i:I
+    packed-switch v0, :pswitch_data_0
 
-    const/high16 v0, -0x80000000
+    check-cast p1, Lj0/z;
 
-    or-int/2addr p1, v0
+    iget-object p0, p0, LO/J;->g:Lq/g0;
 
-    iput p1, p0, LO/j;->i:I
+    iget-object p0, p0, Lq/g0;->m:LQ/j0;
 
-    iget-object p1, p0, LO/j;->h:LO/s;
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p1, v0, v0, p0}, LO/s;->b(Lr/i0;LO/r;LI4/c;)Ljava/lang/Object;
+    invoke-virtual {p0}, LQ/j0;->getValue()Ljava/lang/Object;
 
     move-result-object p0
 
+    check-cast p0, Ljava/lang/Number;
+
+    invoke-virtual {p0}, Ljava/lang/Number;->floatValue()F
+
+    move-result p0
+
+    check-cast p1, Lj0/M;
+
+    invoke-virtual {p1, p0}, Lj0/M;->b(F)V
+
+    sget-object p0, LC4/n;->a:LC4/n;
+
     return-object p0
+
+    :pswitch_0
+    check-cast p1, Lj0/z;
+
+    iget-object p0, p0, LO/J;->g:Lq/g0;
+
+    iget-object p0, p0, Lq/g0;->m:LQ/j0;
+
+    invoke-virtual {p0}, LQ/j0;->getValue()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/Number;
+
+    invoke-virtual {p0}, Ljava/lang/Number;->floatValue()F
+
+    move-result p0
+
+    check-cast p1, Lj0/M;
+
+    invoke-virtual {p1, p0}, Lj0/M;->b(F)V
+
+    sget-object p0, LC4/n;->a:LC4/n;
+
+    return-object p0
+
+    :pswitch_1
+    check-cast p1, Lj0/z;
+
+    iget-object p0, p0, LO/J;->g:Lq/g0;
+
+    iget-object p0, p0, Lq/g0;->m:LQ/j0;
+
+    invoke-virtual {p0}, LQ/j0;->getValue()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/Number;
+
+    invoke-virtual {p0}, Ljava/lang/Number;->floatValue()F
+
+    move-result p0
+
+    check-cast p1, Lj0/M;
+
+    invoke-virtual {p1, p0}, Lj0/M;->b(F)V
+
+    sget-object p0, LC4/n;->a:LC4/n;
+
+    return-object p0
+
+    :pswitch_2
+    check-cast p1, Lj0/z;
+
+    iget-object p0, p0, LO/J;->g:Lq/g0;
+
+    iget-object p0, p0, Lq/g0;->m:LQ/j0;
+
+    invoke-virtual {p0}, LQ/j0;->getValue()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/lang/Number;
+
+    invoke-virtual {p0}, Ljava/lang/Number;->floatValue()F
+
+    move-result p0
+
+    check-cast p1, Lj0/M;
+
+    invoke-virtual {p1, p0}, Lj0/M;->b(F)V
+
+    sget-object p0, LC4/n;->a:LC4/n;
+
+    return-object p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
 .end method

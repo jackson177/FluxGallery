@@ -1,63 +1,45 @@
-.class public final enum LA3/e;
-.super Ljava/lang/Enum;
+.class public abstract LA3/E;
+.super Ljava/lang/Object;
 .source "SourceFile"
 
 
-# static fields
-.field public static final enum c:LA3/e;
-
-.field public static final synthetic g:[LA3/e;
-
-
 # direct methods
-.method static constructor <clinit>()V
-    .locals 5
+.method public static a(Ljava/lang/Object;)I
+    .locals 4
 
-    new-instance v0, LA3/e;
+    if-nez p0, :cond_0
 
-    const-string v1, "DEFAULT"
+    const/4 p0, 0x0
 
-    const/4 v2, 0x0
+    goto :goto_0
 
-    invoke-direct {v0, v1, v2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+    :cond_0
+    invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
 
-    sput-object v0, LA3/e;->c:LA3/e;
+    move-result p0
 
-    new-instance v1, LA3/e;
+    :goto_0
+    int-to-long v0, p0
 
-    const-string v2, "SIGNED"
+    const-wide/32 v2, -0x3361d2af
 
-    const/4 v3, 0x1
+    mul-long/2addr v0, v2
 
-    invoke-direct {v1, v2, v3}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+    long-to-int p0, v0
 
-    new-instance v2, LA3/e;
+    const/16 v0, 0xf
 
-    const-string v3, "FIXED"
+    invoke-static {p0, v0}, Ljava/lang/Integer;->rotateLeft(II)I
 
-    const/4 v4, 0x2
+    move-result p0
 
-    invoke-direct {v2, v3, v4}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+    int-to-long v0, p0
 
-    filled-new-array {v0, v1, v2}, [LA3/e;
+    const-wide/32 v2, 0x1b873593
 
-    move-result-object v0
+    mul-long/2addr v0, v2
 
-    sput-object v0, LA3/e;->g:[LA3/e;
+    long-to-int p0, v0
 
-    return-void
-.end method
-
-.method public static values()[LA3/e;
-    .locals 1
-
-    sget-object v0, LA3/e;->g:[LA3/e;
-
-    invoke-virtual {v0}, [LA3/e;->clone()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, [LA3/e;
-
-    return-object v0
+    return p0
 .end method
