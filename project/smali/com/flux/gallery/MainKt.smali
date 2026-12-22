@@ -5694,7 +5694,7 @@
 
     invoke-virtual {v4, v1}, LQ/r;->W(I)V
 
-    sget v1, Lcom/flux/gallery/R$drawable;->header_mono:I
+    sget v1, Lcom/flux/gallery/R$drawable;->header_fg:I
 
     invoke-static {v4, v1}, LA3/M2;->a(LQ/m;I)Ln0/b;
 
