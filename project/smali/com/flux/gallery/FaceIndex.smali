@@ -557,253 +557,125 @@
 
     invoke-static {v12, v13}, LQ4/k;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v12}, Landroid/graphics/Rect;->width()I
+    iget v13, v10, Lj4/a;->f:F
 
-    move-result v13
+    iget v14, v10, Lj4/a;->g:F
 
-    const/16 v14, 0x24
+    iget-object v15, v10, Lj4/a;->i:Landroid/util/SparseArray;
 
-    if-lt v13, v14, :cond_a
+    move-object/from16 v16, v1
 
-    iget-object v10, v10, Lj4/a;->i:Landroid/util/SparseArray;
+    move-object/from16 v17, v12
 
-    invoke-virtual {v10, v6}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
+    move/from16 v18, v13
 
-    move-result-object v13
+    move/from16 v19, v14
 
-    check-cast v13, Lj4/e;
-
-    if-eqz v13, :cond_0
-
-    iget-object v13, v13, Lj4/e;->b:Landroid/graphics/PointF;
-
-    goto :goto_1
-
-    :cond_0
-    const/4 v13, 0x0
-
-    :goto_1
-    const/16 v15, 0xa
-
-    invoke-virtual {v10, v15}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
+    invoke-virtual {v15, v6}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
 
     move-result-object v10
 
     check-cast v10, Lj4/e;
 
-    if-eqz v10, :cond_1
+    if-eqz v10, :cond_lm4_null
 
     iget-object v10, v10, Lj4/e;->b:Landroid/graphics/PointF;
 
-    goto :goto_2
+    goto :goto_lm4
 
-    :cond_1
+    :cond_lm4_null
     const/4 v10, 0x0
 
-    :goto_2
-    filled-new-array {v13, v10}, [Landroid/graphics/PointF;
+    :goto_lm4
+    move-object/from16 v20, v10
+
+    const/16 v10, 0xa
+
+    invoke-virtual {v15, v10}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
 
     move-result-object v10
 
-    invoke-static {v10}, LD4/k;->o([Ljava/lang/Object;)Ljava/util/ArrayList;
+    check-cast v10, Lj4/e;
+
+    if-eqz v10, :cond_lm10_null
+
+    iget-object v10, v10, Lj4/e;->b:Landroid/graphics/PointF;
+
+    goto :goto_lm10
+
+    :cond_lm10_null
+    const/4 v10, 0x0
+
+    :goto_lm10
+    move-object/from16 v21, v10
+
+    const/4 v10, 0x6
+
+    invoke-virtual {v15, v10}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
 
     move-result-object v10
 
-    new-instance v13, Lcom/flux/gallery/FaceIndex$match$lambda$13$$inlined$sortedBy$1;
+    check-cast v10, Lj4/e;
 
-    invoke-direct {v13}, Lcom/flux/gallery/FaceIndex$match$lambda$13$$inlined$sortedBy$1;-><init>()V
+    if-eqz v10, :cond_lm6_null
 
-    invoke-static {v10, v13}, LD4/l;->D(Ljava/lang/Iterable;Ljava/util/Comparator;)Ljava/util/List;
+    iget-object v10, v10, Lj4/e;->b:Landroid/graphics/PointF;
 
-    move-result-object v10
+    goto :goto_lm6
 
-    invoke-interface {v10}, Ljava/util/List;->size()I
+    :cond_lm6_null
+    const/4 v10, 0x0
 
-    move-result v13
-
-    if-ne v13, v4, :cond_a
-
-    invoke-interface {v10, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v13
-
-    check-cast v13, Landroid/graphics/PointF;
-
-    iget v13, v13, Landroid/graphics/PointF;->x:F
-
-    invoke-interface {v10, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v15
-
-    check-cast v15, Landroid/graphics/PointF;
-
-    iget v15, v15, Landroid/graphics/PointF;->x:F
-
-    sub-float/2addr v13, v15
-
-    const/high16 v15, 0x41200000    # 10.0f
-
-    cmpg-float v13, v13, v15
-
-    if-gez v13, :cond_2
-
-    goto :goto_0
-
-    :cond_2
-    new-instance v13, Landroid/graphics/Matrix;
-
-    invoke-direct {v13}, Landroid/graphics/Matrix;-><init>()V
-
-    invoke-interface {v10, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v15
-
-    check-cast v15, Landroid/graphics/PointF;
-
-    iget v15, v15, Landroid/graphics/PointF;->x:F
-
-    invoke-interface {v10, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v16
-
-    move-object/from16 v14, v16
-
-    check-cast v14, Landroid/graphics/PointF;
-
-    iget v14, v14, Landroid/graphics/PointF;->y:F
-
-    invoke-interface {v10, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v16
-
-    move-object/from16 v5, v16
-
-    check-cast v5, Landroid/graphics/PointF;
-
-    iget v5, v5, Landroid/graphics/PointF;->x:F
-
-    invoke-interface {v10, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v10
-
-    check-cast v10, Landroid/graphics/PointF;
-
-    iget v10, v10, Landroid/graphics/PointF;->y:F
-
-    new-array v4, v6, [F
-
-    aput v15, v4, v3
-
-    aput v14, v4, v7
-
-    const/4 v14, 0x2
-
-    aput v5, v4, v14
-
-    const/4 v5, 0x3
-
-    aput v10, v4, v5
-
-    new-array v5, v6, [F
-
-    fill-array-data v5, :array_0
-
-    const/16 v20, 0x2
-
-    const/16 v17, 0x0
-
-    const/16 v19, 0x0
-
-    move-object v15, v13
-
-    move-object/from16 v16, v4
-
-    move-object/from16 v18, v5
-
-    invoke-virtual/range {v15 .. v20}, Landroid/graphics/Matrix;->setPolyToPoly([FI[FII)Z
-
-    sget-object v4, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
-
-    const/16 v5, 0x70
-
-    invoke-static {v5, v5, v4}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
-
-    move-result-object v4
-
-    const-string v5, "createBitmap(...)"
-
-    invoke-static {v4, v5}, LQ4/k;->d(Ljava/lang/Object;Ljava/lang/String;)V
-
-    new-instance v5, Landroid/graphics/Canvas;
-
-    invoke-direct {v5, v4}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
-
-    new-instance v10, Landroid/graphics/Paint;
-
-    const/4 v14, 0x2
-
-    invoke-direct {v10, v14}, Landroid/graphics/Paint;-><init>(I)V
-
-    invoke-virtual {v5, v1, v13, v10}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Matrix;Landroid/graphics/Paint;)V
-
-    const/16 v5, 0x3100
-
-    new-array v10, v5, [I
-
-    const/16 v25, 0x0
-
-    const/16 v26, 0x0
-
-    const/16 v23, 0x0
-
-    const/16 v24, 0x70
-
-    const/16 v27, 0x70
-
-    const/16 v28, 0x70
-
-    move-object/from16 v21, v4
-
+    :goto_lm6
     move-object/from16 v22, v10
 
-    invoke-virtual/range {v21 .. v28}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
+    const/4 v10, 0x5
 
-    const v4, 0x9300
+    invoke-virtual {v15, v10}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
 
-    new-array v5, v4, [F
+    move-result-object v10
 
-    move v13, v3
+    check-cast v10, Lj4/e;
 
-    :goto_3
-    if-ge v13, v4, :cond_3
+    if-eqz v10, :cond_lm5_null
 
-    const/16 v15, 0x3100
+    iget-object v10, v10, Lj4/e;->b:Landroid/graphics/PointF;
 
-    rem-int/lit16 v4, v13, 0x3100
+    goto :goto_lm5
 
-    aget v4, v10, v4
+    :cond_lm5_null
+    const/4 v10, 0x0
 
-    div-int/lit16 v14, v13, 0x3100
+    :goto_lm5
+    move-object/from16 v23, v10
 
-    mul-int/lit8 v14, v14, 0x8
+    const/16 v10, 0xb
 
-    rsub-int/lit8 v14, v14, 0x10
+    invoke-virtual {v15, v10}, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
 
-    ushr-int/2addr v4, v14
+    move-result-object v10
 
-    and-int/lit16 v4, v4, 0xff
+    check-cast v10, Lj4/e;
 
-    int-to-float v4, v4
+    if-eqz v10, :cond_lm11_null
 
-    aput v4, v5, v13
+    iget-object v10, v10, Lj4/e;->b:Landroid/graphics/PointF;
 
-    add-int/2addr v13, v7
+    goto :goto_lm11
 
-    const v4, 0x9300
+    :cond_lm11_null
+    const/4 v10, 0x0
 
-    const/4 v14, 0x2
+    :goto_lm11
+    move-object/from16 v24, v10
 
-    goto :goto_3
+    invoke-static/range {v16 .. v24}, Lstudio/flux/FacePro;->extract(Landroid/graphics/Bitmap;Landroid/graphics/Rect;FFLandroid/graphics/PointF;Landroid/graphics/PointF;Landroid/graphics/PointF;Landroid/graphics/PointF;Landroid/graphics/PointF;)[F
+
+    move-result-object v5
+
+    if-nez v5, :cond_3
+
+    goto/16 :goto_0
 
     :cond_3
     const/16 v15, 0x3100
@@ -961,7 +833,17 @@
 
     move-result-object v1
 
-    if-nez v1, :cond_8
+    if-eqz v1, :cond_new_cluster
+
+    iget-object v2, v0, Lcom/flux/gallery/FaceIndex;->prefs:Landroid/content/SharedPreferences;
+
+    iget-object v3, v0, Lcom/flux/gallery/FaceIndex;->bank:Ljava/util/Map;
+
+    invoke-static {v2, v3, v1, v10}, Lstudio/flux/FacePro;->updateCentroid(Landroid/content/SharedPreferences;Ljava/util/Map;Ljava/lang/String;[F)V
+
+    goto :cond_8
+
+    :cond_new_cluster
 
     invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
@@ -1230,7 +1112,7 @@
     goto/16 :goto_0
 
     :cond_b
-    const-string v0, " matched15"
+    const-string v0, " matched16"
 
     invoke-virtual {v9, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

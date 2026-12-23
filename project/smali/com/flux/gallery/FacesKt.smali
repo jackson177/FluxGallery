@@ -23,7 +23,7 @@
 .end method
 
 .method public static final closestFace(Ljava/util/Map;[FLjava/util/Set;)Ljava/lang/String;
-    .locals 10
+    .locals 1
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -37,143 +37,11 @@
         }
     .end annotation
 
-    move-object v9, p0
+    invoke-static {p0, p1, p2}, Lstudio/flux/FacePro;->closestFace(Ljava/util/Map;[FLjava/util/Set;)Ljava/lang/String;
 
-    move-object p0, p1
+    move-result-object v0
 
-    move-object p1, p2
-
-    const/4 p2, 0x0
-
-    const-string v0, "bank"
-
-    invoke-static {v9, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    const-string v0, "v"
-
-    invoke-static {p0, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    const-string v0, "used"
-
-    invoke-static {p1, v0}, LQ4/k;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-interface {v9}, Ljava/util/Map;->entrySet()Ljava/util/Set;
-
-    move-result-object v9
-
-    invoke-interface {v9}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
-    move-result-object v9
-
-    const/4 v0, 0x0
-
-    const/4 v1, 0x0
-
-    :cond_0
-    :goto_0
-    invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_4
-
-    invoke-interface {v9}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/util/Map$Entry;
-
-    invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Ljava/lang/String;
-
-    invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, [F
-
-    invoke-interface {p1, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-
-    move-result v4
-
-    if-nez v4, :cond_0
-
-    array-length v4, v2
-
-    array-length v5, p0
-
-    if-eq v4, v5, :cond_1
-
-    goto :goto_0
-
-    :cond_1
-    array-length v4, v2
-
-    const/4 v5, 0x0
-
-    const/4 v6, 0x0
-
-    :goto_1
-    if-ge v6, v4, :cond_2
-
-    aget v7, p0, v6
-
-    aget v8, v2, v6
-
-    mul-float/2addr v7, v8
-
-    add-float/2addr v5, v7
-
-    add-int/lit8 v6, v6, 0x1
-
-    goto :goto_1
-
-    :cond_2
-    cmpl-float v2, v5, v0
-
-    if-lez v2, :cond_3
-
-    move p2, v0
-
-    move-object v1, v3
-
-    move v0, v5
-
-    goto/16 :goto_0
-
-    :cond_3
-    cmpl-float v2, v5, p2
-
-    if-lez v2, :cond_0
-
-    move p2, v5
-
-    goto/16 :goto_0
-
-    :cond_4
-    const/high16 v2, 0x3f000000    # 0.5f
-
-    cmpl-float v3, v0, v2
-
-    if-ltz v3, :cond_5
-
-    sub-float/2addr v0, p2
-
-    const/high16 v2, 0x3d800000    # 0.0625f
-
-    cmpl-float v3, v0, v2
-
-    if-ltz v3, :cond_5
-
-    return-object v1
-
-    :cond_5
-    const/4 v1, 0x0
-
-    return-object v1
+    return-object v0
 .end method
 
 .method public static final getClusterPattern()LY4/g;

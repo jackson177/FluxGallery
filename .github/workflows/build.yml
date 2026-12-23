@@ -58,6 +58,19 @@ jobs:
         run: |
           java -Xmx1500m -jar "$RUNNER_TEMP/apktool.jar" b project -o "$RUNNER_TEMP/N23-unsigned.apk"
 
+      - name: Compile FacePro.java into classes3.dex
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          if [ ! -f "$ANDROID_JAR" ]; then
+            ANDROID_JAR=$(ls -d "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -1)
+          fi
+          mkdir -p "$RUNNER_TEMP/facepro-classes" "$RUNNER_TEMP/facepro-dex"
+          javac --release 11 -cp "$ANDROID_JAR" -d "$RUNNER_TEMP/facepro-classes" java_src/studio/flux/FacePro.java
+          "$BT/d8" --min-api 30 --lib "$ANDROID_JAR" --output "$RUNNER_TEMP/facepro-dex" $(find "$RUNNER_TEMP/facepro-classes" -name '*.class')
+          mv "$RUNNER_TEMP/facepro-dex/classes.dex" "$RUNNER_TEMP/facepro-dex/classes3.dex"
+          zip -0 -j -u "$RUNNER_TEMP/N23-unsigned.apk" "$RUNNER_TEMP/facepro-dex/classes3.dex"
+
       - name: Align and sign APK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
