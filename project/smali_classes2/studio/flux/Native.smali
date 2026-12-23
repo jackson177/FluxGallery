@@ -10001,7 +10001,7 @@
 
     if-eqz v1, :cond_1
 
-    const-string v1, "SFace \u00b7 Installed"
+    const-string v1, "InsightFace ArcFace \u00b7 Installed"
 
     const-string v2, "OpenCV INT8 \u00b7 9,896,933 bytes \u00b7 offline"
 
@@ -10067,7 +10067,7 @@
     :goto_1
     const-string v1, "Install from file"
 
-    const-string v2, "Select the extracted SFace .onnx file. Flux verifies it and enables recognition offline."
+    const-string v2, "Select the w600k_mbf.onnx (InsightFace ArcFace) file. Flux verifies it and enables recognition offline."
 
     const/16 v3, 0x2674
 

@@ -705,7 +705,7 @@
 
     check-cast v5, Lai/onnxruntime/OrtSession;
 
-    const-string v10, "data"
+    const-string v10, "input.1"
 
     new-instance v13, LC4/g;
 
@@ -1112,7 +1112,7 @@
     goto/16 :goto_0
 
     :cond_b
-    const-string v0, " matched17"
+    const-string v0, " matched18"
 
     invoke-virtual {v9, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

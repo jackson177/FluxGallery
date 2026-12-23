@@ -251,11 +251,11 @@
 
     if-nez v0, :cond_1
 
-    const-string v7, "Connecting to OpenCV on GitHub\u2026"
+    const-string v7, "Connecting to InsightFace (Hugging Face)\u2026"
 
     invoke-virtual {p0, v7}, Lstudio/flux/PeopleWorker;->status(Ljava/lang/String;)V
 
-    const-string v0, "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec_int8.onnx"
+    const-string v0, "https://huggingface.co/PcZerokey/insightface/resolve/main/buffalo_s/w600k_mbf.onnx"
 
     iput-object v0, p0, Lstudio/flux/PeopleWorker;->modelUrl:Ljava/lang/String;
 
@@ -275,7 +275,7 @@
 
     invoke-virtual {p0, v7}, Lstudio/flux/PeopleWorker;->status(Ljava/lang/String;)V
 
-    const-string v0, "https://huggingface.co/opencv/face_recognition_sface/resolve/main/face_recognition_sface_2021dec_int8.onnx"
+    const-string v0, "https://huggingface.co/PcZerokey/insightface/resolve/main/buffalo_s/w600k_mbf.onnx"
 
     iput-object v0, p0, Lstudio/flux/PeopleWorker;->modelUrl:Ljava/lang/String;
 
@@ -486,7 +486,7 @@
     return-void
 
     :cond_5
-    const-string v7, "Could not verify the model. Retry or install the original SFace .onnx file."
+    const-string v7, "Could not verify the model. Retry or install the w600k_mbf.onnx file."
 
     invoke-virtual {p0, v7}, Lstudio/flux/PeopleWorker;->status(Ljava/lang/String;)V
 
@@ -783,7 +783,7 @@
 
     move-result-object v4
 
-    const-string v5, "sface"
+    const-string v5, "arcface"
 
     const-string v6, ".part"
 
@@ -807,7 +807,7 @@
 
     const/16 v6, 0x0
 
-    const v7, 0x9703e5
+    const v7, 0xcfc3e3
 
     const/16 v8, 0x0
 
@@ -839,7 +839,7 @@
 
     const-string v10, "Transferring \u00b7 "
 
-    const-string v11, " of 9,896,933 bytes"
+    const-string v11, " of 13,616,099 bytes"
 
     invoke-virtual {p0, v10, v6, v11}, Lstudio/flux/PeopleWorker;->count(Ljava/lang/String;ILjava/lang/String;)V
 
@@ -1001,7 +1001,7 @@
 
     move-result-object v5
 
-    const-string v6, " matched17"
+    const-string v6, " matched18"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -1251,7 +1251,7 @@
 
     if-eqz v1, :cond_9
 
-    const-string v7, "Verifying SFace\u2026"
+    const-string v7, "Verifying InsightFace ArcFace\u2026"
 
     invoke-virtual {p0, v7}, Lstudio/flux/PeopleWorker;->status(Ljava/lang/String;)V
 
@@ -1355,7 +1355,7 @@
 
     if-eqz v8, :cond_2
 
-    const-string v9, " matched17"
+    const-string v9, " matched18"
 
     invoke-virtual {v8, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -1370,7 +1370,7 @@
 
     if-eqz v8, :cond_3
 
-    const-string v9, " matched17"
+    const-string v9, " matched18"
 
     invoke-virtual {v8, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -1529,7 +1529,7 @@
 
     const/16 v4, 0x0
 
-    const v5, 0x9703e5
+    const v5, 0xcfc3e3
 
     :goto_0
     invoke-virtual {v1, v2}, Ljava/io/InputStream;->read([B)I
@@ -1567,7 +1567,7 @@
 
     move-result-object v1
 
-    const-string v2, "2b0e941e6f16cc048c20aee0c8e31f569118f65d702914540f7bfdc14048d78a"
+    const-string v2, "9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 

@@ -15,14 +15,14 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Upgraded on-device face recognition pipeline for Flux Gallery (SFace).
+ * Upgraded on-device face recognition pipeline for Flux Gallery (InsightFace ArcFace w600k_mbf).
  *
- * Replaces the legacy 2-point RGB extractor and frozen single-shot matching with:
+ * Uses:
  *  1. Pose & size quality filtering (rejects tiny and extreme profile faces).
- *  2. 5-point Umeyama 2D similarity alignment to the canonical 112x112 SFace template
+ *  2. 5-point Umeyama 2D similarity alignment to the canonical 112x112 ArcFace template
  *     (with clean 2-point fallback when nose/mouth landmarks are unavailable).
- *  3. Correct BGR NCHW float tensor layout expected by OpenCV SFace.
- *  4. Calibrated SFace cosine threshold (0.38, official 0.363) and margin logic.
+ *  3. RGB NCHW float tensor normalized with (x - 127.5) / 127.5 expected by w600k_mbf.onnx.
+ *  4. Calibrated ArcFace cosine thresholds and second-pass Union-Find cluster merging.
  *  5. L2-normalized running centroid updates so one blurry photo never locks a cluster.
  */
 public final class FacePro {
@@ -32,12 +32,11 @@ public final class FacePro {
   private static final float MAX_YAW_DEG = 35.0f;
   private static final float MAX_PITCH_DEG = 25.0f;
 
-  // Official OpenCV SFace cosine threshold is 0.363. Slightly softer online threshold
-  // reduces premature splits, and mergeClusters() consolidates remaining duplicates post-scan.
-  private static final float MATCH_THRESHOLD = 0.34f;
-  private static final float STRONG_MATCH_THRESHOLD = 0.46f;
-  private static final float MIN_MARGIN = 0.025f;
-  private static final float MERGE_THRESHOLD = 0.36f;
+  // Calibrated thresholds for InsightFace ArcFace (w600k_mbf, 512-dim L2-normalized embeddings).
+  private static final float MATCH_THRESHOLD = 0.30f;
+  private static final float STRONG_MATCH_THRESHOLD = 0.42f;
+  private static final float MIN_MARGIN = 0.03f;
+  private static final float MERGE_THRESHOLD = 0.33f;
 
   // Standard 5-point ArcFace/SFace template in 112x112 pixel coordinates.
   private static final float[][] DST_5 = {
@@ -113,13 +112,13 @@ public final class FacePro {
       int[] pixels = new int[PLANE];
       aligned.getPixels(pixels, 0, SIZE, 0, 0, SIZE, SIZE);
 
-      // OpenCV SFace expects BGR channel order in NCHW layout, values in [0, 255].
+      // InsightFace w600k_mbf expects RGB channel order in NCHW layout, normalized to [-1, 1].
       float[] tensor = new float[PLANE * 3];
       for (int i = 0; i < PLANE; i++) {
         int argb = pixels[i];
-        tensor[i] = argb & 0xFF;                   // B
-        tensor[PLANE + i] = (argb >>> 8) & 0xFF;   // G
-        tensor[PLANE * 2 + i] = (argb >>> 16) & 0xFF; // R
+        tensor[i] = (((argb >>> 16) & 0xFF) - 127.5f) / 127.5f;             // R
+        tensor[PLANE + i] = (((argb >>> 8) & 0xFF) - 127.5f) / 127.5f;      // G
+        tensor[PLANE * 2 + i] = ((argb & 0xFF) - 127.5f) / 127.5f;          // B
       }
       return tensor;
     } finally {
