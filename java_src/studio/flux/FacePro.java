@@ -10,8 +10,17 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PointF;
 import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
 import android.text.InputType;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -120,6 +129,11 @@ public final class FacePro {
       int[] pixels = new int[PLANE];
       aligned.getPixels(pixels, 0, SIZE, 0, 0, SIZE, SIZE);
 
+      // Skip severely blurry aligned face crops using Laplacian variance on luminance.
+      if (!isSharpEnough(pixels)) {
+        return null;
+      }
+
       // InsightFace w600k_mbf expects RGB channel order in NCHW layout, normalized to [-1, 1].
       float[] tensor = new float[PLANE * 3];
       for (int i = 0; i < PLANE; i++) {
@@ -132,6 +146,38 @@ public final class FacePro {
     } finally {
       aligned.recycle();
     }
+  }
+
+  private static boolean isSharpEnough(int[] pixels) {
+    double sum = 0.0;
+    double sumSq = 0.0;
+    int n = 0;
+    // Sample interior region (16..96) with stride 2 for speed.
+    for (int y = 16; y < 96; y += 2) {
+      int row = y * SIZE;
+      for (int x = 16; x < 96; x += 2) {
+        int i = row + x;
+        int c = luma(pixels[i]);
+        int lap = 4 * c - luma(pixels[i - 1]) - luma(pixels[i + 1])
+            - luma(pixels[i - SIZE]) - luma(pixels[i + SIZE]);
+        sum += lap;
+        sumSq += lap * (double) lap;
+        n++;
+      }
+    }
+    if (n == 0) {
+      return true;
+    }
+    double mean = sum / n;
+    double variance = (sumSq / n) - (mean * mean);
+    return variance >= 45.0;
+  }
+
+  private static int luma(int argb) {
+    int r = (argb >>> 16) & 0xFF;
+    int g = (argb >>> 8) & 0xFF;
+    int b = argb & 0xFF;
+    return (r * 77 + g * 150 + b * 29) >>> 8;
   }
 
   /**
@@ -578,8 +624,8 @@ public final class FacePro {
 
     new AlertDialog.Builder(activity)
         .setTitle(title)
-        .setItems(
-            targetLabels.toArray(new String[0]),
+        .setAdapter(
+            buildPersonAdapter(activity, targetKeys, targetLabels, "+ New person\u2026"),
             (dialog, which) -> {
               String dest = targetKeys.get(which);
               if ("__new__".equals(dest)) {
@@ -598,6 +644,237 @@ public final class FacePro {
             })
         .setNegativeButton("Cancel", null)
         .show();
+  }
+
+  /**
+   * Opens a dialog to merge the entire {@code fromGroup} into another existing or newly named group.
+   */
+  public static void openMergePicker(Activity activity, String fromGroup, Runnable onDone) {
+    if (activity == null || fromGroup == null || fromGroup.isEmpty()) {
+      return;
+    }
+    SharedPreferences gallery = activity.getSharedPreferences("gallery", 0);
+    SharedPreferences portraits = activity.getSharedPreferences("portraits", 0);
+
+    List<String> targetKeys = new ArrayList<>();
+    List<String> targetLabels = new ArrayList<>();
+
+    Set<String> hidden = parsePipeSet(gallery.getString("hide", ""));
+    Set<String> named = parsePipeSet(gallery.getString("people", ""));
+    String[] sortedNamed = named.toArray(new String[0]);
+    Arrays.sort(sortedNamed, String::compareToIgnoreCase);
+    for (String name : sortedNamed) {
+      String groupKey = "@" + name;
+      if (groupKey.equals(fromGroup) || hidden.contains(groupKey)) {
+        continue;
+      }
+      targetKeys.add(groupKey);
+      targetLabels.add(name);
+    }
+
+    List<String> clusterKeys = new ArrayList<>();
+    List<Integer> clusterCounts = new ArrayList<>();
+    for (Map.Entry<String, ?> entry : portraits.getAll().entrySet()) {
+      String k = entry.getKey();
+      if (k == null || !k.startsWith("face-") || k.equals(fromGroup) || hidden.contains(k)) {
+        continue;
+      }
+      String owner = gallery.getString("owner:" + k, "");
+      if (owner != null && !owner.trim().isEmpty()) {
+        continue;
+      }
+      clusterKeys.add(k);
+      clusterCounts.add(Math.max(1, portraits.getInt("count:" + k, 1)));
+    }
+    Integer[] cOrder = new Integer[clusterKeys.size()];
+    for (int i = 0; i < cOrder.length; i++) {
+      cOrder[i] = i;
+    }
+    Arrays.sort(cOrder, (a, b) -> Integer.compare(clusterCounts.get(b), clusterCounts.get(a)));
+    for (int i = 0; i < cOrder.length; i++) {
+      int idx = cOrder[i];
+      String k = clusterKeys.get(idx);
+      int cnt = clusterCounts.get(idx);
+      targetKeys.add(k);
+      targetLabels.add("Person " + (i + 1) + " (" + cnt + ")");
+    }
+
+    if (targetKeys.isEmpty()) {
+      Toast.makeText(activity, "No other person groups to merge into", Toast.LENGTH_SHORT).show();
+      return;
+    }
+
+    new AlertDialog.Builder(activity)
+        .setTitle("Merge entire group with")
+        .setAdapter(
+            buildPersonAdapter(activity, targetKeys, targetLabels, null),
+            (dialog, which) -> {
+              String dest = targetKeys.get(which);
+              mergeTwoGroups(activity, fromGroup, dest);
+              Toast.makeText(
+                      activity,
+                      "Merged into " + targetLabels.get(which),
+                      Toast.LENGTH_SHORT)
+                  .show();
+              if (onDone != null) {
+                onDone.run();
+              }
+            })
+        .setNegativeButton("Cancel", null)
+        .show();
+  }
+
+  /**
+   * Merges all photos, embeddings, and metadata from {@code fromGroup} into {@code toGroup}.
+   */
+  public static void mergeTwoGroups(Context context, String fromGroup, String toGroup) {
+    if (context == null || fromGroup == null || toGroup == null || fromGroup.equals(toGroup)) {
+      return;
+    }
+    SharedPreferences gallery = context.getSharedPreferences("gallery", 0);
+    SharedPreferences portraits = context.getSharedPreferences("portraits", 0);
+    SharedPreferences analysis = context.getSharedPreferences("analysis", 0);
+
+    SharedPreferences.Editor gEdit = gallery.edit();
+    SharedPreferences.Editor pEdit = portraits.edit();
+    SharedPreferences.Editor aEdit = analysis.edit();
+
+    boolean fromNamed = fromGroup.startsWith("@") && fromGroup.length() > 1;
+    boolean toNamed = toGroup.startsWith("@") && toGroup.length() > 1;
+    String fromName = fromNamed ? fromGroup.substring(1) : null;
+    String toName = toNamed ? toGroup.substring(1) : null;
+
+    // 1. Transfer manual assignments if source is named.
+    if (fromNamed) {
+      Set<String> fromManual = parsePipeSet(gallery.getString("person:" + fromName, ""));
+      if (toNamed) {
+        Set<String> toManual = parsePipeSet(gallery.getString("person:" + toName, ""));
+        toManual.addAll(fromManual);
+        gEdit.putString("person:" + toName, joinPipe(toManual));
+      }
+      gEdit.remove("person:" + fromName);
+      Set<String> people = parsePipeSet(gallery.getString("people", ""));
+      people.remove(fromName);
+      gEdit.putString("people", joinPipe(people));
+    }
+
+    // 2. Rewrite cluster tokens and owner mappings.
+    if (!fromNamed && toNamed) {
+      gEdit.putString("owner:" + fromGroup, toName);
+    } else if (!fromNamed && toGroup.startsWith("face-")) {
+      float[] vFrom = parseVector(portraits.getString(fromGroup, null));
+      float[] vTo = parseVector(portraits.getString(toGroup, null));
+      if (vFrom != null && vTo != null && vFrom.length == vTo.length) {
+        int cFrom = Math.max(1, portraits.getInt("count:" + fromGroup, 1));
+        int cTo = Math.max(1, portraits.getInt("count:" + toGroup, 1));
+        float[] acc = new float[vTo.length];
+        double sq = 0.0;
+        for (int i = 0; i < acc.length; i++) {
+          acc[i] = vFrom[i] * cFrom + vTo[i] * cTo;
+          sq += acc[i] * acc[i];
+        }
+        float norm = (float) Math.sqrt(sq);
+        if (norm >= 1e-6f) {
+          StringBuilder sb = new StringBuilder(acc.length * 10);
+          for (int i = 0; i < acc.length; i++) {
+            if (i > 0) sb.append(',');
+            sb.append(acc[i] / norm);
+          }
+          pEdit.putString(toGroup, sb.toString());
+          pEdit.putInt("count:" + toGroup, Math.min(cFrom + cTo, 500));
+        }
+      }
+      pEdit.remove(fromGroup);
+      pEdit.remove("count:" + fromGroup);
+      gEdit.remove("owner:" + fromGroup);
+      gEdit.remove("cover:" + fromGroup);
+
+      String oldTok = fromGroup + "=";
+      String newTok = toGroup + "=";
+      for (Map.Entry<String, ?> entry : analysis.getAll().entrySet()) {
+        if (entry.getValue() instanceof String) {
+          String val = (String) entry.getValue();
+          if (val.contains(oldTok)) {
+            aEdit.putString(entry.getKey(), val.replace(oldTok, newTok));
+          }
+        }
+      }
+    } else if (fromNamed && toGroup.startsWith("face-")) {
+      String targetOwner = gallery.getString("owner:" + toGroup, "");
+      if (targetOwner == null || targetOwner.trim().isEmpty()) {
+        gEdit.putString("owner:" + toGroup, fromName);
+        Set<String> people = parsePipeSet(gallery.getString("people", ""));
+        people.add(fromName);
+        gEdit.putString("people", joinPipe(people));
+      }
+    }
+
+    pEdit.commit();
+    aEdit.commit();
+    gEdit.commit();
+
+    SharedPreferences ppl = context.getSharedPreferences("people_local_v1", 0);
+    ppl.edit().putString("revision", UUID.randomUUID().toString()).apply();
+  }
+
+  private static ArrayAdapter<String> buildPersonAdapter(
+      Activity activity, List<String> keys, List<String> labels, String newOptionLabel) {
+    final float d = activity.getResources().getDisplayMetrics().density;
+    final int rowPadV = Math.round(10 * d);
+    final int rowPadH = Math.round(18 * d);
+    final int badgeSize = Math.round(36 * d);
+    final int gap = Math.round(14 * d);
+
+    return new ArrayAdapter<String>(activity, android.R.layout.simple_list_item_1, labels) {
+      @Override
+      public View getView(int position, View convertView, ViewGroup parent) {
+        LinearLayout row;
+        TextView badge;
+        TextView title;
+        if (convertView instanceof LinearLayout) {
+          row = (LinearLayout) convertView;
+          badge = (TextView) row.getChildAt(0);
+          title = (TextView) row.getChildAt(1);
+        } else {
+          row = new LinearLayout(activity);
+          row.setOrientation(LinearLayout.HORIZONTAL);
+          row.setGravity(Gravity.CENTER_VERTICAL);
+          row.setPadding(rowPadH, rowPadV, rowPadH, rowPadV);
+
+          badge = new TextView(activity);
+          badge.setGravity(Gravity.CENTER);
+          badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+          badge.setTextColor(0xFFFFFFFF);
+          LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(badgeSize, badgeSize);
+          bp.rightMargin = gap;
+          row.addView(badge, bp);
+
+          title = new TextView(activity);
+          title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+          title.setSingleLine(true);
+          row.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        }
+
+        String label = labels.get(position);
+        String key = keys.get(position);
+        boolean isNew = "__new__".equals(key);
+
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        if (isNew) {
+          bg.setColor(0xFF4CAF50);
+          badge.setText("+");
+        } else {
+          int[] palette = {0xFF5C6BC0, 0xFF26A69A, 0xFFAB47BC, 0xFFEF5350, 0xFFFF7043, 0xFF29B6F6};
+          int color = palette[Math.abs(key.hashCode()) % palette.length];
+          bg.setColor(color);
+          badge.setText(label.isEmpty() ? "?" : label.substring(0, 1).toUpperCase());
+        }
+        badge.setBackground(bg);
+        title.setText(label);
+        return row;
+      }
+    };
   }
 
   private static void promptNewPersonAndMove(
