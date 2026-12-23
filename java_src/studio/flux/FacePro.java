@@ -1,5 +1,7 @@
 package studio.flux;
 
+import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
@@ -8,11 +10,17 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PointF;
 import android.graphics.Rect;
+import android.text.InputType;
+import android.widget.EditText;
+import android.widget.Toast;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * Upgraded on-device face recognition pipeline for Flux Gallery (InsightFace ArcFace w600k_mbf).
@@ -501,5 +509,243 @@ public final class FacePro {
       out[i] /= norm;
     }
     return out;
+  }
+
+  /**
+   * Opens a native dialog allowing the user to move one or more photos from {@code fromGroup}
+   * into any existing person group or a brand-new named person group.
+   */
+  public static void openMovePicker(
+      Activity activity, List<String> shotIds, String fromGroup, Runnable onDone) {
+    if (activity == null || shotIds == null || shotIds.isEmpty() || fromGroup == null || fromGroup.isEmpty()) {
+      return;
+    }
+    SharedPreferences gallery = activity.getSharedPreferences("gallery", 0);
+    SharedPreferences portraits = activity.getSharedPreferences("portraits", 0);
+
+    List<String> targetKeys = new ArrayList<>();
+    List<String> targetLabels = new ArrayList<>();
+
+    // 1. Named people first (stored in gallery.people as '|'-separated names).
+    Set<String> hidden = parsePipeSet(gallery.getString("hide", ""));
+    Set<String> named = parsePipeSet(gallery.getString("people", ""));
+    String[] sortedNamed = named.toArray(new String[0]);
+    Arrays.sort(sortedNamed, String::compareToIgnoreCase);
+    for (String name : sortedNamed) {
+      String groupKey = "@" + name;
+      if (groupKey.equals(fromGroup) || hidden.contains(groupKey)) {
+        continue;
+      }
+      targetKeys.add(groupKey);
+      targetLabels.add(name);
+    }
+
+    // 2. Unnamed face clusters (sorted by photo count descending).
+    List<String> clusterKeys = new ArrayList<>();
+    List<Integer> clusterCounts = new ArrayList<>();
+    for (Map.Entry<String, ?> entry : portraits.getAll().entrySet()) {
+      String k = entry.getKey();
+      if (k == null || !k.startsWith("face-") || k.equals(fromGroup) || hidden.contains(k)) {
+        continue;
+      }
+      String owner = gallery.getString("owner:" + k, "");
+      if (owner != null && !owner.trim().isEmpty()) {
+        continue; // Already represented by its @Name group above.
+      }
+      clusterKeys.add(k);
+      clusterCounts.add(Math.max(1, portraits.getInt("count:" + k, 1)));
+    }
+    Integer[] cOrder = new Integer[clusterKeys.size()];
+    for (int i = 0; i < cOrder.length; i++) {
+      cOrder[i] = i;
+    }
+    Arrays.sort(cOrder, (a, b) -> Integer.compare(clusterCounts.get(b), clusterCounts.get(a)));
+    for (int i = 0; i < cOrder.length; i++) {
+      int idx = cOrder[i];
+      String k = clusterKeys.get(idx);
+      int cnt = clusterCounts.get(idx);
+      targetKeys.add(k);
+      targetLabels.add("Person " + (i + 1) + " (" + cnt + ")");
+    }
+
+    // 3. Option to create a brand-new named person group.
+    targetKeys.add("__new__");
+    targetLabels.add("+ New person\u2026");
+
+    String title = shotIds.size() == 1
+        ? "Move photo to person"
+        : "Move " + shotIds.size() + " photos to person";
+
+    new AlertDialog.Builder(activity)
+        .setTitle(title)
+        .setItems(
+            targetLabels.toArray(new String[0]),
+            (dialog, which) -> {
+              String dest = targetKeys.get(which);
+              if ("__new__".equals(dest)) {
+                promptNewPersonAndMove(activity, shotIds, fromGroup, onDone);
+              } else {
+                applyMove(activity, shotIds, fromGroup, dest);
+                Toast.makeText(
+                        activity,
+                        "Moved to " + targetLabels.get(which),
+                        Toast.LENGTH_SHORT)
+                    .show();
+                if (onDone != null) {
+                  onDone.run();
+                }
+              }
+            })
+        .setNegativeButton("Cancel", null)
+        .show();
+  }
+
+  private static void promptNewPersonAndMove(
+      Activity activity, List<String> shotIds, String fromGroup, Runnable onDone) {
+    EditText input = new EditText(activity);
+    input.setHint("Person name");
+    input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+    input.setSingleLine(true);
+    int pad = Math.round(activity.getResources().getDisplayMetrics().density * 20);
+    input.setPadding(pad, pad / 2, pad, pad / 2);
+
+    new AlertDialog.Builder(activity)
+        .setTitle("Move to new person")
+        .setView(input)
+        .setPositiveButton(
+            "Move",
+            (d, w) -> {
+              String name = input.getText() == null ? "" : input.getText().toString().trim();
+              if (name.isEmpty()) {
+                return;
+              }
+              name = name.replace("|", " ").trim();
+              if (name.isEmpty()) {
+                return;
+              }
+              applyMove(activity, shotIds, fromGroup, "@" + name);
+              Toast.makeText(activity, "Moved to " + name, Toast.LENGTH_SHORT).show();
+              if (onDone != null) {
+                onDone.run();
+              }
+            })
+        .setNegativeButton("Cancel", null)
+        .show();
+  }
+
+  /**
+   * Moves {@code shotIds} from {@code fromGroup} into {@code toGroup} and bumps the
+   * people revision so the UI refreshes immediately.
+   */
+  public static void applyMove(
+      Context context, List<String> shotIds, String fromGroup, String toGroup) {
+    if (context == null || shotIds == null || shotIds.isEmpty() || fromGroup == null || toGroup == null) {
+      return;
+    }
+    if (fromGroup.equals(toGroup)) {
+      return;
+    }
+    SharedPreferences gallery = context.getSharedPreferences("gallery", 0);
+    SharedPreferences.Editor gEdit = gallery.edit();
+
+    // Exclude from source group (and remove from manual person:<name> set if named).
+    Set<String> fromExcluded = parsePipeSet(gallery.getString("excluded:" + fromGroup, ""));
+    fromExcluded.addAll(shotIds);
+    gEdit.putString("excluded:" + fromGroup, joinPipe(fromExcluded));
+    if (fromGroup.startsWith("@") && fromGroup.length() > 1) {
+      String fromName = fromGroup.substring(1);
+      Set<String> fromManual = parsePipeSet(gallery.getString("person:" + fromName, ""));
+      fromManual.removeAll(shotIds);
+      gEdit.putString("person:" + fromName, joinPipe(fromManual));
+    }
+
+    // Ensure not excluded from destination group.
+    Set<String> toExcluded = parsePipeSet(gallery.getString("excluded:" + toGroup, ""));
+    toExcluded.removeAll(shotIds);
+    gEdit.putString("excluded:" + toGroup, joinPipe(toExcluded));
+
+    if (toGroup.startsWith("@") && toGroup.length() > 1) {
+      String toName = toGroup.substring(1);
+      Set<String> people = parsePipeSet(gallery.getString("people", ""));
+      people.add(toName);
+      gEdit.putString("people", joinPipe(people));
+
+      Set<String> toManual = parsePipeSet(gallery.getString("person:" + toName, ""));
+      toManual.addAll(shotIds);
+      gEdit.putString("person:" + toName, joinPipe(toManual));
+    } else if (toGroup.startsWith("face-")) {
+      // Rewrite the cluster token in analysis prefs so the photo belongs to the target face cluster.
+      SharedPreferences analysis = context.getSharedPreferences("analysis", 0);
+      SharedPreferences.Editor aEdit = analysis.edit();
+      Set<String> idSet = new LinkedHashSet<>(shotIds);
+      for (Map.Entry<String, ?> entry : analysis.getAll().entrySet()) {
+        String key = entry.getKey();
+        if (!(entry.getValue() instanceof String)) {
+          continue;
+        }
+        boolean match = false;
+        for (String id : idSet) {
+          if (key.equals(id) || key.endsWith("/" + id) || key.contains(id + ":")) {
+            match = true;
+            break;
+          }
+        }
+        if (!match) {
+          continue;
+        }
+        String val = (String) entry.getValue();
+        String updated = val;
+        if (fromGroup.startsWith("face-") && updated.contains(fromGroup + "=")) {
+          updated = updated.replace(fromGroup + "=", toGroup + "=");
+        } else if (!updated.contains(toGroup + "=")) {
+          updated = updated + " " + toGroup + "=0.25,0.2,0.75,0.8";
+        }
+        if (!updated.equals(val)) {
+          aEdit.putString(key, updated);
+        }
+      }
+      aEdit.commit();
+
+      // If destination cluster already has a name, keep it in sync as well.
+      String destOwner = gallery.getString("owner:" + toGroup, "");
+      if (destOwner != null && !destOwner.trim().isEmpty()) {
+        String toName = destOwner.trim();
+        Set<String> toManual = parsePipeSet(gallery.getString("person:" + toName, ""));
+        toManual.addAll(shotIds);
+        gEdit.putString("person:" + toName, joinPipe(toManual));
+      }
+    }
+
+    gEdit.commit();
+
+    SharedPreferences ppl = context.getSharedPreferences("people_local_v1", 0);
+    ppl.edit().putString("revision", UUID.randomUUID().toString()).apply();
+  }
+
+  private static Set<String> parsePipeSet(String raw) {
+    Set<String> set = new LinkedHashSet<>();
+    if (raw == null || raw.isEmpty()) {
+      return set;
+    }
+    for (String part : raw.split("\\|")) {
+      if (!part.isEmpty()) {
+        set.add(part);
+      }
+    }
+    return set;
+  }
+
+  private static String joinPipe(Set<String> set) {
+    StringBuilder sb = new StringBuilder();
+    for (String item : set) {
+      if (item == null || item.isEmpty()) {
+        continue;
+      }
+      if (sb.length() > 0) {
+        sb.append('|');
+      }
+      sb.append(item);
+    }
+    return sb.toString();
   }
 }

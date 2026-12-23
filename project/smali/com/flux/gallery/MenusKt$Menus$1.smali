@@ -5532,6 +5532,32 @@
 
     invoke-static/range {v19 .. v25}, Lcom/flux/gallery/MainKt;->Line(Ljava/lang/String;Lo0/f;Ljava/lang/String;LP4/a;LQ/m;II)V
 
+    new-instance v22, Lstudio/flux/MoveAction;
+
+    iget-object v2, v0, Lcom/flux/gallery/MenusKt$Menus$1;->$this_Menus:Lcom/flux/gallery/Gallery;
+
+    iget-object v3, v0, Lcom/flux/gallery/MenusKt$Menus$1;->$target:Ljava/util/List;
+
+    iget-object v4, v0, Lcom/flux/gallery/MenusKt$Menus$1;->$close:LP4/a;
+
+    move-object/from16 v5, v22
+
+    invoke-direct {v5, v2, v3, v4}, Lstudio/flux/MoveAction;-><init>(Lcom/flux/gallery/Gallery;Ljava/util/List;LP4/a;)V
+
+    check-cast v22, LP4/a;
+
+    const-string v19, "Move to another person"
+
+    const-string v21, "Reassign to a different or new person group"
+
+    const/16 v24, 0x186
+
+    const/16 v25, 0x0
+
+    move-object/from16 v23, v1
+
+    invoke-static/range {v19 .. v25}, Lcom/flux/gallery/MainKt;->Line(Ljava/lang/String;Lo0/f;Ljava/lang/String;LP4/a;LQ/m;II)V
+
     :cond_5c
     invoke-virtual {v1}, LQ/r;->t()V
 
