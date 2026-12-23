@@ -1001,7 +1001,7 @@
 
     move-result-object v5
 
-    const-string v6, " matched16"
+    const-string v6, " matched17"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -1355,7 +1355,7 @@
 
     if-eqz v8, :cond_2
 
-    const-string v9, " matched16"
+    const-string v9, " matched17"
 
     invoke-virtual {v8, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -1370,7 +1370,7 @@
 
     if-eqz v8, :cond_3
 
-    const-string v9, " matched16"
+    const-string v9, " matched17"
 
     invoke-virtual {v8, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
@@ -1424,8 +1424,17 @@
     :cond_5
     invoke-virtual {p0, v3}, Lstudio/flux/PeopleWorker;->retire(Ljava/util/Set;)V
 
-    if-eqz v4, :cond_6
+    iget-object v6, p0, Lstudio/flux/PeopleWorker;->service:Landroid/content/Context;
 
+    invoke-static {v6}, Lstudio/flux/FacePro;->mergeClusters(Landroid/content/Context;)I
+
+    move-result v6
+
+    if-nez v4, :cond_do_reload
+
+    if-eqz v6, :cond_6
+
+    :cond_do_reload
     invoke-virtual {p0}, Lstudio/flux/PeopleWorker;->reload()V
 
     :cond_6
