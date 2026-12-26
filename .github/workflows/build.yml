@@ -2,6 +2,7 @@ name: Build Flux Gallery N24
 
 on:
   push:
+    paths-ignore: ["docs/**", "README.md", ".github/workflows/publish-n24.yml"]
     branches: [main]
   pull_request:
   workflow_dispatch:
@@ -160,7 +161,17 @@ jobs:
           adb shell input keyevent 82
           adb shell settings put system screen_off_timeout 1800000
           adb shell getprop ro.product.cpu.abilist
+          sleep 15
           adb install --no-incremental -g "$RUNNER_TEMP"/artifacts/*.apk
           adb shell cmd uimode night yes
           if ! command -v convert >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y imagemagick; fi
           python3 tests/gallery.py
+
+      - name: Save emulator screenshots
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gallery-Android14-screens
+          path: test-screens/*.jpg
+          if-no-files-found: ignore
+          retention-days: 7

@@ -6,13 +6,22 @@ from xml.etree import ElementTree as ET
 def adb(*args):
     return subprocess.check_output(['adb',*args])
 
+def tap(node):
+    l,t,r,b=map(int,re.findall(r'\d+',node['bounds']))
+    adb('shell','input','tap',str((l+r)//2),str((t+b)//2))
+
 def screen():
     time.sleep(1)
     for _ in range(4):
         try:
             adb('shell','uiautomator','dump','/sdcard/gallery.xml')
             nodes=ET.fromstring(adb('exec-out','cat','/sdcard/gallery.xml'))
-            return [n.attrib for n in nodes.iter('node')]
+            items=[n.attrib for n in nodes.iter('node')]
+            if any("Pixel Launcher isn't responding" in n['text'] for n in items):
+                tap(next(n for n in items if n['text']=='Close app'))
+                time.sleep(2)
+                continue
+            return items
         except (ET.ParseError,subprocess.CalledProcessError):
             time.sleep(1)
     raise RuntimeError('UI dump failed')
@@ -34,15 +43,14 @@ try:
         adb('push','/tmp/tile-%d.jpg'%(i%9),path)
         adb('shell','am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d','file://'+path)
     adb('shell','am','start','-W','-n','studio.flux.galleryrepair/studio.flux.Native')
-    time.sleep(5)
+    time.sleep(9)
     expected={'Photos':'All photos','Collections':'Album layout','Create':'Highlight film','Search':'Search photos'}
     nodes=screen()
     for tab in ['Collections','Create','Search','Photos']:
         node=next((n for n in reversed(nodes) if tab in (n['text'],n['content-desc'])),None)
         if not node:frame('blocked')
         assert node,tab
-        l,t,r,b=map(int,re.findall(r'\d+',node['bounds']))
-        adb('shell','input','tap',str((l+r)//2),str((t+b)//2))
+        tap(node)
         nodes=screen()
         assert any(expected[tab] in (n['text'],n['content-desc']) for n in nodes),tab
         time.sleep(1)
