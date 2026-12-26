@@ -24,10 +24,10 @@ def frame(name):
 
 assert adb('get-serialno').startswith(b'emulator-')
 try:
+    subprocess.check_call(['convert','tests/landscapes.jpg','-crop','3x3@','+repage','/tmp/tile-%d.jpg'])
     for i in range(18):
         path='/sdcard/'+['DCIM/Camera','Pictures/Travel','Pictures/Nature'][i%3]+'/Frame%d.jpg'%i
-        subprocess.check_call(['convert','-size','720x900','gradient:'+['coral-navy','turquoise-purple','gold-salmon'][i%3],'/tmp/test.jpg'])
-        adb('push','/tmp/test.jpg',path)
+        adb('push','/tmp/tile-%d.jpg'%(i%9),path)
         adb('shell','am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d','file://'+path)
     adb('shell','am','start','-W','-n','studio.flux.galleryrepair/studio.flux.Native')
     time.sleep(5)
