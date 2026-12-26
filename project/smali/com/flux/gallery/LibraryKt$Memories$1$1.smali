@@ -192,13 +192,6 @@
     check-cast p1, Lj0/M;
 
     invoke-virtual {p1, p0}, Lj0/M;->b(F)V
-    # Keep the caption and play action anchored inside the swiped page.
-    const v0, 0x3dcccccd    # 0.1f
-    mul-float/2addr p0, v0
-    const v1, 0x3f666666    # 0.9f
-    add-float/2addr p0, v1
-    invoke-virtual {p1, p0}, Lj0/M;->h(F)V
-    invoke-virtual {p1, p0}, Lj0/M;->i(F)V
 
     sget-object p0, LC4/n;->a:LC4/n;
 
