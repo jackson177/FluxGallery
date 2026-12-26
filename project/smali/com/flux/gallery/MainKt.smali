@@ -2466,30 +2466,28 @@
     const/4 v6, 0x0
 
     :goto_d
-    if-eqz v14, :cond_11
-
-    const/16 v7, 0x118
-
-    goto :goto_e
-
-    :cond_11
-    const/16 v7, 0x64
-
-    :goto_e
+    # Match Gallery's motion preference. Reduced snaps, otherwise
+    # map the preferred settle time to spring stiffness (k ~ 1/t^2).
+    const/16 v7, 0x100
     invoke-static {v0, v7}, Lcom/flux/gallery/ExpressiveKt;->duration(Lcom/flux/gallery/Gallery;I)I
-
     move-result v7
-
-    sget-object v8, Lq/B;->a:Lq/w;
-
     const/4 v10, 0x0
-
     const/4 v11, 0x2
-
+    if-nez v7, :spring_pill
+    sget-object v8, Lq/B;->a:Lq/w;
     invoke-static {v7, v10, v8, v11}, Lq/e;->r(IILq/A;I)Lq/m0;
-
     move-result-object v7
-
+    goto :pill_ready
+    :spring_pill
+    int-to-float v7, v7
+    mul-float/2addr v7, v7
+    const/high16 v8, 0x4c400000    # 50331648f
+    div-float/2addr v8, v7
+    const v7, 0x3f400000    # 0.75f
+    const/4 v9, 0x4
+    invoke-static {v7, v8, v10, v9}, Lq/e;->q(FFLjava/lang/Object;I)Lq/U;
+    move-result-object v7
+    :pill_ready
     const/16 v17, 0x14
 
     const-string v8, "pill"
@@ -2810,6 +2808,16 @@
 
     move-result v1
 
+    # Let width settle freely, but bound opacity and synchronize icon fill.
+    const v2, 0x3f19999a    # 0.6f
+    cmpl-float v14, v1, v2
+    if-gtz v14, :filled
+    const/4 v14, 0x0
+    :filled
+    const/4 v2, 0x0
+    const/high16 v3, 0x3f800000
+    invoke-static {v1, v2, v3}, LB3/T4;->e(FFF)F
+    move-result v1
     invoke-static {v0, v1}, LC3/f0;->a(Lc0/o;F)Lc0/o;
 
     move-result-object v0
@@ -3497,6 +3505,11 @@
 
     move-result v1
 
+    const v8, 0x3f19999a
+    cmpl-float v8, v1, v8
+    if-gtz v8, :lens_fill
+    const/4 v1, 0x0
+    :lens_fill
     mul-float v4, v0, v1
 
     const/16 v8, 0x78

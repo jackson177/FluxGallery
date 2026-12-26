@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="studio.flux.galleryrepair" android:versionCode="28" android:versionName="1.4-N23" platformBuildVersionCode="35" platformBuildVersionName="15">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="studio.flux.galleryrepair" android:versionCode="29" android:versionName="1.4-N24" platformBuildVersionCode="35" platformBuildVersionName="15">
     <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35"/>
     <uses-permission android:maxSdkVersion="32" android:name="android.permission.READ_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>

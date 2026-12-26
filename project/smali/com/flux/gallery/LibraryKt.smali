@@ -5004,12 +5004,12 @@
     :goto_b
     if-eqz v10, :cond_11
 
-    const/high16 v9, 0x3f630000    # 0.88671875f
+    const/high16 v9, 0x3f710000    # 0.94140625f
 
     :cond_11
-    const/high16 v10, 0x3f0a0000    # 0.5390625f
+    const/high16 v10, 0x3f300000    # 0.6875f
 
-    const/high16 v11, 0x440e0000    # 568.0f
+    const/high16 v11, 0x44480000    # 800.0f
 
     const/4 v12, 0x0
 

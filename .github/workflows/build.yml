@@ -1,4 +1,4 @@
-name: Build Flux Gallery N23
+name: Build Flux Gallery N24
 
 on:
   push:
@@ -56,7 +56,8 @@ jobs:
 
       - name: Build unsigned APK
         run: |
-          java -Xmx1500m -jar "$RUNNER_TEMP/apktool.jar" b project -o "$RUNNER_TEMP/N23-unsigned.apk"
+          python3 tools/version.py
+          java -Xmx1500m -jar "$RUNNER_TEMP/apktool.jar" b project -o "$RUNNER_TEMP/N24-unsigned.apk"
 
       - name: Compile FacePro.java into classes3.dex
         run: |
@@ -69,7 +70,7 @@ jobs:
           javac --release 11 -cp "$ANDROID_JAR" -d "$RUNNER_TEMP/facepro-classes" java_src/studio/flux/FacePro.java
           "$BT/d8" --min-api 30 --lib "$ANDROID_JAR" --output "$RUNNER_TEMP/facepro-dex" $(find "$RUNNER_TEMP/facepro-classes" -name '*.class')
           mv "$RUNNER_TEMP/facepro-dex/classes.dex" "$RUNNER_TEMP/facepro-dex/classes3.dex"
-          zip -0 -j -u "$RUNNER_TEMP/N23-unsigned.apk" "$RUNNER_TEMP/facepro-dex/classes3.dex"
+          zip -0 -j -u "$RUNNER_TEMP/N24-unsigned.apk" "$RUNNER_TEMP/facepro-dex/classes3.dex"
 
       - name: Align and sign APK
         env:
@@ -79,7 +80,7 @@ jobs:
         run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           mkdir -p "$RUNNER_TEMP/artifacts"
-          "$BT/zipalign" -f -p 4 "$RUNNER_TEMP/N23-unsigned.apk" "$RUNNER_TEMP/N23-aligned.apk"
+          "$BT/zipalign" -f -p 4 "$RUNNER_TEMP/N24-unsigned.apk" "$RUNNER_TEMP/N24-aligned.apk"
 
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
             printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/key.ks"
@@ -99,9 +100,9 @@ jobs:
               --ks "$RUNNER_TEMP/key.ks" \
               --ks-pass env:KEYSTORE_PASSWORD \
               "${ALIAS_ARGS[@]}" \
-              --out "$RUNNER_TEMP/artifacts/FluxGallery-N23.apk" \
-              "$RUNNER_TEMP/N23-aligned.apk"
-            "$BT/apksigner" verify --verbose --print-certs "$RUNNER_TEMP/artifacts/FluxGallery-N23.apk"
+              --out "$RUNNER_TEMP/artifacts/FluxGallery-N24.apk" \
+              "$RUNNER_TEMP/N24-aligned.apk"
+            "$BT/apksigner" verify --verbose --print-certs "$RUNNER_TEMP/artifacts/FluxGallery-N24.apk"
             rm -f "$RUNNER_TEMP/key.ks"
           else
             echo "::warning::KEYSTORE_BASE64 or KEYSTORE_PASSWORD secret is not set; signing with a temporary debug key."
@@ -115,16 +116,16 @@ jobs:
               --ks-pass pass:android \
               --ks-key-alias debug \
               --key-pass pass:android \
-              --out "$RUNNER_TEMP/artifacts/FluxGallery-N23-debug.apk" \
-              "$RUNNER_TEMP/N23-aligned.apk"
-            "$BT/apksigner" verify "$RUNNER_TEMP/artifacts/FluxGallery-N23-debug.apk"
+              --out "$RUNNER_TEMP/artifacts/FluxGallery-N24-debug.apk" \
+              "$RUNNER_TEMP/N24-aligned.apk"
+            "$BT/apksigner" verify "$RUNNER_TEMP/artifacts/FluxGallery-N24-debug.apk"
             rm -f "$RUNNER_TEMP/debug.jks"
           fi
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: FluxGallery-N23
+          name: FluxGallery-N24
           path: ${{ runner.temp }}/artifacts/
           if-no-files-found: error
 
@@ -157,6 +158,7 @@ jobs:
             sleep 2
           done
           adb shell input keyevent 82
+          adb shell settings put system screen_off_timeout 1800000
           adb shell getprop ro.product.cpu.abilist
           adb install --no-incremental -g "$RUNNER_TEMP"/artifacts/*.apk
           adb shell cmd uimode night yes

@@ -1126,7 +1126,7 @@
 
     if-ne p2, v5, :cond_0
 
-    const v3, 0x3f5c28f6    # 0.86f
+    const v3, 0x3f6b851f    # 0.92f
 
     invoke-virtual {p1, v3}, Landroid/view/View;->setScaleX(F)V
 
@@ -1147,16 +1147,16 @@
     :cond_0
     const v3, 0x3f9c28f6    # 1.22f
 
-    const-wide/16 v5, 0x14f
+    const-wide/16 v5, 0x118
 
     goto/16 :goto_0
 
     :cond_1
-    const v1, 0x3f5eb852    # 0.87f
+    const v1, 0x3f70a3d7    # 0.94f
 
     const v3, 0x0
 
-    const-wide/16 v5, 0x5a
+    const-wide/16 v5, 0x46
 
     invoke-virtual {p1}, Landroid/view/View;->getId()I
 

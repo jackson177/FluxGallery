@@ -175,7 +175,7 @@
 
     int-to-float v0, v0
 
-    const v1, 0x3fd9999a    # 1.7f
+    const v1, 0x3fc00000    # 1.5f
 
     mul-float/2addr p0, v1
 
@@ -3023,7 +3023,7 @@
     .line 359
     invoke-static {}, Lcom/flux/gallery/MainKt;->getI()LJ/b;
 
-    invoke-static {}, LB3/l0;->a()Lo0/f;
+    invoke-static {}, Lcom/flux/gallery/MemoryPlay;->a()Lo0/f;
 
     move-result-object v16
 
@@ -3035,7 +3035,7 @@
 
     const-string v17, "Play memory"
 
-    const/16 v18, 0x1f
+    const/16 v18, 0x22
 
     const/16 v22, 0x1b0
 

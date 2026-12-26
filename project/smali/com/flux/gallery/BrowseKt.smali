@@ -5925,7 +5925,7 @@
 
     move/from16 v22, v1
 
-    const/high16 v1, 0x43f00000    # 480.0f
+    const/high16 v1, 0x44200000    # 640.0f
 
     move-object/from16 v23, v6
 
@@ -8865,7 +8865,7 @@
 
     invoke-static {}, Lcom/flux/gallery/MainKt;->getI()LJ/b;
 
-    invoke-static {}, LB3/l0;->a()Lo0/f;
+    invoke-static {}, Lcom/flux/gallery/MemoryPlay;->a()Lo0/f;
 
     move-result-object v7
 
