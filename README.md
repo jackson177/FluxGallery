@@ -1,40 +1,32 @@
-# Flux Gallery N23 | recovered source
+# Flux Gallery
 
-This is an Apktool project reconstructed from the verified N21 attachment and the recorded N22 and N23 patches. It contains editable Dalvik assembly (Smali). The original Kotlin, Compose project, Gradle build files and native C/C++ sources were unavailable. Native libraries remain compiled. The original signed N23 APK was unavailable for direct comparison.
+Browse photos by date, find an album or turn a few favorites into a highlight film.
 
-## Where to edit
+**[Download Flux Gallery 1.4-N24](https://github.com/jackson177/FluxGallery/releases/tag/v1.4-N24)** · [Changelog](docs/N24.md) · [Android build and tests](https://github.com/jackson177/FluxGallery/actions/workflows/build.yml)
 
-- project/smali/com/flux/gallery/ contains the gallery, Compose screens and media indexing. MenusKt$Menus$1.smali contains the Selection menu repair.
-- project/smali_classes2/studio/flux/ contains the additions. Start with Native.smali, QuickFilters.smali, Query.smali, PeopleWorker.smali and LensIcon.smali.
-- project/assets and project/lib contain the assets and compiled libraries. The optional face model remains separate.
-- project/res, project/resources.arsc and project/AndroidManifest.xml retain Android's compiled resource format to preserve the original resources.
-- reference/AndroidManifest.xml is a readable representation with the application ID and version restored. Changes to reference files do not affect the build.
-- reference/java contains JADX 1.5.2 output for the app packages. JADX reported 41 errors across the full APK. Some methods may be incomplete or inaccurate. Use Smali for the executable implementation.
+## Inside Gallery
 
-## Rebuild from this ZIP
+| Photos | Create | Search |
+| :---: | :---: | :---: |
+| ![Photos timeline with folder filters](docs/screenshots/photos.jpg) | ![Highlight film, collage and animation](docs/screenshots/create.jpg) | ![Search photos and filter results](docs/screenshots/search.jpg) |
 
-Extract the entire archive. Use a case-sensitive filesystem such as a Linux home directory to prevent files whose names differ only in case from overwriting each other. The N21 APK is unnecessary for this route.
+Captured on Android 14 with a synthetic photo library.
 
-Use Java 21 and Apktool 2.11.1. Download the JAR from https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar and place it beside this README as apktool.jar. The tested JAR has SHA-256 56d59c524fc764263ba8d345754d8daf55b1887818b15cd3b594f555d249e2db.
+- **Photos** groups shots by date. Filter by folder or pinch to change the grid.
+- **Collections** brings together albums, favorites, videos and archived items.
+- **Create** makes highlight films, collages and animations. Edit photos or trim a clip from the same screen.
+- **Search** filters the library by category and offers a shortcut to Google Lens.
 
-Run from this folder.
+## Install
 
-    java -Xmx1500m -jar apktool.jar b project -o N23-unsigned.apk
+Use the APK from Releases on an ARM64 device running Android 11 or later. Allow access to the media you want Gallery to show. On Android 14, granting access to selected photos limits what appears in the library.
 
-To install, use Android SDK Build Tools and your existing N22/N23 PKCS12 keystore. Keep private files outside the project. Adjust the keystore path and enter the password at the prompt.
+The app ID is `studio.flux.galleryrepair`. Android requires the same application ID and signing certificate for an in-place update.
 
-    zipalign -f -p 4 N23-unsigned.apk N23-aligned.apk
-    apksigner sign --ks /path/to/FluxGallery-SigningKey.p12 --ks-type PKCS12 --ks-key-alias repair --out FluxGallery-N23.apk N23-aligned.apk
-    apksigner verify --verbose --print-certs FluxGallery-N23.apk
+## Build and test
 
-The package is studio.flux.galleryrepair, version 1.4-N23, version code 28. The expected signing certificate SHA-1 is 3F:30:DA:D5:64:C9:A9:A7:F6:F6:04:DD:20:DD:59:A4:2C:FC:D7:0C. The key and password are excluded.
+This project contains recovered Compose bytecode in Smali and Java additions. The [build workflow](.github/workflows/build.yml) is the current build recipe. It sets the version in the compiled manifest, rebuilds with Apktool, compiles the Java additions into a third DEX file, aligns the APK and signs it. Without signing secrets the workflow creates a debug build.
 
-## Reproduce the recovery
+The [navigation test](tests/gallery.py) loads synthetic images on a disposable Android 14 emulator and checks each tab for its own screen content.
 
-The optional Python script replays the N22 Selection menu repair, package change and N23 launcher rename directly on the original N21 APK. It verifies the input SHA-256. This route ignores changes to the Smali project. Run it in an empty output directory to avoid replacing an unsigned build.
-
-    python3 /path/to/reconstruct.py /path/to/FluxNative-N21.apk
-
-## Validation
-
-The Smali rebuild produced an unsigned APK with 9,159 classes across two DEX files. Class and method counts matched the reconstruction. All other APK entries matched the reconstructed content byte for byte. The rebuild was not tested on a device.
+See the [N23 recovery notes](docs/recovery.md) for source layout and reconstruction history. The original Kotlin project and native library sources are unavailable. Files in `reference/` are for reading only.

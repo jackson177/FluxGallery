@@ -1,5 +1,5 @@
 """Run on a fresh test emulator with synthetic media only."""
-import base64, re, subprocess, time
+import re, subprocess, time
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -29,8 +29,6 @@ def screen():
 def frame(name):
     png=adb('exec-out','screencap','-p')
     jpg=subprocess.check_output(['convert','png:-','-resize','432x','-quality','91','jpg:-'],input=png)
-    data=base64.b64encode(jpg).decode()
-    for i in range(0,len(data),2800):print('screen-'+name,data[i:i+2800])
     out=Path("test-screens")
     out.mkdir(exist_ok=True)
     (out/(name+".jpg")).write_bytes(jpg)
