@@ -32,15 +32,18 @@ try:
     adb('shell','am','start','-W','-n','studio.flux.galleryrepair/studio.flux.Native')
     time.sleep(5)
     frame('photos')
-    for tab in ['Photos','Collections','Create','Search','Photos']:
-        nodes=screen()
+    expected={'Photos':'All photos','Collections':'Album layout','Create':'Highlight film','Search':'Search photos'}
+    nodes=screen()
+    for tab in ['Collections','Create','Search','Photos']:
         print([(n['text'] or n['content-desc'],n['bounds']) for n in nodes if n['text'] or n['content-desc']][:18])
         node=next((n for n in reversed(nodes) if tab in (n['text'],n['content-desc'])),None)
         if not node:frame('blocked')
         assert node,tab
         l,t,r,b=map(int,re.findall(r'\d+',node['bounds']))
         adb('shell','input','tap',str((l+r)//2),str((t+b)//2))
-        time.sleep(2)
+        nodes=screen()
+        assert any(expected[tab] in (n['text'],n['content-desc']) for n in nodes),tab
+        time.sleep(1)
         if tab!='Photos':frame(tab.lower())
     print('Gallery navigation PASSED')
 except Exception:
