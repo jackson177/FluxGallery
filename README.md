@@ -1,21 +1,70 @@
-# Flux Gallery
+<p align="center">
+  <img src="docs/icon.svg" width="128" alt="Flux Gallery icon">
+</p>
 
-Browse photos by date, find an album or turn a few favorites into a highlight film.
+<h1 align="center">Flux Gallery</h1>
 
-**[Download Flux Gallery 1.4-N24](https://github.com/jackson177/FluxGallery/releases/tag/v1.4-N24)** · [Changelog](docs/N24.md) · [Android build and tests](https://github.com/jackson177/FluxGallery/actions/workflows/build.yml)
+<p align="center">Browse photos by date, find an album or turn a few favorites into a highlight film.</p>
 
-## Inside Gallery
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-11%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 11 or newer">
+  <img src="https://img.shields.io/badge/Device-ARM64-455A64?style=flat-square" alt="ARM64">
+  <img src="https://img.shields.io/badge/Version-1.4--N24-2457A6?style=flat-square" alt="Version 1.4-N24">
+</p>
 
-| Photos | Create | Search |
-| :---: | :---: | :---: |
-| ![Photos timeline with folder filters](docs/screenshots/photos.jpg) | ![Highlight film, collage and animation](docs/screenshots/create.jpg) | ![Search photos and filter results](docs/screenshots/search.jpg) |
+<p align="center">
+  <a href="https://github.com/jackson177/FluxGallery/releases/tag/v1.4-N24"><img src="https://img.shields.io/badge/Download-Flux%20Gallery%201.4--N24-2457A6?style=for-the-badge&logo=android&logoColor=white" alt="Download Flux Gallery 1.4-N24"></a>
+</p>
+
+<p align="center">
+  <a href="docs/N24.md">Changelog</a> ·
+  <a href="https://github.com/jackson177/FluxGallery/actions/workflows/build.yml">Android build and tests</a> ·
+  <a href="https://github.com/jackson177/FluxGallery/issues">Report an issue</a>
+</p>
+
+<p align="center">
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#build-and-test">Build</a>
+</p>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <a href="docs/screenshots/photos.png"><img src="docs/screenshots/photos.png" width="250" alt="Photos screen in Flux Gallery"></a><br>
+      <strong>Photos</strong><br>
+      <sub>Shots grouped by date, with folder filters.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="docs/screenshots/create.png"><img src="docs/screenshots/create.png" width="250" alt="Create screen in Flux Gallery"></a><br>
+      <strong>Create</strong><br>
+      <sub>Highlight films, collages, animations and editing.</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="docs/screenshots/search.png"><img src="docs/screenshots/search.png" width="250" alt="Search screen in Flux Gallery"></a><br>
+      <strong>Search</strong><br>
+      <sub>Filter by category or share a photo with Google Lens.</sub>
+    </td>
+  </tr>
+</table>
 
 Captured on Android 14 with a synthetic photo library.
 
-- **Photos** groups shots by date. Filter by folder or pinch to change the grid.
-- **Collections** brings together albums, favorites, videos and archived items.
-- **Create** makes highlight films, collages and animations. Edit photos or trim a clip from the same screen.
-- **Search** filters the library by category and offers a shortcut to Google Lens.
+## Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>🖼️ Photos</strong><br>Shots grouped by date. Filter by folder or pinch to change the grid.</td>
+    <td width="50%" valign="top"><strong>📁 Collections</strong><br>Albums, favorites, videos and archived items in one place.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>✨ Create</strong><br>Make highlight films, collages and animations. Edit photos or trim a clip.</td>
+    <td width="50%" valign="top"><strong>🔍 Search</strong><br>Filter the library by category, with a shortcut to Google Lens.</td>
+  </tr>
+</table>
 
 ## Install
 
